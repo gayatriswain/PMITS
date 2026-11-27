@@ -75,7 +75,7 @@ export default function CoreExpertise() {
             {rich($t("CoreExpertise__t4", "We specialize in two core areas that drive real results for your business."))}<br className="hidden sm:block" /> {rich($t("CoreExpertise__t5", "Beautiful websites that convert visitors and SEO strategies that bring qualified traffic."))}</p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 xl:grid-cols-2">
           {/* Website Design & Development */}
           <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 lg:p-8">
             <div className="grid flex-1 grid-cols-1 gap-6 sm:grid-cols-[1fr_1.2fr]">

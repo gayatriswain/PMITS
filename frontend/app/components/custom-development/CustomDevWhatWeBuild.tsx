@@ -112,31 +112,33 @@ export default function CustomDevWhatWeBuild() {
   const ITEMS = useCmsData("CustomDevWhatWeBuild__ITEMS", ITEMS__cms);
   const PROCESS_STEPS = useCmsData("CustomDevWhatWeBuild__PROCESS_STEPS", PROCESS_STEPS__cms);
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  const updateEdges = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    setAtStart(el.scrollLeft <= 4);
-    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
-  };
+  // arrows are only needed when the cards don't all fit
+  const [canScroll, setCanScroll] = useState(false);
 
   useEffect(() => {
-    updateEdges();
     const el = scrollerRef.current;
     if (!el) return;
-    el.addEventListener("scroll", updateEdges, { passive: true });
-    window.addEventListener("resize", updateEdges);
-    return () => {
-      el.removeEventListener("scroll", updateEdges);
-      window.removeEventListener("resize", updateEdges);
-    };
-  }, []);
+    // reports once when it starts observing, then on every size change
+    const observer = new ResizeObserver(() => setCanScroll(el.scrollWidth > el.clientWidth + 4));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ITEMS.length]);
 
-  const scrollBy = (dir: number) => {
-    scrollerRef.current?.scrollBy({ left: dir * 266, behavior: "smooth" });
+  /** One card forward or back; past either end it wraps round, so both arrows always work. */
+  const slide = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const max = el.scrollWidth - el.clientWidth;
+    if (dir === 1 && el.scrollLeft >= max - 4) el.scrollTo({ left: 0, behavior: "smooth" });
+    else if (dir === -1 && el.scrollLeft <= 4) el.scrollTo({ left: max, behavior: "smooth" });
+    else el.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: "smooth" });
   };
+
+  // inside the page gutter on every screen size, so neither arrow is ever clipped
+  const arrowClass =
+    "absolute top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full text-white shadow-[0_8px_24px_-6px_rgba(15,92,86,0.5)] transition hover:brightness-110 active:scale-95";
 
   return (
     <section className="relative w-full bg-[#f8fafc] py-8 sm:py-10 lg:py-12 overflow-hidden">
@@ -161,29 +163,21 @@ export default function CustomDevWhatWeBuild() {
         </motion.div>
 
         <div className="relative">
-          <button
-            type="button"
-            onClick={() => scrollBy(-1)}
-            disabled={atStart}
-            aria-label="Scroll left"
-            className="hidden md:flex absolute -left-14 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full bg-white border border-slate-300 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.25)] text-slate-600 transition-colors disabled:opacity-0 disabled:pointer-events-none hover:bg-[#0f5c56] hover:text-white hover:border-[#0f5c56]"
-          >
-            <ArrowIcon flip color="currentColor" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollBy(1)}
-            disabled={atEnd}
-            aria-label="Scroll right"
-            className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full shadow-[0_8px_24px_-6px_rgba(15,92,86,0.5)] transition-opacity disabled:opacity-0 disabled:pointer-events-none hover:opacity-90"
-            style={{ backgroundColor: DEEP_TEAL }}
-          >
-            <ArrowIcon color="#fff" />
-          </button>
+          {canScroll && (
+            <>
+              <button type="button" onClick={() => slide(-1)} aria-label="Previous cards" className={`${arrowClass} -left-3 lg:-left-4`} style={{ backgroundColor: DEEP_TEAL }}>
+                <ArrowIcon flip color="#fff" />
+              </button>
+              <button type="button" onClick={() => slide(1)} aria-label="Next cards" className={`${arrowClass} -right-3 lg:-right-4`} style={{ backgroundColor: DEEP_TEAL }}>
+                <ArrowIcon color="#fff" />
+              </button>
+            </>
+          )}
 
-          <div ref={scrollerRef} className="flex gap-6 overflow-x-auto overflow-y-hidden no-scrollbar scroll-smooth snap-x snap-mandatory px-1 pb-2">
+          <div ref={scrollerRef} className="-mb-6 flex gap-6 overflow-x-auto overflow-y-hidden no-scrollbar scroll-smooth snap-x snap-mandatory scroll-px-1 px-1 pt-1 pb-8">
             {ITEMS.map((item, i) => (
-              <div key={item.title} className="relative shrink-0 w-[230px] sm:w-[248px] snap-start">
+              // whole cards only: 1 on phones, 2 on tablets, 4 on laptops, 5 on wide screens
+              <div key={item.title} className="relative shrink-0 w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] xl:w-[calc((100%-96px)/5)] snap-start">
                 {i < ITEMS.length - 1 && (
                   <span className="hidden lg:flex absolute top-[22px] -right-6 w-6 h-5 items-center z-0" aria-hidden>
                     <svg width="24" height="20" viewBox="0 0 24 20" fill="none" className="overflow-visible">
@@ -214,7 +208,7 @@ export default function CustomDevWhatWeBuild() {
                   <h3 className="text-[14px] font-bold leading-snug" style={{ color: NAVY }}>{item.title}</h3>
                   <p className="text-caption text-slate-500 mt-2">{item.desc}</p>
                   <div className="relative w-full h-[120px] mt-5">
-                    <Image src={item.image} alt="" fill sizes="250px" className="object-contain" />
+                    <Image src={item.image} alt="" fill sizes="(min-width: 640px) 320px, 90vw" className="object-contain" />
                   </div>
                 </motion.div>
               </div>

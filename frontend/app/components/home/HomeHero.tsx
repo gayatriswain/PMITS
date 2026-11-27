@@ -20,16 +20,16 @@ export default function HomeHero({ slot1 }: { slot1: ReactNode }) {
   const $t = useCmsText();
   return (
     <section className="relative">
-      <Container className="grid grid-cols-1 gap-16 py-16 lg:grid-cols-2 lg:items-center lg:gap-0 lg:py-24 lg:pb-20">
-        {/* Left column */}
-        <div>
+      <Container className="grid grid-cols-1 gap-10 py-8 sm:gap-16 sm:py-16 md:max-xl:gap-14 xl:grid-cols-2 xl:items-center xl:gap-0 xl:py-24 xl:pb-20">
+        {/* Left column (centred on tablets and small laptops) */}
+        <div className="md:max-xl:text-center">
           <span
             className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide"
             style={{ borderColor: "rgba(13,148,136,0.3)", color: TEAL, backgroundColor: "#e6f6f4" }}
           >
             <PinIcon /> {$t("HomeHero__t1", "YOUR GROWTH PARTNER, NATIONWIDE")}</span>
 
-          <p className="text-caption mt-6 flex items-center gap-2 font-bold tracking-widest text-slate-500">
+          <p className="text-caption mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-bold tracking-wider text-slate-500 sm:tracking-widest md:max-xl:justify-center">
             {rich($t("HomeHero__t2", "WEBSITE DESIGN "))}<span className="h-1 w-1 rounded-full bg-slate-400" /> {rich($t("HomeHero__t3", "DEVELOPMENT"))}{" "}
             <span className="h-1 w-1 rounded-full bg-slate-400" /> {rich($t("HomeHero__t4", "SEO"))}</p>
 
@@ -51,10 +51,10 @@ export default function HomeHero({ slot1 }: { slot1: ReactNode }) {
             </span>
           </h1>
 
-          <p className="text-body mt-5 max-w-lg text-slate-600">
+          <p className="text-body mt-5 max-w-lg text-slate-600 md:max-xl:mx-auto md:max-xl:max-w-2xl">
             {rich($t("HomeHero__t8", "We design, develop, and optimize websites and SEO strategies that attract the right audience and deliver measurable results."))}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4 md:max-xl:justify-center">
             <Link
               href={$t("HomeHero__t9", "/contact")}
               className="flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
@@ -75,7 +75,7 @@ export default function HomeHero({ slot1 }: { slot1: ReactNode }) {
               {$t("HomeHero__t12", "View Our Work")}</Link>
           </div>
 
-          <div className="mt-8 inline-flex flex-wrap items-center gap-6 rounded-2xl bg-white px-6 py-4 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.15)] ring-1 ring-slate-100 sm:gap-8">
+          <div className="mt-8 inline-flex flex-wrap items-center gap-6 rounded-2xl bg-white px-6 py-4 text-left shadow-[0_10px_30px_-10px_rgba(15,23,42,0.15)] ring-1 ring-slate-100 sm:gap-8">
             <div className="flex items-center gap-2">
               <Image src={$t("HomeHero__t13", "/Google_2015_logo.svg.webp")} alt={$t("HomeHero__t14", "Google")} width={120} height={41} className="h-5 w-auto" />
               <div>
@@ -113,14 +113,14 @@ export default function HomeHero({ slot1 }: { slot1: ReactNode }) {
         </div>
 
         {/* Right column: growth dashboard + floating consultation form */}
-        <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:-ml-24 lg:w-[calc(100%+6rem)] lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-md md:max-xl:grid md:max-xl:max-w-5xl md:max-xl:grid-cols-2 md:max-xl:items-center md:max-xl:gap-6 xl:mx-0 xl:-ml-24 xl:w-[calc(100%+6rem)] xl:max-w-none">
           {/* Tilted dashboard card with real chart — fully visible except the last 20px behind the form */}
-          <div className="lg:w-[calc(100%-320px)]">
+          <div className="min-w-0 xl:w-[calc(100%-320px)]">
             {slot1}
           </div>
 
           {/* Floating consultation form card — layered on top of the tilted card */}
-          <div className="relative z-10 mt-10 rounded-2xl bg-white p-6 pt-9 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 lg:absolute lg:-top-5 lg:right-0 lg:mt-0 lg:w-[340px]">
+          <div className="relative z-10 mt-10 rounded-2xl bg-white p-6 pt-9 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 md:max-xl:mt-0 xl:absolute xl:-top-5 xl:right-0 xl:mt-0 xl:w-[340px]">
             <span className="absolute -top-6 left-1/2 -translate-x-1/2">
               <span
                 className="relative flex h-12 w-12 items-center justify-center rounded-full text-white shadow-md ring-4 ring-white"

@@ -33,6 +33,9 @@ function bottomPanelMotion(delay: number, xOut: number): MotionProps {
 
 export default function WebsiteDevHeroVisual() {
   const $t = useCmsText();
+  const score = $t("WebsiteDevHeroVisual__t28", "98%");
+  // the ring fills as far as the number in the score says
+  const scoreFill = Math.min(100, Math.max(0, parseFloat(score) || 0));
   return (
     <div className="relative w-full max-w-[560px] lg:w-[145%] lg:max-w-none lg:shrink-0 lg:mr-0 lg:-ml-[45%] h-[400px] lg:h-[480px] flex items-end justify-center perspective-[1000px] mx-auto">
       <div className="absolute inset-0 w-full h-full origin-bottom scale-[0.75] sm:scale-[0.8] lg:scale-[0.85] flex items-end justify-center">
@@ -268,9 +271,9 @@ export default function WebsiteDevHeroVisual() {
                 <div className="relative w-[64px] h-[64px] flex items-center justify-center">
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                     <path className="text-slate-100" strokeWidth="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    <path className="text-[#0d827f]" strokeDasharray="98, 100" strokeWidth="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" strokeLinecap="round" />
+                    <path className="text-[#0d827f]" strokeDasharray={`${scoreFill}, 100`} strokeWidth="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" strokeLinecap="round" />
                   </svg>
-                  <div className="absolute text-[15px] font-extrabold text-[#132a43] tracking-tighter">98%</div>
+                  <div className="absolute text-[15px] font-extrabold text-[#132a43] tracking-tighter">{score}</div>
                 </div>
                 <p className="text-[9px] font-bold text-slate-400 mt-2.5">{rich($t("WebsiteDevHeroVisual__t25", "Site Score"))}</p>
               </motion.div>

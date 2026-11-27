@@ -12,7 +12,7 @@ export default function CtaSection({ content: c = {} }: { content?: CtaContent }
   const heading = c.heading || "Ready to start your next project?";
   const [h1, h2] = heading.includes(" your ") ? [heading.slice(0, heading.indexOf(" your ")), heading.slice(heading.indexOf(" your ") + 1)] : [heading, ""];
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-white py-8 sm:py-16 lg:py-20">
       <Container>
         <div className="mx-auto max-w-6xl rounded-3xl border border-slate-200 bg-slate-100 p-3 sm:p-5">
           <div

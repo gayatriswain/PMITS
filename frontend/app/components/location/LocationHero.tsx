@@ -35,9 +35,9 @@ export default function LocationHero() {
   const statHighlights = useCmsData("LocationHero__statHighlights", statHighlights__cms);
   return (
     <section className="relative overflow-hidden">
-      <Container className="grid grid-cols-1 gap-14 py-16 lg:grid-cols-[0.82fr_1.25fr] lg:items-center lg:gap-8 lg:py-20">
-        {/* Left column: copy */}
-        <div>
+      <Container className="grid grid-cols-1 gap-10 pt-8 pb-4 sm:gap-14 sm:pt-16 xl:grid-cols-[0.82fr_1.25fr] xl:items-center xl:gap-8 xl:pt-20">
+        {/* Left column: copy (centred on tablets and small laptops) */}
+        <div className="md:max-xl:text-center">
           <span
             className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide"
             style={{ borderColor: "rgba(13,148,136,0.3)", color: TEAL, backgroundColor: "#e6f6f4" }}
@@ -53,10 +53,10 @@ export default function LocationHero() {
             />
           </h1>
 
-          <p className="text-small mt-4 max-w-md text-slate-600">
+          <p className="text-small mt-4 max-w-md text-slate-600 md:max-xl:mx-auto md:max-xl:max-w-xl">
             {rich($t("LocationHero__t6", "We build strategic websites, powerful SEO and complete digital solutions that help Noida businesses attract more customers and grow faster."))}</p>
 
-          <div className="mt-6 flex flex-wrap items-start gap-4">
+          <div className="mt-6 flex flex-wrap items-start gap-4 md:max-xl:justify-center md:max-xl:text-left">
             {trustPoints.map((t) => (
               <div key={t.title} className="flex max-w-[145px] items-start gap-1.5">
                 <span
@@ -75,7 +75,7 @@ export default function LocationHero() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3 md:max-xl:justify-center">
             <Link
               href={$t("LocationHero__t7", "/contact")}
               className="flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
@@ -98,20 +98,20 @@ export default function LocationHero() {
         </div>
 
         {/* Portrait image with the consultation form layered in front of it (image height matches form height, 20px overlap) */}
-        <div className="relative mx-auto w-full max-w-lg lg:mx-0 lg:-ml-14 lg:flex lg:w-[calc(100%+3.5rem)] lg:max-w-none lg:items-stretch">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] lg:aspect-auto lg:w-auto lg:flex-1">
+        <div className="relative mx-auto w-full max-w-lg md:max-xl:grid md:max-xl:max-w-4xl md:max-xl:grid-cols-[1.2fr_1fr] md:max-xl:items-center md:max-xl:gap-6 xl:mx-0 xl:-ml-14 xl:flex xl:w-[calc(100%+3.5rem)] xl:max-w-none xl:items-stretch">
+          <div className="relative aspect-[5/4] w-full overflow-hidden rounded-[2rem] xl:aspect-auto xl:w-auto xl:flex-1">
             <Image
               src={$t("LocationHero__t11", "/about-us-main.webp")}
               alt={$t("LocationHero__t12", "The ProManage team helping a Noida business grow")}
               fill
               priority
-              className="object-cover"
-              sizes="(min-width: 1024px) 420px, 90vw"
+              className="object-cover xl:max-2xl:object-contain"
+              sizes="(min-width: 1280px) 520px, (min-width: 768px) 50vw, 92vw"
             />
           </div>
 
           {/* Consultation form (same fields as the homepage form) */}
-          <div className="relative z-10 mx-auto mt-8 w-full max-w-[360px] shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 lg:mt-0 lg:-ml-5 lg:w-[350px]">
+          <div className="relative z-10 mx-auto mt-8 w-full max-w-[360px] shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 md:max-xl:mt-0 xl:mt-0 xl:-ml-5 xl:w-[350px]">
             {/* Header band */}
             <div className="px-6 pb-10 pt-7" style={{ backgroundImage: `linear-gradient(135deg, ${DARK}, ${TEAL})` }}>
               <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: ACCENT }}>
@@ -146,8 +146,8 @@ export default function LocationHero() {
         </div>
 
         {/* Trust bar: ratings + key stats, spans the full width at the bottom of the hero */}
-        <div className="lg:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6 rounded-3xl bg-white px-6 py-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 sm:px-8">
+        <div className="xl:col-span-2">
+          <div className="grid grid-cols-1 items-center gap-x-3 gap-y-5 rounded-3xl bg-white px-4 py-5 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 min-[390px]:grid-cols-[auto_auto] min-[390px]:justify-between sm:px-8 md:flex md:flex-wrap md:justify-center md:gap-x-10 xl:justify-between xl:gap-x-8">
             <div className="flex items-center gap-2">
               <Image src={$t("LocationHero__t19", "/Google_2015_logo.svg.webp")} alt={$t("LocationHero__t20", "Google")} width={120} height={41} className="h-5 w-auto" />
               <div>
@@ -162,7 +162,7 @@ export default function LocationHero() {
               </div>
             </div>
 
-            <span className="hidden h-10 w-px bg-slate-200 sm:block" />
+            <span className="hidden h-10 w-px bg-slate-200 xl:block" />
 
             <div className="flex items-center gap-2">
               <Image src={$t("LocationHero__t23", "/clutch.webp")} alt={$t("LocationHero__t24", "Clutch")} width={779} height={256} className="h-6 w-auto" />
@@ -180,7 +180,7 @@ export default function LocationHero() {
 
             {statHighlights.map((s) => (
               <div key={s.label} className="contents">
-                <span className="hidden h-10 w-px bg-slate-200 sm:block" />
+                <span className="hidden h-10 w-px bg-slate-200 xl:block" />
                 <div className="flex items-center gap-2">
                   <span
                     className="flex h-9 w-9 items-center justify-center rounded-lg"

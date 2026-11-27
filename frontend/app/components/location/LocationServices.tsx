@@ -81,12 +81,12 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
   const wpServiceCards = useCmsData("LocationServices__wpServiceCards", wpServiceCards__cms);
   const noidaLocations = useCmsData("LocationServices__noidaLocations", noidaLocations__cms);
   return (
-    <section className="py-12 md:py-16">
+    <section className="pt-4 pb-6 sm:pb-12 md:pb-16">
       <Container>
       <div className="mx-auto lg:w-[90%]">
         {slot1}
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-12 sm:gap-10 xl:grid-cols-[1fr_1.15fr] xl:items-center">
           <div>
             <span
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
@@ -106,10 +106,10 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
             {digitalServiceHighlights.map((h) => (
               <div
                 key={h.title}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-slate-100 p-4 text-center"
+                className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-0.5 rounded-2xl border border-slate-100 p-4 text-left sm:flex sm:flex-col sm:gap-2 sm:text-center"
               >
                 <span
-                  className="flex h-11 w-11 items-center justify-center rounded-full"
+                  className="row-span-2 flex h-11 w-11 items-center justify-center rounded-full"
                   style={{ backgroundColor: "#e6f6f4", color: TEAL }}
                 >
                   <h.icon />
@@ -124,14 +124,14 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
         </div>
 
         {/* WordPress development focus */}
-        <div className="relative mt-10 w-full rounded-[2rem] border border-slate-200/80 bg-slate-50/60 p-6 shadow-[0_30px_70px_-30px_rgba(15,23,42,0.2)] sm:p-10">
+        <div className="relative mt-8 w-full rounded-[2rem] border sm:mt-10 border-slate-200/80 bg-slate-50/60 p-6 shadow-[0_30px_70px_-30px_rgba(15,23,42,0.2)] sm:p-10">
           {/* Badge straddling the top border, masking the line right behind the text */}
           <span
-            className="absolute left-1/2 top-0 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 bg-white px-4 text-xs font-bold uppercase tracking-widest"
+            className="absolute left-1/2 top-0 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap bg-white px-3 text-xs font-bold uppercase tracking-widest sm:gap-3 sm:px-4"
             style={{ color: TEAL }}
           >
             <span
-              className="h-1 w-10"
+              className="h-1 w-3 sm:w-10"
               style={{
                 backgroundImage: `radial-gradient(${TEAL} 1px, transparent 1.5px)`,
                 backgroundSize: "7px 100%",
@@ -139,7 +139,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
               }}
             />
             {$t("LocationServices__t6", "What We Do Best")}<span
-              className="h-1 w-10"
+              className="h-1 w-3 sm:w-10"
               style={{
                 backgroundImage: `radial-gradient(${TEAL} 1px, transparent 1.5px)`,
                 backgroundSize: "7px 100%",
@@ -156,7 +156,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
               {rich($t("LocationServices__t9", "We build fast, secure, scalable and SEO-friendly WordPress websites that help businesses in Noida establish a strong online presence."))}</p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+          <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 lg:grid-cols-[1fr_1.3fr] lg:items-start">
             {/* Left: WordPress focus card */}
             <div className="flex gap-4">
               <div className="hidden shrink-0 flex-col items-center gap-3 lg:flex">
@@ -167,7 +167,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                   {$t("LocationServices__t10", "Our Core Focus")}</span>
                 <span className="h-16 w-px bg-slate-200" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:content-center md:max-lg:gap-x-8">
                 <div className="relative h-28 w-28">
                   {/* Orbit ring with revolving dots */}
                   <div className="animate-orbit-spin absolute inset-0">
@@ -197,7 +197,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                   {$t("LocationServices__t13", "WordPress Development")}<br />
                   <span style={{ color: TEAL }}>{$t("LocationServices__t14", "Services in Noida")}</span>
                 </h3>
-                <ul className="mt-4 flex flex-col gap-2.5">
+                <ul className="mt-4 flex flex-col gap-2.5 md:max-lg:col-start-2 md:max-lg:row-span-3 md:max-lg:row-start-1 md:max-lg:mt-0 md:max-lg:self-center">
                   {wpChecklist.map((item) => (
                     <li key={item} className="flex items-center gap-2.5 text-sm text-slate-600">
                       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
@@ -268,12 +268,12 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
         </div>
 
         {/* Local presence across Noida & NCR */}
-        <div className="mt-8 flex flex-col items-center gap-8 rounded-3xl border border-slate-100 bg-[#F4F8F9] p-[10px] shadow-[0_20px_60px_-30px_rgba(15,23,42,0.2)] lg:flex-row lg:gap-10">
-          <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-2xl sm:w-48 lg:w-44">
-            <Image src={$t("LocationServices__t19", "/local area.webp")} alt={$t("LocationServices__t20", "Noida skyline")} fill className="object-cover" />
+        <div className="mt-6 flex flex-col items-center gap-5 rounded-3xl border border-slate-100 bg-[#F4F8F9] p-[10px] shadow-[0_20px_60px_-30px_rgba(15,23,42,0.2)] sm:mt-8 sm:gap-8 xl:flex-row xl:gap-10">
+          <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-2xl sm:w-48 xl:w-44">
+            <Image src={$t("LocationServices__t19", "/local area.webp")} alt={$t("LocationServices__t20", "Noida skyline")} fill className="object-contain sm:object-cover" />
           </div>
 
-          <div className="text-center lg:max-w-xs lg:shrink-0 lg:text-left">
+          <div className="text-center xl:max-w-xs xl:shrink-0 xl:text-left">
             <p className="text-caption font-bold uppercase tracking-widest" style={{ color: TEAL }}>
               {rich($t("LocationServices__t21", "Local Roots. Better Results."))}</p>
             <h3 className="text-h6 mt-2 font-bold" style={{ color: NAVY }}>
@@ -283,11 +283,11 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
               {rich($t("LocationServices__t24", "We work with companies and startups in all major sectors and locations of Noida & NCR."))}</p>
           </div>
 
-          <span className="hidden h-20 w-px bg-slate-200 lg:block" />
+          <span className="hidden h-20 w-px bg-slate-200 xl:block" />
 
-          <div className="grid w-full flex-1 grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="flex w-full flex-1 flex-wrap justify-center gap-x-3 gap-y-5 pb-4 xl:grid xl:grid-cols-5 xl:pb-0">
             {noidaLocations.map((l) => (
-              <div key={l.name} className="flex flex-col items-center gap-2 text-center">
+              <div key={l.name} className="flex w-[calc(33.333%-0.5rem)] flex-col items-center gap-2 text-center sm:w-28 xl:w-auto">
                 <span
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white"
                   style={{ color: TEAL }}

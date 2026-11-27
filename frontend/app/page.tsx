@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Container from "./components/shared/Container";
 import GrowthDashboardCard from "./components/home/GrowthDashboardCard";
-import ProjectsCarousel from "./components/home/ProjectsCarousel";
 import CoreExpertise from "./components/home/CoreExpertise";
 import TrustedBar from "./components/shared/TrustedBar";
 import WhyChooseUs from "./components/shared/WhyChooseUs";
@@ -26,9 +25,8 @@ export default function Home() {
       <JsonLd path="/" />
       <CmsSlot path="/" k="hero"><HomeHero slot1={<CmsSlot path="/" k="growth-dashboard-card"><GrowthDashboardCard /></CmsSlot>} /></CmsSlot>
 
-      <CmsSlot path="/" k="projects-carousel"><ProjectsCarousel /></CmsSlot>
       <CmsSlot path="/" k="core-expertise"><CoreExpertise /></CmsSlot>
-      <section className="bg-white pb-16 lg:pb-20">
+      <section className="bg-white pb-8 sm:pb-16 lg:pb-20">
         <Container>
           <CmsSlot path="/" k="trusted-bar"><TrustedBar /></CmsSlot>
         </Container>

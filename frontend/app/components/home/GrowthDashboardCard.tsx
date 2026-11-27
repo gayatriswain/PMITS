@@ -47,18 +47,18 @@ export default function GrowthDashboardCard() {
   value,
 }));
   return (
-    <div className="lg:[perspective:650px]">
+    <div className="xl:[perspective:650px]">
       <div className="relative">
         {/* Decorative soft backdrop — large blurred gray gradient for depth */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl lg:block"
+          className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl xl:block"
           style={{
             background:
               "radial-gradient(circle, rgba(100,116,139,0.55) 0%, rgba(148,163,184,0.35) 45%, transparent 75%)",
           }}
         />
 
-        <div className="relative overflow-hidden rounded-2xl bg-white shadow-[28px_50px_100px_-25px_rgba(15,23,42,0.5)] ring-1 ring-slate-100 lg:[transform-origin:right_center] lg:[transform:rotateY(-38deg)_rotateX(6deg)]">
+        <div className="relative overflow-hidden rounded-2xl bg-white shadow-[28px_50px_100px_-25px_rgba(15,23,42,0.5)] ring-1 ring-slate-100 xl:[transform-origin:right_center] xl:[transform:rotateY(-38deg)_rotateX(6deg)]">
         {/* Browser-style title bar */}
         <div className="flex items-center gap-1.5 border-b border-slate-100 px-4 py-2.5">
           <span className="h-2 w-2 rounded-full bg-slate-200" />

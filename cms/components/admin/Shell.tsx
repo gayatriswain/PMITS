@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   Activity, BookOpen, Briefcase, FileStack, FolderKanban, Gauge, ImageIcon, Inbox, LayoutGrid, LogOut, Menu, MessageSquareQuote,
   Mail, Navigation, ScrollText, Settings, Tags, UserCircle, Users, UsersRound, X, ExternalLink, FileUser,
-  Layers, BadgeCheck, GalleryHorizontalEnd, Quote, SplitSquareHorizontal,
+  Layers, BadgeCheck, Quote, SplitSquareHorizontal,
 } from "lucide-react";
 import { can, ROLE_LABELS, type Permission, type Role } from "@/lib/permissions";
 import { api } from "@/lib/client/api";
@@ -30,7 +30,6 @@ const NAV: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/global", label: "Global sections", icon: Layers, perm: "pages.read", exact: true },
       { href: "/admin/global/trusted-bar", label: "Client logos slider", icon: BadgeCheck, perm: "pages.read" },
-      { href: "/admin/global/projects-carousel", label: "Featured projects slider", icon: GalleryHorizontalEnd, perm: "pages.read" },
       { href: "/admin/global/client-stories", label: "Client stories slider", icon: Quote, perm: "pages.read" },
       { href: "/admin/global/before-after", label: "Before / after showcase", icon: SplitSquareHorizontal, perm: "pages.read" },
     ],

@@ -8,6 +8,7 @@ import SocialMediaMarketingCaseStudy from "../../components/social-media-marketi
 import SocialMediaMarketingFinalCTA from "../../components/social-media-marketing/SocialMediaMarketingFinalCTA";
 import { getInstagramMedia } from "../../lib/instagram";
 import { cmsMetadata } from "../../../lib/seo";
+import { getSettings } from "../../../lib/cms";
 import CmsSections from "../../../components/cms/CmsSections";
 import JsonLd from "../../../components/cms/JsonLd";
 
@@ -25,7 +26,10 @@ export default async function SocialMediaMarketingPage() {
   // Fetches only if INSTAGRAM_ACCESS_TOKEN / INSTAGRAM_BUSINESS_ACCOUNT_ID are set in .env.local
   // (your own authorized account via the official Graph API) — otherwise null, and the section
   // below falls back to its static placeholder cards.
-  const liveMedia = await getInstagramMedia();
+  const [liveMedia, settings] = await Promise.all([getInstagramMedia(), getSettings()]);
+  // Profile links come from Admin → Settings → Social (the same source as the footer).
+  const socialLinks: Record<string, string | undefined> = { ...settings?.socials };
+  for (const l of settings?.socialLinks ?? []) if (l.platform && l.url) socialLinks[l.platform.toLowerCase()] = l.url;
 
   return (
     <div className="relative overflow-x-clip">
@@ -36,7 +40,7 @@ export default async function SocialMediaMarketingPage() {
           ["hero", <SocialMediaMarketingHero key="hero" />],
           ["content-grid", <SocialMediaMarketingContentGrid key="content-grid" />],
           ["brand-compare", <SocialMediaMarketingBrandCompare key="brand-compare" />],
-          ["content-types", <SocialMediaMarketingContentTypes key="content-types" liveMedia={liveMedia} />],
+          ["content-types", <SocialMediaMarketingContentTypes key="content-types" liveMedia={liveMedia} socialLinks={socialLinks} />],
           ["benefits", <SocialMediaMarketingBenefits key="benefits" />],
           ["case-study", <SocialMediaMarketingCaseStudy key="case-study" />],
           ["final-cta", <SocialMediaMarketingFinalCTA key="final-cta" />],

@@ -212,7 +212,7 @@ export default function ServicesShowcase() {
   };
 
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-white py-8 sm:py-16 lg:py-20">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <span
@@ -227,7 +227,7 @@ export default function ServicesShowcase() {
         </div>
 
         {/* Left nav (sticky, scrollspy-highlighted) + right cards that scroll normally */}
-        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[300px_1fr] lg:gap-10">
+        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-[300px_1fr] lg:gap-10">
           <div className="hidden lg:block">
             <div className="sticky top-32 flex flex-col gap-3">
               {services.map((s, i) => (

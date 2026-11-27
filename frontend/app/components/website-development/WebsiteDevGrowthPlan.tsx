@@ -411,7 +411,7 @@ const FEATURES__cms = [
 
 const STATS__cms = [
   {
-    target: 200,
+    number: 200,
     suffix: "+",
     label: "Websites Delivered",
     icon: (
@@ -422,7 +422,7 @@ const STATS__cms = [
     ),
   },
   {
-    target: 98,
+    number: 98,
     suffix: "%",
     label: "Client Satisfaction",
     icon: (
@@ -434,7 +434,7 @@ const STATS__cms = [
     ),
   },
   {
-    target: 5,
+    number: 5,
     suffix: "+",
     label: "Years of Experience",
     icon: (
@@ -445,7 +445,7 @@ const STATS__cms = [
     ),
   },
   {
-    target: 24,
+    number: 24,
     suffix: "/7",
     label: "Support & Maintenance",
     icon: (
@@ -506,7 +506,7 @@ function Stats() {
           <span className="shrink-0 w-12 h-12 rounded-full bg-[#F1F4F6] flex items-center justify-center">{stat.icon}</span>
           <div>
             <p className="text-body font-bold tabular-nums mb-1" style={{ color: DEEP_TEAL }}>
-              {inView ? <Counter target={stat.target} suffix={stat.suffix} /> : `0${stat.suffix}`}
+              {inView ? <Counter target={stat.number} suffix={stat.suffix} /> : `0${stat.suffix}`}
             </p>
             <p className="text-[11px] text-slate-500">{stat.label}</p>
           </div>

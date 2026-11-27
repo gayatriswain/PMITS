@@ -50,6 +50,14 @@ function merge(def: unknown, over: unknown): unknown {
   return def;
 }
 
+/**
+ * The value exactly as saved in the CMS (undefined when never edited). For lists whose items must
+ * not borrow missing fields from the coded items, as useCmsData() does.
+ */
+export function useCmsSaved(key: string): unknown {
+  return useContext(SectionContentContext)?.[key];
+}
+
 export function useCmsData<T>(key: string, fallback: T): T {
   const content = useContext(SectionContentContext);
   const v = content?.[key];

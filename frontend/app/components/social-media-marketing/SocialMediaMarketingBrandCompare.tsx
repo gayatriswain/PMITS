@@ -248,7 +248,7 @@ export default function SocialMediaMarketingBrandCompare() {
   const RIGHT_WINS = useCmsData("SocialMediaMarketingBrandCompare__RIGHT_WINS", RIGHT_WINS__cms);
   const BRANDS = useCmsData("SocialMediaMarketingBrandCompare__BRANDS", BRANDS__cms);
   return (
-    <section className="relative w-full bg-[#F7F9FA] py-16 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-[#F7F9FA] pt-16 pb-10 lg:pt-24 lg:pb-14 overflow-hidden">
       <Container className="flex flex-col gap-12 lg:gap-16">
         {/* Top: text + phone comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.6fr] gap-12 lg:gap-8 items-center">

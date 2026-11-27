@@ -6,11 +6,12 @@ import GoogleAdsFunnel from "../../components/google-ads/GoogleAdsFunnel";
 import GoogleAdsCaseStudy from "../../components/google-ads/GoogleAdsCaseStudy";
 import GoogleAdsPerformance from "../../components/google-ads/GoogleAdsPerformance";
 import GoogleAdsCta from "../../components/google-ads/GoogleAdsCta";
+import TrustedBar from "../../components/shared/TrustedBar";
 import ClientStories from "../../components/shared/ClientStories";
 import FAQSection from "../../components/shared/FAQSection";
 import GoogleAdsBottomBanner from "../../components/google-ads/GoogleAdsBottomBanner";
 import { cmsMetadata } from "../../../lib/seo";
-import CmsSections from "../../../components/cms/CmsSections";
+import CmsSections, { GlobalSlot } from "../../../components/cms/CmsSections";
 import JsonLd from "../../../components/cms/JsonLd";
 
 const staticMetadata: Metadata = {
@@ -35,7 +36,7 @@ export default function GoogleAdsPage() {
           ["intent", <GoogleAdsIntent key="intent" />],
           ["funnel", <GoogleAdsFunnel key="funnel" />],
           ["performance", <GoogleAdsPerformance key="performance" />],
-          ["case-study", <GoogleAdsCaseStudy key="case-study" />],
+          ["case-study", <GoogleAdsCaseStudy key="case-study" trustedSlot={<GlobalSlot><TrustedBar /></GlobalSlot>} />],
           ["cta", <GoogleAdsCta key="cta" />],
           ["bottom-banner", <GoogleAdsBottomBanner key="bottom-banner" />],
           ["client-stories", <ClientStories key="client-stories" />],

@@ -88,7 +88,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       <Link
         href={href || "/portfolio"}
         aria-label={`View ${name} project`}
-        className="relative block w-full max-w-[595px] overflow-hidden rounded-2xl"
+        className="relative block w-full overflow-hidden rounded-2xl"
         style={{ aspectRatio: "595 / 580" }}
       >
         <Image
@@ -96,7 +96,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
           alt={`${name} project preview`}
           fill
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-          sizes="(min-width: 1024px) 35vw, 90vw"
+          sizes="(min-width: 1024px) 45vw, (min-width: 640px) 48vw, 92vw"
         />
         <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/20" />
 
@@ -140,45 +140,50 @@ function Heading() {
   );
 }
 
-export default function OurWork() {
+function ViewAll() {
   const $t = useCmsText();
+  return (
+    <div className="animate-fade-up" style={{ animationDelay: `${CARD_START_MS + 6 * CARD_STEP_MS}ms` }}>
+      <p className="text-small text-slate-500">
+        {rich($t("OurWork__t5", "Shaping digital experiences with precision and purpose."))}</p>
+      <Link
+        href={$t("OurWork__t6", "/portfolio")}
+        className="group mt-4 flex max-w-[280px] items-center justify-between gap-4 rounded-2xl bg-slate-100 py-2 pl-5 pr-2 transition-colors hover:bg-slate-200"
+      >
+        <span className="text-sm font-bold" style={{ color: NAVY }}>
+          {$t("OurWork__t7", "View All Projects")}</span>
+        <span
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 bg-white transition-colors duration-300 group-hover:bg-[#0be881] group-hover:text-white"
+          style={{ borderColor: GREEN, color: GREEN }}
+        >
+          <span className="block" style={{ transform: "rotate(-45deg)" }}>
+            <ArrowIcon />
+          </span>
+        </span>
+      </Link>
+    </div>
+  );
+}
+
+export default function OurWork() {
   const leftProjects = useCmsData("OurWork__leftProjects", leftProjects__cms);
   const rightProjects = useCmsData("OurWork__rightProjects", rightProjects__cms);
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-white py-8 sm:py-16 lg:py-20">
       <Container>
         <div className="mx-auto lg:w-[90%] 2xl:w-[84%]">
           <div className="mb-8 lg:hidden">
             <Heading />
           </div>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:gap-x-8">
             <div className="flex flex-col gap-8">
               {leftProjects.map((project, i) => (
                 <ProjectCard key={project.name} project={project} delay={CARD_START_MS + i * CARD_STEP_MS} />
               ))}
 
-              <div
-                className="animate-fade-up"
-                style={{ animationDelay: `${CARD_START_MS + 6 * CARD_STEP_MS}ms` }}
-              >
-                <p className="text-small text-slate-500">
-                  {rich($t("OurWork__t5", "Shaping digital experiences with precision and purpose."))}</p>
-                <Link
-                  href={$t("OurWork__t6", "/portfolio")}
-                  className="group mt-4 flex max-w-[280px] items-center justify-between gap-4 rounded-2xl bg-slate-100 py-2 pl-5 pr-2 transition-colors hover:bg-slate-200"
-                >
-                  <span className="text-sm font-bold" style={{ color: NAVY }}>
-                    {$t("OurWork__t7", "View All Projects")}</span>
-                  <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 bg-white transition-colors duration-300 group-hover:bg-[#0be881] group-hover:text-white"
-                    style={{ borderColor: GREEN, color: GREEN }}
-                  >
-                    <span className="block" style={{ transform: "rotate(-45deg)" }}>
-                      <ArrowIcon />
-                    </span>
-                  </span>
-                </Link>
+              <div className="hidden lg:block">
+                <ViewAll />
               </div>
             </div>
 
@@ -194,6 +199,10 @@ export default function OurWork() {
                 />
               ))}
             </div>
+          </div>
+
+          <div className="mt-10 lg:hidden">
+            <ViewAll />
           </div>
         </div>
       </Container>

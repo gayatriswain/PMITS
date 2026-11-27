@@ -105,7 +105,7 @@ function StrategyCard({ delay }: { delay: number }) {
       className="animate-fade-up grid grid-cols-1 overflow-hidden rounded-lg bg-white shadow-[0_10px_30px_-15px_rgba(15,23,42,0.12)] ring-1 ring-slate-100 lg:grid-cols-2"
       style={{ animationDelay: `${delay}ms` }}
     >
-      <div key={`image-${index}`} className="animate-slide-fade relative h-48 w-full overflow-hidden lg:h-full lg:min-h-[220px]">
+      <div key={`image-${index}`} className="animate-slide-fade relative h-48 w-full overflow-hidden md:h-32 lg:h-full lg:min-h-[220px]">
         <Image
           src={slide.image}
           alt={slide.heading}
@@ -228,9 +228,9 @@ function CircularProgress({
   const offset = circumference - (value / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
+    <div className="flex min-w-0 flex-col items-center gap-2" style={{ flex: `0 1 ${size}px` }}>
+      <div className="relative aspect-square w-full">
+        <svg viewBox={`0 0 ${size} ${size}`} className="h-full w-full -rotate-90">
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={trackColor} strokeWidth="6" />
           <circle
             cx={size / 2}
@@ -251,7 +251,7 @@ function CircularProgress({
           {value}%
         </div>
       </div>
-      <p className="text-caption uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="whitespace-nowrap text-[10px] uppercase text-slate-400 sm:text-caption sm:tracking-wide">{label}</p>
     </div>
   );
 }
@@ -260,14 +260,14 @@ function SeoStatsCard({ delay }: { delay: number }) {
   const $t = useCmsText();
   return (
     <div
-      className="animate-fade-up rounded-lg bg-white p-6 shadow-[0_10px_30px_-15px_rgba(15,23,42,0.12)] ring-1 ring-slate-100"
+      className="animate-fade-up rounded-lg bg-white p-5 shadow-[0_10px_30px_-15px_rgba(15,23,42,0.12)] ring-1 ring-slate-100 sm:p-6"
       style={{ animationDelay: `${delay}ms` }}
     >
       <h3 className="text-lg font-bold" style={{ color: NAVY }}>
         {$t("AboutBento__t7", "SEO ready & fast performance")}</h3>
       <p className="text-small mt-1.5 text-slate-500">
         {rich($t("AboutBento__t8", "Optimized for search rankings and blazing-fast speed."))}</p>
-      <div className="mt-8 flex items-end justify-center gap-6 sm:justify-start">
+      <div className="mt-8 flex items-end justify-center gap-5 xl:justify-start xl:gap-6">
         <CircularProgress target={99} label={$t("AboutBento__t9", "Performance")} color={NAVY} trackColor="rgba(19,42,67,0.1)" size={76} />
         <CircularProgress target={100} label={$t("AboutBento__t10", "SEO")} color={NAVY} trackColor="rgba(19,42,67,0.1)" size={104} />
         <CircularProgress target={98} label={$t("AboutBento__t11", "Accessibility")} color={NAVY} trackColor="rgba(19,42,67,0.1)" size={76} />
@@ -295,7 +295,7 @@ function AgencyRebuildCard({ delay }: { delay: number }) {
           alt={$t("AboutBento__t16", "Agency website rebuild case study")}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
-          sizes="(min-width: 1024px) 33vw, 90vw"
+          sizes="(min-width: 768px) 33vw, 90vw"
         />
       </div>
     </Link>
@@ -415,7 +415,7 @@ function TeamPortraitCard({ delay }: { delay: number }) {
 export default function AboutBento() {
   const $t = useCmsText();
   return (
-    <section className="bg-slate-50 py-16 lg:py-20">
+    <section className="bg-slate-50 py-8 sm:py-16 lg:py-20">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <span
@@ -428,17 +428,17 @@ export default function AboutBento() {
           </h2>
         </div>
 
-        <div className="mx-auto mt-12 max-w-6xl rounded-3xl border border-slate-200 bg-slate-100 p-3 sm:p-5">
+        <div className="mx-auto mt-8 sm:mt-12 max-w-6xl rounded-3xl border border-slate-200 bg-slate-100 p-3 sm:p-5">
           <div className="flex flex-col gap-5">
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_2fr]">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-[1fr_2fr]">
               <CsatCard delay={0} />
               <StrategyCard delay={90} />
             </div>
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <DiscussCard delay={180} />
               <SeoStatsCard delay={270} />
             </div>
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               <AgencyRebuildCard delay={360} />
               <IndustriesTicker delay={450} />
               <TeamPortraitCard delay={540} />

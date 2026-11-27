@@ -348,10 +348,10 @@ export default function SocialMediaMarketingCaseStudy() {
   };
 
   return (
-    <section className="relative w-full bg-white py-16 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white pt-10 pb-6 lg:pt-14 lg:pb-8 overflow-hidden">
       <Container>
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-10 lg:mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 mb-10 lg:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

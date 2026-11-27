@@ -8,6 +8,7 @@ import { MediaPicker, Thumb } from "./MediaPicker";
 import { Button } from "./ui";
 import { PasswordInput } from "./PasswordInput";
 import { SectionFields } from "./SectionFields";
+import { SECTION_LAYOUTS } from "./section-layouts";
 
 const RichTextEditor = dynamic(() => import("./RichTextEditor").then((m) => m.RichTextEditor), {
   ssr: false,
@@ -41,6 +42,10 @@ export type FieldDef = {
   half?: boolean;
   /** group: its fields read/write the parent object directly (presentational grouping only). */
   flat?: boolean;
+  /** list: start with every item closed. */
+  collapsed?: boolean;
+  /** image: keep the preview small even in a narrow column (logos). */
+  smallPreview?: boolean;
 };
 
 type Errors = Record<string, string | string[]>;
@@ -64,24 +69,29 @@ export function Label({ children, htmlFor, required, help }: { children: ReactNo
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 120);
 
-function ImageField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function ImageField({ value, onChange, small }: { value: string; onChange: (v: string) => void; small?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="flex items-start gap-3">
-      <div className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-slate-50">
-        {value ? <Thumb item={{ url: value, mimeType: "image/*" }} className="h-full w-full" /> : <ImageIcon className="h-6 w-6 text-slate-300" />}
-      </div>
-      <div className="min-w-0 flex-1 space-y-2">
-        <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder="/images/photo.webp or https://…" />
-        <div className="flex gap-2">
-          <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>
-            Choose from library
-          </Button>
-          {value && (
-            <Button type="button" variant="ghost" size="sm" onClick={() => onChange("")}>
-              Remove
-            </Button>
-          )}
+    <>
+      {/* narrow column: big preview on top; wide: small preview beside the controls */}
+      <div className="@container">
+        <div className={`flex gap-3 ${small ? "items-start" : "flex-col @sm:flex-row @sm:items-start"}`}>
+          <div className={`flex shrink-0 items-center justify-center overflow-hidden border border-dashed border-slate-300 bg-slate-50 ${small ? "h-[74px] w-20 rounded-lg" : "h-36 w-full rounded-xl @sm:h-20 @sm:w-28 @sm:rounded-lg"}`}>
+            {value ? <Thumb item={{ url: value, mimeType: /\.(mp4|webm|mov)(\?.*)?$/i.test(value) ? "video/*" : "image/*" }} className="h-full w-full" /> : <ImageIcon className="h-6 w-6 text-slate-300" />}
+          </div>
+          <div className="min-w-0 flex-1 space-y-2">
+            <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder="/images/photo.webp or https://…" />
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="secondary" size="sm" className={`whitespace-nowrap ${small ? "" : "flex-1 @sm:flex-none"}`} onClick={() => setOpen(true)}>
+                Choose from library
+              </Button>
+              {value && (
+                <Button type="button" variant="ghost" size="sm" onClick={() => onChange("")}>
+                  Remove
+                </Button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
       {open && (
@@ -93,7 +103,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (v: string) 
           }}
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -172,8 +182,13 @@ function RelationField({ value, onChange, relation }: { value: string[] | string
 /** First meaningful text of a list item (its "name"), and its link if it has one. */
 function itemTitle(item: Values, fallback: string) {
   const strings = Object.entries(item ?? {}).filter(([, x]) => typeof x === "string" && (x as string).trim()) as [string, string][];
-  const name = strings.find(([k, x]) => !/^(href|url|link|image|icon|src)$/i.test(k) && !/^(\/|https?:|#|mailto:|tel:)/.test(x));
-  const link = strings.find(([k, x]) => /^(href|url|link)$/i.test(k) || /^(\/|https?:|#|mailto:|tel:)/.test(x));
+  // a title kept as separate lines (plan cards)
+  const titleLines = Array.isArray(item?.title) ? (item.title as unknown[]).join(" ").trim() : "";
+  const name =
+    (titleLines ? (["title", titleLines] as [string, string]) : undefined) ??
+    strings.find(([k]) => /^(title|heading|name)$/i.test(k)) ??
+    strings.find(([k, x]) => !/^(href|url|link|image|icon|src)$/i.test(k) && !/^(\/|https?:|#|mailto:|tel:)/.test(x));
+  const link = strings.find(([k, x]) => k !== "suffix" && (/^(href|url|link)$/i.test(k) || /^(\/|https?:|#|mailto:|tel:)/.test(x)));
   return { name: name ? name[1].replace(/<[^>]+>/g, "").slice(0, 80) : fallback, link: link?.[1] };
 }
 
@@ -181,7 +196,7 @@ function ListField({ field, value, onChange, errors, path }: { field: FieldDef; 
   const items = Array.isArray(value) ? value : [];
   const max = field.maxItems ?? 50;
   // long lists start collapsed so the whole list fits on screen; short ones start open
-  const [open, setOpen] = useState<Set<number>>(() => new Set(items.length <= 3 ? items.map((_, i) => i) : []));
+  const [open, setOpen] = useState<Set<number>>(() => new Set(items.length <= 3 && !field.collapsed ? items.map((_, i) => i) : []));
   const toggle = (i: number) => setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const move = (i: number, d: -1 | 1) => {
     const next = [...items];
@@ -327,7 +342,7 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
       );
       break;
     case "image":
-      control = <ImageField value={str} onChange={onChange} />;
+      control = <ImageField value={str} onChange={onChange} small={field.smallPreview} />;
       break;
     case "link": {
       const v = (value as { label?: string; href?: string }) ?? {};
@@ -417,7 +432,7 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
 function FlatGroup({ field, values, defaults, onChange, errors, prefix, single }: { field: FieldDef; values: Values; defaults?: Values; onChange: (v: Values) => void; errors: Errors; prefix: string; single: boolean }) {
   const [open, setOpen] = useState(single);
   const all = field.fields ?? [];
-  const body = <SectionFields fields={all} values={values} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} />;
+  const body = <SectionFields fields={all} values={values} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} layout={SECTION_LAYOUTS[field.name]} />;
   // one part only: no extra box around it
   if (single) return body;
   return (
@@ -434,11 +449,13 @@ function FlatGroup({ field, values, defaults, onChange, errors, prefix, single }
 /** defaults: the website's original content (coded sections), used to mark and undo edits. */
 export function FieldGroup({ fields, values, onChange, errors = {}, prefix = "", defaults }: { fields: FieldDef[]; values: Values; onChange: (v: Values) => void; errors?: Errors; prefix?: string; defaults?: Values }) {
   const v = values ?? {};
+  const dropped = new Set(fields.flatMap((x) => (x.type === "group" && x.flat ? (SECTION_LAYOUTS[x.name]?.dropGroups ?? []) : [])));
+  const shown = dropped.size ? fields.filter((x) => !dropped.has(x.name)) : fields;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {fields.map((f) =>
+      {shown.map((f) =>
         f.type === "group" && f.flat ? (
-          <FlatGroup key={f.name} field={f} values={v} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} single={fields.filter((x) => x.type === "group" && x.flat).length === 1} />
+          <FlatGroup key={f.name} field={f} values={v} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} single={shown.filter((x) => x.type === "group" && x.flat).length === 1} />
         ) : (
         <FieldInput
           key={f.name}

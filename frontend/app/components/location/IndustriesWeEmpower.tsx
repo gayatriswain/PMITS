@@ -139,10 +139,10 @@ export default function IndustriesWeEmpower() {
   };
 
   return (
-    <section className="py-12 md:py-16 relative overflow-hidden bg-white">
+    <section className="pt-6 pb-0 sm:pt-12 sm:pb-8 md:pt-16 md:pb-10 relative overflow-hidden bg-white">
 
       <div className="relative z-10 mx-auto w-full max-w-[1640px] px-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-12">
           <div className="max-w-2xl">
             <h4 className="text-[#0D9488] font-bold tracking-widest text-xs sm:text-sm uppercase mb-3">{$t("IndustriesWeEmpower__t1", "INDUSTRIES WE EMPOWER")}</h4>
             <h2 className="text-h2 font-extrabold text-[#0F172A] mb-4 font-serif">

@@ -152,7 +152,7 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
   }, [openVideo]);
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-white py-8 sm:py-16 lg:py-20">
       <div className="pointer-events-none absolute -left-24 -top-24 hidden h-96 w-96 rounded-full bg-teal-100/25 blur-3xl lg:block" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 hidden h-96 w-96 rounded-full bg-teal-100/20 blur-3xl lg:block" />
 

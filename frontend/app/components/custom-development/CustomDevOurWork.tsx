@@ -590,10 +590,11 @@ function ShowcaseCanvas({ project }: { project: Project }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.5 }}
-          className="absolute left-[722px] top-[490px] flex items-center gap-4 rounded-2xl bg-white/95 backdrop-blur pl-5 pr-4 py-4 shadow-[0_24px_45px_-15px_rgba(15,40,60,0.4)] border border-slate-100"
+          // anchored to the canvas's right edge, so it can never be pushed out of view or squeezed
+          className="absolute right-0 top-[478px] flex w-max items-center gap-3.5 rounded-2xl bg-white/95 backdrop-blur pl-4 pr-3.5 py-3.5 shadow-[0_24px_45px_-15px_rgba(15,40,60,0.4)] border border-slate-100"
         >
           <ShieldIcon size={42} />
-          <p className="text-body font-bold" style={{ color: NAVY }}>
+          <p className="whitespace-nowrap text-body font-bold leading-snug" style={{ color: NAVY }}>
             {rich($t("CustomDevOurWork__t30", "Secure"))}<br />{rich($t("CustomDevOurWork__t31", "& Scalable"))}</p>
           <span className="self-end"><CheckBadge /></span>
         </motion.div>

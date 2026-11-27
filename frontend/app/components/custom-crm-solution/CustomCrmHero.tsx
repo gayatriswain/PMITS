@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
+import CustomCrmDashboard from "./CustomCrmDashboard";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { rich } from "@/components/cms/rich";
 
@@ -130,17 +131,32 @@ const LINE_STAGGER = 0.15;
 const lineDelay = (i: number) => LINE_START + i * LINE_STAGGER;
 const chipDelay = (i: number) => lineDelay(i) + LINE_DURATION * 0.8;
 
+/** The blank screen inside the frame picture, as % of the picture. The dashboard sits exactly here. */
+const SCREEN = { left: "14.6%", top: "10.48%", width: "72.13%", height: "75.27%" };
+
+/** Frame picture (speakers, screen, platform) with the live dashboard on its screen. */
+function CrmVisual({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="relative">
+      <Image src={src} alt={alt} width={671} height={372} priority className="pointer-events-none h-auto w-full select-none" />
+      <div className="absolute" style={SCREEN}>
+        <CustomCrmDashboard />
+      </div>
+    </div>
+  );
+}
+
 /* =========================================================================
    SMALL PIECES
    ========================================================================= */
 
 function Chip({ chip }: { chip: FlowChip }) {
   return (
-    <div className="flex items-center gap-3 bg-white/95 backdrop-blur rounded-xl border border-slate-200/80 px-3 py-2.5 shadow-[0_6px_18px_-8px_rgba(15,35,51,0.18)]">
-      <span className="flex-shrink-0 flex items-center justify-center">{chip.icon}</span>
+    <div className="flex items-center gap-3 bg-white/95 backdrop-blur rounded-xl border border-slate-200/80 px-3 py-2.5 lg:max-[1380px]:gap-1.5 lg:max-[1380px]:px-2 lg:max-[1380px]:py-2 shadow-[0_6px_18px_-8px_rgba(15,35,51,0.18)]">
+      <span className="flex-shrink-0 flex items-center justify-center lg:max-[1380px]:[&>svg]:h-6 lg:max-[1380px]:[&>svg]:w-6">{chip.icon}</span>
       <div className="min-w-0 leading-tight">
-        <div className="text-[12px] xl:text-[13px] font-bold text-[#0f2333] truncate">{chip.title}</div>
-        <div className="text-[10px] xl:text-[11px] text-slate-500 truncate">{chip.sub}</div>
+        <div className="text-[12px] xl:text-[13px] font-bold text-[#0f2333] truncate lg:max-[1380px]:whitespace-normal lg:max-[1380px]:text-[11px]">{chip.title}</div>
+        <div className="text-[10px] xl:text-[11px] text-slate-500 truncate lg:max-[1380px]:whitespace-normal lg:max-[1380px]:text-[9.5px]">{chip.sub}</div>
       </div>
     </div>
   );
@@ -233,7 +249,7 @@ export default function CustomCrmHero() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#eef5f7_0%,#f8fbfc_45%,#ffffff_100%)] pt-14 sm:pt-16 pb-10 font-sans">
+    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#eef5f7_0%,#f8fbfc_45%,#ffffff_100%)] pt-8 sm:pt-16 pb-8 lg:pt-7 font-sans">
       {/* Soft ambient glows */}
       <div className="absolute top-[38%] left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-cyan-300/25 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute -top-24 -left-24 w-[420px] h-[420px] bg-teal-100/50 rounded-full blur-[120px] pointer-events-none" />
@@ -244,14 +260,14 @@ export default function CustomCrmHero() {
         <div className="text-center max-w-3xl mx-auto">
           <span className="text-[11px] sm:text-xs font-black tracking-[0.22em] text-[#0f8a83] uppercase">
             {$t("CustomCrmHero__t1", "Custom CRM Solution")}</span>
-          <h1 className="text-h1 mt-3 font-extrabold tracking-tight text-[#0f2333]">
+          <h1 className="text-h1 mt-3 font-extrabold tracking-tight text-[#0f2333] lg:mt-2 lg:text-[clamp(40px,3.7vw,60px)]! lg:leading-[1.08]!">
             {$t("CustomCrmHero__t2", "A CRM Built Around")}<br />
             <span className="text-[#0f8a83]">{$t("CustomCrmHero__t3", "Your Business.")}</span>
           </h1>
-          <p className="text-body mt-5 text-slate-600">
+          <p className="text-body mt-5 text-slate-600 lg:mt-3">
             {rich($t("CustomCrmHero__t4", "We don't force you to adapt to software."))}<br className="hidden sm:block" /> {rich($t("CustomCrmHero__t5", "We build a CRM that adapts to the way you work."))}</p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:mt-5">
             <Link
               href={$t("CustomCrmHero__t6", "#contact")}
               className="group inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-[#0f2333] text-white text-sm font-semibold hover:bg-[#0f5e63] transition-colors"
@@ -265,7 +281,7 @@ export default function CustomCrmHero() {
               {$t("CustomCrmHero__t9", "Book a Free Consultation")}</Link>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:mt-4">
             {highlights.map((h) => (
               <span key={h} className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-slate-700">
                 <CheckBadge />
@@ -276,7 +292,7 @@ export default function CustomCrmHero() {
         </div>
 
         {/* ======================= DESKTOP VISUAL STAGE ======================= */}
-        <div ref={stageRef} className="relative hidden lg:block mt-6 w-full aspect-[1440/620]">
+        <div ref={stageRef} className="relative hidden lg:block mt-6 w-full aspect-[1440/620] xl:-mt-10">
           {/* 3D pipes in real px; drawn under the image and chips so both ends are hidden */}
           {stageSize.w > 0 && (
           <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox={`0 0 ${stageSize.w} ${stageSize.h}`} fill="none">
@@ -304,19 +320,12 @@ export default function CustomCrmHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: IMAGE_DURATION, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Image
-              src={$t("CustomCrmHero__t10", "/Custom CRM Solution1.webp")}
-              alt={$t("CustomCrmHero__t11", "ProManage custom CRM dashboard")}
-              width={1684}
-              height={934}
-              priority
-              className="w-full h-auto select-none pointer-events-none"
-            />
+            <CrmVisual src={$t("CustomCrmHero__t10", "/custom-crm-hero-frame.webp")} alt={$t("CustomCrmHero__t11", "ProManage custom CRM dashboard")} />
           </motion.div>
 
           {/* Left column: copy + source chips */}
           <motion.div
-            className="absolute left-0 top-[4%] w-[17%]"
+            className="absolute left-0 top-[-3%] w-[17%] xl:top-[-9%]"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: LINE_START }}
@@ -353,7 +362,7 @@ export default function CustomCrmHero() {
 
           {/* Right column: copy + outcome chips */}
           <motion.div
-            className="absolute right-0 top-[4%] w-[17%]"
+            className="absolute right-0 top-[-3%] w-[17%] xl:top-[-9%]"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: LINE_START }}
@@ -392,18 +401,12 @@ export default function CustomCrmHero() {
         {/* ======================= MOBILE / TABLET VISUAL ======================= */}
         <div className="lg:hidden mt-8">
           <motion.div
+            className="-mx-[9%] sm:mx-auto sm:max-w-3xl"
             initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: IMAGE_DURATION, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Image
-            src={$t("CustomCrmHero__t18", "/Custom CRM Solution1.webp")}
-            alt={$t("CustomCrmHero__t19", "ProManage custom CRM dashboard")}
-            width={1684}
-            height={934}
-            priority
-            className="w-full h-auto"
-          />
+            <CrmVisual src={$t("CustomCrmHero__t18", "/custom-crm-hero-frame.webp")} alt={$t("CustomCrmHero__t19", "ProManage custom CRM dashboard")} />
           </motion.div>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>
@@ -434,12 +437,12 @@ export default function CustomCrmHero() {
         </div>
 
         {/* ======================= TRUSTED BY ======================= */}
-        <div className="mt-8 lg:mt-4 text-center">
+        <div className="mt-8 lg:mt-2 text-center">
           <p className="text-[10.5px] sm:text-[11px] font-bold tracking-[0.16em] text-slate-500 uppercase">
             {rich($t("CustomCrmHero__t26", "Trusted by forward-thinking businesses to streamline, automate and grow."))}</p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:gap-x-0">
             {trustedBrands.map((b) => (
-              <div key={b.name} className="flex items-center gap-2 text-[#0f2333]">
+              <div key={b.name} className="flex items-center gap-2 text-[#0f2333] lg:border-l lg:border-slate-300/70 lg:px-9 lg:first:border-l-0">
                 <span className="w-8 h-8 rounded-full border-2 border-[#0f8a83] text-[#0f8a83] flex items-center justify-center">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d={b.path} />

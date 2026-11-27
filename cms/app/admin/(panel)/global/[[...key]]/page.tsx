@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Global sections" };
 
 /**
  * /admin/global            → shared sections that are not sliders (Why choose us, CTA, comparison)
- * /admin/global/<key>      → one slider/carousel on its own (client logos, featured projects, client stories)
+ * /admin/global/<key>      → one slider/carousel on its own (client logos, client stories)
  */
 export default async function GlobalSectionsPage({ params }: { params: Promise<{ key?: string[] }> }) {
   const { key } = await params;

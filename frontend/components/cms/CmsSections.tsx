@@ -7,7 +7,6 @@ import WhyChooseUs from "@/app/components/shared/WhyChooseUs";
 import CtaSection from "@/app/components/shared/CtaSection";
 import WebsiteDevComparison from "@/app/components/shared/WebsiteDevComparison";
 import ClientStories from "@/app/components/shared/ClientStories";
-import ProjectsCarousel from "@/app/components/home/ProjectsCarousel";
 import BeforeAfterShowcase from "@/app/components/website-development/BeforeAfterShowcase";
 
 type Entry = readonly [key: string, element: ReactElement];
@@ -15,7 +14,6 @@ type Entry = readonly [key: string, element: ReactElement];
 /** Shared section components → their entry in the global sections page (see global-sections.data.ts). */
 const GLOBAL_BY_COMPONENT = new Map<unknown, GlobalKey>([
   [TrustedBar, "trusted-bar"],
-  [ProjectsCarousel, "projects-carousel"],
   [ClientStories, "client-stories"],
   [WhyChooseUs, "why-choose-us"],
   [CtaSection, "cta-section"],

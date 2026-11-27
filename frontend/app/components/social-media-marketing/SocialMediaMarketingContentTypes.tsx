@@ -227,9 +227,23 @@ const PLATFORMS__cms = [
 
 /* ------------------------------------------------------------------ */
 
+/** Used only when Admin → Settings → Social has no link for a platform (same placeholder style as the footer). */
+const PLATFORM_HOME: Record<string, string> = {
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+  youtube: "https://youtube.com",
+  linkedin: "https://linkedin.com",
+  tiktok: "https://tiktok.com",
+  pinterest: "https://pinterest.com",
+  threads: "https://threads.net",
+};
+
 export default function SocialMediaMarketingContentTypes({
   liveMedia,
+  socialLinks,
 }: {
+  /** platform (lower case) -> profile URL, from the CMS settings */
+  socialLinks?: Record<string, string | undefined>;
   liveMedia?: InstagramMedia[] | null;
 }) {
   const $t = useCmsText();
@@ -238,14 +252,14 @@ export default function SocialMediaMarketingContentTypes({
   const hasLiveMedia = !!liveMedia && liveMedia.length > 0;
 
   return (
-    <section className="relative w-full bg-white py-16 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white pt-10 pb-6 lg:pt-14 lg:pb-8 overflow-hidden">
       <Container>
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.4 }}
-          className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 items-start mb-10 lg:mb-14"
+          className="grid grid-cols-1 lg:grid-cols-[2.4fr_1fr] gap-8 items-start mb-10 lg:mb-14"
         >
           <div>
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-3">
@@ -258,7 +272,7 @@ export default function SocialMediaMarketingContentTypes({
               <span className="block" style={{ color: NAVY }}>{$t("SocialMediaMarketingContentTypes__t3", "Lives Everywhere.")}</span>
               <span className="block font-serif italic" style={{ color: TEAL }}>{$t("SocialMediaMarketingContentTypes__t4", "We Make It Work.")}</span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-body text-slate-600 mt-4 max-w-md">
+            <motion.p variants={fadeUp} className="text-body text-slate-600 mt-4 max-w-3xl">
               {rich($t("SocialMediaMarketingContentTypes__t5", "From scroll-stopping reels to engaging carousels and stories that convert — we create content designed to connect, engage, and grow your brand."))}</motion.p>
           </div>
 
@@ -290,12 +304,32 @@ export default function SocialMediaMarketingContentTypes({
           <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-slate-400 mb-5">
             {rich($t("SocialMediaMarketingContentTypes__t8", "Creating Impact Across Platforms"))}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {PLATFORMS.map((p) => (
-              <span key={p.label} className="flex items-center gap-2 text-[13px] font-medium text-slate-500">
-                <span style={{ color: DEEP_TEAL }}>{p.icon}</span>
-                {p.label}
-              </span>
-            ))}
+            {PLATFORMS.map((p) => {
+              const key = p.label.trim().toLowerCase();
+              const href = socialLinks?.[key] || PLATFORM_HOME[key];
+              const inner = (
+                <>
+                  <span style={{ color: DEEP_TEAL }}>{p.icon}</span>
+                  {p.label}
+                </>
+              );
+              return href ? (
+                <a
+                  key={p.label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${p.label} (opens in a new tab)`}
+                  className="flex items-center gap-2 rounded-full px-1 py-1 text-[13px] font-medium text-slate-500 transition-all hover:-translate-y-0.5 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <span key={p.label} className="flex items-center gap-2 px-1 py-1 text-[13px] font-medium text-slate-500">
+                  {inner}
+                </span>
+              );
+            })}
           </div>
         </motion.div>
       </Container>

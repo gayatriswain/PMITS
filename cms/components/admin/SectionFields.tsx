@@ -3,6 +3,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { AlignLeft, FormInput, Heading, ImageIcon, Link2, List, MousePointerClick, RotateCcw, Search, Type } from "lucide-react";
 import { FieldInput, type FieldDef } from "./fields";
+import { JoinedText } from "./JoinedText";
+import type { JoinPart, SectionLayout, SingleField } from "./section-layouts";
 
 type Values = Record<string, unknown>;
 type Errors = Record<string, string | string[]>;
@@ -12,6 +14,8 @@ type Errors = Record<string, string | string[]>;
  * website section). Instead of one long list of "Text: …" inputs it shows typed cards (heading,
  * paragraph, button, image…), pairs a button's text with its link and an image with its
  * description, offers filter tabs + search, and marks/undoes what was changed from the original.
+ * With a `layout` (see section-layouts.ts) the fields are arranged like the section on the website,
+ * in a compact form, and a heading made of several pieces is edited in one box.
  */
 
 type Kind = "heading" | "text" | "paragraph" | "button" | "link" | "image" | "alt" | "form" | "list";
@@ -55,7 +59,8 @@ function classify(f: FieldDef): { kind: Kind; sub?: string } {
 type Block =
   | { type: "single"; kind: Kind; sub?: string; field: FieldDef }
   | { type: "button"; text: FieldDef; href: FieldDef }
-  | { type: "image"; image: FieldDef; alt: FieldDef };
+  | { type: "image"; image: FieldDef; alt: FieldDef }
+  | { type: "joined"; label: string; parts: (JoinPart & { field: FieldDef })[] };
 
 /** Walk the fields in page order and pair link+text (buttons) and image+description. */
 function toBlocks(fields: FieldDef[]): Block[] {
@@ -79,10 +84,61 @@ function toBlocks(fields: FieldDef[]): Block[] {
   return out;
 }
 
-const blockKind = (b: Block): Kind => (b.type === "button" ? "button" : b.type === "image" ? "image" : b.kind);
-const blockFields = (b: Block): FieldDef[] => (b.type === "button" ? [b.text, b.href] : b.type === "image" ? [b.image, b.alt] : [b.field]);
+/** Group the fields into the layout's cards; pairing happens inside a card only. */
+function arrange(fields: FieldDef[], layout: SectionLayout) {
+  const byName = new Map(fields.map((f) => [f.name, f]));
+  /** per field name: the layout's label, width and mirrored fields */
+  const options = new Map<string, SingleField>();
+  const used = new Set<string>(layout.hidden);
+  const prepare = (f: FieldDef, o?: SingleField): FieldDef => ({
+    ...f,
+    ...(o?.as ? { type: o.as } : null),
+    smallPreview: o?.smallPreview,
+    collapsed: f.type === "list",
+  });
+  const rows = layout.rows.map((row) => ({
+    columns: row.columns ?? "",
+    cards: row.cards.map((c) => {
+      const blocks: Block[] = [];
+      let run: FieldDef[] = [];
+      const flush = () => {
+        blocks.push(...toBlocks(run));
+        run = [];
+      };
+      for (const item of c.fields) {
+        if ("join" in item) {
+          flush();
+          const parts = item.join.flatMap((part) => {
+            const field = byName.get(part.name);
+            return field ? [{ ...part, field }] : [];
+          });
+          parts.forEach((part) => used.add(part.name));
+          if (parts.length) blocks.push({ type: "joined", label: item.label, parts });
+          continue;
+        }
+        const f = byName.get(item.name);
+        if (!f) continue;
+        used.add(f.name);
+        item.also?.forEach((n) => used.add(n));
+        options.set(f.name, item);
+        run.push(prepare(f, item));
+      }
+      flush();
+      return { title: c.title, note: c.note, blocks };
+    }),
+  }));
+  const rest = fields.filter((f) => !used.has(f.name));
+  if (rest.length) rows.push({ columns: "", cards: [{ title: "Other fields", note: undefined, blocks: toBlocks(rest.map((f) => prepare(f))) }] });
+  return { rows, options };
+}
+
+const blockKind = (b: Block): Kind => (b.type === "button" ? "button" : b.type === "image" ? "image" : b.type === "joined" ? "heading" : b.kind);
+const blockFields = (b: Block): FieldDef[] =>
+  b.type === "button" ? [b.text, b.href] : b.type === "image" ? [b.image, b.alt] : b.type === "joined" ? b.parts.map((p) => p.field) : [b.field];
 const wide = (b: Block) => b.type !== "single" || ["paragraph", "list", "image"].includes(b.kind);
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
+/** The server stores "&" from formatting fields as "&amp;"; show people the character. */
+const unescapeText = (s: string) => s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m, e: string) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " })[e] ?? m);
 const plain = (v: unknown) => (typeof v === "string" ? v.replace(/<[^>]+>/g, "").trim() : "");
 
 function Chip({ kind, sub }: { kind: Kind; sub?: string }) {
@@ -103,6 +159,7 @@ export function SectionFields({
   onChange,
   errors = {},
   prefix = "",
+  layout,
 }: {
   fields: FieldDef[];
   values: Values;
@@ -110,12 +167,16 @@ export function SectionFields({
   onChange: (v: Values) => void;
   errors?: Errors;
   prefix?: string;
+  layout?: SectionLayout;
 }) {
   const [tab, setTab] = useState<Tab>("all");
   const [q, setQ] = useState("");
-  const blocks = useMemo(() => toBlocks(fields), [fields]);
+  const arranged = useMemo(() => (layout ? arrange(fields, layout) : null), [fields, layout]);
+  const blocks = useMemo(() => (arranged ? arranged.rows.flatMap((r) => r.cards.flatMap((c) => c.blocks)) : toBlocks(fields)), [arranged, fields]);
   const v = values ?? {};
-  const isEdited = (f: FieldDef) => f.name in defaults && !same(v[f.name], defaults[f.name]);
+  /** A field and the fields that mirror it. */
+  const linked = (name: string) => [name, ...(arranged?.options.get(name)?.also ?? [])];
+  const isEdited = (f: FieldDef) => linked(f.name).some((n) => n in defaults && !same(v[n], defaults[n]));
   const edited = blocks.filter((b) => blockFields(b).some(isEdited)).length;
 
   const counts = useMemo(() => {
@@ -131,10 +192,14 @@ export function SectionFields({
     return blockFields(b).some((f) => `${f.label} ${plain(v[f.name])} ${plain(defaults[f.name])}`.toLowerCase().includes(needle));
   });
 
-  const set = (name: string, nv: unknown) => onChange({ ...v, [name]: nv });
+  const set = (name: string, nv: unknown) => {
+    const next = { ...v };
+    for (const n of linked(name)) next[n] = nv;
+    onChange(next);
+  };
   const undo = (b: Block) => {
     const next = { ...v };
-    for (const f of blockFields(b)) if (f.name in defaults) next[f.name] = defaults[f.name];
+    for (const f of blockFields(b)) for (const n of linked(f.name)) if (n in defaults) next[n] = defaults[n];
     onChange(next);
   };
 
@@ -149,43 +214,44 @@ export function SectionFields({
     />
   );
 
-  const card = (b: Block, i: number): ReactNode => {
+  const editedBadge = (b: Block) => (
+    <span className="flex items-center gap-2">
+      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700">Edited</span>
+      <button type="button" onClick={() => undo(b)} className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-teal" title="Back to the website's original">
+        <RotateCcw className="h-3 w-3" /> Undo
+      </button>
+    </span>
+  );
+  const original = (f: FieldDef) =>
+    isEdited(f) && plain(defaults[f.name]) ? (
+      <p className="mt-1.5 truncate text-[11px] text-slate-400" title={plain(defaults[f.name])}>
+        Original: {plain(defaults[f.name])}
+      </p>
+    ) : null;
+  const caption = "mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400";
+
+  const card = (b: Block): ReactNode => {
+    if (b.type === "joined") return null; // only layouts join fields
     const changed = blockFields(b).some(isEdited);
     const kind = blockKind(b);
-    const head = (
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <Chip kind={kind} sub={b.type === "single" ? b.sub : undefined} />
-        {changed && (
-          <span className="flex items-center gap-2">
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700">Edited</span>
-            <button type="button" onClick={() => undo(b)} className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-teal" title="Back to the website's original">
-              <RotateCcw className="h-3 w-3" /> Undo
-            </button>
-          </span>
-        )}
-      </div>
-    );
-    const original = (f: FieldDef) =>
-      isEdited(f) && plain(defaults[f.name]) ? (
-        <p className="mt-1.5 truncate text-[11px] text-slate-400" title={plain(defaults[f.name])}>
-          Original: {plain(defaults[f.name])}
-        </p>
-      ) : null;
     return (
       <div
-        key={i}
-        className={`rounded-2xl border bg-white p-4 transition ${changed ? "border-amber-300 shadow-[0_0_0_3px_rgba(251,191,36,0.12)]" : "border-slate-200 hover:border-slate-300"} ${wide(b) ? "sm:col-span-2" : ""}`}
+        key={blockFields(b)[0].name}
+        className={`min-w-0 rounded-2xl border bg-white p-4 transition ${changed ? "border-amber-300 shadow-[0_0_0_3px_rgba(251,191,36,0.12)]" : "border-slate-200 hover:border-slate-300"} ${wide(b) ? "sm:col-span-2" : ""}`}
       >
-        {head}
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <Chip kind={kind} sub={b.type === "single" ? b.sub : undefined} />
+          {changed && editedBadge(b)}
+        </div>
         {b.type === "button" ? (
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr]">
             <div>
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Button text</p>
+              <p className={caption}>Button text</p>
               {input(b.text)}
               {original(b.text)}
             </div>
             <div>
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Opens (link)</p>
+              <p className={caption}>Opens (link)</p>
               {input(b.href)}
               {original(b.href)}
             </div>
@@ -194,8 +260,9 @@ export function SectionFields({
           <div className="space-y-3">
             {input(b.image)}
             <div>
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Image description (for Google & screen readers)</p>
+              <p className={caption}>Image description</p>
               {input(b.alt)}
+              <p className="mt-1.5 text-[11px] text-slate-400">Helps Google and screen readers understand the image.</p>
             </div>
           </div>
         ) : b.kind === "list" ? (
@@ -210,8 +277,94 @@ export function SectionFields({
     );
   };
 
+  /** The layout's compact form of a block: a label and its inputs, without a box of its own. */
+  const compact = (b: Block): ReactNode => {
+    const changed = blockFields(b).some(isEdited);
+    const kind = blockKind(b);
+    const first = blockFields(b)[0];
+    const custom = blockFields(b)
+      .map((f) => arranged?.options.get(f.name)?.label)
+      .find(Boolean);
+    const title = b.type === "joined" ? b.label : (custom ?? KIND[kind].label);
+    const half = b.type === "single" && !!arranged?.options.get(first.name)?.half;
+    const Icon = KIND[kind].icon;
+    return (
+      <div key={first.name} className={`flex min-w-0 flex-col ${half ? "" : "col-span-2"} ${changed ? "rounded-xl bg-amber-50/70 p-2 ring-1 ring-amber-300" : ""}`}>
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <Icon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            {title}
+          </span>
+          {changed && editedBadge(b)}
+        </div>
+        {b.type === "joined" ? (
+          <JoinedText
+            label={b.label}
+            parts={b.parts}
+            values={b.parts.map((p) => (p.field.type === "richinline" ? unescapeText(String(v[p.name] ?? "")) : String(v[p.name] ?? "")))}
+            defaults={b.parts.map((p) => String(defaults[p.name] ?? ""))}
+            onChange={(next) => onChange({ ...v, ...Object.fromEntries(b.parts.map((p, i) => [p.name, next[i]])) })}
+          />
+        ) : b.type === "button" ? (
+          <div className="@container">
+            <div className="grid gap-2 @sm:grid-cols-2">
+              <div>
+                <p className={caption}>Text</p>
+                {input(b.text)}
+                {original(b.text)}
+              </div>
+              <div>
+                <p className={caption}>Opens (link)</p>
+                {input(b.href)}
+                {original(b.href)}
+              </div>
+            </div>
+          </div>
+        ) : b.type === "image" ? (
+          <div className="space-y-2">
+            {input(b.image)}
+            <div>
+              <p className={caption}>Image description (for Google)</p>
+              {input(b.alt)}
+            </div>
+          </div>
+        ) : b.kind === "list" ? (
+          input(b.field, true, title)
+        ) : (
+          // mt-auto keeps two half-width inputs level when one label wraps onto two lines
+          <div className="mt-auto">
+            {input(b.field)}
+            {original(b.field)}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  /** Website-like view: the same rows and cards as the live section. Filtering hides empty cards. */
+  const visible = new Set(shown);
+  const websiteView = arranged && (
+    <div className="@container space-y-4">
+      {arranged.rows.map((row, r) => {
+        const cards = row.cards.map((c) => ({ ...c, blocks: c.blocks.filter((b) => visible.has(b)) })).filter((c) => c.blocks.length);
+        if (!cards.length) return null;
+        return (
+          <div key={r} className={`grid grid-cols-1 gap-4 ${cards.length === row.cards.length ? row.columns : ""}`}>
+            {cards.map((c) => (
+              <section key={c.title} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
+                <h4 className="mb-3 border-b border-slate-100 pb-2 text-sm font-bold text-slate-800">{c.title}</h4>
+                {c.note && <p className="mb-3 text-xs text-slate-500">{c.note}</p>}
+                <div className="grid grid-cols-2 content-start gap-x-3 gap-y-3.5">{c.blocks.map(compact)}</div>
+              </section>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
-    <div className="sm:col-span-2">
+    <div className="min-w-0 sm:col-span-2">
       {/* toolbar */}
       <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-2 lg:flex-row lg:items-center">
         <div className="flex flex-wrap gap-1">
@@ -243,6 +396,8 @@ export function SectionFields({
       )}
       {shown.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500">Nothing matches. Try another tab or search word.</p>
+      ) : websiteView ? (
+        websiteView
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">{shown.map(card)}</div>
       )}

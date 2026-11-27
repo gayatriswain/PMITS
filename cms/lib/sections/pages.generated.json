@@ -14,12 +14,6 @@
         "carousel": true
       },
       {
-        "key": "projects-carousel",
-        "component": "ProjectsCarousel",
-        "label": "Featured projects slider",
-        "carousel": true
-      },
-      {
         "key": "client-stories",
         "component": "ClientStories",
         "label": "Client stories slider",
@@ -67,11 +61,6 @@
         "key": "growth-dashboard-card",
         "component": "GrowthDashboardCard",
         "label": "Growth Dashboard Card"
-      },
-      {
-        "key": "projects-carousel",
-        "component": "ProjectsCarousel",
-        "label": "Projects Carousel"
       },
       {
         "key": "core-expertise",
@@ -763,14 +752,14 @@
         "label": "Location Hero"
       },
       {
-        "key": "services",
-        "component": "LocationServices",
-        "label": "Location Services"
-      },
-      {
         "key": "trusted-bar",
         "component": "TrustedBar",
         "label": "Trusted Bar"
+      },
+      {
+        "key": "services",
+        "component": "LocationServices",
+        "label": "Location Services"
       },
       {
         "key": "industries-we-empower",

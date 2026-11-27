@@ -150,7 +150,7 @@ Website page ─▶ GET /api/public/page?path=/seo (3 s timeout, cached, tag "pa
 - **Collections drive their sections.**
   - **Careers:** open jobs feed the Career page's *Open positions*.
   - **Testimonials:** published entries replace the *Client stories* cards and videos on every page that shows them.
-  - **Portfolio:** published projects with an image feed the home *Featured projects* carousel and the `/portfolio` and `/portfolio/[slug]` pages. Those pages return 404 while nothing is published.
+  - **Portfolio:** published projects with an image feed the `/portfolio` and `/portfolio/[slug]` pages. Those pages return 404 while nothing is published.
   - **Services:** name, short description, icon and badge feed the matching items in the header's Services mega menu, matched by page URL. *Navigation → services* still decides the groups and order.
   - **Team:** the website has no team section yet, so it doesn't use Team.
   - When a collection has nothing published, the section shows its own (editable) content.

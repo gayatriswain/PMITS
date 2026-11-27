@@ -109,7 +109,7 @@ export default function FAQSection({ content }: { content?: FAQContent } = {}) {
   const items = list && list.length ? list : faqs;
   const intro = content?.intro ?? "We've gathered all the important info right here. Explore our FAQs and find the answers you need.";
   return (
-    <section className="bg-[#f9fafb] py-16 lg:py-24">
+    <section className="bg-[#f9fafb] py-8 sm:py-16 lg:py-24">
       <Container>
         <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-start lg:gap-16 xl:gap-24">
           <div className="lg:sticky lg:top-28">

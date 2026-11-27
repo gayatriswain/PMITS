@@ -112,7 +112,7 @@ function CountUp({ to, start, decimals = 0, duration = 1.6 }: { to: number; star
 
 const PROOF_STATS__cms = [
   {
-    to: 150,
+    number: 150,
     suffix: "+",
     label: "Happy Clients",
     icon: (
@@ -124,7 +124,7 @@ const PROOF_STATS__cms = [
     ),
   },
   {
-    to: 5,
+    number: 5,
     suffix: "+",
     label: "Countries Served",
     icon: (
@@ -135,7 +135,7 @@ const PROOF_STATS__cms = [
     ),
   },
   {
-    to: 3,
+    number: 3,
     suffix: "X",
     label: "Average Growth\nin Leads",
     icon: (
@@ -152,6 +152,7 @@ function ProofStrip() {
   const PROOF_STATS = useCmsData("WebsiteDevStrategyCta__PROOF_STATS", PROOF_STATS__cms);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
+  const rating = $t("WebsiteDevStrategyCta__t31", "4.9");
 
   const item: Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -192,7 +193,7 @@ function ProofStrip() {
       </motion.div>
 
       {/* Counters */}
-      {PROOF_STATS.map((stat) => (
+      {PROOF_STATS.map((stat, statIndex) => (
         <motion.div
           key={stat.label}
           variants={item}
@@ -205,11 +206,11 @@ function ProofStrip() {
             {stat.icon}
           </motion.span>
           <p className="text-3xl font-bold mb-1" style={{ color: NAVY }}>
-            <CountUp to={stat.to} start={inView} />
+            <CountUp to={stat.number} start={inView} />
             {stat.suffix}
           </p>
           <p className="text-caption text-slate-600 whitespace-pre-line">{stat.label}</p>
-          {stat.label === "Happy Clients" && (
+          {statIndex === 0 && (
             <motion.span
               className="mt-3 block w-8 h-[2px] origin-center"
               style={{ backgroundColor: GOLD }}
@@ -240,7 +241,8 @@ function ProofStrip() {
           ))}
         </div>
         <p className="text-3xl font-bold mb-1" style={{ color: NAVY }}>
-          <CountUp to={4.9} decimals={1} start={inView} />{rich($t("WebsiteDevStrategyCta__t6", "/5"))}</p>
+          {Number.isFinite(Number(rating)) ? <CountUp to={Number(rating)} decimals={rating.split(".")[1]?.length ?? 0} start={inView} /> : rating}
+          {rich($t("WebsiteDevStrategyCta__t6", "/5"))}</p>
         <p className="text-caption text-slate-600 mb-3">{rich($t("WebsiteDevStrategyCta__t7", "Client Rating"))}</p>
         <span className="block w-8 h-[2px] mb-3" style={{ backgroundColor: GOLD }} />
         <p className="text-[11px] text-slate-500 whitespace-nowrap">{rich($t("WebsiteDevStrategyCta__t8", "Google | Clutch | GoodFirms"))}</p>

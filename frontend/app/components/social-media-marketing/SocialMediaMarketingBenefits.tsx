@@ -161,7 +161,7 @@ export default function SocialMediaMarketingBenefits() {
   const BENEFITS = useCmsData("SocialMediaMarketingBenefits__BENEFITS", BENEFITS__cms);
   const HASHTAGS = useCmsData("SocialMediaMarketingBenefits__HASHTAGS", HASHTAGS__cms);
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-white pt-10 pb-10 lg:pt-12 lg:pb-10">
       <Container>
         <div className="w-full lg:w-[88%] mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[300px_1px_1fr] lg:items-start lg:gap-10">
           <div className="lg:sticky lg:top-28">

@@ -86,7 +86,7 @@ export default function WhyChooseUs() {
   const features = useCmsData("WhyChooseUs__features", features__cms);
   const stats = useCmsData("WhyChooseUs__stats", stats__cms);
   return (
-    <section className="relative overflow-hidden bg-slate-50 pb-16 pt-8 lg:pb-20 lg:pt-10">
+    <section className="relative overflow-hidden bg-slate-50 pb-8 pt-8 sm:pb-16 lg:pb-20 lg:pt-10">
       <div className="pointer-events-none absolute -right-24 -top-24 hidden h-96 w-96 rounded-full bg-teal-100/25 blur-3xl lg:block" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 hidden h-96 w-96 rounded-full bg-teal-100/20 blur-3xl lg:block" />
 
@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
         <div className="mt-6 flex flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_15px_40px_-15px_rgba(15,23,42,0.15)] ring-1 ring-slate-100 lg:flex-row lg:items-center lg:justify-between">
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 lg:gap-8">
             {stats.map((stat, i) => (
-              <div key={i} className="flex items-center gap-3">
+              <div key={i} className="flex min-w-0 flex-col items-start gap-2 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-3">
                 <span
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
                   style={{ backgroundColor: "#e6f6f4", color: TEAL }}
@@ -164,7 +164,7 @@ export default function WhyChooseUs() {
                   <stat.Icon />
                 </span>
                 <div>
-                  <p className="text-body font-bold" style={{ color: TEAL }}>
+                  <p className="text-body whitespace-nowrap font-bold" style={{ color: TEAL }}>
                     {stat.target !== undefined ? (
                       <Counter target={stat.target} prefix={stat.prefix} suffix={stat.suffix} />
                     ) : (

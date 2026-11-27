@@ -23,28 +23,6 @@
   },
   {
     "_id": {
-      "$oid": "6b043e9cdb56916197bb6efd"
-    },
-    "page": {
-      "$oid": "6b043e9cdb56916197bb6efb"
-    },
-    "key": "projects-carousel",
-    "__v": 0,
-    "component": "ProjectsCarousel",
-    "content": {},
-    "createdAt": {
-      "$date": "2026-11-23T13:24:44.080Z"
-    },
-    "enabled": true,
-    "hasUnpublishedChanges": false,
-    "label": "Projects Carousel",
-    "order": 2,
-    "updatedAt": {
-      "$date": "2026-11-26T08:28:25.786Z"
-    }
-  },
-  {
-    "_id": {
       "$oid": "6b043e9cdb56916197bb6efe"
     },
     "page": {
@@ -2228,7 +2206,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Trusted Bar",
-    "order": 2,
+    "order": 1,
     "updatedAt": {
       "$date": "2026-11-26T08:28:25.946Z"
     },
@@ -4498,7 +4476,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Approach",
-    "order": 4,
+    "order": 5,
     "updatedAt": {
       "$date": "2026-11-26T08:28:26.070Z"
     },
@@ -4521,7 +4499,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Growth Journey",
-    "order": 5,
+    "order": 6,
     "updatedAt": {
       "$date": "2026-11-26T08:28:26.071Z"
     },
@@ -4544,7 +4522,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Comparison",
-    "order": 6,
+    "order": 7,
     "updatedAt": {
       "$date": "2026-11-26T08:28:26.072Z"
     },
@@ -4567,7 +4545,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Growth Plan",
-    "order": 7,
+    "order": 8,
     "updatedAt": {
       "$date": "2026-11-26T08:28:26.072Z"
     },
@@ -4590,7 +4568,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Strategy Cta",
-    "order": 8,
+    "order": 9,
     "updatedAt": {
       "$date": "2026-11-26T08:28:26.073Z"
     },
@@ -4655,7 +4633,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "FAQ Section",
-    "order": 9,
+    "order": 10,
     "updatedAt": {
       "$date": "2026-11-26T08:28:26.073Z"
     },
@@ -5054,7 +5032,7 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Location Services",
-    "order": 1,
+    "order": 2,
     "updatedAt": {
       "$date": "2026-11-26T08:28:25.945Z"
     },
@@ -5595,28 +5573,6 @@
     "order": 0,
     "updatedAt": {
       "$date": "2026-11-26T08:28:25.770Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6b06d5955c6508c4a47b8ed0"
-    },
-    "key": "projects-carousel",
-    "page": {
-      "$oid": "6b06d5955c6508c4a47b8ece"
-    },
-    "__v": 0,
-    "component": "ProjectsCarousel",
-    "content": {},
-    "createdAt": {
-      "$date": "2026-11-25T12:33:25.063Z"
-    },
-    "enabled": true,
-    "hasUnpublishedChanges": false,
-    "label": "Featured projects slider",
-    "order": 1,
-    "updatedAt": {
-      "$date": "2026-11-26T08:28:25.772Z"
     }
   },
   {
