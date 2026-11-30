@@ -70,10 +70,10 @@ function keys(component: string) {
 
 /* frontend/app/components/home/AboutBento.tsx */
 function aboutBento(): SectionLayout {
-  const { f, heading } = keys("AboutBento");
+  const { f } = keys("AboutBento");
   return {
     rows: [
-      { cards: [{ title: "Section heading", fields: [f("t21", "Small badge"), heading("Heading", "t22", ["t23", "accent"])] }] },
+      { cards: [{ title: "Section heading", fields: [f("t21", "Small badge"), f("t22m", "Heading")] }] },
       {
         columns: "@5xl:grid-cols-[1fr_2fr]",
         cards: [
@@ -151,18 +151,18 @@ function locationHero(): SectionLayout {
 
 /* frontend/app/components/location/LocationServices.tsx */
 function locationServices(): SectionLayout {
-  const { f, heading } = keys("LocationServices");
+  const { f } = keys("LocationServices");
   return {
     rows: [
       {
         columns: TWO,
         cards: [
-          { title: "Top left: intro", fields: [f("t1", "Small label"), heading("Heading", ["t2", "br"], "t3", ["t4", "accent"]), f("t5", "Description")] },
+          { title: "Top left: intro", fields: [f("t1", "Small label"), f("t2m", "Heading"), f("t5", "Description")] },
           { title: "Top right: highlight boxes", fields: [f("digitalServiceHighlights", "Highlights")] },
         ],
       },
       {
-        cards: [{ title: "WordPress section: heading", fields: [f("t6", "Badge on the border"), heading("Heading", "t7", ["t8", "accent"]), f("t9", "Description")] }],
+        cards: [{ title: "WordPress section: heading", fields: [f("t6", "Badge on the border"), f("t7m", "Heading"), f("t9", "Description")] }],
       },
       {
         columns: TWO,
@@ -173,7 +173,7 @@ function locationServices(): SectionLayout {
               f("t10", "Vertical side label"),
               f("t11", "WordPress logo", { smallPreview: true }),
               f("t12"),
-              heading("Title", ["t13", "br"], ["t14", "accent"]),
+              f("t13m", "Title"),
               f("wpChecklist", "Checklist (one per line)"),
               f("t15"),
               f("t16", "First button"),
@@ -193,7 +193,7 @@ function locationServices(): SectionLayout {
               f("t19", "Photo", { as: "image", smallPreview: true }),
               f("t20"),
               f("t21", "Small label"),
-              heading("Heading", "t22", ["t23", "accent"]),
+              f("t22m", "Heading"),
               f("t24", "Description"),
             ],
           },
@@ -206,13 +206,13 @@ function locationServices(): SectionLayout {
 
 /* frontend/app/components/location/IndustriesWeEmpower.tsx */
 function industries(): SectionLayout {
-  const { f, heading, key } = keys("IndustriesWeEmpower");
+  const { f, key } = keys("IndustriesWeEmpower");
   return {
     rows: [
       {
         columns: TWO,
         cards: [
-          { title: "Heading", fields: [f("t1", "Small label"), heading("Heading", ["t2", "br"], "t3", ["t4", "accent"]), f("t5", "Description")] },
+          { title: "Heading", fields: [f("t1", "Small label"), f("t2m", "Heading"), f("t5", "Description")] },
           { title: "Industry cards (slider)", fields: [f("industries", "Cards")] },
         ],
       },
@@ -223,13 +223,13 @@ function industries(): SectionLayout {
 
 /* frontend/app/components/location/RecentSuccessStories.tsx */
 function successStories(): SectionLayout {
-  const { f, heading } = keys("RecentSuccessStories");
+  const { f } = keys("RecentSuccessStories");
   return {
     rows: [
       {
         columns: TWO,
         cards: [
-          { title: "Heading", fields: [f("t22", "Small label"), heading("Heading", ["t23", "br"], "t24", ["t25", "accent"], "t26")] },
+          { title: "Heading", fields: [f("t22", "Small label"), f("t23m", "Heading")] },
           // the website has a second copy of this link for mobile: both are updated together
           { title: "Top right link (desktop and mobile)", fields: [f("t27", undefined, { also: ["t31"] }), f("t28", "Link", { also: ["t32"] })] },
         ],
@@ -253,16 +253,16 @@ function successStories(): SectionLayout {
 const lines = (...names: string[]) => names.map((n, i): [string, string] => [n, i < names.length - 1 ? "br" : ""]);
 
 function webDevHero(): SectionLayout {
-  const { f, heading } = keys("WebsiteDevHero");
+  const { f } = keys("WebsiteDevHero");
   return {
     rows: [
       {
         columns: TWO,
         cards: [
-          { title: "Heading and text", fields: [f("t1", "Small label"), heading("Main heading (H1)", ["t2", "br"], ["t3", "br"], ["t4", "accent br"], ["t5", "accent"]), f("t6", "Description")] },
+          { title: "Heading and text", fields: [f("t1", "Small label"), f("t2m", "Main heading (H1)"), f("t6", "Description")] },
           {
             title: "Buttons and trust line",
-            fields: [f("t7"), f("t8", "First button"), f("t9"), f("t10", "Second link (play icon)"), f("t11", "Round photos", { smallPreview: true }), f("t12"), f("t13", "Number in the circle"), heading("Text beside the photos", ...lines("t14", "t15"))],
+            fields: [f("t7"), f("t8", "First button"), f("t9"), f("t10", "Second link (play icon)"), f("t11", "Round photos", { smallPreview: true }), f("t12"), f("t13", "Number in the circle"), f("t14m", "Text beside the photos")],
           },
         ],
       },
@@ -278,10 +278,10 @@ function webDevHeroVisual(): SectionLayout {
       {
         columns: TWO,
         cards: [
-          { title: "Browser mock-up: top bar", fields: [f("t3", "Brand name"), heading("Menu links (one per line)", "t4", "t5", "t6", "t7", "t8"), f("t9", "Top button")] },
+          { title: "Browser mock-up: top bar", fields: [f("t3", "Brand name"), f("t4m", "Menu links"), f("t9", "Top button")] },
           {
             title: "Browser mock-up: content",
-            fields: [heading("Heading", ["t10", "br"], ["t11", "br"], ["t12", "br"], ["t13", "accent"]), f("t14", "Description"), f("t15", "Button"), f("t16", "Picture", small), f("t17")],
+            fields: [f("t10m", "Heading"), f("t14", "Description"), f("t15", "Button"), f("t16", "Picture", small), f("t17")],
           },
         ],
       },
@@ -305,17 +305,17 @@ function webDevHeroVisual(): SectionLayout {
 }
 
 function webDevTransformations(): SectionLayout {
-  const { f, heading } = keys("WebsiteDevTransformations");
+  const { f } = keys("WebsiteDevTransformations");
   const small = { smallPreview: true };
   return {
     rows: [
       {
         columns: TWO,
         cards: [
-          { title: "Top centre", fields: [f("t1", "Badge"), heading("Heading", ["t2", "br"], ["t3", "gold"]), f("t4", "Description"), f("t5", "Handwritten line")] },
+          { title: "Top centre", fields: [f("t1", "Badge"), f("t2m", "Heading"), f("t4", "Description"), f("t5", "Handwritten line")] },
           {
             title: "Top right: call card",
-            fields: [f("t6", "Title"), f("t7", "Text"), f("t8"), f("t9", "Button"), f("t10", "Round photos", small), f("t11"), heading("Text beside the photos", ...lines("t12", "t13"))],
+            fields: [f("t6", "Title"), f("t7", "Text"), f("t8"), f("t9", "Button"), f("t10", "Round photos", small), f("t11"), f("t12m", "Text beside the photos")],
           },
         ],
       },
@@ -337,13 +337,13 @@ function webDevTransformations(): SectionLayout {
 }
 
 function webDevApproach(): SectionLayout {
-  const { f, heading } = keys("WebsiteDevApproach");
+  const { f } = keys("WebsiteDevApproach");
   return {
     rows: [
       {
         columns: TWO,
         cards: [
-          { title: "Heading and text", fields: [f("t1", "Small label"), heading("Heading", "t2", ["t3", "br"], ["t4", "accent"], ["t5", "accent"]), f("t6", "Description")] },
+          { title: "Heading and text", fields: [f("t1", "Small label"), f("t2m", "Heading: first part"), f("t4m", "Heading: second part"), f("t6", "Description")] },
           { title: "Buttons", fields: [f("t7"), f("t8", "Button"), f("t9"), f("t10", "Second link (play icon)")] },
         ],
       },
@@ -369,7 +369,7 @@ function webDevGrowthJourney(): SectionLayout {
 }
 
 function webDevGrowthPlan(): SectionLayout {
-  const { f, heading } = keys("WebsiteDevGrowthPlan");
+  const { f } = keys("WebsiteDevGrowthPlan");
   return {
     rows: [
       { cards: [{ title: "Section heading", fields: [f("t1", "Small label"), f("t2", "Heading"), f("t3", "Description")] }] },
@@ -380,7 +380,7 @@ function webDevGrowthPlan(): SectionLayout {
             title: "Left card: core focus",
             fields: [
               f("t4", "Vertical side label"),
-              heading("Title", ["t5", "br"], ["t6", "br"], ["t7", "accent br"], ["t8", "accent"]),
+              f("t5m", "Title"),
               f("FEATURES", "Checklist (one per line)"),
               f("t9"),
               f("t10", "Button"),
@@ -410,14 +410,14 @@ function webDevStrategyCta(): SectionLayout {
             fields: [
               f("t15", "Small label"),
               heading("Heading", ["t16", "br"], ["t17", "br"], ["t18", "gold"]),
-              heading("Text below the heading", ...lines("t19", "t20")),
+              f("t19m", "Text below the heading"),
               f("FEATURES", "Points"),
-              heading("Handwritten lines", ["t21", "accent br"], ["t22", "gold"]),
+              f("t21m", "Handwritten lines"),
             ],
           },
           {
             title: "Right side: booking card",
-            fields: [f("t23", "Small label"), heading("Heading", ...lines("t24", "t25")), f("t26", "Description"), f("BENEFITS", "Checklist (one per line)"), f("t27"), f("t28", "Main button"), f("t29"), f("t30", "Call link")],
+            fields: [f("t23", "Small label"), f("t24m", "Heading"), f("t26", "Description"), f("BENEFITS", "Checklist (one per line)"), f("t27"), f("t28", "Main button"), f("t29"), f("t30", "Call link")],
           },
         ],
       },
@@ -426,7 +426,7 @@ function webDevStrategyCta(): SectionLayout {
         cards: [
           { title: "Bottom strip: client quote", fields: [f("t1", "Quote"), f("t2", "Client photo", small), f("t3"), f("t4", "Name"), f("t5", "Role")] },
           { title: "Bottom strip: numbers and rating", fields: [f("PROOF_STATS", "Numbers"), f("t31", "Rating (e.g. 4.9)"), f("t6", "Text after the rating"), f("t7", "Rating label"), f("t8", "Review sites")] },
-          { title: "Bottom strip: call to action", fields: [heading("Heading", ["t9", "br"], ["t10", "accent"]), f("t11", "Description"), f("t12"), f("t13", "Link")] },
+          { title: "Bottom strip: call to action", fields: [f("t9m", "Heading"), f("t11", "Description"), f("t12"), f("t13", "Link")] },
         ],
       },
       { cards: [{ title: "Background", fields: [f("t14", "Background picture", small)] }] },
