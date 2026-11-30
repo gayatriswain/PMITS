@@ -270,12 +270,10 @@ function PromiseCard({ size, className = "", style }: { size: (n: number) => str
       </p>
       <span className="block bg-[#3fe0dc]" style={{ width: size(48), height: size(3), marginTop: size(22) }} />
       <h3 className="font-bold uppercase" style={{ fontSize: size(26), lineHeight: 1.34, marginTop: size(22) }}>
-        {$t("WhoWeAreSolve__t5", "We don't just")}<br />
-        {$t("WhoWeAreSolve__t6", "deliver projects.")}
+        {rich($t("WhoWeAreSolve__t5m", "We don't just<br>deliver projects."))}
       </h3>
       <p className="font-bold uppercase text-[#3fe0dc]" style={{ fontSize: size(25), lineHeight: 1.38, marginTop: size(18) }}>
-        {rich($t("WhoWeAreSolve__t7", "We build what"))}<br />
-        {rich($t("WhoWeAreSolve__t8", "makes it possible."))}
+        {rich($t("WhoWeAreSolve__t7m", "We build what<br>makes it possible."))}
       </p>
       <span className="block bg-[#3fe0dc]" style={{ width: size(48), height: size(3), marginTop: size(26) }} />
       <p className="text-slate-300" style={{ fontSize: size(18), lineHeight: 1.68, marginTop: size(24) }}>

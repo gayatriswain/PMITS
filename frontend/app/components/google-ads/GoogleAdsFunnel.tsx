@@ -3,7 +3,7 @@ import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import Container from '../shared/Container';
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
-import { rich } from "@/components/cms/rich";
+import { html, rich } from "@/components/cms/rich";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const NAVY = "#0e1b30";
@@ -256,9 +256,7 @@ function Stage({ items }: { items: typeof LEFT_ITEMS__cms }) {
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         />
         <span className="whitespace-nowrap font-extrabold" style={{ color: NAVY, fontSize: u(26), lineHeight: 1.22, marginTop: u(8) }}>
-          {$t("GoogleAdsFunnel__t3", "Google Ads")}
-          <br />
-          {$t("GoogleAdsFunnel__t4", "Ecosystem")}
+          {rich($t("GoogleAdsFunnel__t3m", "Google Ads<br>Ecosystem"))}
         </span>
       </motion.div>
 
@@ -352,15 +350,11 @@ export default function GoogleAdsFunnel() {
         <motion.div className="mb-8 text-center lg:mb-6" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
           <div className="mb-4 flex items-center justify-center gap-4">
             <span className="h-px w-10 sm:w-14" style={{ background: TEAL }} />
-            <span className="text-xs font-bold uppercase tracking-[0.24em]" style={{ color: TEAL }}>{$t("GoogleAdsFunnel__t5", "How We Do It")}</span>
+            <span className="text-xs font-bold uppercase tracking-[0.24em]" style={{ color: TEAL }}>{html($t("GoogleAdsFunnel__t5", "How We Do It"))}</span>
             <span className="h-px w-10 sm:w-14" style={{ background: TEAL }} />
           </div>
-          <h2 className="text-h2 mb-4 font-serif font-bold" style={{ color: NAVY }}>
-            {$t("GoogleAdsFunnel__t6", "A Full-Funnel Approach")}<br />{$t("GoogleAdsFunnel__t7", "Across ")}<span style={{ color: TEAL }}>{$t("GoogleAdsFunnel__t8", "Google.")}</span>
-          </h2>
-          <p className="text-small mx-auto max-w-xl text-slate-600">
-            {rich($t("GoogleAdsFunnel__t9", "We combine the power of all Google Ads networks"))}{" "}<br className="hidden md:block" />
-            {rich($t("GoogleAdsFunnel__t10", "to attract, engage and convert your ideal customers at every stage."))}</p>
+          <h2 className="text-h2 mb-4 font-serif font-bold" style={{ color: NAVY }}>{rich($t("GoogleAdsFunnel__t6m", "A Full-Funnel Approach<br>Across <span class=\"text-[#0d9488]\">Google.</span>"))}</h2>
+          <p className="text-small mx-auto max-w-xl text-slate-600">{rich($t("GoogleAdsFunnel__t9m", "We combine the power of all Google Ads networks<br class=\"hidden md:block\">to attract, engage and convert your ideal customers at every stage."))}</p>
         </motion.div>
 
         {/* ------------------------------ desktop: radial layout ------------------------------ */}
@@ -370,7 +364,7 @@ export default function GoogleAdsFunnel() {
         <div className="lg:hidden">
           <div className="mx-auto mb-7 flex h-40 w-40 flex-col items-center justify-center rounded-full border-[7px] border-transparent text-center shadow-[0_20px_40px_-20px_rgba(40,80,120,0.45)] [background:linear-gradient(#fff,#fff)_padding-box,conic-gradient(#FBB105,#6246ea,#EA4335,#34A853,#0b9fb5,#FBB105)_border-box]">
             <img src={$t("GoogleAdsFunnel__t1", "/google-ads-icon.webp")} alt={$t("GoogleAdsFunnel__t2", "Google Ads")} className="h-12 w-12 object-contain" />
-            <span className="mt-1 text-sm font-extrabold leading-tight" style={{ color: NAVY }}>{$t("GoogleAdsFunnel__t3", "Google Ads")}<br />{$t("GoogleAdsFunnel__t4", "Ecosystem")}</span>
+            <span className="mt-1 text-sm font-extrabold leading-tight" style={{ color: NAVY }}>{rich($t("GoogleAdsFunnel__t3m", "Google Ads<br>Ecosystem"))}</span>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {inOrder.map((item, i) => (

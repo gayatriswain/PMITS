@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } f
 import Container from '../shared/Container';
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
-import { rich } from "@/components/cms/rich";
+import { html, rich } from "@/components/cms/rich";
 
 // Draw Dot Animation - syncs with the SVG clipPath wipe
 const drawDot: Variants = {
@@ -121,27 +121,26 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
   const first = {
     sample: "",
     eyebrow: rich($t("GoogleAdsCaseStudy__t9", "Interior Design Studio")),
-    title1: $t("GoogleAdsCaseStudy__t10", "Luxury Leads."),
-    title2: $t("GoogleAdsCaseStudy__t11", "Lower Costs."),
+    title: rich($t("GoogleAdsCaseStudy__t10m", "Luxury Leads.<br>Lower Costs.")),
     desc: rich($t("GoogleAdsCaseStudy__t12", "We helped a luxury interior design studio generate high-quality leads while reducing cost per lead by 40%.")),
     industry: rich($t("GoogleAdsCaseStudy__t14", "Interior Design")),
     duration: rich($t("GoogleAdsCaseStudy__t16", "3 Months")),
     image: $t("GoogleAdsCaseStudy__t6", "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80"),
     imageAlt: $t("GoogleAdsCaseStudy__t7", "Interior"),
-    stat1: $t("GoogleAdsCaseStudy__t18", "+186%"),
+    stat1: html($t("GoogleAdsCaseStudy__t18", "+186%")),
     stat1Label: rich($t("GoogleAdsCaseStudy__t19", "Qualified Leads")),
     stat1Note: rich($t("GoogleAdsCaseStudy__t20", "vs previous 3 months")),
     stat2: "-40%",
     stat2Label: rich($t("GoogleAdsCaseStudy__t21", "Cost Per Lead")),
     stat2Note: rich($t("GoogleAdsCaseStudy__t22", "vs previous 3 months")),
-    stat3: $t("GoogleAdsCaseStudy__t23", "6.2x"),
+    stat3: html($t("GoogleAdsCaseStudy__t23", "6.2x")),
     stat3Label: rich($t("GoogleAdsCaseStudy__t24", "ROAS Improved")),
     stat3Note: rich($t("GoogleAdsCaseStudy__t25", "vs previous 3 months")),
-    peak: $t("GoogleAdsCaseStudy__t28", "186"),
+    peak: html($t("GoogleAdsCaseStudy__t28", "186")),
   };
   const stories = [
     first,
-    ...samples.map((x) => ({ ...x, imageAlt: x.eyebrow, stat1Note: "example figure", stat2Note: "example figure", stat3Note: "example figure" })),
+    ...samples.map((x) => ({ ...x, title: <>{x.title1}<br />{x.title2}</>, imageAlt: x.eyebrow, stat1Note: "example figure", stat2Note: "example figure", stat3Note: "example figure" })),
   ];
   const total = stories.length;
 
@@ -183,10 +182,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
         {/* Section Header */}
         <div className="text-center mb-8 lg:mb-10">
           <p className="text-caption text-[#00897b] font-bold tracking-widest uppercase mb-3">{rich($t("GoogleAdsCaseStudy__t1", "Real Results • Real Growth"))}</p>
-          <h2 className="text-h2 font-bold text-[#132a43] mb-3 font-serif">
-            {$t("GoogleAdsCaseStudy__t2", "Stories of Growth.")}<br />
-            {$t("GoogleAdsCaseStudy__t3", "Backed by ")}<span className="text-[#00897b]">{$t("GoogleAdsCaseStudy__t4", "Real Results.")}</span>
-          </h2>
+          <h2 className="text-h2 font-bold text-[#132a43] mb-3 font-serif">{rich($t("GoogleAdsCaseStudy__t2m", "Stories of Growth.<br>Backed by <span class=\"text-[#00897b]\">Real Results.</span>"))}</h2>
           <p className="text-small text-slate-500 max-w-xl mx-auto">
             {rich($t("GoogleAdsCaseStudy__t5", "We help businesses turn ad spend into measurable growth through smart Google Ads strategies."))}</p>
         </div>
@@ -249,7 +245,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
               <div className="relative z-20 px-6 pt-6 pb-5 lg:px-8 lg:pt-7 flex flex-col">
                 <div>
                   <div className="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 border border-teal-100 text-[#00897b] text-[10px] font-bold tracking-wider uppercase mb-5 shadow-sm">
-                    <span>★</span> {isSample ? "Sample Case Study" : $t("GoogleAdsCaseStudy__t8", "Featured Case Study")}</div>
+                    <span>★</span> {isSample ? "Sample Case Study" : html($t("GoogleAdsCaseStudy__t8", "Featured Case Study"))}</div>
                   
                   <div className="flex items-start gap-6">
                     <div className="w-14 h-14 bg-[#004e48] rounded-[1.25rem] flex items-center justify-center text-white shadow-[0_8px_16px_rgba(0,78,72,0.2)] shrink-0">
@@ -260,7 +256,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                       <p className="text-[#00897b] text-[11px] font-bold tracking-[0.15em] uppercase mb-4 mt-1">{story.eyebrow}</p>
                       
                       <h3 className="text-h4 font-bold text-[#132a43] mb-4 font-serif relative z-30 tracking-tight">
-                        {story.title1}<br />{story.title2}</h3>
+                        {story.title}</h3>
                       
                       <p className="text-small text-slate-600 mb-5 max-w-[300px] relative z-30 font-medium">
                         {story.desc}</p>
@@ -272,14 +268,14 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   <div>
                     <div className="flex items-center gap-1.5 text-slate-500 mb-1">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      <span className="text-[10px] font-bold tracking-wider uppercase">{$t("GoogleAdsCaseStudy__t13", "Industry")}</span>
+                      <span className="text-[10px] font-bold tracking-wider uppercase">{html($t("GoogleAdsCaseStudy__t13", "Industry"))}</span>
                     </div>
                     <p className="text-small font-semibold text-[#1a2b3c]">{story.industry}</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-slate-500 mb-1">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                      <span className="text-[10px] font-bold tracking-wider uppercase">{$t("GoogleAdsCaseStudy__t15", "Duration")}</span>
+                      <span className="text-[10px] font-bold tracking-wider uppercase">{html($t("GoogleAdsCaseStudy__t15", "Duration"))}</span>
                     </div>
                     <p className="text-small font-semibold text-[#1a2b3c]">{story.duration}</p>
                   </div>
@@ -331,8 +327,8 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
               {/* Animated Chart */}
               <div className="relative pt-4">
                 <div className="flex items-center gap-6 mb-5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  <div className="flex items-center gap-2"><span className="w-4 h-1 bg-[#00897b] rounded-full"></span> {$t("GoogleAdsCaseStudy__t26", "Leads")}</div>
-                  <div className="flex items-center gap-2"><span className="w-4 h-1 bg-[#a3b1c6] rounded-full"></span> {$t("GoogleAdsCaseStudy__t27", "Cost Per Lead")}</div>
+                  <div className="flex items-center gap-2"><span className="w-4 h-1 bg-[#00897b] rounded-full"></span> {html($t("GoogleAdsCaseStudy__t26", "Leads"))}</div>
+                  <div className="flex items-center gap-2"><span className="w-4 h-1 bg-[#a3b1c6] rounded-full"></span> {html($t("GoogleAdsCaseStudy__t27", "Cost Per Lead"))}</div>
                 </div>
                 
                 <div className="relative w-full h-[140px]">
@@ -435,17 +431,12 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                     className="absolute right-0 top-[-25px] -translate-y-full transform bg-white shadow-[0_5px_15px_rgba(0,0,0,0.1)] border border-slate-50 rounded-lg px-3 py-1.5 flex flex-col items-center z-30"
                   >
                     <span className="text-[#00897b] font-bold text-sm leading-tight">{story.peak}</span>
-                    <span className="text-slate-400 text-[9px] font-bold uppercase tracking-wider">{$t("GoogleAdsCaseStudy__t29", "Leads")}</span>
+                    <span className="text-slate-400 text-[9px] font-bold uppercase tracking-wider">{html($t("GoogleAdsCaseStudy__t29", "Leads"))}</span>
                     <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-50"></div>
                   </motion.div>
 
                   {/* X Axis labels */}
-                  <div className="absolute bottom-0 left-0 w-full flex justify-between text-[10px] text-slate-400 font-medium">
-                    <span>{$t("GoogleAdsCaseStudy__t30", "Week 1")}</span>
-                    <span>{$t("GoogleAdsCaseStudy__t31", "Week 4")}</span>
-                    <span>{$t("GoogleAdsCaseStudy__t32", "Week 8")}</span>
-                    <span>{$t("GoogleAdsCaseStudy__t33", "Week 12")}</span>
-                  </div>
+                  <div className="absolute bottom-0 left-0 w-full flex justify-between text-[10px] text-slate-400 font-medium">{rich($t("GoogleAdsCaseStudy__t30m", "<span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>"))}</div>
                 </div>
               </div>
             </div>
@@ -463,7 +454,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                 <>
                   <div className="text-[#004e48] text-6xl font-serif leading-none mb-4 opacity-80">“</div>
                   <p className="text-body text-[#132a43] mb-6 font-medium">
-                    {rich($t("GoogleAdsCaseStudy__t34", "\"ProManage delivered exactly what they promised. Our "))}<span className="text-[#00897b]">{$t("GoogleAdsCaseStudy__t35", "leads increased")}</span> {rich($t("GoogleAdsCaseStudy__t36", "and our "))}<span className="text-[#00897b]">{$t("GoogleAdsCaseStudy__t37", "cost finally went down.")}</span>&quot;
+                    {rich($t("GoogleAdsCaseStudy__t34m", "\"ProManage delivered exactly what they promised. Our <span class=\"text-[#00897b]\">leads increased</span> and our <span class=\"text-[#00897b]\">cost finally went down.</span>\""))}
                   </p>
               
                   <div className="w-10 h-px bg-slate-200 mb-6"></div>
@@ -521,13 +512,11 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><polyline points="2 12 12 2 22 12"/></svg>
             </div>
             <div>
-              <h3 className="text-h6 font-bold text-[#132a43]">
-                {$t("GoogleAdsCaseStudy__t52", "Ready to see ")}<span className="text-[#00897b]">{$t("GoogleAdsCaseStudy__t53", "real results")}</span><br className="hidden sm:block"/> {$t("GoogleAdsCaseStudy__t54", "for your business?")}</h3>
+              <h3 className="text-h6 font-bold text-[#132a43]">{rich($t("GoogleAdsCaseStudy__t52m", "Ready to see <span class=\"text-[#00897b]\">real results</span><br class=\"hidden sm:block\"> for your business?"))}</h3>
             </div>
           </div>
           
-          <div className="hidden lg:block text-sm text-slate-500 font-medium">
-            {$t("GoogleAdsCaseStudy__t55", "Let's build a Google Ads strategy")}<br />{$t("GoogleAdsCaseStudy__t56", "that drives measurable growth.")}</div>
+          <div className="hidden lg:block text-sm text-slate-500 font-medium">{rich($t("GoogleAdsCaseStudy__t55m", "Let's build a Google Ads strategy<br>that drives measurable growth."))}</div>
           
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto shrink-0">
             <Link href={$t("GoogleAdsCaseStudy__u2", "/testimonials")} className="w-full sm:w-auto px-6 py-3.5 bg-white text-[#1a2b3c] border border-slate-200 rounded-lg text-sm font-bold hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">

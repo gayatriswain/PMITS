@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { AlignLeft, FormInput, Heading, ImageIcon, Link2, List, MousePointerClick, RotateCcw, Search, Type } from "lucide-react";
-import { FieldInput, type FieldDef } from "./fields";
+import { FieldInput, useOnFocus, type FieldDef } from "./fields";
 import { JoinedText } from "./JoinedText";
 import type { JoinPart, SectionLayout, SingleField } from "./section-layouts";
 
@@ -171,6 +171,14 @@ export function SectionFields({
 }) {
   const [tab, setTab] = useState<Tab>("all");
   const [q, setQ] = useState("");
+  // the visual editor asks for one of these fields: make sure no tab/search hides it
+  useOnFocus((fp) => {
+    const first = (prefix && fp.startsWith(`${prefix}.`) ? fp.slice(prefix.length + 1) : fp).split(".")[0];
+    if (fields.some((f) => f.name === first) && (tab !== "all" || q)) {
+      setTab("all");
+      setQ("");
+    }
+  });
   const arranged = useMemo(() => (layout ? arrange(fields, layout) : null), [fields, layout]);
   const blocks = useMemo(() => (arranged ? arranged.rows.flatMap((r) => r.cards.flatMap((c) => c.blocks)) : toBlocks(fields)), [arranged, fields]);
   const v = values ?? {};
