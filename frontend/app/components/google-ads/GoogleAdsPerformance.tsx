@@ -8,12 +8,13 @@ import { ArrowRight, BarChart3, Crosshair, Euro, Filter, RefreshCw, TrendingUp, 
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const INK = "#0b1a2a";
 const TEAL = "#0f5c5a";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const POINT_ICONS: LucideIcon[] = [Crosshair, Euro, Filter, BarChart3, RefreshCw];
+const POINT_ICONS: LucideIcon[] = [cmsIcon("GoogleAdsPerformance__i1", Crosshair), cmsIcon("GoogleAdsPerformance__i2", Euro), cmsIcon("GoogleAdsPerformance__i3", Filter), cmsIcon("GoogleAdsPerformance__i4", BarChart3), cmsIcon("GoogleAdsPerformance__i5", RefreshCw)];
 
 const points__cms = [
   { title: "High Intent Traffic", text: "We reach the right people ready to take action." },
@@ -76,13 +77,13 @@ export default function GoogleAdsPerformance() {
               <p className="text-small mt-4 max-w-[380px] leading-relaxed text-slate-600">{rich($t("GoogleAdsPerformance__t10", "We build, manage and optimize Google Ads campaigns that bring qualified leads, reduce wasted spend, and deliver measurable business growth."))}</p>
               <div className="mt-6 flex flex-wrap items-center gap-5">
                 <Link href={$t("GoogleAdsPerformance__t11", "/contact")} className="group inline-flex items-center gap-2.5 rounded-md px-5 py-3.5 text-[14px] font-semibold text-white shadow-[0_12px_24px_-12px_rgba(15,92,90,0.8)]" style={{ background: TEAL }}>
-                  <TrendingUp className="h-4 w-4" />
+                  <CmsIcon k="GoogleAdsPerformance__i6" icon={TrendingUp} className="h-4 w-4" />
                   {$t("GoogleAdsPerformance__t12", "Get My Free Google Ads Strategy")}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <CmsIcon k="GoogleAdsPerformance__i7" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link href={$t("GoogleAdsPerformance__t13", "/testimonials")} className="group inline-flex items-center gap-2 border-b-2 border-[#0f5c5a]/40 pb-0.5 text-[14px] font-semibold hover:border-[#0f5c5a]" style={{ color: TEAL }}>
                   {$t("GoogleAdsPerformance__t14", "View Case Studies")}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <CmsIcon k="GoogleAdsPerformance__i8" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </motion.div>

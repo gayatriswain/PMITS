@@ -6,6 +6,7 @@ import { motion, useAnimation, useInView } from "framer-motion";
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 export default function EcommerceSeoProcessSection() {
   const $t = useCmsText();
@@ -166,13 +167,13 @@ export default function EcommerceSeoProcessSection() {
 
               {/* Orbiting Icons (Desktop Only) */}
               <div className="hidden xl:block absolute inset-0 pointer-events-none">
-                <IconNode icon={<ShoppingBag size={18} />} angle={-35} />
-                <IconNode icon={<Pen size={18} />} angle={0} />
-                <IconNode icon={<Link2 size={18} />} angle={35} />
+                <IconNode icon={<CmsIcon k="EcommerceSeoProcessSection__i1" icon={ShoppingBag} size={18} />} angle={-35} />
+                <IconNode icon={<CmsIcon k="EcommerceSeoProcessSection__i2" icon={Pen} size={18} />} angle={0} />
+                <IconNode icon={<CmsIcon k="EcommerceSeoProcessSection__i3" icon={Link2} size={18} />} angle={35} />
                 
-                <IconNode icon={<Search size={18} />} angle={215} />
-                <IconNode icon={<Code size={18} />} angle={180} />
-                <IconNode icon={<Star size={18} />} angle={145} />
+                <IconNode icon={<CmsIcon k="EcommerceSeoProcessSection__i4" icon={Search} size={18} />} angle={215} />
+                <IconNode icon={<CmsIcon k="EcommerceSeoProcessSection__i5" icon={Code} size={18} />} angle={180} />
+                <IconNode icon={<CmsIcon k="EcommerceSeoProcessSection__i6" icon={Star} size={18} />} angle={145} />
               </div>
             </div>
           </div>
@@ -299,7 +300,7 @@ function SearchIntentUI() {
       <div>
         <div className="bg-white rounded-[2rem] border border-slate-100 p-1.5 px-2.5 flex items-center justify-between mb-2 shadow-sm">
           <span className="text-[7.5px] font-medium text-[#132a43] truncate">{html($t("EcommerceSeoProcessSection__t36", "best noise cancelling headphones"))}</span>
-          <Search size={8} className="text-slate-400 shrink-0 ml-1.5" />
+          <CmsIcon k="EcommerceSeoProcessSection__i7" icon={Search} size={8} className="text-slate-400 shrink-0 ml-1.5" />
         </div>
         <div className="text-[7.5px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoProcessSection__t37", "People also search for"))}</div>
         <div className="flex gap-1 overflow-hidden flex-wrap mb-2">
@@ -436,9 +437,9 @@ function ContentSeoUI() {
         <div className="h-1 w-3/4 bg-slate-200 rounded mb-1"></div>
         <div className="h-1 w-1/2 bg-slate-200 rounded mb-1.5"></div>
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-1"><CheckCircle2 size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t50", "Buying Guide"))}</span></div>
-          <div className="flex items-center gap-1"><CheckCircle2 size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t51", "Comparison"))}</span></div>
-          <div className="flex items-center gap-1"><CheckCircle2 size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t52", "Use Cases"))}</span></div>
+          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i8" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t50", "Buying Guide"))}</span></div>
+          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i9" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t51", "Comparison"))}</span></div>
+          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i10" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t52", "Use Cases"))}</span></div>
         </div>
       </div>
     </div>

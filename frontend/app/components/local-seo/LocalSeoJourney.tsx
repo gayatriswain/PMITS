@@ -6,6 +6,7 @@ import { BadgeCheck, Bookmark, CornerUpRight, Globe2, MapPin, Mic, Phone, Search
 import { Inner, LH2, LPill, LS, Panel, Stars, Swash, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const STEPS__cms = [
   { Icon: Search, title: "They Search", text: "Customers search for products or services near them." },
@@ -31,12 +32,12 @@ function SearchMock() {
     <div className="relative h-full">
       <div className={`${card} mx-auto h-[86%] w-[86%] p-3`}>
         <div className="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-[12px] text-slate-700">
-          <Search className="h-3.5 w-3.5 text-[#0f766e]" />
+          <CmsIcon k="LocalSeoJourney__i1" icon={Search} className="h-3.5 w-3.5 text-[#0f766e]" />
           <span className="flex-1 overflow-hidden whitespace-nowrap">
             <span className="ai-anim inline-block overflow-hidden align-bottom" style={{ animation: "aiType 2.4s steps(19) infinite alternate" }}>
               {html($t("LocalSeoJourney__t1", "coffee shop near me"))}</span>
           </span>
-          <Mic className="h-3.5 w-3.5 text-blue-500" />
+          <CmsIcon k="LocalSeoJourney__i2" icon={Mic} className="h-3.5 w-3.5 text-blue-500" />
         </div>
         {[80, 62, 72, 50].map((w, i) => (
           <div key={i} className="mt-3 flex items-center gap-2">
@@ -93,17 +94,17 @@ function ProfileMock() {
       </div>
       <div className="px-2 pt-2">
         <p className={`text-body ${heading.className} flex items-center gap-1.5 font-bold text-[#0b1b33]`}>
-          {rich($t("LocalSeoJourney__t11", "Your Business "))}<BadgeCheck className="h-4 w-4 fill-blue-500 text-white" />
+          {rich($t("LocalSeoJourney__t11", "Your Business "))}<CmsIcon k="LocalSeoJourney__i3" icon={BadgeCheck} className="h-4 w-4 fill-blue-500 text-white" />
         </p>
         <p className="flex items-center gap-1 text-[11px] text-slate-500">
           {rich($t("LocalSeoJourney__t12", "4.9 "))}<Stars className="h-3 w-3" /> {rich($t("LocalSeoJourney__t13", "(256)"))}</p>
         <p className="text-[11px]">{rich($t("LocalSeoJourney__t14m", "<span class=\"font-semibold text-green-600\">Open</span> <span class=\"text-slate-500\">· Closes 9 PM</span>"))}</p>
         <div className="mt-2 grid grid-cols-4 text-center text-[9.5px] text-slate-500">
           {[
-            { I: Phone, l: $t("LocalSeoJourney__t16", "Call") },
-            { I: CornerUpRight, l: $t("LocalSeoJourney__t17", "Directions") },
-            { I: Globe2, l: $t("LocalSeoJourney__t18", "Website") },
-            { I: Bookmark, l: $t("LocalSeoJourney__t19", "Save") },
+            { I: cmsIcon("LocalSeoJourney__i4", Phone), l: $t("LocalSeoJourney__t16", "Call") },
+            { I: cmsIcon("LocalSeoJourney__i5", CornerUpRight), l: $t("LocalSeoJourney__t17", "Directions") },
+            { I: cmsIcon("LocalSeoJourney__i6", Globe2), l: $t("LocalSeoJourney__t18", "Website") },
+            { I: cmsIcon("LocalSeoJourney__i7", Bookmark), l: $t("LocalSeoJourney__t19", "Save") },
           ].map(({ I, l }) => (
             <span key={l} className="flex flex-col items-center gap-1">
               <span className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-[#0f766e]">
@@ -128,7 +129,7 @@ function ActionMock() {
         <div className="relative mt-2 flex justify-center">
           <span className="ai-anim absolute top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-[#0f766e]/30" style={{ animation: "aiPing 1.8s ease-out infinite" }} />
           <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0f766e] text-white shadow-lg">
-            <Phone className="h-5 w-5" fill="currentColor" />
+            <CmsIcon k="LocalSeoJourney__i8" icon={Phone} className="h-5 w-5" fill="currentColor" />
           </span>
         </div>
       </div>
@@ -158,7 +159,7 @@ function CustomersMock() {
         className={`${card} absolute inset-x-[6%] bottom-0 p-3`}
       >
         <p className="text-caption flex items-center gap-2 font-semibold text-[#0b1b33]">
-          <Users className="h-4 w-4 text-[#0f766e]" /> {rich($t("LocalSeoJourney__t24", "Happy Customers"))}</p>
+          <CmsIcon k="LocalSeoJourney__i9" icon={Users} className="h-4 w-4 text-[#0f766e]" /> {rich($t("LocalSeoJourney__t24", "Happy Customers"))}</p>
         <p className="mt-0.5 text-[10.5px] leading-snug text-slate-500">{rich($t("LocalSeoJourney__t25", "More reviews. More referrals. More growth."))}</p>
         <div className="mt-2 flex items-center gap-1.5">
           <Image src={LS.avatars} alt="" width={135} height={45} className="h-7 w-auto" />

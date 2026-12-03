@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 export default function BlogInsights() {
   const $t = useCmsText();
@@ -91,7 +92,7 @@ export default function BlogInsights() {
 
             <div className="relative z-10">
               <div className="bg-white/80 backdrop-blur-sm border border-teal-100 text-[#0f766e] text-[9px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 mb-6 shadow-sm">
-                <Sparkles size={12} className="text-[#14b8a6]" />
+                <CmsIcon k="BlogInsights__i1" icon={Sparkles} size={12} className="text-[#14b8a6]" />
                 {html($t("BlogInsights__t34", "Featured Insight"))}</div>
 
               <h3 className="text-h3 font-extrabold text-[#0f2923] mb-5 tracking-tight max-w-[90%]">
@@ -102,22 +103,21 @@ export default function BlogInsights() {
 
               <div className="flex items-center gap-6 text-xs text-slate-500 font-medium mb-10 relative z-10">
                 <div className="flex items-center gap-1.5">
-                  <Calendar size={14} className="text-slate-400" />
+                  <CmsIcon k="BlogInsights__i2" icon={Calendar} size={14} className="text-slate-400" />
                   {html($t("BlogInsights__t37", "May 20, 2026"))}</div>
                 <div className="flex items-center gap-1.5">
-                  <Clock size={14} className="text-slate-400" />
+                  <CmsIcon k="BlogInsights__i3" icon={Clock} size={14} className="text-slate-400" />
                   {html($t("BlogInsights__t38", "8 min read"))}</div>
                 <div className="flex items-center gap-2 border-l border-slate-200 pl-6 hidden sm:flex">
                   <div className="flex -space-x-2">
-                    <div className="w-6 h-6 rounded-full border border-white bg-slate-200 overflow-hidden"><img src={$t("BlogInsights__t39", "https://i.pravatar.cc/100?img=11")} alt={$t("BlogInsights__t40", "Avatar")} /></div>
-                    <div className="w-6 h-6 rounded-full border border-white bg-slate-300 overflow-hidden"><img src={$t("BlogInsights__t41", "https://i.pravatar.cc/100?img=12")} alt={$t("BlogInsights__t42", "Avatar")} /></div>
+                    <Image src={$t("BlogInsights__avatars", "/trusted-clients.webp")} alt={$t("BlogInsights__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
                   </div>
                   <span className="text-[11px] font-bold text-slate-700">{html($t("BlogInsights__t43", "ProManage Team"))}</span>
                 </div>
               </div>
 
               <Link href={$t("BlogInsights__u1", "#all-articles")} className="bg-[#1b7367] hover:bg-[#155a51] text-white px-6 py-3 rounded-lg text-[15px] font-serif font-bold flex items-center gap-2 transition-all relative z-10 shadow-md">
-                {$t("BlogInsights__t44", "Read the Insight ")}<ArrowRight size={16} />
+                {$t("BlogInsights__t44", "Read the Insight ")}<CmsIcon k="BlogInsights__i4" icon={ArrowRight} size={16} />
               </Link>
             </div>
           </motion.div>
@@ -155,11 +155,11 @@ export default function BlogInsights() {
                   
                   <div className="mt-auto flex items-center gap-4 text-[11px] text-slate-500 font-medium">
                     <div className="flex items-center gap-1.5">
-                      <Calendar size={12} className="text-slate-400" />
+                      <CmsIcon k="BlogInsights__i5" icon={Calendar} size={12} className="text-slate-400" />
                       {card.date}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Clock size={12} className="text-slate-400" />
+                      <CmsIcon k="BlogInsights__i6" icon={Clock} size={12} className="text-slate-400" />
                       {card.readTime}
                     </div>
                   </div>
@@ -210,7 +210,7 @@ export default function BlogInsights() {
               </div>
               <h5 className="text-[13px] font-extrabold text-[#0f2923] mb-2 tracking-tight">{html($t("BlogInsights__t50", "AI Search & Overviews"))}</h5>
               <p className="text-[11px] text-slate-500 leading-relaxed mb-3">{rich($t("BlogInsights__t51", "AI Overviews, SGE and conversational search are here to stay."))}</p>
-              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t52", "8 New Articles "))}<ArrowRight size={12}/></div>
+              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t52", "8 New Articles "))}<CmsIcon k="BlogInsights__i7" icon={ArrowRight} size={12}/></div>
             </div>
 
             {/* Col 2 */}
@@ -231,7 +231,7 @@ export default function BlogInsights() {
               </div>
               <h5 className="text-[13px] font-extrabold text-[#0f2923] mb-2 tracking-tight">{html($t("BlogInsights__t53", "Ecommerce Discovery"))}</h5>
               <p className="text-[11px] text-slate-500 leading-relaxed mb-3">{rich($t("BlogInsights__t54", "Product discovery is evolving beyond the traditional search box."))}</p>
-              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t55", "12 New Articles "))}<ArrowRight size={12}/></div>
+              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t55", "12 New Articles "))}<CmsIcon k="BlogInsights__i8" icon={ArrowRight} size={12}/></div>
             </div>
 
             {/* Col 3 */}
@@ -249,7 +249,7 @@ export default function BlogInsights() {
               </div>
               <h5 className="text-[13px] font-extrabold text-[#0f2923] mb-2 tracking-tight">{html($t("BlogInsights__t56", "Google Updates"))}</h5>
               <p className="text-[11px] text-slate-500 leading-relaxed mb-3">{rich($t("BlogInsights__t57", "Core updates, spam updates and ranking changes explained."))}</p>
-              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t58", "15 New Articles "))}<ArrowRight size={12}/></div>
+              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t58", "15 New Articles "))}<CmsIcon k="BlogInsights__i9" icon={ArrowRight} size={12}/></div>
             </div>
 
             {/* Col 4 */}
@@ -270,7 +270,7 @@ export default function BlogInsights() {
               </div>
               <h5 className="text-[13px] font-extrabold text-[#0f2923] mb-2 tracking-tight">{html($t("BlogInsights__t59", "Local Visibility"))}</h5>
               <p className="text-[11px] text-slate-500 leading-relaxed mb-3">{rich($t("BlogInsights__t60", "Maps, reviews and local packs—opportunities you can't miss."))}</p>
-              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t61", "9 New Articles "))}<ArrowRight size={12}/></div>
+              <div className="text-[10px] font-bold text-[#0f766e] flex items-center gap-1 group-hover:gap-2 transition-all">{html($t("BlogInsights__t61", "9 New Articles "))}<CmsIcon k="BlogInsights__i10" icon={ArrowRight} size={12}/></div>
             </div>
 
           </div>

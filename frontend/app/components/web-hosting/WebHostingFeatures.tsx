@@ -7,6 +7,7 @@ import { Clock, Rocket, Shield, Server, Headphones, ShieldCheck, CloudLightning,
 import Container from '../shared/Container';
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 // Data for the radial features
 const radialFeatures__cms = [
@@ -14,7 +15,7 @@ const radialFeatures__cms = [
     id: 1,
     title: "Unexpected downtime?",
     desc: "We keep your website online and reliable.",
-    icon: <Clock size={24} className="text-[#0f766e]" />,
+    icon: <CmsIcon k="WebHostingFeatures__i1" icon={Clock} size={24} className="text-[#0f766e]" />,
     position: "top-[-20px] left-1/2 -translate-x-1/2",
     align: "text-left",
     flex: "flex-row",
@@ -25,7 +26,7 @@ const radialFeatures__cms = [
     id: 2,
     title: "Slow website?",
     desc: "Optimized servers and caching for blazing fast performance.",
-    icon: <Rocket size={24} className="text-[#0f766e]" />,
+    icon: <CmsIcon k="WebHostingFeatures__i2" icon={Rocket} size={24} className="text-[#0f766e]" />,
     position: "top-[15%] left-[-25%]",
     align: "text-right",
     flex: "flex-row-reverse",
@@ -35,7 +36,7 @@ const radialFeatures__cms = [
     id: 3,
     title: "Growing traffic?",
     desc: "Easily scalable resources that grow with you.",
-    icon: <Server size={24} className="text-[#0f766e]" />,
+    icon: <CmsIcon k="WebHostingFeatures__i3" icon={Server} size={24} className="text-[#0f766e]" />,
     position: "bottom-[35%] left-[-25%]",
     align: "text-right",
     flex: "flex-row-reverse",
@@ -45,7 +46,7 @@ const radialFeatures__cms = [
     id: 4,
     title: "Security worries?",
     desc: "Advanced protection to keep your site safe from threats.",
-    icon: <Shield size={24} className="text-[#0f766e]" />,
+    icon: <CmsIcon k="WebHostingFeatures__i4" icon={Shield} size={24} className="text-[#0f766e]" />,
     position: "top-[15%] right-[-25%]",
     align: "text-left",
     flex: "flex-row",
@@ -55,7 +56,7 @@ const radialFeatures__cms = [
     id: 5,
     title: "Something breaks?",
     desc: "Real experts, real fast support when you need it most.",
-    icon: <Headphones size={24} className="text-[#0f766e]" />,
+    icon: <CmsIcon k="WebHostingFeatures__i5" icon={Headphones} size={24} className="text-[#0f766e]" />,
     position: "bottom-[35%] right-[-25%]",
     align: "text-left",
     flex: "flex-row",
@@ -66,22 +67,22 @@ const radialFeatures__cms = [
 // Data for bottom features
 const bottomFeatures__cms = [
   {
-    icon: <Rocket size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
+    icon: <CmsIcon k="WebHostingFeatures__i6" icon={Rocket} size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
     title: "Blazing Fast",
     desc: "SSD Storage, LiteSpeed, and global CDN."
   },
   {
-    icon: <ShieldCheck size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
+    icon: <CmsIcon k="WebHostingFeatures__i7" icon={ShieldCheck} size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
     title: "Rock Solid Security",
     desc: "SSL, Firewall, DDoS protection and malware scanning."
   },
   {
-    icon: <CloudLightning size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
+    icon: <CmsIcon k="WebHostingFeatures__i8" icon={CloudLightning} size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
     title: "Always Backed Up",
     desc: "Automated daily backups so you can restore anytime."
   },
   {
-    icon: <Headphones size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
+    icon: <CmsIcon k="WebHostingFeatures__i9" icon={Headphones} size={24} className="text-[#0f766e]" strokeWidth={1.5} />,
     title: "Expert Support 24/7",
     desc: "Real people, ready to help anytime you need."
   }

@@ -6,13 +6,14 @@ import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { BarChart3, Code2, Flag, PenTool, Rocket, Search, type LucideIcon } from "lucide-react";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
 const CYAN = "#14b8c4";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const STEP_ICONS: LucideIcon[] = [Search, Flag, PenTool, Code2, Rocket, BarChart3];
+const STEP_ICONS: LucideIcon[] = [cmsIcon("HeroGrowthScene__i1", Search), cmsIcon("HeroGrowthScene__i2", Flag), cmsIcon("HeroGrowthScene__i3", PenTool), cmsIcon("HeroGrowthScene__i4", Code2), cmsIcon("HeroGrowthScene__i5", Rocket), cmsIcon("HeroGrowthScene__i6", BarChart3)];
 
 /** Steps on the podium strip (text editable in the CMS; icons follow the order). */
 const steps__cms = [{ label: "Research" }, { label: "Strategy" }, { label: "Design" }, { label: "Development" }, { label: "Launch" }, { label: "Growth" }];

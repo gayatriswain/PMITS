@@ -8,7 +8,8 @@
  * A section's form includes the content of the component's own file plus every component file it
  * imports (recursively), one collapsible group per file. Run via `npm run registry`.
  */
-import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Node, Project, ts, type SourceFile } from "ts-morph";
 import { NON_CONTENT_KEYS, NUMERIC_CONTENT_KEYS, STYLE_KEY, isContentString, staticValue, stripWrappers } from "./content-heuristics";
@@ -21,7 +22,7 @@ const OUT = path.resolve(process.cwd(), "lib/sections/content.generated.json");
 type Field = {
   name: string;
   label: string;
-  type: "text" | "textarea" | "richinline" | "image" | "href" | "number" | "list" | "textlist" | "group";
+  type: "text" | "textarea" | "richinline" | "image" | "href" | "number" | "list" | "textlist" | "group" | "icon";
   max?: number;
   help?: string;
   fields?: Field[];
@@ -59,6 +60,66 @@ function walk(dir: string, out: string[] = []) {
     } else if (/\.tsx?$/.test(name)) out.push(p);
   }
   return out;
+}
+
+/* ------------------------ icons (scripts/icon-fields.ts) ------------------------ */
+
+const lucide = createRequire(path.join(FRONT, "package.json"))("lucide-react") as Record<string, { displayName?: string } | undefined>;
+// Lucide's own icon names ("grid-3x3", "chart-bar"…), keyed by their component name ("Grid3x3")
+const LUCIDE_NAMES = new Map(
+  [...readFileSync(path.join(FRONT, "node_modules/lucide-react/dist/esm/dynamicIconImports.mjs"), "utf8").matchAll(/^\s*"([a-z0-9-]+)": \(\) => import/gm)].map((m) => [
+    m[1].split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(""),
+    m[1],
+  ]),
+);
+const kebab = (pascal: string) => LUCIDE_NAMES.get(pascal) ?? pascal.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+
+/** local name of each Lucide icon imported by the file -> the icon's name ("puzzle", "chart-bar"…) */
+function lucideNames(sf: SourceFile): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const d of sf.getImportDeclarations()) {
+    if (d.getModuleSpecifierValue() !== "lucide-react") continue;
+    for (const n of d.getNamedImports()) {
+      const icon = lucide[n.getName()];
+      if (icon?.displayName) out.set((n.getAliasNode() ?? n.getNameNode()).getText(), kebab(icon.displayName));
+    }
+  }
+  return out;
+}
+
+/** The nearest text of the design around an icon, for its admin label ("Icon · Custom Features"). */
+function nearText(n: Node): string {
+  let cur: Node | undefined = n;
+  for (let depth = 0; cur && depth < 7; depth++, cur = cur.getParent()) {
+    const call = cur.getDescendants().find((d) => Node.isCallExpression(d) && d.getExpression().getText() === "$t" && d.getArguments()[1] && Node.isStringLiteral(d.getArguments()[1]));
+    if (call && Node.isCallExpression(call)) return preview((call.getArguments()[1] as Node & { getLiteralValue(): string }).getLiteralValue(), 40);
+    const lit = Node.isObjectLiteralExpression(cur)
+      ? cur.getProperties().map((p) => (Node.isPropertyAssignment(p) ? p.getInitializer() : undefined)).find((i) => i && Node.isStringLiteral(i) && /[a-z]{3}/i.test(i.getLiteralValue()))
+      : undefined;
+    if (lit && Node.isStringLiteral(lit)) return preview(lit.getLiteralValue(), 40);
+  }
+  return "";
+}
+
+/** Coded icons inside a module data list: `{ icon: Puzzle, title: … }` -> { __icon: "puzzle" } in its static value. */
+function injectIcons(node: Node | undefined, value: unknown, icons: Map<string, string>): unknown {
+  const e = stripWrappers(node);
+  if (!e) return value;
+  if (Node.isArrayLiteralExpression(e) && Array.isArray(value)) {
+    e.getElements().forEach((el, i) => {
+      if (value[i] && typeof value[i] === "object") value[i] = injectIcons(el, value[i], icons);
+    });
+  } else if (Node.isObjectLiteralExpression(e) && value && typeof value === "object" && !Array.isArray(value)) {
+    const o = value as Record<string, unknown>;
+    for (const p of e.getProperties()) {
+      if (!Node.isPropertyAssignment(p)) continue;
+      const k = p.getName().replace(/^["']|["']$/g, "");
+      const init = p.getInitializer();
+      if (init && Node.isIdentifier(init) && icons.has(init.getText())) o[k] = { __icon: icons.get(init.getText()) };
+      else if (o[k] && typeof o[k] === "object") o[k] = injectIcons(init, o[k], icons);
+    }
+  }
+  return value;
 }
 
 /* ------------------------ field type for a single string ------------------------ */
@@ -111,6 +172,7 @@ function labelFor(call: Node, value: string): { label: string; hint: { attr?: st
 /* ------------------------ schema for data lists ------------------------ */
 
 function schemaFor(name: string, label: string, v: unknown, key?: string): Field | null {
+  if (v && typeof v === "object" && "__icon" in v) return { name, label: label === "Icon" || /icon/i.test(label) ? "Icon" : `Icon (${label})`, type: "icon" };
   if (typeof v === "string") {
     const urlish = key && ((IMAGE_KEYS.test(key) && LOOKS_MEDIA.test(v)) || (HREF_KEYS.test(key) && LOOKS_URL.test(v)));
     if (!isContentString(v, key) && !urlish) return null;
@@ -158,6 +220,8 @@ function pick(field: Field, v: unknown): unknown {
       return pickObject(field.fields ?? [], v);
     case "textlist":
       return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    case "icon":
+      return v && typeof v === "object" && "__icon" in v ? { name: (v as { __icon: string }).__icon } : undefined;
     default:
       return v;
   }
@@ -186,12 +250,31 @@ function analyse(sf: SourceFile): FileInfo {
   const file = sf.getFilePath();
   const base = path.basename(file).replace(/\.tsx?$/, "");
   const items: { pos: number; field: Field; def: unknown }[] = [];
+  const icons = lucideNames(sf);
+  const iconField = (n: Node, k: string, ident: Node | undefined) => {
+    const name = ident && Node.isIdentifier(ident) ? icons.get(ident.getText()) : undefined;
+    if (!name) return;
+    const near = nearText(n);
+    items.push({ pos: n.getStart(), field: { name: k, label: `Icon${near ? ` · ${near}` : `: ${name}`}`, type: "icon" }, def: { name } });
+  };
   sf.forEachDescendant((n) => {
+    // <CmsIcon k="File__i1" icon={Puzzle} … />
+    if ((Node.isJsxSelfClosingElement(n) || Node.isJsxOpeningElement(n)) && n.getTagNameNode().getText() === "CmsIcon") {
+      const attr = (name: string) => n.getAttributes().find((a) => Node.isJsxAttribute(a) && a.getNameNode().getText() === name);
+      const k = attr("k");
+      const ic = attr("icon");
+      const kv = k && Node.isJsxAttribute(k) ? k.getInitializer() : undefined;
+      const iv = ic && Node.isJsxAttribute(ic) ? ic.getInitializer() : undefined;
+      if (kv && Node.isStringLiteral(kv) && iv && Node.isJsxExpression(iv)) iconField(n, kv.getLiteralValue(), iv.getExpression());
+      return;
+    }
     if (!Node.isCallExpression(n)) return;
     const callee = n.getExpression().getText();
     const [k, d] = n.getArguments();
     if (!k || !Node.isStringLiteral(k)) return;
     const key = k.getLiteralValue();
+    // icon: cmsIcon("File__i2", Puzzle)
+    if (callee === "cmsIcon") return iconField(n, key, d);
     if (callee === "$t") {
       const value = staticValue(d);
       if (typeof value !== "string") return;
@@ -208,7 +291,7 @@ function analyse(sf: SourceFile): FileInfo {
       items.push({ pos: n.getStart(), field, def: value });
     } else if (callee === "useCmsData" && d && Node.isIdentifier(d)) {
       const decl = sf.getVariableDeclaration(d.getText());
-      const value = staticValue(stripWrappers(decl?.getInitializer()));
+      const value = injectIcons(decl?.getInitializer(), staticValue(stripWrappers(decl?.getInitializer())), icons);
       const local = key.split("__").pop() ?? key;
       const f = schemaFor(key, words(local), value, local);
       if (!f) return;

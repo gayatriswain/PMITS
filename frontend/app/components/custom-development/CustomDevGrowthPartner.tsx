@@ -271,9 +271,7 @@ export default function CustomDevGrowthPartner() {
             </Link>
             <div className="flex items-center gap-2">
               <div className="flex -space-x-2">
-                {[1, 2, 3].map((i) => (
-                  <span key={i} className="h-6 w-6 rounded-full ring-2 ring-white bg-slate-200" />
-                ))}
+                <Image src={$t("CustomDevGrowthPartner__avatars", "/trusted-clients.webp")} alt={$t("CustomDevGrowthPartner__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
               </div>
               <span className="text-[11px] text-slate-500 whitespace-nowrap">{html($t("CustomDevGrowthPartner__t14", "Trusted by 500+ businesses"))}</span>
             </div>

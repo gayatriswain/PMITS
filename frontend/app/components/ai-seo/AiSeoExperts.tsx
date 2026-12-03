@@ -7,6 +7,7 @@ import CountUp from "../shared/CountUp";
 import { AI, FADE, H2, Hl, Pill, Spark, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const STEPS__cms = [
   { Icon: Bot, title: "AI Agents Work 24/7", text: "Collect data, find insights and run thousands of checks in real-time.", c: "text-teal-600 bg-teal-50" },
@@ -80,7 +81,7 @@ export default function AiSeoExperts() {
               >
                 {[0, 1, 2].map((i) => (
                   <span key={i} className="flex items-center gap-1.5 py-0.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-teal-500" />
+                    <CmsIcon k="AiSeoExperts__i1" icon={CheckCircle2} className="h-3.5 w-3.5 text-teal-500" />
                     <span className="h-1.5 rounded-full bg-slate-200" style={{ width: 42 - i * 8 }} />
                   </span>
                 ))}

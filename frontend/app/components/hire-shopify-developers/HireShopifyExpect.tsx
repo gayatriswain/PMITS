@@ -8,13 +8,14 @@ import { BarChart3, Bell, Box, ChevronRight, CreditCard, LayoutTemplate, Megapho
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const INK = "#0b1220";
 const GREEN = "#0f7a4e";
 const TEAL = "#139b8c";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const ICONS: LucideIcon[] = [Box, Search, Megaphone, BarChart3, LayoutTemplate, Bell, Puzzle, CreditCard];
+const ICONS: LucideIcon[] = [cmsIcon("HireShopifyExpect__i1", Box), cmsIcon("HireShopifyExpect__i2", Search), cmsIcon("HireShopifyExpect__i3", Megaphone), cmsIcon("HireShopifyExpect__i4", BarChart3), cmsIcon("HireShopifyExpect__i5", LayoutTemplate), cmsIcon("HireShopifyExpect__i6", Bell), cmsIcon("HireShopifyExpect__i7", Puzzle), cmsIcon("HireShopifyExpect__i8", CreditCard)];
 
 const items__cms = [
   { title: "Multipurpose Shopify Apps", text: "A multipurpose application for your business to perform various functions inside Shopify." },
@@ -77,10 +78,10 @@ export default function HireShopifyExpect() {
                 className="inline-flex items-center gap-3 rounded-full bg-[linear-gradient(90deg,#0f7a4e,#139b6b)] px-8 py-4 text-[16px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(15,122,78,0.8)] transition-transform hover:-translate-y-0.5"
               >
                 {$t("HireShopifyExpect__t6", "Get My Free Proposal")}
-                <ChevronRight className="h-5 w-5" />
+                <CmsIcon k="HireShopifyExpect__i9" icon={ChevronRight} className="h-5 w-5" />
               </Link>
               <Link href={$t("HireShopifyExpect__t7", "/contact")} className="group flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition-transform group-hover:scale-105"><Play className="h-4 w-4 fill-current" style={{ color: INK }} /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition-transform group-hover:scale-105"><CmsIcon k="HireShopifyExpect__i10" icon={Play} className="h-4 w-4 fill-current" style={{ color: INK }} /></span>
                 <span className="border-b-2 border-[#139b8c]/60 pb-0.5 text-[15px] font-medium" style={{ color: INK }}>{html($t("HireShopifyExpect__t8", "Talk to Our Shopify Experts"))}</span>
               </Link>
             </div>

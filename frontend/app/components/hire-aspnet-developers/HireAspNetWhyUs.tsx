@@ -7,6 +7,7 @@ import { Award, Clock3, Code2, Gauge, Globe2, ShieldCheck, TrendingUp, Trophy, U
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TEAL = "#0d8a91";
@@ -17,8 +18,8 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const VALUE_ICONS: LucideIcon[] = [ShieldCheck, Gauge, TrendingUp, Code2, Users, Clock3];
-const STAT_ICONS: LucideIcon[] = [Users, Trophy, Award, Globe2];
+const VALUE_ICONS: LucideIcon[] = [cmsIcon("HireAspNetWhyUs__i1", ShieldCheck), cmsIcon("HireAspNetWhyUs__i2", Gauge), cmsIcon("HireAspNetWhyUs__i3", TrendingUp), cmsIcon("HireAspNetWhyUs__i4", Code2), cmsIcon("HireAspNetWhyUs__i5", Users), cmsIcon("HireAspNetWhyUs__i6", Clock3)];
+const STAT_ICONS: LucideIcon[] = [cmsIcon("HireAspNetWhyUs__i7", Users), cmsIcon("HireAspNetWhyUs__i8", Trophy), cmsIcon("HireAspNetWhyUs__i9", Award), cmsIcon("HireAspNetWhyUs__i10", Globe2)];
 
 const values__cms = [
   { title: "Secure by Design", text: "We build robust, secure and compliant applications from the ground up." },

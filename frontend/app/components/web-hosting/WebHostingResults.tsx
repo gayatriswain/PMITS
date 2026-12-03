@@ -7,15 +7,16 @@ import { BarChart3, Cloud, Database, Gauge, Globe, Headphones, Layers, Lock, Map
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2333";
 const TEAL = "#0f766e";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const TAB_ICONS: LucideIcon[] = [Gauge, ShieldCheck, Database];
-const ROW_ICONS: LucideIcon[] = [Zap, Gauge, MousePointer2];
-const CHANGE_ICONS: LucideIcon[] = [Server, Layers, Globe, SlidersHorizontal];
-const STAT_ICONS: LucideIcon[] = [Gauge, ShieldCheck, Headphones, Cloud];
+const TAB_ICONS: LucideIcon[] = [cmsIcon("WebHostingResults__i1", Gauge), cmsIcon("WebHostingResults__i2", ShieldCheck), cmsIcon("WebHostingResults__i3", Database)];
+const ROW_ICONS: LucideIcon[] = [cmsIcon("WebHostingResults__i4", Zap), cmsIcon("WebHostingResults__i5", Gauge), cmsIcon("WebHostingResults__i6", MousePointer2)];
+const CHANGE_ICONS: LucideIcon[] = [cmsIcon("WebHostingResults__i7", Server), cmsIcon("WebHostingResults__i8", Layers), cmsIcon("WebHostingResults__i9", Globe), cmsIcon("WebHostingResults__i10", SlidersHorizontal)];
+const STAT_ICONS: LucideIcon[] = [cmsIcon("WebHostingResults__i11", Gauge), cmsIcon("WebHostingResults__i12", ShieldCheck), cmsIcon("WebHostingResults__i13", Headphones), cmsIcon("WebHostingResults__i14", Cloud)];
 
 /**
  * Before / after numbers per tab. Only tabs that have rows are shown, so Uptime and Reliability
@@ -61,7 +62,7 @@ export default function WebHostingResults() {
         <div className="mx-auto max-w-[1100px] rounded-[28px] border border-slate-100 bg-white px-4 py-10 shadow-[0_24px_60px_-40px_rgba(15,35,51,0.35)] sm:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#eef7f5] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: TEAL }}>
-              <BarChart3 className="h-4 w-4" />
+              <CmsIcon k="WebHostingResults__i15" icon={BarChart3} className="h-4 w-4" />
               {html($t("WebHostingResults__t1", "Real results"))}
             </span>
             <h2 className="text-h2 font-heading mt-4 font-bold tracking-[-0.02em]" style={{ color: NAVY }}>{rich($t("WebHostingResults__t2m", "Hosting You Can See <span class=\"text-[#0f766e]\">Working.</span>"))}</h2>
@@ -99,7 +100,7 @@ export default function WebHostingResults() {
                     <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />
                   ))}
                   <span className="ml-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] text-slate-600 ring-1 ring-slate-200">
-                    <Lock className="h-3 w-3 text-emerald-600" />
+                    <CmsIcon k="WebHostingResults__i16" icon={Lock} className="h-3 w-3 text-emerald-600" />
                     {html($t("WebHostingResults__t5", "yourclientwebsite.com"))}
                   </span>
                 </div>
@@ -125,7 +126,7 @@ export default function WebHostingResults() {
                 </div>
               </div>
               <p className="mt-3 flex items-center gap-2 text-caption text-slate-600">
-                <MapPin className="h-4 w-4" style={{ color: TEAL }} />
+                <CmsIcon k="WebHostingResults__i17" icon={MapPin} className="h-4 w-4" style={{ color: TEAL }} />
                 {html($t("WebHostingResults__t14", "Business Website • WordPress • USA"))}
               </p>
             </div>
@@ -193,7 +194,7 @@ export default function WebHostingResults() {
             })}
           </ul>
           <p className="mt-4 flex items-center justify-center gap-2 text-caption text-slate-500">
-            <Lock className="h-3.5 w-3.5" />
+            <CmsIcon k="WebHostingResults__i18" icon={Lock} className="h-3.5 w-3.5" />
             {html($t("WebHostingResults__t18", "Measured performance from active websites hosted on ProManage."))}
           </p>
         </div>

@@ -6,6 +6,7 @@ import { Eye, FileText, Gauge, MapPin, Megaphone, MapPinned, Network, Search, St
 import { Inner, LH2, LS, Panel, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const SERVICES__cms = [
   { Icon: Store, title: "Google Business Profile Optimization", text: "Complete, optimize and enhance your GBP to rank higher and get noticed." },
@@ -102,7 +103,7 @@ export default function LocalSeoOptimize() {
           className="mt-8 grid gap-5 rounded-[28px] border border-slate-100 bg-white px-7 py-5 shadow-[0_20px_44px_-32px_rgba(15,40,80,.5)] sm:grid-cols-2 lg:grid-cols-[auto_repeat(4,1fr)] lg:items-center lg:gap-0"
         >
           <div className="flex items-center gap-4 sm:col-span-full lg:col-span-1 lg:pr-8">
-            <Target className="h-14 w-14 shrink-0 text-[#14a39a]" strokeWidth={1.6} />
+            <CmsIcon k="LocalSeoOptimize__i1" icon={Target} className="h-14 w-14 shrink-0 text-[#14a39a]" strokeWidth={1.6} />
             <p className={`text-body ${heading.className} font-semibold text-[#0b1b33]`}>
               {rich($t("LocalSeoOptimize__t6", "More Visibility."))}<br /> {rich($t("LocalSeoOptimize__t7", "More Trust."))}<br /> {rich($t("LocalSeoOptimize__t8", "More "))}<T>{$t("LocalSeoOptimize__t9", "Customers.")}</T>
             </p>

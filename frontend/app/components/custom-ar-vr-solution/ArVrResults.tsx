@@ -7,12 +7,13 @@ import { Box, Building2, ShieldCheck, Target, TrendingUp, Users, type LucideIcon
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f1535";
 const PURPLE = "#5b43e8";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const STAT_ICONS: LucideIcon[] = [TrendingUp, Users, ShieldCheck, Target];
+const STAT_ICONS: LucideIcon[] = [cmsIcon("ArVrResults__i1", TrendingUp), cmsIcon("ArVrResults__i2", Users), cmsIcon("ArVrResults__i3", ShieldCheck), cmsIcon("ArVrResults__i4", Target)];
 
 const stats__cms = [
   { value: "70%", label: "Faster Training Completion" },
@@ -75,7 +76,7 @@ export default function ArVrResults() {
         </motion.div>
 
         <div className="relative mx-auto mt-8 flex max-w-[1300px] items-center justify-between gap-4">
-          <SidePanel side="l" label={$t("ArVrResults__t7", "Product Visualization")} image={$t("ArVrResults__t8", "/ar-vr/results-car.webp")} icon={Box} />
+          <SidePanel side="l" label={$t("ArVrResults__t7", "Product Visualization")} image={$t("ArVrResults__t8", "/ar-vr/results-car.webp")} icon={cmsIcon("ArVrResults__i5", Box)} />
           <motion.div
             className="relative w-full lg:w-[52%]"
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -94,7 +95,7 @@ export default function ArVrResults() {
               />
             </motion.div>
           </motion.div>
-          <SidePanel side="r" label={$t("ArVrResults__t11", "Architectural Visualization")} image={$t("ArVrResults__t12", "/ar-vr/results-house.webp")} icon={Building2} />
+          <SidePanel side="r" label={$t("ArVrResults__t11", "Architectural Visualization")} image={$t("ArVrResults__t12", "/ar-vr/results-house.webp")} icon={cmsIcon("ArVrResults__i6", Building2)} />
         </div>
 
         <ul className="mx-auto mt-10 grid max-w-[1100px] grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-slate-300/70">

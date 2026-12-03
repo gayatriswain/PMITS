@@ -6,6 +6,7 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import Image from "next/image";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
@@ -470,9 +471,7 @@ export default function ShopifyWebDesignJourney() {
             </Link>
             <div className="flex items-center gap-2">
               <div className="flex -space-x-2">
-                {[1, 2, 3].map((i) => (
-                  <span key={i} className="h-6 w-6 rounded-full ring-2 ring-white bg-slate-200" />
-                ))}
+                <Image src={$t("ShopifyWebDesignJourney__avatars", "/trusted-clients.webp")} alt={$t("ShopifyWebDesignJourney__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
               </div>
               <span className="text-[11px] text-slate-500">{html($t("ShopifyWebDesignJourney__t12", "Loved by 100+ store owners"))}</span>
             </div>

@@ -11,6 +11,7 @@ import { html, rich } from "@/components/cms/rich";
 import { submitEnquiry, goToThankYou } from "@/lib/forms";
 import Honeypot from "@/components/cms/Honeypot";
 import { AzureLogo, CSharpLogo, EfLogo, GitHubLogo, SqlServerLogo, VisualStudioLogo } from "./TechLogos";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TEAL = "#0d8a91";
@@ -21,7 +22,7 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const PERK_ICONS: LucideIcon[] = [MessageSquareText, Zap, Rocket, ShieldCheck];
+const PERK_ICONS: LucideIcon[] = [cmsIcon("HireAspNetContact__i1", MessageSquareText), cmsIcon("HireAspNetContact__i2", Zap), cmsIcon("HireAspNetContact__i3", Rocket), cmsIcon("HireAspNetContact__i4", ShieldCheck)];
 const perks__cms = [{ label: "Free Consultation" }, { label: "Quick Response" }, { label: "On-Time Delivery" }, { label: "Long-Term Partnership" }];
 
 const logos__cms = [
@@ -90,19 +91,19 @@ function ContactForm() {
     <form onSubmit={submit} noValidate className="relative mt-6 flex flex-col gap-3">
       <Honeypot value={hp} onChange={setHp} />
       <label className={field}>
-        <User className="h-4 w-4 shrink-0" />
+        <CmsIcon k="HireAspNetContact__i5" icon={User} className="h-4 w-4 shrink-0" />
         <input className={input} value={form.name} onChange={set("name")} placeholder={$t("HireAspNetContact__t4", "Your Name")} autoComplete="name" required />
       </label>
       <label className={field}>
-        <Mail className="h-4 w-4 shrink-0" />
+        <CmsIcon k="HireAspNetContact__i6" icon={Mail} className="h-4 w-4 shrink-0" />
         <input className={input} type="email" value={form.email} onChange={set("email")} placeholder={$t("HireAspNetContact__t5", "Work Email")} autoComplete="email" required />
       </label>
       <label className={field}>
-        <Phone className="h-4 w-4 shrink-0" />
+        <CmsIcon k="HireAspNetContact__i7" icon={Phone} className="h-4 w-4 shrink-0" />
         <input className={input} type="tel" value={form.phone} onChange={set("phone")} placeholder={$t("HireAspNetContact__t6", "Phone Number")} autoComplete="tel" />
       </label>
       <label className={`${field} items-start`}>
-        <FileText className="mt-0.5 h-4 w-4 shrink-0" />
+        <CmsIcon k="HireAspNetContact__i8" icon={FileText} className="mt-0.5 h-4 w-4 shrink-0" />
         <textarea className={`${input} resize-y`} rows={3} value={form.message} onChange={set("message")} placeholder={$t("HireAspNetContact__t7", "Tell us about your project")} />
       </label>
       {error && (
@@ -117,7 +118,7 @@ function ContactForm() {
         style={{ backgroundImage: "linear-gradient(90deg,#0b4a5c,#0d8a91)" }}
       >
         {sending ? $t("HireAspNetContact__t8", "Sending…") : $t("HireAspNetContact__t9", "Get a free consultation")}
-        <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+        <CmsIcon k="HireAspNetContact__i9" icon={ArrowRight} className="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </button>
     </form>
   );
@@ -225,7 +226,7 @@ export default function HireAspNetContact() {
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
           >
             <span className="absolute left-1/2 top-0 grid h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[linear-gradient(135deg,#0b4a5c,#0d8a91)] text-white shadow-[0_0_0_8px_rgba(13,138,145,0.12),0_16px_30px_-12px_rgba(13,95,110,0.8)]">
-              <Send className="h-8 w-8" strokeWidth={1.6} />
+              <CmsIcon k="HireAspNetContact__i10" icon={Send} className="h-8 w-8" strokeWidth={1.6} />
             </span>
             <h3 className="text-h5 font-heading text-center font-extrabold uppercase tracking-[0.02em]" style={{ color: NAVY }}>{html($t("HireAspNetContact__t16", "Let's talk"))}</h3>
             <p className="text-small mx-auto mt-2 max-w-[280px] text-center text-slate-500">
@@ -233,7 +234,7 @@ export default function HireAspNetContact() {
             </p>
             <ContactForm />
             <p className="mt-4 flex items-center justify-center gap-2 text-[11.5px] text-slate-500">
-              <Lock className="h-3.5 w-3.5" style={{ color: TEAL }} />
+              <CmsIcon k="HireAspNetContact__i11" icon={Lock} className="h-3.5 w-3.5" style={{ color: TEAL }} />
               {html($t("HireAspNetContact__t18", "We respect your privacy. Your information is safe."))}
             </p>
           </motion.div>
@@ -271,7 +272,7 @@ export default function HireAspNetContact() {
                 className="group mt-6 inline-flex items-center gap-4 rounded-lg border border-[#38c6cf]/60 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-white/10"
               >
                 {$t("HireAspNetContact__t28", "Start your project")}
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <CmsIcon k="HireAspNetContact__i12" icon={ArrowRight} className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { AlignLeft, FormInput, Heading, ImageIcon, Link2, List, MousePointerClick, RotateCcw, Search, Type } from "lucide-react";
+import { AlignLeft, FormInput, Heading, ImageIcon, Link2, List, MousePointerClick, RotateCcw, Search, Shapes, Type } from "lucide-react";
 import { FieldInput, useOnFocus, type FieldDef } from "./fields";
 import { JoinedText } from "./JoinedText";
 import type { JoinPart, SectionLayout, SingleField } from "./section-layouts";
@@ -18,7 +18,7 @@ type Errors = Record<string, string | string[]>;
  * in a compact form, and a heading made of several pieces is edited in one box.
  */
 
-type Kind = "heading" | "text" | "paragraph" | "button" | "link" | "image" | "alt" | "form" | "list";
+type Kind = "heading" | "text" | "paragraph" | "button" | "link" | "image" | "alt" | "form" | "list" | "icon";
 type Tab = "all" | "text" | "buttons" | "images" | "lists" | "form";
 
 const KIND: Record<Kind, { label: string; icon: typeof Type; cls: string; tab: Tab }> = {
@@ -31,18 +31,21 @@ const KIND: Record<Kind, { label: string; icon: typeof Type; cls: string; tab: T
   alt: { label: "Image description", icon: ImageIcon, cls: "bg-amber-50 text-amber-700 ring-amber-200", tab: "images" },
   form: { label: "Form text", icon: FormInput, cls: "bg-violet-50 text-violet-700 ring-violet-200", tab: "form" },
   list: { label: "List", icon: List, cls: "bg-rose-50 text-rose-700 ring-rose-200", tab: "lists" },
+  icon: { label: "Icon", icon: Shapes, cls: "bg-emerald-50 text-emerald-700 ring-emerald-200", tab: "images" },
 };
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "all", label: "All" },
   { id: "text", label: "Headings & text" },
   { id: "buttons", label: "Buttons & links" },
-  { id: "images", label: "Images" },
+  { id: "images", label: "Images & icons" },
   { id: "lists", label: "Lists & cards" },
   { id: "form", label: "Form texts" },
 ];
 
 function classify(f: FieldDef): { kind: Kind; sub?: string } {
+  // "Icon · Custom Features": show which item the icon belongs to
+  if (f.type === "icon") return { kind: "icon", sub: (f.label.split("·")[1] ?? "").trim() || undefined };
   if (f.type === "list" || f.type === "textlist") return { kind: "list" };
   if (f.type === "image") return { kind: "image" };
   if (f.type === "href") return { kind: "link" };

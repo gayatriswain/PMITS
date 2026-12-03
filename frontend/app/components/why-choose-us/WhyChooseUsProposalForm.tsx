@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const TEAL = "#0d9488";
 const MINT = "#5fd4bd";
@@ -69,7 +70,7 @@ export default function WhyChooseUsProposalForm() {
             <div>
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal-100 bg-white mb-8 shadow-sm">
-                <Rocket size={14} style={{ color: TEAL }} />
+                <CmsIcon k="WhyChooseUsProposalForm__i1" icon={Rocket} size={14} style={{ color: TEAL }} />
                 <span className="text-[10px] font-extrabold tracking-widest uppercase" style={{ color: TEAL }}>
                   {html($t("WhyChooseUsProposalForm__t1", "LET'S TURN YOUR IDEA INTO REALITY"))}</span>
               </div>
@@ -95,7 +96,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Item 1 */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-[0_8px_18px_-10px_rgba(15,23,42,0.35)] bg-[#e3f5f1] text-teal-600">
-                    <Target size={20} className="text-teal-600" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i2" icon={Target} size={20} className="text-teal-600" />
                   </div>
                   <div>
                     <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t6", "Tailored for You"))}</h4>
@@ -106,7 +107,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Item 2 */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-[0_8px_18px_-10px_rgba(15,23,42,0.35)] bg-[#efeafd] text-purple-600">
-                    <Rocket size={20} className="text-purple-600" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i3" icon={Rocket} size={20} className="text-purple-600" />
                   </div>
                   <div>
                     <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t8", "Actionable & Clear"))}</h4>
@@ -117,7 +118,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Item 3 */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-[0_8px_18px_-10px_rgba(15,23,42,0.35)] bg-[#fdf1e4] text-amber-600">
-                    <ShieldCheck size={20} className="text-amber-600" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i4" icon={ShieldCheck} size={20} className="text-amber-600" />
                   </div>
                   <div>
                     <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t10", "100% Confidential"))}</h4>
@@ -128,7 +129,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Item 4 */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-[0_8px_18px_-10px_rgba(15,23,42,0.35)] bg-[#e6f0fb] text-blue-600">
-                    <Clock size={20} className="text-blue-600" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i5" icon={Clock} size={20} className="text-blue-600" />
                   </div>
                   <div>
                     <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t12", "Fast Response"))}</h4>
@@ -188,7 +189,7 @@ export default function WhyChooseUsProposalForm() {
               <div className="flex flex-col items-center text-center mb-10">
                 <div className="relative mb-5">
                   <div className="w-16 h-16 rounded-full bg-[#d7f2ea] flex items-center justify-center shadow-[0_0_0_6px_rgba(215,242,234,0.12),0_0_24px_rgba(95,212,189,0.35)]">
-                    <FileText size={28} className="text-[#0c3633]" strokeWidth={2} />
+                    <CmsIcon k="WhyChooseUsProposalForm__i6" icon={FileText} size={28} className="text-[#0c3633]" strokeWidth={2} />
                   </div>
                   {/* sparkle strokes */}
                   <svg aria-hidden className="absolute -right-5 -top-2 h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="#9fe6d6" strokeWidth="2" strokeLinecap="round">
@@ -221,7 +222,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Row 1 */}
                 <div className="flex flex-col md:flex-row gap-5">
                   <div className="relative w-full">
-                    <User size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i7" icon={User} size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
                     <input 
                       type="text" 
                       name="firstName"
@@ -231,7 +232,7 @@ export default function WhyChooseUsProposalForm() {
                     />
                   </div>
                   <div className="relative w-full">
-                    <User size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i8" icon={User} size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
                     <input 
                       type="text" 
                       name="lastName"
@@ -245,7 +246,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Row 2 */}
                 <div className="flex flex-col md:flex-row gap-5">
                   <div className="relative w-full">
-                    <Mail size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i9" icon={Mail} size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
                     <input 
                       type="email" 
                       name="email"
@@ -255,7 +256,7 @@ export default function WhyChooseUsProposalForm() {
                     />
                   </div>
                   <div className="relative w-full">
-                    <Phone size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
+                    <CmsIcon k="WhyChooseUsProposalForm__i10" icon={Phone} size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
                     <input
                       type="tel"
                       name="phone"
@@ -273,7 +274,7 @@ export default function WhyChooseUsProposalForm() {
 
                 {/* Row 3 */}
                 <div className="relative w-full">
-                  <MapPin size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
+                  <CmsIcon k="WhyChooseUsProposalForm__i11" icon={MapPin} size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
                   <input 
                     type="text" 
                     name="location"
@@ -285,7 +286,7 @@ export default function WhyChooseUsProposalForm() {
 
                 {/* Row 4 */}
                 <div className="relative w-full">
-                  <Edit3 size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
+                  <CmsIcon k="WhyChooseUsProposalForm__i12" icon={Edit3} size={18} className="pointer-events-none absolute left-4 top-[20px] text-white/80" />
                   <textarea 
                     name="message"
                     maxLength={1000}
@@ -315,17 +316,17 @@ export default function WhyChooseUsProposalForm() {
                 >
                   <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   <div className="relative flex items-center gap-2.5 sm:gap-4">
-                    <Send size={22} strokeWidth={2} />
+                    <CmsIcon k="WhyChooseUsProposalForm__i13" icon={Send} size={22} strokeWidth={2} />
                     <span className="text-[clamp(14px,1.3vw,19px)] font-bold uppercase tracking-[0.03em]">{sending ? $t("WhyChooseUsProposalForm__t30", "Sending...") : $t("WhyChooseUsProposalForm__t31", "Send My Free Proposal")}</span>
                   </div>
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0a2b29] flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                    <ChevronRight size={20} className="text-white" strokeWidth={2.5} />
+                    <CmsIcon k="WhyChooseUsProposalForm__i14" icon={ChevronRight} size={20} className="text-white" strokeWidth={2.5} />
                   </div>
                 </button>
 
                 {/* Privacy Text */}
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  <Lock size={13} className="text-white/70" />
+                  <CmsIcon k="WhyChooseUsProposalForm__i15" icon={Lock} size={13} className="text-white/70" />
                   <p className="text-[12.5px] text-white/75">
                     {rich($t("WhyChooseUsProposalForm__t32", "We respect your privacy. Your information is safe with us."))}</p>
                 </div>

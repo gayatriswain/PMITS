@@ -7,6 +7,7 @@ import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
+import Image from "next/image";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
@@ -474,9 +475,7 @@ function ContactStrip() {
 
       <div className="flex flex-1 items-center justify-center gap-4">
         <div className="flex -space-x-3">
-          {["#f3d2b6", "#e2b896", "#d4a37e", "#f0c9a8"].map((c) => (
-            <span key={c} className="h-11 w-11 rounded-full ring-2 ring-white" style={{ background: `linear-gradient(160deg, ${c}, #b88765)` }} />
-          ))}
+          <Image src={$t("CustomDevStartProject__avatars", "/trusted-clients.webp")} alt={$t("CustomDevStartProject__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-11 w-auto max-w-none" />
         </div>
         <p className="text-small max-w-[190px]" style={{ color: NAVY }}>{rich($t("CustomDevStartProject__t18m", "Our team is ready to turn your idea into <span class=\"font-semibold text-[#0d9488]\">reality.</span>"))}</p>
       </div>

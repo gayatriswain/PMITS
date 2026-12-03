@@ -96,11 +96,7 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
             {/* Social Proof Below Card */}
             <div className="flex items-center gap-3 mt-4 ml-1">
               <div className="flex -space-x-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="w-7 h-7 rounded-full border-2 border-white bg-slate-200 overflow-hidden relative">
-                     <Image src={$t("WebsiteDevTransformations__t10", "/image1.webp")} alt={$t("WebsiteDevTransformations__t11", "User")} fill className="object-cover" />
-                  </div>
-                ))}
+                <Image src={$t("WebsiteDevTransformations__avatars", "/trusted-clients.webp")} alt={$t("WebsiteDevTransformations__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-7 w-auto max-w-none" />
               </div>
               <p className="text-[10px] font-bold text-slate-700 leading-tight">{rich($t("WebsiteDevTransformations__t12m", "50+ businesses<br><span class=\"text-slate-400 font-medium\">transformed with ProManage</span>"))}</p>
             </div>
@@ -126,7 +122,7 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
             {/* Author */}
             <div className="flex items-center gap-3 shrink-0">
               <div className="w-10 h-10 rounded-full overflow-hidden relative bg-slate-200">
-                 <Image src={$t("WebsiteDevTransformations__t15", "/image1.webp")} alt={$t("WebsiteDevTransformations__t16", "Rahul Mehta")} fill className="object-cover" />
+                 <Image src={$t("WebsiteDevTransformations__t15", "/ravi-sharma-avatar.webp")} alt={$t("WebsiteDevTransformations__t16", "Rahul Mehta")} fill className="object-cover" />
               </div>
               <div>
                  <h4 className="text-[12px] sm:text-[13px] font-bold text-slate-900 leading-tight mb-0.5">{html($t("WebsiteDevTransformations__t17", "Rahul Mehta"))}</h4>

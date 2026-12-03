@@ -11,6 +11,8 @@ import { VisualEditor, type PageDoc, type SaveState, type Section, type SectionD
 type Raw = { page: PageDoc; sections: (Section & { draftContent?: Record<string, unknown>; draftEnabled?: boolean; draftOrder?: number; order: number; hasUnpublishedChanges?: boolean })[] };
 
 const FRONT = process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
+/** Live-preview "visual" page editor: off - pages use the form editor. */
+const VISUAL_EDITOR = false;
 /** Pages that mix inline layout with components cannot reorder sections (see registry generator). */
 const FIXED_ORDER = new Set(["/", "/location", "/hosting", "/web-software/website-development"]);
 
@@ -79,7 +81,9 @@ export function PageEditor({
   const [adding, setAdding] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | string[]>>({});
   // visual editor (live preview, click to edit) for pages; global screens keep the form view
-  const [view, setView] = useState<"visual" | "form">(scope ? "form" : "visual");
+  // Pages open in the form editor (sections list + "Edit content"). The visual (live preview) editor is
+  // switched off on request; set VISUAL_EDITOR to true to bring it back.
+  const [view, setView] = useState<"visual" | "form">(VISUAL_EDITOR && !scope ? "visual" : "form");
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [saveError, setSaveError] = useState("");
   const [saveTick, setSaveTick] = useState(0);
@@ -356,7 +360,7 @@ export function PageEditor({
         actions={
           <>
             {dirty && <span className="text-xs font-medium text-amber-600">Unsaved edits</span>}
-            {!scope && (
+            {VISUAL_EDITOR && !scope && (
               <Button variant="secondary" onClick={() => setView("visual")} className="hidden lg:inline-flex"><MousePointerClick className="h-4 w-4" /> Visual editor</Button>
             )}
             {page.status === "published" && !scope && (

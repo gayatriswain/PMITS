@@ -7,6 +7,7 @@ import { api, ApiError, qs } from "@/lib/client/api";
 import { ROLE_LABELS, type Role } from "@/lib/permissions";
 import { Avatar, Badge, Button, Card, EmptyState, Modal, PageHeader, Pagination, PerPage, SearchInput, Select, Spinner, fmtDate, useConfirm, usePerPage, useToast, useUnsavedWarning } from "./ui";
 import { FieldGroup, type FieldDef } from "./fields";
+import { IntegrationsSettings } from "./IntegrationsSettings";
 
 type Errs = Record<string, string | string[]>;
 
@@ -309,7 +310,11 @@ export function SettingsEditor() {
             setBusy(false);
           }
   };
-  const tabs = [...SETTINGS_GROUPS.map((g) => ({ id: g.title, ...SETTINGS_TABS[g.title] })), { id: "Notifications", icon: Mail, short: "Notifications", help: "Who gets emailed about new enquiries." }];
+  const tabs = [
+    ...SETTINGS_GROUPS.map((g) => ({ id: g.title, ...SETTINGS_TABS[g.title] })),
+    { id: "Notifications", icon: Mail, short: "Notifications", help: "Who gets emailed about new enquiries." },
+    { id: "Integrations", icon: KeyRound, short: "Integrations", help: "API keys of outside services used by the website (saved on their own, encrypted)." },
+  ];
   const current = tabs.find((t) => t.id === tab) ?? tabs[0];
   return (
     <>
@@ -376,6 +381,7 @@ export function SettingsEditor() {
             </Card>
           );
         })}
+        {current.id === "Integrations" && <IntegrationsSettings />}
         {current.id === "Notifications" && (
         <Card>
           <p className="text-sm text-slate-600">

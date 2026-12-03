@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import Image from "next/image";
 
 export default function ShopifyCTABanner() {
   const $t = useCmsText();
@@ -95,14 +96,7 @@ export default function ShopifyCTABanner() {
           <div className="flex items-center gap-4">
             {/* Avatars */}
             <div className="flex -space-x-3">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-9 h-9 rounded-full border-[2.5px] border-white bg-slate-200 overflow-hidden relative">
-                  {/* Generic SVG Avatar */}
-                  <svg viewBox="0 0 24 24" className="w-full h-full text-slate-400 bg-slate-100" fill="currentColor">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                  </svg>
-                </div>
-              ))}
+              <Image src={$t("ShopifyCTABanner__avatars", "/trusted-clients.webp")} alt={$t("ShopifyCTABanner__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-9 w-auto max-w-none" />
             </div>
             
             <p className="text-[11px] text-slate-500 font-medium leading-tight">{rich($t("ShopifyCTABanner__t18m", "Trusted by<br>businesses worldwide"))}</p>

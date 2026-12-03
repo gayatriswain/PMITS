@@ -9,6 +9,7 @@ import { AI, FADE, ArrowRight, Pill, ease, heading, Inner, Panel } from "../shar
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -71,11 +72,11 @@ function StrategyForm() {
   return (
     <form onSubmit={submit} noValidate className="space-y-2.5">
       <label className={field}>
-        <Mail className="h-4 w-4 shrink-0 text-slate-400" />
+        <CmsIcon k="AiSeoStrategy__i1" icon={Mail} className="h-4 w-4 shrink-0 text-slate-400" />
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={$t("AiSeoStrategy__t2", "Your work email *")} className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-slate-400" />
       </label>
       <label className={field}>
-        <Globe2 className="h-4 w-4 shrink-0 text-slate-400" />
+        <CmsIcon k="AiSeoStrategy__i2" icon={Globe2} className="h-4 w-4 shrink-0 text-slate-400" />
         <input type="text" value={site} onChange={(e) => setSite(e.target.value)} placeholder={$t("AiSeoStrategy__t3", "Your website (optional)")} className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-slate-400" />
       </label>
       <input type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} className="hidden" aria-hidden />
@@ -158,9 +159,9 @@ export default function AiSeoStrategy() {
                 href={$t("AiSeoStrategy__t11", "/contact")}
                 className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#0f766e]/50 bg-white py-3.5 text-[15px] font-semibold text-[#0b1b33] transition hover:border-[#0f766e] hover:bg-teal-50/50"
               >
-                <CalendarDays className="h-5 w-5 text-[#0f766e]" /> {html($t("AiSeoStrategy__t12", "Book Strategy Call"))}</a>
+                <CmsIcon k="AiSeoStrategy__i3" icon={CalendarDays} className="h-5 w-5 text-[#0f766e]" /> {html($t("AiSeoStrategy__t12", "Book Strategy Call"))}</a>
               <p className="text-small flex items-center gap-2 pt-1 text-slate-500">
-                <ShieldCheck className="h-4 w-4 text-[#0f766e]" /> {rich($t("AiSeoStrategy__t13", "No obligation. Just a strategy built for your growth."))}</p>
+                <CmsIcon k="AiSeoStrategy__i4" icon={ShieldCheck} className="h-4 w-4 text-[#0f766e]" /> {rich($t("AiSeoStrategy__t13", "No obligation. Just a strategy built for your growth."))}</p>
             </div>
           </div>
 

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0a1f2c";
 const TEAL = "#0d9488";
@@ -163,7 +164,7 @@ export default function WhyChooseUsApproach() {
             {/* Un-skewed Content */}
             <div className="relative p-8 flex flex-col items-center text-center">
               <div className="w-16 h-16 rounded-full bg-[#f7fee7] flex items-center justify-center mb-6 border-[3px] border-white shadow-sm">
-                <TrendingUp color="#65a30d" size={32} />
+                <CmsIcon k="WhyChooseUsApproach__i1" icon={TrendingUp} color="#65a30d" size={32} />
               </div>
               <h3 className="text-[14px] font-bold tracking-widest mb-6 leading-tight" style={{ color: "#65a30d" }}>{rich($t("WhyChooseUsApproach__t18m", "YOUR BUSINESS<br>IMPACT"))}</h3>
               
@@ -209,7 +210,7 @@ export default function WhyChooseUsApproach() {
                     style={{ boxShadow: `4px 0 10px rgba(0,0,0,0.03)` }}
                   >
                     <div className="skew-x-[6deg]">
-                      <ArrowRight size={16} strokeWidth={3} color={step.color} />
+                      <CmsIcon k="WhyChooseUsApproach__i2" icon={ArrowRight} size={16} strokeWidth={3} color={step.color} />
                     </div>
                   </div>
                 )}
@@ -260,7 +261,7 @@ export default function WhyChooseUsApproach() {
             {/* Left: Icon & Text */}
             <div className="flex flex-col md:flex-row items-center gap-5">
               <div className="w-16 h-16 rounded-full bg-[#f0f9ff] flex items-center justify-center shrink-0">
-                <Rocket size={32} color="#0284c7" />
+                <CmsIcon k="WhyChooseUsApproach__i3" icon={Rocket} size={32} color="#0284c7" />
               </div>
               <h3 className="text-h5 font-bold text-center md:text-left" style={{ color: NAVY }}>{rich($t("WhyChooseUsApproach__t24m", "Ready to turn your challenges <br class=\"hidden md:block\">into <span class=\"text-[#0284c7]\">measurable growth?</span>"))}</h3>
             </div>
@@ -268,10 +269,10 @@ export default function WhyChooseUsApproach() {
             {/* Right: Buttons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 border-l-0 lg:border-l-2 border-slate-100 lg:pl-8">
               <Link href={$t("WhyChooseUsApproach__u2", "/contact")} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-white text-sm font-semibold transition-transform hover:scale-105" style={{ backgroundColor: "#0f4c5c" }}>
-                {$t("WhyChooseUsApproach__t26", "Let's Talk")}<ArrowRight size={16} />
+                {$t("WhyChooseUsApproach__t26", "Let's Talk")}<CmsIcon k="WhyChooseUsApproach__i4" icon={ArrowRight} size={16} />
               </Link>
               <Link href={$t("WhyChooseUsApproach__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-sm font-semibold transition-colors hover:bg-slate-50 border-2" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
-                {$t("WhyChooseUsApproach__t27", "View Our Work")}<ArrowRight size={16} />
+                {$t("WhyChooseUsApproach__t27", "View Our Work")}<CmsIcon k="WhyChooseUsApproach__i5" icon={ArrowRight} size={16} />
               </Link>
             </div>
           </motion.div>

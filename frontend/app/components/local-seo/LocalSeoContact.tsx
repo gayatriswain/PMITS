@@ -8,6 +8,7 @@ import { Inner, LPill, LS, Panel, Stars, ease, heading } from "./LocalSeoShared"
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -78,20 +79,20 @@ function LeadForm() {
         <motion.form key="form" onSubmit={submit} noValidate className="space-y-3.5">
           <div>
             <label className={field}>
-              <User className="h-5 w-5 shrink-0 text-slate-400" />
+              <CmsIcon k="LocalSeoContact__i1" icon={User} className="h-5 w-5 shrink-0 text-slate-400" />
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder={$t("LocalSeoContact__t4", "Your Name")} autoComplete="name" className={input} />
             </label>
             {err.name && <p className="text-caption mt-1 text-rose-600">{err.name}</p>}
           </div>
           <div>
             <label className={field}>
-              <Mail className="h-5 w-5 shrink-0 text-slate-400" />
+              <CmsIcon k="LocalSeoContact__i2" icon={Mail} className="h-5 w-5 shrink-0 text-slate-400" />
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={$t("LocalSeoContact__t5", "Work Email")} autoComplete="email" className={input} />
             </label>
             {err.email && <p className="text-caption mt-1 text-rose-600">{err.email}</p>}
           </div>
           <label className={field}>
-            <Globe2 className="h-5 w-5 shrink-0 text-slate-400" />
+            <CmsIcon k="LocalSeoContact__i3" icon={Globe2} className="h-5 w-5 shrink-0 text-slate-400" />
             <input value={site} onChange={(e) => setSite(e.target.value)} placeholder={$t("LocalSeoContact__t6", "Your Business / Website")} className={input} />
           </label>
           <input type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} className="hidden" aria-hidden />
@@ -108,7 +109,7 @@ function LeadForm() {
             </svg>
           </button>
           <p className="text-small flex items-center justify-center gap-2 rounded-xl bg-teal-50/70 py-3 text-slate-600">
-            <ShieldCheck className="h-4 w-4 text-[#0f766e]" /> {rich($t("LocalSeoContact__t9", "No spam. No obligation. Just expert guidance."))}</p>
+            <CmsIcon k="LocalSeoContact__i4" icon={ShieldCheck} className="h-4 w-4 text-[#0f766e]" /> {rich($t("LocalSeoContact__t9", "No spam. No obligation. Just expert guidance."))}</p>
         </motion.form>
       )}
     </AnimatePresence>
@@ -180,8 +181,8 @@ export default function LocalSeoContact() {
             <Image src={LS.contactMap} alt={$t("LocalSeoContact__t19", "Map pin over a local shop")} fill sizes="520px" className="object-contain [mask-image:radial-gradient(65%_65%_at_62%_55%,#000_60%,transparent)]" />
             <span className="ai-anim absolute left-[67%] top-[44%] h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#14a39a]/40" style={{ animation: "aiPing 2.6s ease-out infinite" }} />
             {[
-              { Icon: BarChart3, a: $t("LocalSeoContact__t20", "More Visibility"), b: $t("LocalSeoContact__t21", "in Local Searches"), pos: "left-[66%] top-[12%]" },
-              { Icon: Users, a: $t("LocalSeoContact__t22", "More Customers"), b: $t("LocalSeoContact__t23", "More Growth"), pos: "left-[64%] top-[66%]" },
+              { Icon: cmsIcon("LocalSeoContact__i5", BarChart3), a: $t("LocalSeoContact__t20", "More Visibility"), b: $t("LocalSeoContact__t21", "in Local Searches"), pos: "left-[66%] top-[12%]" },
+              { Icon: cmsIcon("LocalSeoContact__i6", Users), a: $t("LocalSeoContact__t22", "More Customers"), b: $t("LocalSeoContact__t23", "More Growth"), pos: "left-[64%] top-[66%]" },
             ].map(({ Icon, a, b, pos }, i) => (
               <div key={a} className={`ai-float absolute ${pos} flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-[0_14px_30px_-18px_rgba(15,40,80,.5)]`} style={{ animationDelay: `${i}s` }}>
                 <Icon className="h-4 w-4 text-[#0f766e]" />
@@ -209,9 +210,9 @@ export default function LocalSeoContact() {
             </div>
             <div className="mt-6 grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 pt-5 text-center">
               {[
-                { I: ShieldCheck, v: "100%", l: $t("LocalSeoContact__t26", "Confidential") },
-                { I: Clock3, v: $t("LocalSeoContact__t27", "24–48 hrs"), l: $t("LocalSeoContact__t28", "Strategy Delivery") },
-                { I: Target, v: $t("LocalSeoContact__t29", "Tailored"), l: $t("LocalSeoContact__t30", "For Your Business") },
+                { I: cmsIcon("LocalSeoContact__i7", ShieldCheck), v: "100%", l: $t("LocalSeoContact__t26", "Confidential") },
+                { I: cmsIcon("LocalSeoContact__i8", Clock3), v: $t("LocalSeoContact__t27", "24–48 hrs"), l: $t("LocalSeoContact__t28", "Strategy Delivery") },
+                { I: cmsIcon("LocalSeoContact__i9", Target), v: $t("LocalSeoContact__t29", "Tailored"), l: $t("LocalSeoContact__t30", "For Your Business") },
               ].map(({ I, v, l }) => (
                 <div key={l} className="flex flex-col items-center gap-1 px-1 sm:flex-row sm:justify-center sm:gap-2 sm:text-left">
                   <I className="h-6 w-6 shrink-0 text-[#0f766e]" strokeWidth={1.8} />

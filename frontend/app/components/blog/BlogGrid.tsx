@@ -9,6 +9,7 @@ import {
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { categoryHref, categorySlug } from "@/lib/blog-slug";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 // --- Dummy Data ---
 const CATEGORIES__cms = [
@@ -229,8 +230,8 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
           </div>
 
           <button className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-[#14b8a6] hover:text-[#0f766e] transition-all ml-auto lg:ml-0">
-            <Filter size={16} className="text-slate-400" />
-            {html($t("BlogGrid__t2", "Filter "))}<ChevronDown size={14} className="ml-1" />
+            <CmsIcon k="BlogGrid__i1" icon={Filter} size={16} className="text-slate-400" />
+            {html($t("BlogGrid__t2", "Filter "))}<CmsIcon k="BlogGrid__i2" icon={ChevronDown} size={14} className="ml-1" />
           </button>
         </div>
 
@@ -255,7 +256,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
                 <option value="Latest First">{$t("BlogGrid__t6", "Latest First")}</option>
                 <option value="Oldest First">{$t("BlogGrid__t7", "Oldest First")}</option>
               </select>
-              <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <CmsIcon k="BlogGrid__i3" icon={ChevronDown} size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             </div>
           </div>
         </div>
@@ -291,11 +292,11 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
                 <div className="p-5 flex flex-col flex-grow">
                   <div className="flex items-center gap-4 text-[11px] text-slate-400 font-medium mb-3">
                     <div className="flex items-center gap-1.5">
-                      <Calendar size={12} />
+                      <CmsIcon k="BlogGrid__i4" icon={Calendar} size={12} />
                       {formatDate(article.date)}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Clock size={12} />
+                      <CmsIcon k="BlogGrid__i5" icon={Clock} size={12} />
                       {article.readTime}
                     </div>
                   </div>
@@ -333,7 +334,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
                 disabled={currentPage === 1}
                 className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
               >
-                <ChevronLeft size={16} /> {html($t("BlogGrid__t8", "Previous"))}</button>
+                <CmsIcon k="BlogGrid__i6" icon={ChevronLeft} size={16} /> {html($t("BlogGrid__t8", "Previous"))}</button>
               
               <div className="flex items-center gap-1">
                 {Array.from({ length: totalPages }).map((_, i) => {
@@ -360,7 +361,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
                 disabled={currentPage === totalPages}
                 className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
               >
-                {html($t("BlogGrid__t9", "Next "))}<ChevronRight size={16} />
+                {html($t("BlogGrid__t9", "Next "))}<CmsIcon k="BlogGrid__i7" icon={ChevronRight} size={16} />
               </button>
             </div>
             

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, animate } from 'framer-motion';
 import { 
   Zap, 
@@ -19,11 +19,65 @@ import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 import Image from 'next/image';
 import Container from '../shared/Container';
 import { useCmsText } from "@/components/cms/SectionContent";
-import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { looksLikeUrl, runSpeedTest, type SpeedReport as SpeedReportData, type Strategy } from "@/lib/speedTest";
+import SpeedReport, { type SpeedState } from "./SpeedReport";
 
 export default function WebHostingSpeed() {
   const $t = useCmsText();
+
+  /* ---------- website speed checker (Google PageSpeed via the CMS) ---------- */
+  const [url, setUrl] = useState("");
+  const [strategy, setStrategy] = useState<Strategy>("mobile");
+  const [test, setTest] = useState<SpeedState>({ status: "idle" });
+  const [inputError, setInputError] = useState("");
+  // reports of the URL tested last, per device (switching back needs no new test)
+  const done = useRef<{ url: string; reports: Partial<Record<Strategy, SpeedReportData>> }>({ url: "", reports: {} });
+  const running = useRef(false);
+  const busy = test.status === "loading";
+
+  const run = async (target: string, s: Strategy) => {
+    if (running.current) return; // one test at a time
+    running.current = true;
+    const first = test.status === "idle";
+    setTest({ status: "loading", url: target, strategy: s });
+    if (first) setTimeout(() => document.getElementById("speed-report")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    const r = await runSpeedTest(target, s);
+    running.current = false;
+    if (r.ok) {
+      // keyed by the address as the server normalised it ("site.com" -> "https://site.com/")
+      if (done.current.url !== r.report.url) done.current = { url: r.report.url, reports: {} };
+      done.current.reports[s] = r.report;
+      setTest({ status: "done", report: r.report });
+    } else setTest({ status: "error", message: r.error, url: target, strategy: s });
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const target = url.trim();
+    if (!looksLikeUrl(target)) {
+      setInputError("Please enter a valid website address, e.g. yoursite.com");
+      return;
+    }
+    setInputError("");
+    void run(target, strategy);
+  };
+
+  const changeStrategy = (s: Strategy) => {
+    if (busy || s === strategy) return;
+    setStrategy(s);
+    const target = test.status === "done" ? test.report.url : test.status === "error" ? test.url : "";
+    if (!target) return;
+    const have = done.current.url === target ? done.current.reports[s] : undefined;
+    if (have) setTest({ status: "done", report: have });
+    else void run(target, s);
+  };
+
+  const retry = () => {
+    const target = test.status === "done" ? test.report.url : test.status === "error" ? test.url : url.trim();
+    if (target) void run(target, strategy);
+  };
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -90,7 +144,7 @@ export default function WebHostingSpeed() {
             className="flex flex-col justify-center"
           >
             <div className="inline-flex items-center gap-1 text-[#0f766e] text-[12px] font-bold tracking-wider uppercase mb-4">
-              {html($t("WebHostingSpeed__t1", "Built For Speed "))}<Zap size={14} className="fill-[#0f766e]" />
+              {html($t("WebHostingSpeed__t1", "Built For Speed "))}<CmsIcon k="WebHostingSpeed__i1" icon={Zap} size={14} className="fill-[#0f766e]" />
             </div>
             
             <h2 className="text-h2 font-black text-[#0f2923] mb-6">{rich($t("WebHostingSpeed__t2m", "Every Second <br><span class=\"text-[#0f766e]\">Matters.</span>"))}</h2>
@@ -100,7 +154,7 @@ export default function WebHostingSpeed() {
 
             <div className="bg-white rounded-xl p-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-slate-100 flex items-center gap-4 mb-6">
               <div className="w-10 h-10 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0">
-                <CloudLightning className="text-white" size={20} />
+                <CmsIcon k="WebHostingSpeed__i2" icon={CloudLightning} className="text-white" size={20} />
               </div>
               <span className="font-bold text-[#0f2923] text-[15px]">{html($t("WebHostingSpeed__t5", "High performance servers"))}</span>
             </div>
@@ -113,7 +167,7 @@ export default function WebHostingSpeed() {
                 $t("WebHostingSpeed__t9", "Image & asset optimization")
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-3">
-                  <CheckCircle2 size={18} className="text-[#0f766e] shrink-0" />
+                  <CmsIcon k="WebHostingSpeed__i3" icon={CheckCircle2} size={18} className="text-[#0f766e] shrink-0" />
                   <span className="text-[14px] text-slate-700 font-medium">{item}</span>
                 </li>
               ))}
@@ -134,31 +188,31 @@ export default function WebHostingSpeed() {
               <div className="flex items-center justify-between text-[#0f766e]">
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-14 h-14 rounded-full bg-[#f8fdfc] flex items-center justify-center border border-[#e2f8f5]">
-                    <MonitorSmartphone size={24} className="text-[#0f766e] stroke-[1.5]" />
+                    <CmsIcon k="WebHostingSpeed__i4" icon={MonitorSmartphone} size={24} className="text-[#0f766e] stroke-[1.5]" />
                   </div>
                   <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t11", "Request"))}</span>
                 </div>
-                <ArrowRight size={18} className="text-[#a7f3d0]" />
+                <CmsIcon k="WebHostingSpeed__i5" icon={ArrowRight} size={18} className="text-[#a7f3d0]" />
                 
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-14 h-14 rounded-full bg-[#f8fdfc] flex items-center justify-center border border-[#e2f8f5]">
-                    <Server size={24} className="text-[#0f766e] stroke-[1.5]" />
+                    <CmsIcon k="WebHostingSpeed__i6" icon={Server} size={24} className="text-[#0f766e] stroke-[1.5]" />
                   </div>
                   <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t12", "Server"))}</span>
                 </div>
-                <ArrowRight size={18} className="text-[#a7f3d0]" />
+                <CmsIcon k="WebHostingSpeed__i7" icon={ArrowRight} size={18} className="text-[#a7f3d0]" />
                 
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-14 h-14 rounded-full bg-[#f8fdfc] flex items-center justify-center border border-[#e2f8f5]">
-                    <FileText size={24} className="text-[#0f766e] stroke-[1.5]" />
+                    <CmsIcon k="WebHostingSpeed__i8" icon={FileText} size={24} className="text-[#0f766e] stroke-[1.5]" />
                   </div>
                   <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t13", "Content"))}</span>
                 </div>
-                <ArrowRight size={18} className="text-[#a7f3d0]" />
+                <CmsIcon k="WebHostingSpeed__i9" icon={ArrowRight} size={18} className="text-[#a7f3d0]" />
                 
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-14 h-14 rounded-full bg-[#10b981] flex items-center justify-center shadow-[0_4px_15px_rgba(16,185,129,0.3)]">
-                    <CheckCircle2 size={28} className="text-white" />
+                    <CmsIcon k="WebHostingSpeed__i10" icon={CheckCircle2} size={28} className="text-white" />
                   </div>
                   <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t14", "Page Ready"))}</span>
                 </div>
@@ -396,7 +450,7 @@ export default function WebHostingSpeed() {
                 
                 {/* Inner Content */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center pt-2">
-                  <Zap size={22} className="fill-[#10b981] text-[#10b981] mb-1 drop-shadow-sm" />
+                  <CmsIcon k="WebHostingSpeed__i11" icon={Zap} size={22} className="fill-[#10b981] text-[#10b981] mb-1 drop-shadow-sm" />
                   <div className="text-[52px] font-black text-[#0f766e] leading-none tracking-tight">
                     <span ref={speedRef18}>{html($t("WebHostingSpeed__t24", "5.0"))}</span><span className="text-[28px]">s</span>
                   </div>
@@ -524,32 +578,43 @@ export default function WebHostingSpeed() {
                 {rich($t("WebHostingSpeed__t32", "See how your site performs and discover opportunities to make it faster."))}</p>
 
               {/* Inline Input & Button */}
-              <div className="flex p-1.5 bg-white rounded-full border border-slate-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)] mb-8 w-full xl:max-w-3xl">
+              <form onSubmit={submit} noValidate className={`flex p-1.5 bg-white rounded-full border shadow-[0_8px_30px_rgba(0,0,0,0.04)] w-full xl:max-w-3xl ${inputError ? "border-rose-300 mb-2" : "border-slate-200 mb-8"}`}>
                 <div className="flex-1 flex items-center pl-4 relative">
-                  <Globe className="text-slate-400 shrink-0" size={18} />
+                  <CmsIcon k="WebHostingSpeed__i12" icon={Globe} className="text-slate-400 shrink-0" size={18} />
                   <input 
                     type="text" 
+                    inputMode="url"
+                    autoComplete="url"
+                    aria-label="Website address"
+                    aria-invalid={!!inputError}
+                    value={url}
+                    onChange={(e) => { setUrl(e.target.value); if (inputError) setInputError(""); }}
                     placeholder={$t("WebHostingSpeed__t33", "Enter your website URL (e.g., yoursite.com)")} 
                     className="w-full h-12 pl-3 pr-4 bg-transparent border-none focus:outline-none text-[14px] text-slate-700 placeholder-slate-400"
                   />
                 </div>
-                <Link href={$t("WebHostingSpeed__u1", "/contact")} className="h-12 px-6 sm:px-8 bg-[#0f766e] hover:bg-[#0d645e] transition-colors text-white text-[14px] font-bold rounded-full flex items-center justify-center gap-2 shrink-0">
-                  {$t("WebHostingSpeed__t34", "Check My Speed ")}<ChevronRight size={16} />
-                </Link>
-              </div>
+                <button type="submit" disabled={busy} className="h-12 px-6 sm:px-8 bg-[#0f766e] hover:bg-[#0d645e] disabled:opacity-80 disabled:cursor-wait transition-colors text-white text-[14px] font-bold rounded-full flex items-center justify-center gap-2 shrink-0">
+                  {busy ? (
+                    <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Checking…</>
+                  ) : (
+                    <>{$t("WebHostingSpeed__t34", "Check My Speed ")}<CmsIcon k="WebHostingSpeed__i13" icon={ChevronRight} size={16} /></>
+                  )}
+                </button>
+              </form>
+              {inputError && <p role="alert" className="mb-6 pl-5 text-[13px] font-medium text-rose-600">{inputError}</p>}
 
               {/* Feature Pills */}
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
-                  <Zap size={14} className="text-[#0f766e] fill-[#0f766e]" />
+                  <CmsIcon k="WebHostingSpeed__i14" icon={Zap} size={14} className="text-[#0f766e] fill-[#0f766e]" />
                   <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t35", "Instant Results"))}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
-                  <Activity size={14} className="text-[#0f766e]" />
+                  <CmsIcon k="WebHostingSpeed__i15" icon={Activity} size={14} className="text-[#0f766e]" />
                   <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t36", "Performance Score"))}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
-                  <Lightbulb size={14} className="text-[#0f766e] fill-[#0f766e]" />
+                  <CmsIcon k="WebHostingSpeed__i16" icon={Lightbulb} size={14} className="text-[#0f766e] fill-[#0f766e]" />
                   <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t37", "Actionable Insights"))}</span>
                 </div>
               </div>
@@ -636,6 +701,7 @@ export default function WebHostingSpeed() {
             
           </div>
         </motion.div>
+        <SpeedReport state={test} strategy={strategy} onStrategy={changeStrategy} onRetry={retry} />
       </Container>
     </section>
   );

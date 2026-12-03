@@ -7,13 +7,14 @@ import { ArrowRight, CalendarCheck, Home, Mail, MessageSquareText, Phone, Rocket
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2333";
 const TEAL = "#0d9488";
 const DEEP = "#0b3b35";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const STEP_ICONS = [Search, CalendarCheck, Rocket];
+const STEP_ICONS = [cmsIcon("ThankYouHero__i1", Search), cmsIcon("ThankYouHero__i2", CalendarCheck), cmsIcon("ThankYouHero__i3", Rocket)];
 
 const steps__cms = [
   { title: "We review your details", text: "An expert looks at your goals and current setup." },
@@ -137,7 +138,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
               className="group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(11,59,53,0.7)] transition-transform hover:-translate-y-0.5"
               style={{ backgroundImage: `linear-gradient(135deg, ${TEAL}, ${DEEP})` }}
             >
-              <Home className="h-4 w-4" />
+              <CmsIcon k="ThankYouHero__i4" icon={Home} className="h-4 w-4" />
               {$t("ThankYouHero__t6", "Back to Home")}
             </Link>
             <Link
@@ -146,7 +147,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
               style={{ color: NAVY }}
             >
               {$t("ThankYouHero__t8", "Read Our Insights")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <CmsIcon k="ThankYouHero__i5" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
         </div>
@@ -190,19 +191,19 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
             transition={{ duration: 0.6, delay: 1.6, ease: EASE }}
           >
             <p className="flex items-center gap-3 text-[15px] font-semibold">
-              <MessageSquareText className="h-6 w-6 text-[#5eead4]" />
+              <CmsIcon k="ThankYouHero__i6" icon={MessageSquareText} className="h-6 w-6 text-[#5eead4]" />
               {html($t("ThankYouHero__t10", "Need something urgent? Talk to us right away."))}
             </p>
             <div className="flex flex-wrap gap-3">
               {contact.phone && (
                 <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px] font-medium transition-colors hover:bg-white/20">
-                  <Phone className="h-4 w-4" />
+                  <CmsIcon k="ThankYouHero__i7" icon={Phone} className="h-4 w-4" />
                   {contact.phone}
                 </a>
               )}
               {contact.email && (
                 <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px] font-medium transition-colors hover:bg-white/20">
-                  <Mail className="h-4 w-4" />
+                  <CmsIcon k="ThankYouHero__i8" icon={Mail} className="h-4 w-4" />
                   {contact.email}
                 </a>
               )}

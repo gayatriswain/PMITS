@@ -7,6 +7,7 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Globe2, MapPin, ShieldAlert } 
 import { AI, FADE, BrandIcon, CtaButton, Hl, Pill, ease, heading, type Brand, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 type Project = {
   name: string;
@@ -230,15 +231,15 @@ export default function AiSeoProof() {
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f766e]">{rich($t("AiSeoProof__t9", "Featured Project"))}</p>
                 <h3 className={`text-h5 ${heading.className} mt-2 font-bold text-[#0b1b33]`}>{p.name}</h3>
                 <p className="text-caption mt-2 flex items-center gap-2 text-slate-500">
-                  <MapPin className="h-3.5 w-3.5" /> {p.location} <span className="text-slate-300">|</span> {p.category}
+                  <CmsIcon k="AiSeoProof__i1" icon={MapPin} className="h-3.5 w-3.5" /> {p.location} <span className="text-slate-300">|</span> {p.category}
                 </p>
                 <p className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#0b1b33]">
-                  <ShieldAlert className="h-4 w-4" /> {rich($t("AiSeoProof__t10", "The Challenge"))}</p>
+                  <CmsIcon k="AiSeoProof__i2" icon={ShieldAlert} className="h-4 w-4" /> {rich($t("AiSeoProof__t10", "The Challenge"))}</p>
                 <p className="text-small mt-1.5 pl-6 text-slate-500">{p.challenge}</p>
               </motion.div>
             </AnimatePresence>
             <p className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#0b1b33]">
-              <CheckCircle2 className="h-4 w-4" /> {rich($t("AiSeoProof__t11", "Our AI SEO Solution"))}</p>
+              <CmsIcon k="AiSeoProof__i3" icon={CheckCircle2} className="h-4 w-4" /> {rich($t("AiSeoProof__t11", "Our AI SEO Solution"))}</p>
             <ul className="mt-2 space-y-1.5 pl-6">
               {SOLUTION.map((s) => (
                 <li key={s} className="flex items-center gap-2 text-[13px] text-slate-600">
@@ -250,7 +251,7 @@ export default function AiSeoProof() {
               ))}
             </ul>
             <p className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#0b1b33]">
-              <Globe2 className="h-4 w-4" /> {rich($t("AiSeoProof__t12", "Now Visible On"))}</p>
+              <CmsIcon k="AiSeoProof__i4" icon={Globe2} className="h-4 w-4" /> {rich($t("AiSeoProof__t12", "Now Visible On"))}</p>
             <div className="mt-3 flex flex-wrap gap-3">
               {VISIBLE.map((v, i) => (
                 <motion.span
@@ -281,7 +282,7 @@ export default function AiSeoProof() {
             aria-label="Previous project"
             className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-100 bg-white text-[#0b1b33] shadow transition hover:bg-teal-50 sm:flex"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <CmsIcon k="AiSeoProof__i5" icon={ChevronLeft} className="h-5 w-5" />
           </button>
           <div className="flex min-w-0 flex-1 snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
             {PROJECTS.map((pr, i) => (
@@ -320,7 +321,7 @@ export default function AiSeoProof() {
             aria-label="Next project"
             className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-100 bg-white text-[#0b1b33] shadow transition hover:bg-teal-50 sm:flex"
           >
-            <ChevronRight className="h-5 w-5" />
+            <CmsIcon k="AiSeoProof__i6" icon={ChevronRight} className="h-5 w-5" />
           </button>
         </div>
         <div className="mt-4 flex justify-center gap-2">

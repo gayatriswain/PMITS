@@ -158,11 +158,7 @@ export default function SocialMediaMarketingHero() {
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-9">
             <div className="flex items-center gap-2.5">
               <div className="flex -space-x-2.5">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-8 w-8 rounded-full ring-2 ring-white overflow-hidden relative bg-slate-200">
-                    <Image src={$t("SocialMediaMarketingHero__t12", "/image1.webp")} alt={$t("SocialMediaMarketingHero__t13", "Client")} fill className="object-cover" />
-                  </div>
-                ))}
+                <Image src={$t("SocialMediaMarketingHero__avatars", "/trusted-clients.webp")} alt={$t("SocialMediaMarketingHero__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-8 w-auto max-w-none" />
               </div>
               <div>
                 <div className="flex gap-0.5 mb-0.5">

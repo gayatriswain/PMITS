@@ -6,6 +6,7 @@ import { Search, FileText, Users, Calendar, Sparkles, Target, BarChart3, Lightbu
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 export default function BlogHero() {
   const $t = useCmsText();
@@ -66,7 +67,7 @@ export default function BlogHero() {
             >
               <span className="w-6 h-[2px] bg-[#14b8a6]"></span>
               <span className="text-[#0f766e] text-[11px] font-bold tracking-[0.15em] uppercase flex items-center gap-1.5">
-                {html($t("BlogHero__t1", "Promanage Insights "))}<Sparkles size={12} className="text-[#14b8a6]" />
+                {html($t("BlogHero__t1", "Promanage Insights "))}<CmsIcon k="BlogHero__i1" icon={Sparkles} size={12} className="text-[#14b8a6]" />
               </span>
             </motion.div>
             
@@ -97,7 +98,7 @@ export default function BlogHero() {
               className="relative w-full max-w-[460px] mb-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-xl"
             >
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Search size={18} className="text-slate-400" />
+                <CmsIcon k="BlogHero__i2" icon={Search} size={18} className="text-slate-400" />
               </div>
               <input 
                 type="text" 
@@ -113,14 +114,14 @@ export default function BlogHero() {
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <div className="flex items-center gap-2 mb-4">
-                <Sparkles size={14} className="text-[#14b8a6]" />
+                <CmsIcon k="BlogHero__i3" icon={Sparkles} size={14} className="text-[#14b8a6]" />
                 <span className="text-[11px] font-bold text-[#0f766e] uppercase tracking-wider">{html($t("BlogHero__t7", "Latest from the blog"))}</span>
               </div>
               
               <div className="flex flex-wrap items-center gap-6 md:gap-10">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#e8f7f5] flex items-center justify-center shrink-0">
-                    <FileText size={18} className="text-[#0f766e]" />
+                    <CmsIcon k="BlogHero__i4" icon={FileText} size={18} className="text-[#0f766e]" />
                   </div>
                   <div>
                     <div className="font-bold text-[#0f2923] text-[15px]">{html($t("BlogHero__t8", "250+"))}</div>
@@ -130,7 +131,7 @@ export default function BlogHero() {
                 
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#e8f7f5] flex items-center justify-center shrink-0">
-                    <Users size={18} className="text-[#0f766e]" />
+                    <CmsIcon k="BlogHero__i5" icon={Users} size={18} className="text-[#0f766e]" />
                   </div>
                   <div>
                     <div className="font-bold text-[#0f2923] text-[15px]">{html($t("BlogHero__t10", "15K+"))}</div>
@@ -140,7 +141,7 @@ export default function BlogHero() {
                 
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#e8f7f5] flex items-center justify-center shrink-0">
-                    <Calendar size={18} className="text-[#0f766e]" />
+                    <CmsIcon k="BlogHero__i6" icon={Calendar} size={18} className="text-[#0f766e]" />
                   </div>
                   <div>
                     <div className="font-bold text-[#0f2923] text-[15px]">{html($t("BlogHero__t12", "Updated"))}</div>
@@ -188,7 +189,7 @@ export default function BlogHero() {
                     <div className="bg-[#0f766e] text-white text-[9px] lg:text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full inline-block mb-4 shadow-sm">{html($t("BlogHero__t14", "Featured Insight"))}</div>
                     <h3 className="text-h5 font-bold text-[#0f2923] mb-3">{rich($t("BlogHero__t15m", "How AI Search<br>Is Changing<br>SEO in 2026"))}</h3>
                     <p className="text-caption text-slate-500 mb-5">{rich($t("BlogHero__t18", "AI search, evolving SERPs, and changing user behavior are reshaping how businesses get discovered online."))}</p>
-                    <Link href={$t("BlogHero__u1", "#all-articles")} className="text-[#0f766e] text-xs font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all">{$t("BlogHero__t19", "Read Insight ")}<ArrowRight size={14} /></Link>
+                    <Link href={$t("BlogHero__u1", "#all-articles")} className="text-[#0f766e] text-xs font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all">{$t("BlogHero__t19", "Read Insight ")}<CmsIcon k="BlogHero__i7" icon={ArrowRight} size={14} /></Link>
                   </div>
                   
                   {/* Right Hologram inside card */}
@@ -213,22 +214,22 @@ export default function BlogHero() {
 
               {/* Floating Widgets */}
               <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, delay: 0.5 }} className="absolute top-[5%] lg:top-[10%] left-[5%] lg:-left-[10%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><Search size={20} className="text-[#0f766e]" /></div>
+                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i8" icon={Search} size={20} className="text-[#0f766e]" /></div>
                 <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t25", "SEO"))}</span>
               </motion.div>
 
               <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity, delay: 1 }} className="absolute bottom-[10%] left-0 lg:-left-[5%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><ShoppingCart size={20} className="text-[#0f766e]" /></div>
+                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i9" icon={ShoppingCart} size={20} className="text-[#0f766e]" /></div>
                 <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t26", "Ecommerce"))}</span>
               </motion.div>
 
               <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 4.5, repeat: Infinity, delay: 0.2 }} className="absolute top-[0%] lg:top-[5%] right-[5%] lg:-right-[5%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><Sparkles size={20} className="text-[#14b8a6]" /></div>
+                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i10" icon={Sparkles} size={20} className="text-[#14b8a6]" /></div>
                 <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t27", "AI & GEO"))}</span>
               </motion.div>
 
               <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 5.5, repeat: Infinity, delay: 1.5 }} className="absolute bottom-[5%] lg:bottom-[15%] right-[0%] lg:-right-[10%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><TrendingUp size={20} className="text-[#0f766e]" /></div>
+                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i11" icon={TrendingUp} size={20} className="text-[#0f766e]" /></div>
                 <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t28", "Digital Growth"))}</span>
               </motion.div>
 
@@ -274,28 +275,28 @@ export default function BlogHero() {
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
-                  <Target size={22} className="text-[#14b8a6]" strokeWidth={1.5} />
+                  <CmsIcon k="BlogHero__i12" icon={Target} size={22} className="text-[#14b8a6]" strokeWidth={1.5} />
                 </div>
                 <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t36m", "Practical<br>Strategies"))}</span>
               </div>
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative md:border-l md:border-slate-200">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
-                  <BarChart3 size={22} className="text-[#0f766e]" strokeWidth={1.5} />
+                  <CmsIcon k="BlogHero__i13" icon={BarChart3} size={22} className="text-[#0f766e]" strokeWidth={1.5} />
                 </div>
                 <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t38m", "Data-Backed<br>Insights"))}</span>
               </div>
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative md:border-l md:border-slate-200">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
-                  <Lightbulb size={22} className="text-[#0f766e]" strokeWidth={1.5} />
+                  <CmsIcon k="BlogHero__i14" icon={Lightbulb} size={22} className="text-[#0f766e]" strokeWidth={1.5} />
                 </div>
                 <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t40m", "Easy to<br>Implement"))}</span>
               </div>
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative md:border-l md:border-slate-200">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
-                  <ShieldCheck size={22} className="text-[#14b8a6]" strokeWidth={1.5} />
+                  <CmsIcon k="BlogHero__i15" icon={ShieldCheck} size={22} className="text-[#14b8a6]" strokeWidth={1.5} />
                 </div>
                 <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t42m", "For Real<br>Businesses"))}</span>
               </div>

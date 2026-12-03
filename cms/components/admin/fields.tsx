@@ -14,6 +14,11 @@ const RichTextEditor = dynamic(() => import("./RichTextEditor").then((m) => m.Ri
   ssr: false,
   loading: () => <div className="h-72 animate-pulse rounded-lg border border-slate-200 bg-slate-50" />,
 });
+// icon picker: carries every Lucide icon, so it loads only when a section with icons is opened
+const IconField = dynamic(() => import("./IconField").then((m) => m.IconField), {
+  ssr: false,
+  loading: () => <div className="h-11 animate-pulse rounded-xl border border-slate-200 bg-slate-50" />,
+});
 const InlineRichText = dynamic(() => import("./InlineRichText").then((m) => m.InlineRichText), {
   ssr: false,
   loading: () => <div className="h-[76px] animate-pulse rounded-lg border border-slate-200 bg-slate-50" />,
@@ -21,7 +26,7 @@ const InlineRichText = dynamic(() => import("./InlineRichText").then((m) => m.In
 
 export type FieldType =
   | "text" | "textarea" | "richtext" | "richinline" | "image" | "link" | "number" | "boolean" | "select" | "list"
-  | "tags" | "date" | "datetime" | "relation" | "seo" | "email" | "url" | "password" | "textlist" | "slug" | "json" | "href" | "group";
+  | "tags" | "date" | "datetime" | "relation" | "seo" | "email" | "url" | "password" | "textlist" | "slug" | "json" | "href" | "group" | "icon";
 
 export type FieldDef = {
   name: string;
@@ -369,6 +374,9 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
       break;
     case "image":
       control = <ImageField value={str} onChange={onChange} small={field.smallPreview} />;
+      break;
+    case "icon":
+      control = <IconField value={value} onChange={onChange} />;
       break;
     case "link": {
       const v = (value as { label?: string; href?: string }) ?? {};

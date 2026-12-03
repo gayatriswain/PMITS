@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { useLiveContent } from "./editStore";
+import { iconFromValue, isComponent } from "./iconValue";
 
 /**
  * Per-section content from the CMS. Section components read it through:
@@ -32,12 +33,14 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
 
 /**
- * Deep-merge CMS values over the coded defaults. Only strings/numbers come from the CMS; anything
- * else in the defaults (icons, JSX, functions, colours…) is kept. Lists may grow or shrink: new
+ * Deep-merge CMS values over the coded defaults. Strings/numbers come from the CMS, and icons picked
+ * in the CMS replace coded icon components; anything else in the defaults (JSX, functions, colours…) is kept. Lists may grow or shrink: new
  * items borrow their non-editable parts (icons etc.) from the last coded item.
  */
 function merge(def: unknown, over: unknown): unknown {
   if (over === undefined || over === null) return def;
+  // a coded icon (component) with an icon picked in the CMS ({ name, node }) -> draw the picked one
+  if (isComponent(def)) return iconFromValue(over) ?? def;
   if (Array.isArray(def)) {
     if (!Array.isArray(over)) return def;
     if (!def.length) return over.filter((o) => typeof o === "string" || typeof o === "number");

@@ -20,6 +20,7 @@ import CountUp from "../shared/CountUp";
 import { AI, BrandIcon, H2, Hl, Pill, Sparkle, ease, heading, type Brand, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const BEFORE__cms = [
   { Icon: TrendingDown, title: "Low Visibility", text: "Hard to find on Google and not shown in AI results." },
@@ -136,7 +137,7 @@ export default function AiSeoDifference() {
                   transition={{ delay: 0.5, type: "spring", stiffness: 220, damping: 16 }}
                   className="absolute left-1/2 top-1/2 z-10 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-teal-100 bg-white text-[#0f766e] shadow-lg sm:flex"
                 >
-                  <LArrow className="h-5 w-5" />
+                  <CmsIcon k="AiSeoDifference__i1" icon={LArrow} className="h-5 w-5" />
                 </motion.span>
               </div>
             </div>

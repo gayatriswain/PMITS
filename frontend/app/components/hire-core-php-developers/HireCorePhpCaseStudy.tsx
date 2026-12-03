@@ -8,13 +8,14 @@ import { ArrowDown, ArrowRight, ArrowUp, Boxes, Code2, Lock, MessageSquareText, 
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0b1530";
 const TEAL = "#1596a8";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const FACT_ICONS: LucideIcon[] = [Boxes, Puzzle, Sparkles];
-const OUTCOME_ICONS: LucideIcon[] = [TrendingUp, Users, Lock, Rocket];
+const FACT_ICONS: LucideIcon[] = [cmsIcon("HireCorePhpCaseStudy__i1", Boxes), cmsIcon("HireCorePhpCaseStudy__i2", Puzzle), cmsIcon("HireCorePhpCaseStudy__i3", Sparkles)];
+const OUTCOME_ICONS: LucideIcon[] = [cmsIcon("HireCorePhpCaseStudy__i4", TrendingUp), cmsIcon("HireCorePhpCaseStudy__i5", Users), cmsIcon("HireCorePhpCaseStudy__i6", Lock), cmsIcon("HireCorePhpCaseStudy__i7", Rocket)];
 
 /** Case studies in the slider (add, remove and reorder them in the CMS). */
 const cases__cms = [
@@ -65,14 +66,14 @@ export default function HireCorePhpCaseStudy() {
               <span className="text-[12px] font-bold uppercase tracking-[0.18em] [writing-mode:vertical-rl] rotate-180" style={{ color: NAVY }}>{html($t("HireCorePhpCaseStudy__t6", "Case study"))}</span>
               <i aria-hidden className="my-4 block h-16 w-px bg-slate-200" />
               <button type="button" onClick={() => go(-1)} disabled={total < 2} aria-label={$t("HireCorePhpCaseStudy__t7", "Previous case study")} className="grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 disabled:opacity-40">
-                <ArrowUp className="h-4 w-4" />
+                <CmsIcon k="HireCorePhpCaseStudy__i8" icon={ArrowUp} className="h-4 w-4" />
               </button>
               <span className="my-2 text-center text-[13px] font-bold" style={{ color: NAVY }}>
                 {String(i + 1).padStart(2, "0")}
                 <span className="block text-[11px] font-medium text-slate-400">/ {String(total).padStart(2, "0")}</span>
               </span>
               <button type="button" onClick={() => go(1)} disabled={total < 2} aria-label={$t("HireCorePhpCaseStudy__t8", "Next case study")} className="grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 disabled:opacity-40">
-                <ArrowDown className="h-4 w-4" />
+                <CmsIcon k="HireCorePhpCaseStudy__i9" icon={ArrowDown} className="h-4 w-4" />
               </button>
             </div>
 
@@ -87,7 +88,7 @@ export default function HireCorePhpCaseStudy() {
                   )}
                   <div className="lg:max-w-[46%]">
                     <div className="flex items-start gap-5">
-                      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/5"><ShoppingCart className="h-8 w-8 text-white" /></span>
+                      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-white/15 bg-white/5"><CmsIcon k="HireCorePhpCaseStudy__i10" icon={ShoppingCart} className="h-8 w-8 text-white" /></span>
                       <div>
                         <p className="text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: "#3cc2d4" }}>{c.category}</p>
                         <h3 className="text-h4 font-heading mt-1 font-semibold text-white">{c.title}</h3>
@@ -141,7 +142,7 @@ export default function HireCorePhpCaseStudy() {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="flex items-center gap-5">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-[#3cc2d4]/40"><Code2 className="h-6 w-6" style={{ color: "#3cc2d4" }} /></span>
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-[#3cc2d4]/40"><CmsIcon k="HireCorePhpCaseStudy__i11" icon={Code2} className="h-6 w-6" style={{ color: "#3cc2d4" }} /></span>
               <p className="text-h5 font-heading font-medium leading-snug text-white">
                 {html($t("HireCorePhpCaseStudy__t9", "Have a project in mind?"))}
                 <span className="block">{rich($t("HireCorePhpCaseStudy__t10m", "Let's build something <span class=\"text-[#3cc2d4]\">great together.</span>"))}</span>
@@ -150,10 +151,10 @@ export default function HireCorePhpCaseStudy() {
             <div className="flex flex-wrap gap-3">
               <Link href={$t("HireCorePhpCaseStudy__t12", "/contact")} className="group inline-flex items-center gap-3 rounded-lg bg-[linear-gradient(90deg,#0f7f94,#1aa6b8)] px-6 py-3.5 text-[15px] font-medium text-white shadow-[0_12px_24px_-12px_rgba(26,166,184,0.8)]">
                 {$t("HireCorePhpCaseStudy__t13", "Hire Core PHP Developers")}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <CmsIcon k="HireCorePhpCaseStudy__i12" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link href={$t("HireCorePhpCaseStudy__t14", "/contact")} className="inline-flex items-center gap-3 rounded-lg border border-white/40 px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-white/10">
-                <MessageSquareText className="h-5 w-5" />
+                <CmsIcon k="HireCorePhpCaseStudy__i13" icon={MessageSquareText} className="h-5 w-5" />
                 {$t("HireCorePhpCaseStudy__t15", "Talk to an Expert")}
               </Link>
             </div>

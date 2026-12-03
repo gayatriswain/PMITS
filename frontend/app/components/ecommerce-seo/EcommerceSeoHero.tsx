@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import Image from "next/image";
 
 export default function EcommerceSeoHero() {
   const $t = useCmsText();
@@ -38,11 +39,7 @@ export default function EcommerceSeoHero() {
 
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="flex -space-x-3">
-                {[1,2,3,4].map((i) => (
-                  <div key={i} className={`w-12 h-12 rounded-full border-2 border-white bg-slate-200 shadow-sm relative overflow-hidden`}>
-                    <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt={$t("EcommerceSeoHero__t7", "Client")} className="w-full h-full object-cover" />
-                  </div>
-                ))}
+                <Image src={$t("EcommerceSeoHero__avatars", "/trusted-clients.webp")} alt={$t("EcommerceSeoHero__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-12 w-auto max-w-none" />
               </div>
               <div>
                 <div className="flex items-center gap-1 mb-1">

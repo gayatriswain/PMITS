@@ -7,37 +7,38 @@ import Image from 'next/image';
 import { useCmsText } from "@/components/cms/SectionContent";
 import NextLink from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const CustomDevFeatures = () => {
   const $t = useCmsText();
   const features = [
     {
-      icon: <Puzzle className="w-6 h-6 text-teal-600" />,
+      icon: <CmsIcon k="CustomDevFeatures__i1" icon={Puzzle} className="w-6 h-6 text-teal-600" />,
       title: $t("CustomDevFeatures__t1", "Custom Features"),
       desc: $t("CustomDevFeatures__t2", "Only the features you need, built the way your business works.")
     },
     {
-      icon: <LinkIcon className="w-6 h-6 text-teal-600" />,
+      icon: <CmsIcon k="CustomDevFeatures__i2" icon={LinkIcon} className="w-6 h-6 text-teal-600" />,
       title: $t("CustomDevFeatures__t3", "Custom Design"),
       desc: $t("CustomDevFeatures__t4", "UI/UX that reflects your brand and delivers a seamless experience.")
     },
     {
-      icon: <Sliders className="w-6 h-6 text-teal-600" />,
+      icon: <CmsIcon k="CustomDevFeatures__i3" icon={Sliders} className="w-6 h-6 text-teal-600" />,
       title: $t("CustomDevFeatures__t5", "Custom Workflows"),
       desc: $t("CustomDevFeatures__t6", "Automate and streamline processes built around your operations.")
     },
     {
-      icon: <Network className="w-6 h-6 text-teal-600" />,
+      icon: <CmsIcon k="CustomDevFeatures__i4" icon={Network} className="w-6 h-6 text-teal-600" />,
       title: $t("CustomDevFeatures__t7", "Seamless Integrations"),
       desc: $t("CustomDevFeatures__t8", "Connect with any system, API, or third-party tool you already use.")
     },
     {
-      icon: <Settings className="w-6 h-6 text-teal-600" />,
+      icon: <CmsIcon k="CustomDevFeatures__i5" icon={Settings} className="w-6 h-6 text-teal-600" />,
       title: $t("CustomDevFeatures__t9", "Complete Control"),
       desc: $t("CustomDevFeatures__t10", "Own your data, your logic, your rules—full flexibility at every level.")
     },
     {
-      icon: <BarChart className="w-6 h-6 text-teal-600" />,
+      icon: <CmsIcon k="CustomDevFeatures__i6" icon={BarChart} className="w-6 h-6 text-teal-600" />,
       title: $t("CustomDevFeatures__t11", "Built to Scale"),
       desc: $t("CustomDevFeatures__t12", "Future-ready architecture that grows with your business goals.")
     }
@@ -168,12 +169,12 @@ const CustomDevFeatures = () => {
 
                    {/* 6 Satellite Nodes */}
                    {[
-                     { icon: <Palette strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: -140, y: 0 },
-                     { icon: <Network strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: -100, y: -100 },
-                     { icon: <LayoutList strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 0, y: -140 },
-                     { icon: <Database strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 140, y: 0 },
-                     { icon: <Puzzle strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 100, y: 100 },
-                     { icon: <Sliders strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 0, y: 140 }
+                     { icon: <CmsIcon k="CustomDevFeatures__i7" icon={Palette} strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: -140, y: 0 },
+                     { icon: <CmsIcon k="CustomDevFeatures__i8" icon={Network} strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: -100, y: -100 },
+                     { icon: <CmsIcon k="CustomDevFeatures__i9" icon={LayoutList} strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 0, y: -140 },
+                     { icon: <CmsIcon k="CustomDevFeatures__i10" icon={Database} strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 140, y: 0 },
+                     { icon: <CmsIcon k="CustomDevFeatures__i11" icon={Puzzle} strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 100, y: 100 },
+                     { icon: <CmsIcon k="CustomDevFeatures__i12" icon={Sliders} strokeWidth={2.5} className="w-5 h-5 text-[#0f766e]" />, x: 0, y: 140 }
                    ].map((node, index) => (
                      <div key={`node-${index}`} className="absolute" style={{ transform: `translate3d(${node.x}px, ${node.y}px, -3px)`, transformStyle: 'preserve-3d' }}>
                        {/* Node Base 3D Slices (Thicker) */}
@@ -238,7 +239,7 @@ const CustomDevFeatures = () => {
           {/* Banner Left */}
           <div className="flex items-start gap-5 flex-1 max-w-xl">
             <div className="w-12 h-12 rounded-full bg-teal-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-teal-600/30">
-              <Send className="w-5 h-5 text-white ml-[-2px]" />
+              <CmsIcon k="CustomDevFeatures__i13" icon={Send} className="w-5 h-5 text-white ml-[-2px]" />
             </div>
             <div>
               <h4 className="text-lg font-bold text-slate-900 mb-1">{html($t("CustomDevFeatures__t20", "Have something specific in mind?"))}</h4>
@@ -250,17 +251,17 @@ const CustomDevFeatures = () => {
           {/* Banner Middle (Trust Badges) */}
           <div className="flex flex-wrap justify-center xl:justify-start gap-x-8 gap-y-4">
             <div className="flex flex-col items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-teal-600" />
+              <CmsIcon k="CustomDevFeatures__i14" icon={ShieldCheck} className="w-5 h-5 text-teal-600" />
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{html($t("CustomDevFeatures__t22", "Free Strategy Session"))}</span>
             </div>
             <div className="w-[1px] h-8 bg-slate-100 hidden sm:block"></div>
             <div className="flex flex-col items-center gap-2">
-              <Lock className="w-5 h-5 text-teal-600" />
+              <CmsIcon k="CustomDevFeatures__i15" icon={Lock} className="w-5 h-5 text-teal-600" />
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{html($t("CustomDevFeatures__t23", "No Obligation"))}</span>
             </div>
             <div className="w-[1px] h-8 bg-slate-100 hidden sm:block"></div>
             <div className="flex flex-col items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-teal-600" />
+              <CmsIcon k="CustomDevFeatures__i16" icon={CheckCircle} className="w-5 h-5 text-teal-600" />
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{html($t("CustomDevFeatures__t24", "100% Confidential"))}</span>
             </div>
           </div>
@@ -276,11 +277,7 @@ const CustomDevFeatures = () => {
             </NextLink>
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2">
-                {[1,2,3,4].map((i) => (
-                  <div key={i} className="w-6 h-6 rounded-full bg-slate-200 border-2 border-white overflow-hidden">
-                    <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt={$t("CustomDevFeatures__t26", "User")} className="w-full h-full object-cover" />
-                  </div>
-                ))}
+                <Image src={$t("CustomDevFeatures__avatars", "/trusted-clients.webp")} alt={$t("CustomDevFeatures__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
               </div>
               <span className="text-xs font-semibold text-slate-500">{html($t("CustomDevFeatures__t27", "Trusted by 500+ businesses"))}</span>
             </div>

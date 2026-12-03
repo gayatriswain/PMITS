@@ -23,6 +23,7 @@ import {
 import { BrandIcon, Inner, LH2, LPill, LS, Panel, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 type Channel = {
   title: string;
@@ -42,15 +43,15 @@ const CHANNELS__cms: Channel[] = [
     ChipIcon: Store,
     icon: (
       <span className="relative flex h-11 w-11 items-center justify-center rounded-lg bg-[#1a73e8] text-white">
-        <Store className="h-6 w-6" />
+        <CmsIcon k="LocalSeoEverywhere__i1" icon={Store} className="h-6 w-6" />
         <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-bold text-[#1a73e8] shadow">G</span>
       </span>
     ),
   },
-  { title: "Reviews", text: "Build trust with positive reviews & ratings", chip: "Stronger trust & credibility", ChipIcon: BadgeCheck, icon: <Star className="h-11 w-11 fill-green-500 text-green-500" /> },
-  { title: "Local Citations", text: "Consistent NAP across trusted directories", chip: "More consistency, better ranking", ChipIcon: FileText, icon: <Link2 className="h-11 w-11 text-red-500" strokeWidth={2.4} /> },
-  { title: "Voice Search", text: "Capture “near me” and voice-based searches", chip: "More voice discoveries", ChipIcon: AudioLines, icon: <Mic className="h-11 w-11 text-violet-500" strokeWidth={2} /> },
-  { title: "AI & Directories", text: "Appear in AI results and top local directories", chip: "Future-ready discoverability", ChipIcon: Bot, icon: <Search className="h-11 w-11 text-amber-400" strokeWidth={2.6} /> },
+  { title: "Reviews", text: "Build trust with positive reviews & ratings", chip: "Stronger trust & credibility", ChipIcon: BadgeCheck, icon: <CmsIcon k="LocalSeoEverywhere__i2" icon={Star} className="h-11 w-11 fill-green-500 text-green-500" /> },
+  { title: "Local Citations", text: "Consistent NAP across trusted directories", chip: "More consistency, better ranking", ChipIcon: FileText, icon: <CmsIcon k="LocalSeoEverywhere__i3" icon={Link2} className="h-11 w-11 text-red-500" strokeWidth={2.4} /> },
+  { title: "Voice Search", text: "Capture “near me” and voice-based searches", chip: "More voice discoveries", ChipIcon: AudioLines, icon: <CmsIcon k="LocalSeoEverywhere__i4" icon={Mic} className="h-11 w-11 text-violet-500" strokeWidth={2} /> },
+  { title: "AI & Directories", text: "Appear in AI results and top local directories", chip: "Future-ready discoverability", ChipIcon: Bot, icon: <CmsIcon k="LocalSeoEverywhere__i5" icon={Search} className="h-11 w-11 text-amber-400" strokeWidth={2.6} /> },
 ];
 
 const WINS__cms = [
@@ -123,7 +124,7 @@ export default function LocalSeoEverywhere() {
         >
           <div className="relative flex items-center gap-5 bg-gradient-to-br from-[#0b4f4a] to-[#0f766e] px-7 py-7 text-white lg:[clip-path:polygon(0_0,100%_0,90%_100%,0_100%)] lg:pr-14">
             <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/10">
-              <Target className="h-10 w-10" strokeWidth={1.6} />
+              <CmsIcon k="LocalSeoEverywhere__i6" icon={Target} className="h-10 w-10" strokeWidth={1.6} />
               <span className="ai-anim absolute inset-0 rounded-full border border-white/30" style={{ animation: "aiPing 2.4s ease-out infinite" }} />
             </span>
             <p className={`text-body ${heading.className} font-bold`}>{rich($t("LocalSeoEverywhere__t7m", "More Visibility.<br> More Customers.<br> More <span class=\"text-teal-200\">Growth.</span>"))}</p>

@@ -21,6 +21,7 @@ import Container from "../shared/Container";
 import CountUp from "../shared/CountUp";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const display = { className: "font-heading" }; // global font from app/layout.tsx
 const script = { className: "font-caveat" }; // global font from app/layout.tsx
@@ -247,12 +248,12 @@ export default function HireShopifySolutions() {
               >
                 <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative">{html($t("HireShopifySolutions__t21", "Get My Free Proposal"))}</span>
-                <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <CmsIcon k="HireShopifySolutions__i1" icon={ArrowRight} className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link href={$t("HireShopifySolutions__t22", "#contact")} className="group inline-flex items-center gap-3 text-[13px] font-semibold" style={{ color: INK }}>
                 <span className="relative grid h-10 w-10 place-items-center rounded-full bg-[#111] text-white transition-transform duration-300 group-hover:scale-110">
                   {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#111]/30" />}
-                  <Play className="relative ml-0.5 h-3.5 w-3.5 fill-current" />
+                  <CmsIcon k="HireShopifySolutions__i2" icon={Play} className="relative ml-0.5 h-3.5 w-3.5 fill-current" />
                 </span>
                 <span className="border-b border-slate-400 pb-0.5 transition-colors group-hover:border-[#1f7a3f] group-hover:text-[#1f7a3f]">{html($t("HireShopifySolutions__t23", "Talk to Our Shopify Experts"))}</span>
               </Link>

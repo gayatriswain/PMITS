@@ -9,6 +9,7 @@ import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { techLogo } from "./TechLogos";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const NAVY = "#0d1b3e";
@@ -19,7 +20,7 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const RESULT_ICONS: LucideIcon[] = [TrendingUp, ShoppingCart, Users, Gauge];
+const RESULT_ICONS: LucideIcon[] = [cmsIcon("HireAspNetStories__i1", TrendingUp), cmsIcon("HireAspNetStories__i2", ShoppingCart), cmsIcon("HireAspNetStories__i3", Users), cmsIcon("HireAspNetStories__i4", Gauge)];
 
 /** Case studies shown in the slider (add, remove and reorder them in the CMS). */
 const projects__cms = [
@@ -84,7 +85,7 @@ export default function HireAspNetStories() {
                   className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-[0_10px_24px_-12px_rgba(13,27,62,0.45)] transition hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0"
                   style={{ color: NAVY }}
                 >
-                  <ArrowUp className="h-5 w-5" />
+                  <CmsIcon k="HireAspNetStories__i5" icon={ArrowUp} className="h-5 w-5" />
                 </button>
                 <i aria-hidden className="my-2 block h-5 w-px bg-[#1a4fa8]/40" />
                 <span className="grid h-14 w-14 place-items-center rounded-full border-2 bg-white text-[20px] font-extrabold" style={{ borderColor: BLUE, color: NAVY }}>
@@ -100,7 +101,7 @@ export default function HireAspNetStories() {
                   className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-[0_10px_24px_-12px_rgba(13,27,62,0.45)] transition hover:translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0"
                   style={{ color: NAVY }}
                 >
-                  <ArrowDown className="h-5 w-5" />
+                  <CmsIcon k="HireAspNetStories__i6" icon={ArrowDown} className="h-5 w-5" />
                 </button>
               </div>
 
@@ -139,7 +140,7 @@ export default function HireAspNetStories() {
                       style={{ color: BLUE }}
                     >
                       {$t("HireAspNetStories__t10", "View case study")}
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <CmsIcon k="HireAspNetStories__i7" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   )}
                 </motion.div>

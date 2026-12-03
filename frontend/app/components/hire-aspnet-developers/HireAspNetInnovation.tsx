@@ -8,6 +8,7 @@ import { ArrowRight, BarChart3, Gauge, Lock, MessageSquareText, Scaling, ShieldC
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TEAL = "#0d8a91";
@@ -18,8 +19,8 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const FEATURE_ICONS: LucideIcon[] = [ShieldCheck, Scaling, Gauge];
-const STAT_ICONS: LucideIcon[] = [Gauge, ShieldCheck, BarChart3, Lock, Users];
+const FEATURE_ICONS: LucideIcon[] = [cmsIcon("HireAspNetInnovation__i1", ShieldCheck), cmsIcon("HireAspNetInnovation__i2", Scaling), cmsIcon("HireAspNetInnovation__i3", Gauge)];
+const STAT_ICONS: LucideIcon[] = [cmsIcon("HireAspNetInnovation__i4", Gauge), cmsIcon("HireAspNetInnovation__i5", ShieldCheck), cmsIcon("HireAspNetInnovation__i6", BarChart3), cmsIcon("HireAspNetInnovation__i7", Lock), cmsIcon("HireAspNetInnovation__i8", Users)];
 
 const features__cms = [{ label: "Secure" }, { label: "Scalable" }, { label: "High Performance" }];
 
@@ -63,7 +64,7 @@ export default function HireAspNetInnovation() {
                 style={{ backgroundImage: "linear-gradient(135deg,#0b6f78,#13a0a9)" }}
               >
                 {$t("HireAspNetInnovation__t6", "Start a project")}
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <CmsIcon k="HireAspNetInnovation__i9" icon={ArrowRight} className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href={$t("HireAspNetInnovation__t7", "/contact")}
@@ -71,7 +72,7 @@ export default function HireAspNetInnovation() {
                 style={{ color: NAVY }}
               >
                 {$t("HireAspNetInnovation__t8", "Talk to an expert")}
-                <MessageSquareText className="h-5 w-5" style={{ color: TEAL }} />
+                <CmsIcon k="HireAspNetInnovation__i10" icon={MessageSquareText} className="h-5 w-5" style={{ color: TEAL }} />
               </Link>
             </motion.div>
             <motion.ul variants={fadeUp} custom={5} className="mt-9 flex flex-wrap items-center gap-y-4 divide-x divide-slate-200">
@@ -142,7 +143,7 @@ export default function HireAspNetInnovation() {
               style={{ color: TEAL }}
             >
               {$t("HireAspNetInnovation__t13", "Let's build something amazing together")}
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <CmsIcon k="HireAspNetInnovation__i11" icon={ArrowRight} className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
             <i aria-hidden className="hidden h-px w-24 bg-slate-300 sm:block lg:w-40" />
           </div>

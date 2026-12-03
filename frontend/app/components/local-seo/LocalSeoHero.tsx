@@ -28,6 +28,7 @@ import {
 import { GoogleWord, Inner, LButton, LPill, LS, Panel, PlayCircle, Stars, Swash, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 /** Soft fade on the left, right and bottom edges of the scene photo. */
 const SCENE_FADE = {
@@ -107,7 +108,7 @@ function PhoneScreen() {
   return (
     <div className="absolute left-[41.4%] top-[36.4%] h-[51.8%] w-[28.6%] overflow-hidden rounded-b-[3.2cqw] bg-white px-[1.5cqw] pt-[1.3cqw] text-[#0b1b33]">
       <p className={`${heading.className} flex items-center gap-[0.6cqw] text-[2.5cqw] font-bold leading-none`}>
-        {rich($t("LocalSeoHero__t1", "Your Business "))}<BadgeCheck className="h-[2.1cqw] w-[2.1cqw] fill-blue-500 text-white" />
+        {rich($t("LocalSeoHero__t1", "Your Business "))}<CmsIcon k="LocalSeoHero__i1" icon={BadgeCheck} className="h-[2.1cqw] w-[2.1cqw] fill-blue-500 text-white" />
       </p>
       <p className="mt-[1cqw] flex items-center gap-[0.6cqw] text-[1.5cqw] text-slate-600">
         {rich($t("LocalSeoHero__t2", "4.9 "))}<Stars className="h-[1.45cqw] w-[1.45cqw]" /> <span className="text-slate-400">{html($t("LocalSeoHero__t3", "(256)"))}</span>
@@ -115,10 +116,10 @@ function PhoneScreen() {
       <p className="mt-[0.7cqw] text-[1.5cqw]">{rich($t("LocalSeoHero__t4m", "<span class=\"font-semibold text-green-600\">Open</span> <span class=\"text-slate-500\">· Closes 9 PM</span>"))}</p>
       <div className="mt-[1.3cqw] grid grid-cols-4 gap-[0.4cqw] text-center">
         {[
-          { I: Phone, l: $t("LocalSeoHero__t6", "Call") },
-          { I: CornerUpRight, l: $t("LocalSeoHero__t7", "Directions") },
-          { I: Globe2, l: $t("LocalSeoHero__t8", "Website") },
-          { I: Bookmark, l: $t("LocalSeoHero__t9", "Save") },
+          { I: cmsIcon("LocalSeoHero__i2", Phone), l: $t("LocalSeoHero__t6", "Call") },
+          { I: cmsIcon("LocalSeoHero__i3", CornerUpRight), l: $t("LocalSeoHero__t7", "Directions") },
+          { I: cmsIcon("LocalSeoHero__i4", Globe2), l: $t("LocalSeoHero__t8", "Website") },
+          { I: cmsIcon("LocalSeoHero__i5", Bookmark), l: $t("LocalSeoHero__t9", "Save") },
         ].map(({ I, l }, i) => (
           <span key={l} className="flex flex-col items-center gap-[0.4cqw]">
             <span
@@ -140,11 +141,11 @@ function PhoneScreen() {
         ))}
       </div>
       <p className="mt-[1.4cqw] flex items-start gap-[0.9cqw] text-[1.3cqw] leading-snug text-slate-700">
-        <MapPin className="mt-[0.1cqw] h-[1.7cqw] w-[1.7cqw] shrink-0 text-[#0f766e]" />
+        <CmsIcon k="LocalSeoHero__i6" icon={MapPin} className="mt-[0.1cqw] h-[1.7cqw] w-[1.7cqw] shrink-0 text-[#0f766e]" />
         <span>{rich($t("LocalSeoHero__t14m", "123 Main Street,<br> Your City, ST 10001"))}</span>
       </p>
       <p className="mt-[1.2cqw] flex items-center gap-[0.9cqw] border-t border-slate-100 pt-[1.2cqw] text-[1.3cqw] text-slate-700">
-        <Clock3 className="h-[1.7cqw] w-[1.7cqw] shrink-0 text-[#0f766e]" /> {rich($t("LocalSeoHero__t16", "Open · Closes 9 PM "))}<ChevronDown className="h-[1.3cqw] w-[1.3cqw]" />
+        <CmsIcon k="LocalSeoHero__i7" icon={Clock3} className="h-[1.7cqw] w-[1.7cqw] shrink-0 text-[#0f766e]" /> {rich($t("LocalSeoHero__t16", "Open · Closes 9 PM "))}<CmsIcon k="LocalSeoHero__i8" icon={ChevronDown} className="h-[1.3cqw] w-[1.3cqw]" />
       </p>
     </div>
   );
@@ -247,8 +248,8 @@ export default function LocalSeoHero() {
               >
                 <GoogleWord className="text-[2.6cqw]" />
                 <span className="flex h-[72%] flex-1 items-center rounded-full border border-slate-100 px-[1.6cqw] text-[1.45cqw] text-slate-700">{html($t("LocalSeoHero__t31", "restaurant near me"))}</span>
-                <Mic className="h-[2.2cqw] w-[2.2cqw] text-blue-500" />
-                <Search className="h-[2.2cqw] w-[2.2cqw] text-blue-500" />
+                <CmsIcon k="LocalSeoHero__i9" icon={Mic} className="h-[2.2cqw] w-[2.2cqw] text-blue-500" />
+                <CmsIcon k="LocalSeoHero__i10" icon={Search} className="h-[2.2cqw] w-[2.2cqw] text-blue-500" />
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, x: -14 }}
@@ -256,7 +257,7 @@ export default function LocalSeoHero() {
                 transition={{ delay: 0.3, duration: 0.6, ease }}
                 className="absolute left-[18%] top-[-3%] z-20 hidden items-center gap-[1cqw] rounded-[1.2cqw] bg-white px-[1.4cqw] py-[1cqw] shadow-[0_16px_36px_-20px_rgba(15,40,80,.45)] md:flex"
               >
-                <MapPin className="h-[3cqw] w-[3cqw] fill-[#0f766e] text-white" />
+                <CmsIcon k="LocalSeoHero__i11" icon={MapPin} className="h-[3cqw] w-[3cqw] fill-[#0f766e] text-white" />
                 <span className="leading-tight">{rich($t("LocalSeoHero__t32m", "<span class=\"block text-[1.05cqw] font-semibold uppercase tracking-wide text-[#0f766e]\">Your Business</span><span class=\"block text-[1.3cqw] font-semibold text-[#0b1b33]\">Right here. Right now.</span>"))}</span>
               </motion.div>
               {/* dashed hint arrow from the callout to the phone */}
@@ -271,10 +272,10 @@ export default function LocalSeoHero() {
                 <PhoneScreen />
               </motion.div>
 
-              <Callout Icon={Star} tone="amber" title={$t("LocalSeoHero__t35", "Top Rated")} lines={[$t("LocalSeoHero__t36", "More trust."), $t("LocalSeoHero__t37", "More clicks.")]} className="left-[73%] top-[18%] w-[17%]" delay={0.5} />
-              <Callout Icon={Phone} title={$t("LocalSeoHero__t38", "One Tap Call")} lines={[$t("LocalSeoHero__t39", "More calls."), $t("LocalSeoHero__t40", "More bookings.")]} className="left-[74%] top-[48%] w-[18%]" delay={0.65} />
-              <Callout Icon={Navigation} title={$t("LocalSeoHero__t41", "Quick Directions")} lines={[$t("LocalSeoHero__t42", "More visits."), $t("LocalSeoHero__t43", "More walk-ins.")]} className="left-[74.5%] top-[75%] w-[19%]" delay={0.8} />
-              <Callout Icon={Store} title={$t("LocalSeoHero__t44", "Easy to Find")} lines={[$t("LocalSeoHero__t45", "On Search."), $t("LocalSeoHero__t46", "On Maps."), $t("LocalSeoHero__t47", "Everywhere.")]} className="left-[1%] top-[58%] w-[17%]" delay={0.95} />
+              <Callout Icon={cmsIcon("LocalSeoHero__i12", Star)} tone="amber" title={$t("LocalSeoHero__t35", "Top Rated")} lines={[$t("LocalSeoHero__t36", "More trust."), $t("LocalSeoHero__t37", "More clicks.")]} className="left-[73%] top-[18%] w-[17%]" delay={0.5} />
+              <Callout Icon={cmsIcon("LocalSeoHero__i13", Phone)} title={$t("LocalSeoHero__t38", "One Tap Call")} lines={[$t("LocalSeoHero__t39", "More calls."), $t("LocalSeoHero__t40", "More bookings.")]} className="left-[74%] top-[48%] w-[18%]" delay={0.65} />
+              <Callout Icon={cmsIcon("LocalSeoHero__i14", Navigation)} title={$t("LocalSeoHero__t41", "Quick Directions")} lines={[$t("LocalSeoHero__t42", "More visits."), $t("LocalSeoHero__t43", "More walk-ins.")]} className="left-[74.5%] top-[75%] w-[19%]" delay={0.8} />
+              <Callout Icon={cmsIcon("LocalSeoHero__i15", Store)} title={$t("LocalSeoHero__t44", "Easy to Find")} lines={[$t("LocalSeoHero__t45", "On Search."), $t("LocalSeoHero__t46", "On Maps."), $t("LocalSeoHero__t47", "Everywhere.")]} className="left-[1%] top-[58%] w-[17%]" delay={0.95} />
             </div>
 
             {/* people are searching for */}
@@ -284,7 +285,7 @@ export default function LocalSeoHero() {
                 <div className="flex w-max gap-2.5" style={{ animation: "aiMarquee 26s linear infinite" }}>
                   {[...QUERIES, ...QUERIES].map((q, i) => (
                     <span key={i} className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] text-slate-700 2xl:text-[14px]">
-                      <Search className="h-3.5 w-3.5 text-slate-400" /> {q}
+                      <CmsIcon k="LocalSeoHero__i16" icon={Search} className="h-3.5 w-3.5 text-slate-400" /> {q}
                     </span>
                   ))}
                 </div>

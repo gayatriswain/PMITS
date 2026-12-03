@@ -6,6 +6,7 @@ import { Check, Lock, User, Target, Search, ShoppingCart, ShieldCheck } from 'lu
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 // Custom Animated Icons
 const StoreIcon = () => (
@@ -207,9 +208,9 @@ export default function GrowthPartnerSection() {
                 {/* UI Card */}
                 <div className="w-full max-w-[260px] bg-white rounded-[14px] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col gap-3 mt-auto">
                   <div className="bg-[#f8fafc] rounded-md border border-slate-200 p-1.5 flex items-center gap-2">
-                    <Lock size={12} className="text-[#0f766e]" />
+                    <CmsIcon k="GrowthPartnerSection__i1" icon={Lock} size={12} className="text-[#0f766e]" />
                     <span className="text-[10px] font-medium text-slate-600">{html($t("GrowthPartnerSection__t9", "https://yourstore.com"))}</span>
-                    <Search size={12} className="text-slate-400 ml-auto" />
+                    <CmsIcon k="GrowthPartnerSection__i2" icon={Search} size={12} className="text-slate-400 ml-auto" />
                   </div>
                   <div className="flex gap-3 pb-1">
                     <div className="w-16 h-16 bg-[#f1f5f9] rounded-md flex items-center justify-center shrink-0">
@@ -219,7 +220,7 @@ export default function GrowthPartnerSection() {
                       <div className="w-full h-[4px] bg-slate-200 rounded-full"></div>
                       <div className="w-2/3 h-[4px] bg-slate-200 rounded-full"></div>
                       <div className="w-1/2 h-[4px] bg-slate-200 rounded-full"></div>
-                      <div className="ml-auto mt-2"><ShoppingCart size={14} className="text-[#0f766e]" /></div>
+                      <div className="ml-auto mt-2"><CmsIcon k="GrowthPartnerSection__i3" icon={ShoppingCart} size={14} className="text-[#0f766e]" /></div>
                     </div>
                   </div>
                 </div>
@@ -250,19 +251,19 @@ export default function GrowthPartnerSection() {
                 
                 <div className="flex flex-col gap-3.5 text-left w-full max-w-[260px] mt-auto mb-4 pl-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><Check size={10} className="text-white stroke-[3]" /></div>
+                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i4" icon={Check} size={10} className="text-white stroke-[3]" /></div>
                     <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t16", "Search intent & keyword gaps"))}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><Check size={10} className="text-white stroke-[3]" /></div>
+                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i5" icon={Check} size={10} className="text-white stroke-[3]" /></div>
                     <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t17", "Product & category opportunities"))}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><Check size={10} className="text-white stroke-[3]" /></div>
+                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i6" icon={Check} size={10} className="text-white stroke-[3]" /></div>
                     <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t18", "Technical SEO & site health"))}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><Check size={10} className="text-white stroke-[3]" /></div>
+                    <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i7" icon={Check} size={10} className="text-white stroke-[3]" /></div>
                     <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t19", "Content & conversion insights"))}</span>
                   </div>
                 </div>
@@ -352,13 +353,13 @@ export default function GrowthPartnerSection() {
           viewport={{ once: true }}
           className="bg-white rounded-[16px] border border-slate-100 p-5 md:px-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col md:flex-row items-center justify-between gap-6 mb-8 relative z-10"
         >
-          <TrustMarker icon={<ShieldCheck size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t25", "No Obligation")} desc={$t("GrowthPartnerSection__t26", "100% free. No pressure ever.")} />
+          <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i8" icon={ShieldCheck} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t25", "No Obligation")} desc={$t("GrowthPartnerSection__t26", "100% free. No pressure ever.")} />
           <div className="hidden md:block w-px h-10 bg-slate-100"></div>
-          <TrustMarker icon={<Lock size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t27", "Your Data is Safe")} desc={$t("GrowthPartnerSection__t28", "We respect your privacy. Always.")} />
+          <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i9" icon={Lock} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t27", "Your Data is Safe")} desc={$t("GrowthPartnerSection__t28", "We respect your privacy. Always.")} />
           <div className="hidden md:block w-px h-10 bg-slate-100"></div>
-          <TrustMarker icon={<User size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t29", "Expert Review")} desc={$t("GrowthPartnerSection__t30", "Real humans. Real insights.")} />
+          <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i10" icon={User} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t29", "Expert Review")} desc={$t("GrowthPartnerSection__t30", "Real humans. Real insights.")} />
           <div className="hidden md:block w-px h-10 bg-slate-100"></div>
-          <TrustMarker icon={<Target size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t31", "Actionable Plan")} desc={$t("GrowthPartnerSection__t32", "Clear next steps that drive growth.")} />
+          <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i11" icon={Target} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t31", "Actionable Plan")} desc={$t("GrowthPartnerSection__t32", "Clear next steps that drive growth.")} />
         </motion.div>
 
         {/* CTA */}

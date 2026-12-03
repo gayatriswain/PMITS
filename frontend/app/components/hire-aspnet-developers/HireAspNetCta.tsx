@@ -8,12 +8,13 @@ import { ArrowRight, Award, Globe2, Smile, Users, type LucideIcon } from "lucide
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const BLUE = "#1f5fe0";
 const NAVY = "#101b3d";
 
-const STAT_ICONS: LucideIcon[] = [Users, Smile, Award, Globe2];
+const STAT_ICONS: LucideIcon[] = [cmsIcon("HireAspNetCta__i1", Users), cmsIcon("HireAspNetCta__i2", Smile), cmsIcon("HireAspNetCta__i3", Award), cmsIcon("HireAspNetCta__i4", Globe2)];
 
 const stats__cms = [
   { value: "200+", label: "Projects Delivered" },
@@ -72,7 +73,7 @@ export default function HireAspNetCta() {
               style={{ backgroundImage: "linear-gradient(90deg,#0f2a8a,#1f5fe0)" }}
             >
               <span className="grid h-10 w-10 place-items-center rounded-full bg-white transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#0f2a8a" }}>
-                <ArrowRight className="h-5 w-5" />
+                <CmsIcon k="HireAspNetCta__i5" icon={ArrowRight} className="h-5 w-5" />
               </span>
               {$t("HireAspNetCta__t8", "Hire ASP.NET developers")}
             </Link>

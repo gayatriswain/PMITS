@@ -25,6 +25,7 @@ import {
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { applyForJob, type CmsJob } from "./careerJobs";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 export type { CmsJob };
 
@@ -115,12 +116,12 @@ type Role = (typeof OPEN_POSITIONS__cms)[number] & {
 };
 
 const DEPT_ICONS: { match: RegExp; icon: (typeof OPEN_POSITIONS__cms)[number]["icon"] }[] = [
-  { match: /design|creative|ui|ux/i, icon: Palette },
-  { match: /front|web|develop|engineer|software/i, icon: Code2 },
-  { match: /back|server|devops|data/i, icon: Box },
-  { match: /market|seo|sales|growth|content/i, icon: Megaphone },
-  { match: /support|service|help/i, icon: Headphones },
-  { match: /operation|manage|project|hr|admin/i, icon: Settings },
+  { match: /design|creative|ui|ux/i, icon: cmsIcon("CareerOpenPositions__i1", Palette) },
+  { match: /front|web|develop|engineer|software/i, icon: cmsIcon("CareerOpenPositions__i2", Code2) },
+  { match: /back|server|devops|data/i, icon: cmsIcon("CareerOpenPositions__i3", Box) },
+  { match: /market|seo|sales|growth|content/i, icon: cmsIcon("CareerOpenPositions__i4", Megaphone) },
+  { match: /support|service|help/i, icon: cmsIcon("CareerOpenPositions__i5", Headphones) },
+  { match: /operation|manage|project|hr|admin/i, icon: cmsIcon("CareerOpenPositions__i6", Settings) },
 ];
 const WORK_TYPES: Record<string, string> = { "full-time": "Full-time", "part-time": "Part-time", contract: "Contract", internship: "Internship", remote: "Remote", hybrid: "Hybrid", onsite: "On-site" };
 
@@ -309,15 +310,15 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                   {/* Metadata List */}
                   <div className="space-y-1.5 mb-5 text-[12px] text-slate-500">
                     <div className="flex items-center gap-2">
-                      <Briefcase size={13} className="text-[#00a8b5] shrink-0" />
+                      <CmsIcon k="CareerOpenPositions__i7" icon={Briefcase} size={13} className="text-[#00a8b5] shrink-0" />
                       <span>{role.experience}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin size={13} className="text-[#00a8b5] shrink-0" />
+                      <CmsIcon k="CareerOpenPositions__i8" icon={MapPin} size={13} className="text-[#00a8b5] shrink-0" />
                       <span>{role.location}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Home size={13} className="text-[#00a8b5] shrink-0" />
+                      <CmsIcon k="CareerOpenPositions__i9" icon={Home} size={13} className="text-[#00a8b5] shrink-0" />
                       <span>{role.workType}</span>
                     </div>
                   </div>
@@ -336,7 +337,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                   <span className="text-[13px] font-bold text-[#0a1f2c] group-hover:text-[#00a8b5] transition-colors">
                     {html($t("CareerOpenPositions__t8", "View Role"))}</span>
                   <div className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-[#00a8b5] group-hover:text-white group-hover:border-[#00a8b5] transition-all">
-                    <ArrowRight size={14} strokeWidth={2.2} />
+                    <CmsIcon k="CareerOpenPositions__i10" icon={ArrowRight} size={14} strokeWidth={2.2} />
                   </div>
                 </div>
               </motion.div>
@@ -364,7 +365,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                   : `${$t("CareerOpenPositions__t9", "View More Openings")} (${OPEN_POSITIONS.length - VISIBLE})`}
               </span>
               <span className={`w-6 h-6 rounded-full bg-[#00a8b5] text-white flex items-center justify-center transition-transform ${showAll ? "-rotate-90" : "rotate-90"}`}>
-                <ArrowRight size={13} strokeWidth={2.4} />
+                <CmsIcon k="CareerOpenPositions__i11" icon={ArrowRight} size={13} strokeWidth={2.4} />
               </span>
             </motion.button>
           </div>
@@ -391,7 +392,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
             <div className="lg:col-span-5 flex items-start gap-4 sm:gap-5">
               {/* Circular Users Icon Badge */}
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white text-[#00a8b5] flex items-center justify-center shrink-0 shadow-lg mt-1">
-                <Users size={28} strokeWidth={2.2} />
+                <CmsIcon k="CareerOpenPositions__i12" icon={Users} size={28} strokeWidth={2.2} />
               </div>
 
               <div>
@@ -441,7 +442,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
               >
                 <span>{html($t("CareerOpenPositions__t15", "Send Your Profile"))}</span>
                 <span className="w-6 h-6 rounded-full bg-[#00a8b5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                  <ArrowRight size={13} strokeWidth={2.4} />
+                  <CmsIcon k="CareerOpenPositions__i13" icon={ArrowRight} size={13} strokeWidth={2.4} />
                 </span>
               </motion.a>
             </div>
@@ -536,12 +537,12 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
 
   const deadline = role.deadline ? new Date(role.deadline) : null;
   const facts = [
-    { icon: Briefcase, label: $t("CareerOpenPositions__t17", "Experience"), value: role.experience },
-    { icon: MapPin, label: $t("CareerOpenPositions__t18", "Location"), value: role.location },
-    { icon: Home, label: $t("CareerOpenPositions__t19", "Work type"), value: role.workType },
-    { icon: Wallet, label: $t("CareerOpenPositions__t20", "Salary"), value: role.salaryRange },
+    { icon: cmsIcon("CareerOpenPositions__i14", Briefcase), label: $t("CareerOpenPositions__t17", "Experience"), value: role.experience },
+    { icon: cmsIcon("CareerOpenPositions__i15", MapPin), label: $t("CareerOpenPositions__t18", "Location"), value: role.location },
+    { icon: cmsIcon("CareerOpenPositions__i16", Home), label: $t("CareerOpenPositions__t19", "Work type"), value: role.workType },
+    { icon: cmsIcon("CareerOpenPositions__i17", Wallet), label: $t("CareerOpenPositions__t20", "Salary"), value: role.salaryRange },
     {
-      icon: CalendarClock,
+      icon: cmsIcon("CareerOpenPositions__i18", CalendarClock),
       label: $t("CareerOpenPositions__t21", "Apply by"),
       value: deadline && !isNaN(+deadline) ? deadline.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "",
     },
@@ -586,7 +587,7 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
             aria-label={$t("CareerOpenPositions__t25", "Close")}
             className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
           >
-            <X size={18} />
+            <CmsIcon k="CareerOpenPositions__i19" icon={X} size={18} />
           </button>
           <div className="flex items-start gap-4 pr-10">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-[#00a8b5]">
@@ -628,7 +629,7 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
               <ul className="mt-3 space-y-2">
                 {l.items!.map((it, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-[14px] text-slate-600">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#00a8b5]" />
+                    <CmsIcon k="CareerOpenPositions__i20" icon={CheckCircle2} size={16} className="mt-0.5 shrink-0 text-[#00a8b5]" />
                     <span>{it}</span>
                   </li>
                 ))}
@@ -652,9 +653,9 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
             onClick={apply}
             className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#0a1f2c] px-6 py-3 text-[14px] font-bold text-white shadow-lg transition-colors hover:bg-[#073646]"
           >
-            <Send size={15} />
+            <CmsIcon k="CareerOpenPositions__i21" icon={Send} size={15} />
             {html($t("CareerOpenPositions__t28", "Apply for this role"))}
-            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+            <CmsIcon k="CareerOpenPositions__i22" icon={ArrowRight} size={15} className="transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
       </motion.div>

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0a1f2c";
 const TEAL = "#0d9488";
@@ -157,7 +158,7 @@ export default function WhyChooseUsValue() {
           {/* Left: Icon & Main Question */}
           <div className="flex items-center gap-6 relative z-10 w-full xl:w-auto">
             <div className="w-16 h-16 rounded-full flex items-center justify-center shrink-0 shadow-lg" style={{ backgroundColor: NAVY }}>
-              <Rocket size={32} color="#bae6fd" />
+              <CmsIcon k="WhyChooseUsValue__i1" icon={Rocket} size={32} color="#bae6fd" />
             </div>
             <div>
               <h3 className="text-h5 font-bold" style={{ color: NAVY }}>{rich($t("WhyChooseUsValue__t5m", "Ready to unlock <br><span class=\"text-[#0d9488]\">real business growth?</span>"))}</h3>
@@ -174,10 +175,10 @@ export default function WhyChooseUsValue() {
           {/* Right: Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full xl:w-auto justify-center xl:justify-end mt-4 xl:mt-0">
             <Link href={$t("WhyChooseUsValue__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white text-sm font-semibold transition-transform hover:scale-105 whitespace-nowrap shadow-md" style={{ backgroundColor: NAVY }}>
-              {$t("WhyChooseUsValue__t10", "Talk to an Expert")}<ArrowRight size={16} />
+              {$t("WhyChooseUsValue__t10", "Talk to an Expert")}<CmsIcon k="WhyChooseUsValue__i2" icon={ArrowRight} size={16} />
             </Link>
             <Link href={$t("WhyChooseUsValue__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-sm font-semibold transition-colors hover:bg-slate-50 border-[1.5px] whitespace-nowrap" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
-              {$t("WhyChooseUsValue__t11", "View Our Work")}<ArrowRight size={16} />
+              {$t("WhyChooseUsValue__t11", "View Our Work")}<CmsIcon k="WhyChooseUsValue__i3" icon={ArrowRight} size={16} />
             </Link>
           </div>
         </motion.div>

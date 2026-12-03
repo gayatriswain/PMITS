@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import Image from "next/image";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
@@ -739,9 +740,7 @@ function SuccessCta() {
           </Link>
           <div className="flex items-center gap-2">
             <div className="flex -space-x-2">
-              {["#fcd9bd", "#e7c4a5", "#d6b08c", "#f1d3b8"].map((c) => (
-                <span key={c} className="h-6 w-6 rounded-full ring-2 ring-[#0b2a2a]" style={{ backgroundColor: c }} />
-              ))}
+              <Image src={$t("CustomDevOurWork__avatars", "/trusted-clients.webp")} alt={$t("CustomDevOurWork__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
             </div>
             <span className="text-[11.5px] text-slate-300 whitespace-nowrap">{html($t("CustomDevOurWork__t36", "Trusted by 500+ businesses"))}</span>
           </div>

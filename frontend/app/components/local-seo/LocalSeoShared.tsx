@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { ease, heading } from "../shared/AiSeoShared";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 /* The Local SEO page reuses the AI SEO building blocks (panel layout, buttons, brand marks, keyframes). */
 export { AiSeoStyles as LocalSeoStyles, BrandIcon, Inner, Panel, Spark, ease, heading, oval, ArrowRight, PlayCircle } from "../shared/AiSeoShared";
@@ -42,7 +43,7 @@ export function LPill({ children, className = "", soft = false }: { children: Re
         soft ? "border-transparent bg-teal-50" : "border-teal-200/80 bg-white/70"
       } ${className}`}
     >
-      <MapPin className="h-3.5 w-3.5 2xl:h-4 2xl:w-4" strokeWidth={2.2} />
+      <CmsIcon k="LocalSeoShared__i1" icon={MapPin} className="h-3.5 w-3.5 2xl:h-4 2xl:w-4" strokeWidth={2.2} />
       {children}
     </motion.span>
   );

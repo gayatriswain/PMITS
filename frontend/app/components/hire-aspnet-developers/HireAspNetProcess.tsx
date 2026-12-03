@@ -8,6 +8,7 @@ import { ArrowRight, ClipboardList, Code2, Headset, Rocket, ShieldCheck, UserSea
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TEAL = "#0d8a91";
@@ -18,7 +19,7 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const STEP_ICONS: LucideIcon[] = [UserSearch, ClipboardList, Code2, ShieldCheck, Rocket, Headset];
+const STEP_ICONS: LucideIcon[] = [cmsIcon("HireAspNetProcess__i1", UserSearch), cmsIcon("HireAspNetProcess__i2", ClipboardList), cmsIcon("HireAspNetProcess__i3", Code2), cmsIcon("HireAspNetProcess__i4", ShieldCheck), cmsIcon("HireAspNetProcess__i5", Rocket), cmsIcon("HireAspNetProcess__i6", Headset)];
 // teal -> indigo, one colour per step
 const STEP_COLORS = ["#0d8a91", "#0f8a9a", "#1b7fa6", "#2f6fb4", "#4a5fc0", "#6a4fcb"];
 
@@ -61,7 +62,7 @@ export default function HireAspNetProcess() {
                 style={{ color: NAVY }}
               >
                 <span className="mr-5 grid h-[52px] w-[52px] place-items-center rounded-full text-white transition-transform duration-300 group-hover:translate-x-1" style={{ background: NAVY }}>
-                  <ArrowRight className="h-5 w-5" />
+                  <CmsIcon k="HireAspNetProcess__i7" icon={ArrowRight} className="h-5 w-5" />
                 </span>
                 {$t("HireAspNetProcess__t7", "Hire ASP.NET developers")}
               </Link>

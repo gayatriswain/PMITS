@@ -737,11 +737,7 @@ export default function AppDevShowcase() {
                 </Link>
                 <div className="flex items-center gap-2.5 mt-4">
                   <div className="flex -space-x-2">
-                    {[1, 2, 3].map((i) => (
-                      <div key={i} className="h-6 w-6 rounded-full ring-2 ring-white overflow-hidden relative bg-slate-200">
-                        <Image src={$t("AppDevShowcase__t50", "/image1.webp")} alt={$t("AppDevShowcase__t51", "Client")} fill className="object-cover" />
-                      </div>
-                    ))}
+                    <Image src={$t("AppDevShowcase__avatars", "/trusted-clients.webp")} alt={$t("AppDevShowcase__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
                   </div>
                   <p className="text-[10px] text-slate-500 leading-tight">{rich($t("AppDevShowcase__t52m", "50+ businesses<br>transformed with ProManage"))}</p>
                 </div>
@@ -774,7 +770,7 @@ export default function AppDevShowcase() {
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <div className="w-10 h-10 rounded-full overflow-hidden relative bg-slate-200">
-                  <Image src={$t("AppDevShowcase__t57", "/image1.webp")} alt={$t("AppDevShowcase__t58", "Rohit Sharma")} fill className="object-cover" />
+                  <Image src={$t("AppDevShowcase__t57", "/ravi-sharma-avatar.webp")} alt={$t("AppDevShowcase__t58", "Rohit Sharma")} fill className="object-cover" />
                 </div>
                 <div>
                   <h4 className="text-[12px] sm:text-[13px] font-bold text-slate-900 leading-tight mb-0.5">{html($t("AppDevShowcase__t59", "Rohit Sharma"))}</h4>

@@ -8,12 +8,13 @@ import { ArrowRight, CalendarDays, Clock, Mail, MapPin, MessagesSquare, Phone, Q
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f1535";
 const PURPLE = "#5b43e8";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const PERK_ICONS: LucideIcon[] = [MessagesSquare, CalendarDays, Rocket];
+const PERK_ICONS: LucideIcon[] = [cmsIcon("ArVrContact__i1", MessagesSquare), cmsIcon("ArVrContact__i2", CalendarDays), cmsIcon("ArVrContact__i3", Rocket)];
 
 export type ArVrContactDetails = { address?: string; email?: string; phone?: string; hours?: string };
 
@@ -34,10 +35,10 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
   const quote = useCmsData("ArVrContact__quote", quote__cms);
   const reduce = !!useReducedMotion();
   const contacts = [
-    details.address && { icon: MapPin, label: $t("ArVrContact__t1", "Our Office"), value: details.address },
-    details.email && { icon: Mail, label: $t("ArVrContact__t2", "Email Us"), value: details.email, href: `mailto:${details.email}` },
-    details.phone && { icon: Phone, label: $t("ArVrContact__t3", "Call Us"), value: details.phone, href: `tel:${details.phone.replace(/[^+\d]/g, "")}` },
-    details.hours && { icon: Clock, label: $t("ArVrContact__t4", "Working Hours"), value: details.hours },
+    details.address && { icon: cmsIcon("ArVrContact__i4", MapPin), label: $t("ArVrContact__t1", "Our Office"), value: details.address },
+    details.email && { icon: cmsIcon("ArVrContact__i5", Mail), label: $t("ArVrContact__t2", "Email Us"), value: details.email, href: `mailto:${details.email}` },
+    details.phone && { icon: cmsIcon("ArVrContact__i6", Phone), label: $t("ArVrContact__t3", "Call Us"), value: details.phone, href: `tel:${details.phone.replace(/[^+\d]/g, "")}` },
+    details.hours && { icon: cmsIcon("ArVrContact__i7", Clock), label: $t("ArVrContact__t4", "Working Hours"), value: details.hours },
   ].filter(Boolean) as { icon: LucideIcon; label: string; value: string; href?: string }[];
 
   return (
@@ -98,7 +99,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
             <p className="text-small mt-2 text-slate-600">{rich($t("ArVrContact__t13", "Let's explore how we can create measurable results for your business."))}</p>
             <Link href={$t("ArVrContact__t14", "/contact")} className="group mt-6 flex items-center justify-center gap-3 rounded-lg bg-[linear-gradient(90deg,#5b43e8,#6d5ef5)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_14px_28px_-12px_rgba(91,67,232,0.8)]">
               {$t("ArVrContact__t15", "Book a call")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <CmsIcon k="ArVrContact__i8" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href={$t("ArVrContact__t16", "/contact")} className="mt-4 inline-block text-[12px] font-bold uppercase tracking-[0.12em] hover:underline" style={{ color: PURPLE }}>
               {$t("ArVrContact__t17", "Or send us a message")}
@@ -109,7 +110,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
           <div className="order-3">
             {quote.text && (
               <motion.figure className="relative rounded-2xl border border-white bg-white/70 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.45)] backdrop-blur lg:rotate-2" initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
-                <Quote className="h-7 w-7 fill-current" style={{ color: PURPLE }} />
+                <CmsIcon k="ArVrContact__i9" icon={Quote} className="h-7 w-7 fill-current" style={{ color: PURPLE }} />
                 <blockquote className="text-small mt-3 leading-relaxed text-slate-700">{quote.text}</blockquote>
                 {quote.name && (
                   <figcaption className="mt-4 flex items-center gap-3">
@@ -122,7 +123,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
                 )}
                 {quote.metric && (
                   <div className="absolute -bottom-10 right-4 flex items-center gap-3 rounded-xl border border-white bg-white px-4 py-3 shadow-lg">
-                    <TrendingUp className="h-6 w-6" style={{ color: PURPLE }} />
+                    <CmsIcon k="ArVrContact__i10" icon={TrendingUp} className="h-6 w-6" style={{ color: PURPLE }} />
                     <span>
                       <span className="block text-h5 font-heading font-bold" style={{ color: PURPLE }}>{quote.metric}</span>
                       <span className="block text-[11px] text-slate-600">{quote.metricLabel}</span>

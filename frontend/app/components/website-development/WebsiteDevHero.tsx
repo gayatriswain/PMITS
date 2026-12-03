@@ -53,11 +53,7 @@ export default function WebsiteDevHero({ slot1 }: { slot1: ReactNode }) {
           {/* Trusted By Section */}
           <div className="flex items-center gap-4">
             <div className="flex -space-x-3">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="relative w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden bg-slate-200">
-                  <Image src={$t("WebsiteDevHero__t11", "/image1.webp")} alt={$t("WebsiteDevHero__t12", "User")} fill className="object-cover" />
-                </div>
-              ))}
+              <Image src={$t("WebsiteDevHero__avatars", "/trusted-clients.webp")} alt={$t("WebsiteDevHero__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-10 w-auto max-w-none" />
               <div className="w-10 h-10 rounded-full border-2 border-white bg-teal-50 flex items-center justify-center text-[11px] font-bold text-teal-700 shadow-sm z-10 relative">
                 {html($t("WebsiteDevHero__t13", "25+"))}</div>
             </div>

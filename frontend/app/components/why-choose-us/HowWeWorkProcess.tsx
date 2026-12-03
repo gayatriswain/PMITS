@@ -6,6 +6,7 @@ import { Search, Target, Pencil, TrendingUp, CheckCircle2, Rocket, Calendar, Arr
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0a1f2c";
 const TEAL = "#0d9488";
@@ -117,7 +118,7 @@ export default function HowWeWorkProcess() {
           {/* Left: Icon & Headline */}
           <div className="flex items-center gap-5">
             <div className="w-16 h-16 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#e6f6f4' }}>
-              <Rocket size={32} style={{ color: TEAL }} />
+              <CmsIcon k="HowWeWorkProcess__i1" icon={Rocket} size={32} style={{ color: TEAL }} />
             </div>
             <h3 className="text-h5 font-bold max-w-[320px]" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t6m", "Ready to turn your ideas into <span class=\"text-[#0d9488]\">real results?</span>"))}</h3>
           </div>
@@ -125,21 +126,21 @@ export default function HowWeWorkProcess() {
           {/* Middle: Features */}
           <div className="flex flex-col sm:flex-row gap-6 lg:gap-8">
             <div className="flex items-start gap-2">
-              <CheckCircle2 size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
+              <CmsIcon k="HowWeWorkProcess__i2" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t8", "Custom Solutions"))}</p>
                 <p className="text-[11px] text-slate-500">{rich($t("HowWeWorkProcess__t9", "Built around your goals"))}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircle2 size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
+              <CmsIcon k="HowWeWorkProcess__i3" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t10", "Experienced Team"))}</p>
                 <p className="text-[11px] text-slate-500">{rich($t("HowWeWorkProcess__t11", "Experts who deliver"))}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircle2 size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
+              <CmsIcon k="HowWeWorkProcess__i4" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t12", "Measurable Impact"))}</p>
                 <p className="text-[11px] text-slate-500">{rich($t("HowWeWorkProcess__t13", "Results you can track"))}</p>
@@ -150,11 +151,11 @@ export default function HowWeWorkProcess() {
           {/* Right: Buttons */}
           <div className="flex flex-col gap-3 shrink-0">
             <Link href={$t("HowWeWorkProcess__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white text-sm font-semibold transition-transform hover:scale-105" style={{ backgroundColor: TEAL }}>
-              {$t("HowWeWorkProcess__t14", "Let's Build Your Growth")}<ArrowRight size={16} />
+              {$t("HowWeWorkProcess__t14", "Let's Build Your Growth")}<CmsIcon k="HowWeWorkProcess__i5" icon={ArrowRight} size={16} />
             </Link>
             <Link href={$t("HowWeWorkProcess__u1", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors hover:bg-slate-50" style={{ color: TEAL, border: `1.5px solid ${TEAL}` }}>
-              <Calendar size={16} />
-              {$t("HowWeWorkProcess__t15", "Schedule a Call")}<ArrowRight size={16} className="ml-1" />
+              <CmsIcon k="HowWeWorkProcess__i6" icon={Calendar} size={16} />
+              {$t("HowWeWorkProcess__t15", "Schedule a Call")}<CmsIcon k="HowWeWorkProcess__i7" icon={ArrowRight} size={16} className="ml-1" />
             </Link>
           </div>
 

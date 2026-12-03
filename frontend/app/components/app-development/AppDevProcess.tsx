@@ -377,11 +377,7 @@ export default function AppDevProcess() {
             <div className="flex flex-col justify-center lg:pl-10">
               <div className="flex items-center gap-2.5 mb-4">
                 <div className="flex -space-x-2">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-7 w-7 rounded-full ring-2 ring-white overflow-hidden relative bg-slate-200">
-                      <Image src={$t("AppDevProcess__t35", "/image1.webp")} alt={$t("AppDevProcess__t36", "Client")} fill className="object-cover" />
-                    </div>
-                  ))}
+                  <Image src={$t("AppDevProcess__avatars", "/trusted-clients.webp")} alt={$t("AppDevProcess__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-7 w-auto max-w-none" />
                 </div>
                 <p className="text-[11px] text-slate-500">{rich($t("AppDevProcess__t37m", "<span class=\"font-bold text-[#132a43]\">50+ businesses</span> transformed with ProManage"))}</p>
               </div>

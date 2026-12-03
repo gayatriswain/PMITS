@@ -8,13 +8,14 @@ import { ArrowRight, BarChart3, CheckCircle2, Headphones, Layers, Rocket, Shield
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2333";
 const TEAL = "#0f766e";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const FEATURE_ICONS: LucideIcon[] = [Layers, Zap, TrendingUp, ShieldCheck];
-const PROMISE_ICONS: LucideIcon[] = [CheckCircle2, Headphones, ShieldCheck];
+const FEATURE_ICONS: LucideIcon[] = [cmsIcon("WebHostingScale__i1", Layers), cmsIcon("WebHostingScale__i2", Zap), cmsIcon("WebHostingScale__i3", TrendingUp), cmsIcon("WebHostingScale__i4", ShieldCheck)];
+const PROMISE_ICONS: LucideIcon[] = [cmsIcon("WebHostingScale__i5", CheckCircle2), cmsIcon("WebHostingScale__i6", Headphones), cmsIcon("WebHostingScale__i7", ShieldCheck)];
 
 const stages__cms = [
   { title: "Start", text: "Launch your website with confidence." },
@@ -79,7 +80,7 @@ function StageMock({ i }: { i: number }) {
               <path d="M0 48 L18 36 L32 40 L50 24 L66 28 L84 8 L100 2 L100 50 L0 50Z" fill="#cfece6" />
               <path d="M0 48 L18 36 L32 40 L50 24 L66 28 L84 8 L100 2" fill="none" stroke={TEAL} strokeWidth="2" />
             </svg>
-            <ShoppingCart className="mb-2 h-5 w-5" style={{ color: TEAL }} />
+            <CmsIcon k="WebHostingScale__i8" icon={ShoppingCart} className="mb-2 h-5 w-5" style={{ color: TEAL }} />
           </div>
         )}
       </div>
@@ -101,7 +102,7 @@ export default function WebHostingScale() {
           {/* header */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
             <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: TEAL }}>
-              <span className="grid h-6 w-6 place-items-center rounded-md bg-[#e1f3ef]"><BarChart3 className="h-3.5 w-3.5" /></span>
+              <span className="grid h-6 w-6 place-items-center rounded-md bg-[#e1f3ef]"><CmsIcon k="WebHostingScale__i9" icon={BarChart3} className="h-3.5 w-3.5" /></span>
               {html($t("WebHostingScale__t1", "Built to scale"))}
             </span>
             <h2 className="text-h2 font-heading mt-4 font-bold tracking-[-0.02em]" style={{ color: NAVY }}>{rich($t("WebHostingScale__t2m", "More Traffic? <span class=\"text-[#0f766e]\">No Problem.</span>"))}</h2>
@@ -117,7 +118,7 @@ export default function WebHostingScale() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#eef7f5]"><TrendingUp className="h-5 w-5" style={{ color: TEAL }} /></span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#eef7f5]"><CmsIcon k="WebHostingScale__i10" icon={TrendingUp} className="h-5 w-5" style={{ color: TEAL }} /></span>
             <p className="text-[12px] font-bold uppercase leading-snug tracking-wide" style={{ color: NAVY }}>{rich($t("WebHostingScale__t5m", "Your business <span class=\"text-[#0f766e]\">grows</span><br>Your hosting <span class=\"text-[#0f766e]\">keeps up</span>"))}</p>
           </motion.div>
 
@@ -131,14 +132,14 @@ export default function WebHostingScale() {
             </svg>
             <div className="grid items-center gap-6 lg:grid-cols-[90px_1fr_32px_1fr_32px_1fr_90px] lg:gap-3">
               <div className="hidden flex-col items-center gap-2 lg:flex">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(15,35,51,0.45)] ring-1 ring-slate-100"><Rocket className="h-7 w-7" style={{ color: TEAL }} /></span>
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(15,35,51,0.45)] ring-1 ring-slate-100"><CmsIcon k="WebHostingScale__i11" icon={Rocket} className="h-7 w-7" style={{ color: TEAL }} /></span>
                 <span className="text-caption font-medium text-slate-600">{html($t("WebHostingScale__t9", "Get Started"))}</span>
               </div>
               {stages.map((s, i) => (
                 <React.Fragment key={i}>
                   {i > 0 && (
                     <span aria-hidden className="mx-auto hidden h-8 w-8 place-items-center rounded-full border-2 bg-white lg:grid" style={{ borderColor: TEAL, color: TEAL }}>
-                      <ArrowRight className="h-4 w-4" />
+                      <CmsIcon k="WebHostingScale__i12" icon={ArrowRight} className="h-4 w-4" />
                     </span>
                   )}
                   <motion.div
@@ -162,7 +163,7 @@ export default function WebHostingScale() {
                 </React.Fragment>
               ))}
               <div className="hidden flex-col items-center gap-2 lg:flex">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(15,35,51,0.45)] ring-1 ring-slate-100"><BarChart3 className="h-7 w-7" style={{ color: TEAL }} /></span>
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(15,35,51,0.45)] ring-1 ring-slate-100"><CmsIcon k="WebHostingScale__i13" icon={BarChart3} className="h-7 w-7" style={{ color: TEAL }} /></span>
                 <span className="text-caption font-medium text-slate-600">{html($t("WebHostingScale__t10", "Keep Scaling"))}</span>
               </div>
             </div>
@@ -212,7 +213,7 @@ export default function WebHostingScale() {
               <div className="flex flex-wrap gap-3">
                 <Link href={$t("WebHostingScale__t15", "/contact")} className="group inline-flex items-center gap-3 rounded-full bg-[#14907f] py-2 pl-6 pr-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#12a08c]">
                   {$t("WebHostingScale__t16", "Get Started Now")}
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#0f766e] transition-transform group-hover:translate-x-0.5"><ArrowRight className="h-4 w-4" /></span>
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#0f766e] transition-transform group-hover:translate-x-0.5"><CmsIcon k="WebHostingScale__i14" icon={ArrowRight} className="h-4 w-4" /></span>
                 </Link>
                 <Link href={$t("WebHostingScale__t17", "/contact")} className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white/10">
                   {$t("WebHostingScale__t18", "View Plans")}

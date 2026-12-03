@@ -27,6 +27,7 @@ import CountUp from "../shared/CountUp";
 import { Inner, LH2, LPill, LS, Panel, Stars, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 type Biz = { name: string; rating: number; reviews: number; type: string; dist: string; img: string };
 type Case = {
@@ -175,7 +176,7 @@ export default function LocalSeoResults() {
 
         <div className="relative mt-10 flex items-center gap-4">
           <button type="button" onClick={() => go(i - 1)} aria-label="Previous case study" className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0f766e] text-white shadow-lg transition hover:scale-105 lg:flex">
-            <ChevronLeft className="h-6 w-6" />
+            <CmsIcon k="LocalSeoResults__i1" icon={ChevronLeft} className="h-6 w-6" />
           </button>
 
           <motion.div
@@ -188,13 +189,13 @@ export default function LocalSeoResults() {
             {/* search mock */}
             <div className="border-b border-slate-100 p-5 lg:border-b-0 lg:border-r lg:p-6">
               <div className="flex items-center gap-3 rounded-full border border-slate-200 px-4 py-3">
-                <Search className="h-5 w-5 text-slate-700" />
+                <CmsIcon k="LocalSeoResults__i2" icon={Search} className="h-5 w-5 text-slate-700" />
                 <AnimatePresence mode="wait">
                   <motion.span key={c.query} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1 text-[15px] text-slate-800">
                     {c.query}
                   </motion.span>
                 </AnimatePresence>
-                <X className="h-4 w-4 text-slate-500" />
+                <CmsIcon k="LocalSeoResults__i3" icon={X} className="h-4 w-4 text-slate-500" />
               </div>
               <div className="mt-3 flex gap-5 border-b border-slate-100 px-1 text-[14px] text-slate-600">
                 {[$t("LocalSeoResults__t6", "All"), $t("LocalSeoResults__t7", "Maps"), $t("LocalSeoResults__t8", "Images"), $t("LocalSeoResults__t9", "Shopping"), $t("LocalSeoResults__t10", "News")].map((t, k) => (
@@ -205,8 +206,8 @@ export default function LocalSeoResults() {
               </div>
               <p className="text-body mt-4 flex items-center justify-between font-medium text-[#0b1b33]">
                 <span className="flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4" /> {html($t("LocalSeoResults__t11", "Businesses"))}</span>
-                <ChevronRight className="h-4 w-4 text-slate-400" />
+                  <CmsIcon k="LocalSeoResults__i4" icon={BarChart3} className="h-4 w-4" /> {html($t("LocalSeoResults__t11", "Businesses"))}</span>
+                <CmsIcon k="LocalSeoResults__i5" icon={ChevronRight} className="h-4 w-4 text-slate-400" />
               </p>
               <AnimatePresence mode="wait">
                 <motion.ul key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease }} className="mt-3 space-y-2">
@@ -228,8 +229,8 @@ export default function LocalSeoResults() {
                       </span>
                       <span className="hidden gap-3 text-center text-[10.5px] text-slate-500 sm:flex">
                         {[
-                          { I: Phone, l: $t("LocalSeoResults__t14", "Call") },
-                          { I: Globe2, l: $t("LocalSeoResults__t15", "Website") },
+                          { I: cmsIcon("LocalSeoResults__i6", Phone), l: $t("LocalSeoResults__t14", "Call") },
+                          { I: cmsIcon("LocalSeoResults__i7", Globe2), l: $t("LocalSeoResults__t15", "Website") },
                         ].map(({ I, l }) => (
                           <span key={l} className="flex flex-col items-center gap-1">
                             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 text-[#0f766e]">
@@ -256,15 +257,15 @@ export default function LocalSeoResults() {
                   <span>
                     <span className={`${heading.className} block text-xl font-semibold text-[#0b1b33] 2xl:text-2xl`}>{c.title}</span>
                     <span className="flex items-center gap-1.5 text-sm text-slate-500">
-                      <MapPin className="h-4 w-4 text-[#0f766e]" /> {c.area}
+                      <CmsIcon k="LocalSeoResults__i8" icon={MapPin} className="h-4 w-4 text-[#0f766e]" /> {c.area}
                     </span>
                   </span>
                 </div>
                 <div className="mt-5 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-[minmax(0,1fr)_170px] 2xl:grid-cols-[minmax(0,1fr)_230px]">
                   <div className="space-y-4">
                     {[
-                      { I: Target, h: $t("LocalSeoResults__t17", "Challenge"), t: c.challenge },
-                      { I: Zap, h: $t("LocalSeoResults__t18", "What We Did"), t: c.did },
+                      { I: cmsIcon("LocalSeoResults__i9", Target), h: $t("LocalSeoResults__t17", "Challenge"), t: c.challenge },
+                      { I: cmsIcon("LocalSeoResults__i10", Zap), h: $t("LocalSeoResults__t18", "What We Did"), t: c.did },
                     ].map(({ I, h, t }) => (
                       <div key={h} className="flex gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-[#0f766e]">
@@ -278,7 +279,7 @@ export default function LocalSeoResults() {
                     ))}
                     <div className="flex gap-3">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-[#0f766e]">
-                        <Trophy className="h-4 w-4" />
+                        <CmsIcon k="LocalSeoResults__i11" icon={Trophy} className="h-4 w-4" />
                       </span>
                       <span className="text-[14px] text-slate-700 2xl:text-[15.5px]">
                         <span className="block text-[12px] font-bold uppercase tracking-wide text-[#0b1b33]">{html($t("LocalSeoResults__t19", "The Result"))}</span>
@@ -301,10 +302,10 @@ export default function LocalSeoResults() {
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-teal-50/70 p-4 sm:grid-cols-4">
                   {[
-                    { I: Eye, v: c.views, s: "%", l: $t("LocalSeoResults__t26", "More Visibility") },
-                    { I: Phone, v: c.calls, s: "%", l: $t("LocalSeoResults__t27", "More Calls") },
-                    { I: Navigation, v: c.directions, s: "%", l: $t("LocalSeoResults__t28", "More Directions") },
-                    { I: Trophy, v: 3, s: "", l: $t("LocalSeoResults__t29", "Rankings"), p: $t("LocalSeoResults__t30", "Top ") },
+                    { I: cmsIcon("LocalSeoResults__i12", Eye), v: c.views, s: "%", l: $t("LocalSeoResults__t26", "More Visibility") },
+                    { I: cmsIcon("LocalSeoResults__i13", Phone), v: c.calls, s: "%", l: $t("LocalSeoResults__t27", "More Calls") },
+                    { I: cmsIcon("LocalSeoResults__i14", Navigation), v: c.directions, s: "%", l: $t("LocalSeoResults__t28", "More Directions") },
+                    { I: cmsIcon("LocalSeoResults__i15", Trophy), v: 3, s: "", l: $t("LocalSeoResults__t29", "Rankings"), p: $t("LocalSeoResults__t30", "Top ") },
                   ].map(({ I, v, s, l, p }) => (
                     <div key={l} className="flex items-center gap-2.5">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#0f766e] shadow-sm">
@@ -325,7 +326,7 @@ export default function LocalSeoResults() {
           </motion.div>
 
           <button type="button" onClick={() => go(i + 1)} aria-label="Next case study" className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0f766e] text-white shadow-lg transition hover:scale-105 lg:flex">
-            <ChevronRight className="h-6 w-6" />
+            <CmsIcon k="LocalSeoResults__i16" icon={ChevronRight} className="h-6 w-6" />
           </button>
         </div>
 

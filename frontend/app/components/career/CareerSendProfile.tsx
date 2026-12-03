@@ -29,6 +29,7 @@ import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
 import { onApplyForJob, type JobOption } from "./careerJobs";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const caveat = { className: "font-caveat" }; // global font from app/layout.tsx
 
@@ -314,7 +315,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                     <div className="absolute top-2 w-[100px] h-[75px] rounded-t-lg bg-white shadow-sm p-2 flex flex-col gap-1.5 border border-slate-100 z-0">
                       <div className="flex items-center gap-1.5">
                         <div className="w-4 h-4 rounded-full bg-teal-50 flex items-center justify-center text-[#00a8b5]">
-                          <User size={10} strokeWidth={2.5} />
+                          <CmsIcon k="CareerSendProfile__i1" icon={User} size={10} strokeWidth={2.5} />
                         </div>
                         <div className="w-10 h-1 rounded-full bg-slate-200" />
                       </div>
@@ -353,7 +354,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                   {/* Item 1: We're always growing */}
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-cyan-50 border border-cyan-150 flex items-center justify-center shrink-0 text-[#008f9c] mt-0.5">
-                      <Users size={14} strokeWidth={2.4} />
+                      <CmsIcon k="CareerSendProfile__i2" icon={Users} size={14} strokeWidth={2.4} />
                     </div>
                     <div>
                       <h4 className="text-[13px] font-bold text-[#0a1f2c] leading-tight">
@@ -366,7 +367,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                   {/* Item 2: The right match matters */}
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-teal-50 border border-teal-150 flex items-center justify-center shrink-0 text-[#008f9c] mt-0.5">
-                      <Target size={14} strokeWidth={2.4} />
+                      <CmsIcon k="CareerSendProfile__i3" icon={Target} size={14} strokeWidth={2.4} />
                     </div>
                     <div>
                       <h4 className="text-[13px] font-bold text-[#0a1f2c] leading-tight">
@@ -379,7 +380,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                   {/* Item 3: Your skills can inspire */}
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-150 flex items-center justify-center shrink-0 text-[#008f9c] mt-0.5">
-                      <Heart size={14} strokeWidth={2.4} />
+                      <CmsIcon k="CareerSendProfile__i4" icon={Heart} size={14} strokeWidth={2.4} />
                     </div>
                     <div>
                       <h4 className="text-[13px] font-bold text-[#0a1f2c] leading-tight">
@@ -422,7 +423,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
               {/* Card Header with circular icon */}
               <div className="flex items-start gap-4 mb-7">
                 <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#008f9c] to-[#04616d] text-white flex items-center justify-center shrink-0 shadow-lg shadow-teal-700/20">
-                  <Send size={22} strokeWidth={2.2} className="rotate-12 translate-x-0.5 -translate-y-0.5" />
+                  <CmsIcon k="CareerSendProfile__i5" icon={Send} size={22} strokeWidth={2.2} className="rotate-12 translate-x-0.5 -translate-y-0.5" />
                 </div>
                 <div>
                   <div className="relative inline-block">
@@ -452,7 +453,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                     className="py-12 px-6 text-center flex flex-col items-center"
                   >
                     <div className="w-16 h-16 rounded-full bg-teal-50 border-2 border-teal-200 text-[#008f9c] flex items-center justify-center shadow-lg mb-4">
-                      <CheckCircle2 size={36} strokeWidth={2.4} />
+                      <CmsIcon k="CareerSendProfile__i6" icon={CheckCircle2} size={36} strokeWidth={2.4} />
                     </div>
                     <h4 className="text-h5 font-bold text-[#0a1f2c]">{html($t("CareerSendProfile__t21", "Profile Submitted!"))}</h4>
                     <p className="text-small text-slate-600 mt-2 max-w-md">
@@ -474,7 +475,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           {html($t("CareerSendProfile__t24", "Full Name"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                            <User size={15} />
+                            <CmsIcon k="CareerSendProfile__i7" icon={User} size={15} />
                           </span>
                           <input
                             type="text"
@@ -493,7 +494,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           {html($t("CareerSendProfile__t26", "Email Address"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                            <Mail size={15} />
+                            <CmsIcon k="CareerSendProfile__i8" icon={Mail} size={15} />
                           </span>
                           <input
                             type="email"
@@ -515,7 +516,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           {html($t("CareerSendProfile__t28", "Phone Number"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                            <Phone size={15} />
+                            <CmsIcon k="CareerSendProfile__i9" icon={Phone} size={15} />
                           </span>
                           <input
                             type="tel"
@@ -534,7 +535,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           {html($t("CareerSendProfile__t30", "Experience"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-                            <Briefcase size={15} />
+                            <CmsIcon k="CareerSendProfile__i10" icon={Briefcase} size={15} />
                           </span>
                           <select
                             required
@@ -551,7 +552,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                             <option value="8+ Yrs">{$t("CareerSendProfile__t36", "8+ Yrs")}</option>
                           </select>
                           <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-                            <ChevronDown size={14} />
+                            <CmsIcon k="CareerSendProfile__i11" icon={ChevronDown} size={14} />
                           </span>
                         </div>
                       </div>
@@ -563,7 +564,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                         {html($t("CareerSendProfile__t60", "Position Applying For"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-                          <Target size={15} />
+                          <CmsIcon k="CareerSendProfile__i12" icon={Target} size={15} />
                         </span>
                         <select
                           id="career-position"
@@ -578,7 +579,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           ))}
                         </select>
                         <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-                          <ChevronDown size={14} />
+                          <CmsIcon k="CareerSendProfile__i13" icon={ChevronDown} size={14} />
                         </span>
                       </div>
                     </div>
@@ -589,7 +590,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                         {html($t("CareerSendProfile__t37", "Current Role / Most Recent Role"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                          <Briefcase size={15} />
+                          <CmsIcon k="CareerSendProfile__i14" icon={Briefcase} size={15} />
                         </span>
                         <input
                           type="text"
@@ -608,7 +609,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                         {html($t("CareerSendProfile__t39", "Skills / Expertise (optional)"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                          <Sparkles size={15} />
+                          <CmsIcon k="CareerSendProfile__i15" icon={Sparkles} size={15} />
                         </span>
                         <input
                           type="text"
@@ -627,7 +628,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                         {html($t("CareerSendProfile__t41", "Tell us about yourself"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-3 text-slate-400">
-                          <PenLine size={15} />
+                          <CmsIcon k="CareerSendProfile__i16" icon={PenLine} size={15} />
                         </span>
                         <textarea
                           rows={3}
@@ -670,7 +671,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           <div className="flex items-center justify-between w-full">
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 rounded-xl bg-teal-100 text-[#008f9c] flex items-center justify-center">
-                                <FileText size={18} />
+                                <CmsIcon k="CareerSendProfile__i17" icon={FileText} size={18} />
                               </div>
                               <div>
                                 <p className="text-caption font-bold text-[#0a1f2c] line-clamp-1">
@@ -688,14 +689,14 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                               }}
                               className="w-7 h-7 rounded-full bg-slate-200/80 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-slate-500 transition-colors"
                             >
-                              <X size={14} />
+                              <CmsIcon k="CareerSendProfile__i18" icon={X} size={14} />
                             </button>
                           </div>
                         ) : (
                           <>
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 rounded-xl bg-teal-50 border border-teal-150 flex items-center justify-center text-[#008f9c] group-hover:scale-105 transition-transform">
-                                <UploadCloud size={18} />
+                                <CmsIcon k="CareerSendProfile__i19" icon={UploadCloud} size={18} />
                               </div>
                               <div className="text-left">
                                 <p className="text-small text-slate-700">
@@ -732,14 +733,14 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                       >
                         <span>{isSubmitting ? $t("CareerSendProfile__t48", "Submitting...") : $t("CareerSendProfile__t49", "Submit Profile")}</span>
                         <span className="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center transition-transform group-hover:rotate-12 group-hover:scale-110">
-                          <Send size={13} className="translate-x-0.5 -translate-y-0.5" />
+                          <CmsIcon k="CareerSendProfile__i20" icon={Send} size={13} className="translate-x-0.5 -translate-y-0.5" />
                         </span>
                       </button>
 
                       {/* Trust Badge */}
                       <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#008f9c] shrink-0">
-                          <ShieldCheck size={18} strokeWidth={2.2} />
+                          <CmsIcon k="CareerSendProfile__i21" icon={ShieldCheck} size={18} strokeWidth={2.2} />
                         </div>
                         <div className="text-[11px] text-slate-500 leading-tight">
                           <p className="font-semibold text-slate-700">{rich($t("CareerSendProfile__t50", "Your information is safe with us."))}</p>

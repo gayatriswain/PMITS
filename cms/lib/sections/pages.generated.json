@@ -752,14 +752,14 @@
         "label": "Location Hero"
       },
       {
-        "key": "trusted-bar",
-        "component": "TrustedBar",
-        "label": "Trusted Bar"
-      },
-      {
         "key": "services",
         "component": "LocationServices",
         "label": "Location Services"
+      },
+      {
+        "key": "trusted-bar",
+        "component": "TrustedBar",
+        "label": "Trusted Bar"
       },
       {
         "key": "industries-we-empower",

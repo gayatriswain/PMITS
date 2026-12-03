@@ -21,6 +21,7 @@ import Container from '../shared/Container';
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 export default function WebHostingSecurity() {
   const $t = useCmsText();
@@ -42,7 +43,7 @@ export default function WebHostingSecurity() {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center gap-1.5 text-[#0f766e] text-[11px] font-bold tracking-widest uppercase mb-4">
-              {html($t("WebHostingSecurity__t1", "SECURITY YOU CAN TRUST "))}<ShieldCheck size={14} />
+              {html($t("WebHostingSecurity__t1", "SECURITY YOU CAN TRUST "))}<CmsIcon k="WebHostingSecurity__i1" icon={ShieldCheck} size={14} />
             </div>
 
             <h2 className="text-h2 font-black text-[#0f2923] mb-5">{rich($t("WebHostingSecurity__t2m", "Protected Before<br><span class=\"text-[#0f766e]\">Problems Happen.</span>"))}</h2>
@@ -63,7 +64,7 @@ export default function WebHostingSecurity() {
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl border border-[#10b981]/30 bg-[#f0fdf9] flex items-center justify-center shrink-0">
-                  <Lock size={17} className="text-[#10b981]" />
+                  <CmsIcon k="WebHostingSecurity__i2" icon={Lock} size={17} className="text-[#10b981]" />
                 </div>
                 <div>
                   <p className="text-small font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t7", "Your website is secure"))}</p>
@@ -76,16 +77,16 @@ export default function WebHostingSecurity() {
             <div className="bg-white rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-slate-100">
               <div className="flex items-center justify-between gap-2">
                 {[
-                  { icon: <User size={16} className="text-[#0f766e]" />, label: $t("WebHostingSecurity__t9", 'Visitor'), sub: $t("WebHostingSecurity__t10", 'User requests\nyour website') },
+                  { icon: <CmsIcon k="WebHostingSecurity__i3" icon={User} size={16} className="text-[#0f766e]" />, label: $t("WebHostingSecurity__t9", 'Visitor'), sub: $t("WebHostingSecurity__t10", 'User requests\nyour website') },
                   { arrow: true },
-                  { icon: <Shield size={16} className="text-[#10b981]" />, label: $t("WebHostingSecurity__t11", 'Firewall'), sub: $t("WebHostingSecurity__t12", 'We block threats\nand bad bots'), highlight: true },
+                  { icon: <CmsIcon k="WebHostingSecurity__i4" icon={Shield} size={16} className="text-[#10b981]" />, label: $t("WebHostingSecurity__t11", 'Firewall'), sub: $t("WebHostingSecurity__t12", 'We block threats\nand bad bots'), highlight: true },
                   { arrow: true },
-                  { icon: <Server size={16} className="text-[#0f766e]" />, label: $t("WebHostingSecurity__t13", 'Your Website'), sub: $t("WebHostingSecurity__t14", 'Delivers fast and\nsecurely') },
+                  { icon: <CmsIcon k="WebHostingSecurity__i5" icon={Server} size={16} className="text-[#0f766e]" />, label: $t("WebHostingSecurity__t13", 'Your Website'), sub: $t("WebHostingSecurity__t14", 'Delivers fast and\nsecurely') },
                   { arrow: true },
-                  { icon: <ShieldCheck size={16} className="text-[#0f766e]" />, label: $t("WebHostingSecurity__t15", 'Protected Data'), sub: $t("WebHostingSecurity__t16", 'Your data stays\nsafe and private') },
+                  { icon: <CmsIcon k="WebHostingSecurity__i6" icon={ShieldCheck} size={16} className="text-[#0f766e]" />, label: $t("WebHostingSecurity__t15", 'Protected Data'), sub: $t("WebHostingSecurity__t16", 'Your data stays\nsafe and private') },
                 ].map((item, i) =>
                   item.arrow ? (
-                    <ArrowRight key={i} size={12} className="text-[#a7f3d0] shrink-0" />
+                    <CmsIcon k="WebHostingSecurity__i7" icon={ArrowRight} key={i} size={12} className="text-[#a7f3d0] shrink-0" />
                   ) : (
                     <div key={i} className="flex flex-col items-center text-center gap-1.5 flex-1 min-w-0">
                       <div className={`w-9 h-9 rounded-full flex items-center justify-center ${item.highlight ? 'bg-[#f0fdf9] border border-[#10b981]/30' : 'bg-[#f8fcfb]'}`}>
@@ -240,7 +241,7 @@ export default function WebHostingSecurity() {
               {/* Protected banner inside browser */}
               <div className="mx-4 mb-4 mt-1 bg-white rounded-xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] border border-slate-100 p-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-[#10b981]/10 flex items-center justify-center shrink-0">
-                  <ShieldCheck size={15} className="text-[#10b981]" />
+                  <CmsIcon k="WebHostingSecurity__i8" icon={ShieldCheck} size={15} className="text-[#10b981]" />
                 </div>
                 <div>
                   <p className="text-[11px] font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t29", "Your website is protected"))}</p>
@@ -257,7 +258,7 @@ export default function WebHostingSecurity() {
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0 }}
             >
               <div className="w-10 h-10 rounded-xl bg-[#10b981] flex items-center justify-center shrink-0">
-                <Lock size={17} className="text-white" />
+                <CmsIcon k="WebHostingSecurity__i9" icon={Lock} size={17} className="text-white" />
               </div>
               <div>
                 <p className="text-caption font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t31", "SSL Encryption"))}</p>
@@ -274,7 +275,7 @@ export default function WebHostingSecurity() {
             >
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center shrink-0">
-                  <Server size={16} className="text-white" />
+                  <CmsIcon k="WebHostingSecurity__i10" icon={Server} size={16} className="text-white" />
                 </div>
                 <p className="text-caption font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t34m", "Firewall<br>Protection"))}</p>
               </div>
@@ -290,7 +291,7 @@ export default function WebHostingSecurity() {
             >
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center shrink-0">
-                  <Bug size={16} className="text-white" />
+                  <CmsIcon k="WebHostingSecurity__i11" icon={Bug} size={16} className="text-white" />
                 </div>
                 <p className="text-caption font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t37m", "Malware<br>Protection"))}</p>
               </div>
@@ -305,7 +306,7 @@ export default function WebHostingSecurity() {
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
             >
               <div className="w-10 h-10 rounded-xl bg-[#10b981] flex items-center justify-center shrink-0">
-                <RefreshCcw size={17} className="text-white" />
+                <CmsIcon k="WebHostingSecurity__i12" icon={RefreshCcw} size={17} className="text-white" />
               </div>
               <div>
                 <p className="text-caption font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t40", "Daily Backups"))}</p>
@@ -322,7 +323,7 @@ export default function WebHostingSecurity() {
             >
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center shrink-0">
-                  <Database size={16} className="text-white" />
+                  <CmsIcon k="WebHostingSecurity__i13" icon={Database} size={16} className="text-white" />
                 </div>
                 <p className="text-caption font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t43", "Protected Data"))}</p>
               </div>
@@ -344,7 +345,7 @@ export default function WebHostingSecurity() {
           <div className="flex items-center gap-5">
             <div className="relative shrink-0">
               <div className="w-16 h-16 rounded-full bg-[#0f766e] flex items-center justify-center shadow-[0_8px_24px_rgba(15,118,110,0.25)]">
-                <ShieldCheck size={28} className="text-white" />
+                <CmsIcon k="WebHostingSecurity__i14" icon={ShieldCheck} size={28} className="text-white" />
               </div>
               <div className="absolute inset-0 rounded-full border-2 border-[#0f766e]/20 scale-125"></div>
               <div className="absolute inset-0 rounded-full border border-[#0f766e]/10 scale-[1.6]"></div>
@@ -359,9 +360,9 @@ export default function WebHostingSecurity() {
           {/* Right feature pills */}
           <div className="flex flex-wrap items-center gap-5 bg-white px-6 py-4 rounded-2xl shadow-sm border border-slate-100">
             {[
-              { icon: <MonitorSmartphone size={18} className="text-[#0f766e]" />, title: $t("WebHostingSecurity__t48", '24/7 Monitoring'), sub: $t("WebHostingSecurity__t49", 'Always watching\nfor threats.') },
-              { icon: <Zap size={18} className="text-[#10b981] fill-[#10b981]" />, title: $t("WebHostingSecurity__t50", 'Instant Alerts'), sub: $t("WebHostingSecurity__t51", 'We act fast and\nkeep you informed.') },
-              { icon: <Headset size={18} className="text-[#0f766e]" />, title: $t("WebHostingSecurity__t52", 'Human Support'), sub: $t("WebHostingSecurity__t53", 'Real people ready\nto help you.') },
+              { icon: <CmsIcon k="WebHostingSecurity__i15" icon={MonitorSmartphone} size={18} className="text-[#0f766e]" />, title: $t("WebHostingSecurity__t48", '24/7 Monitoring'), sub: $t("WebHostingSecurity__t49", 'Always watching\nfor threats.') },
+              { icon: <CmsIcon k="WebHostingSecurity__i16" icon={Zap} size={18} className="text-[#10b981] fill-[#10b981]" />, title: $t("WebHostingSecurity__t50", 'Instant Alerts'), sub: $t("WebHostingSecurity__t51", 'We act fast and\nkeep you informed.') },
+              { icon: <CmsIcon k="WebHostingSecurity__i17" icon={Headset} size={18} className="text-[#0f766e]" />, title: $t("WebHostingSecurity__t52", 'Human Support'), sub: $t("WebHostingSecurity__t53", 'Real people ready\nto help you.') },
             ].map((item, i, arr) => (
               <React.Fragment key={i}>
                 <div className="flex items-center gap-3">

@@ -26,6 +26,7 @@ import CountUp from "../shared/CountUp";
 import { BrandIcon, Inner, LH2, LS, Panel, Spark, Stars, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const ITEMS__cms = [
   { Icon: FileText, title: "Complete & Accurate Information", text: "We ensure every detail is correct, consistent, and compelling." },
@@ -71,7 +72,7 @@ function ProfileCard() {
         </span>
         <div className="px-3 pb-2 pt-3">
           <p className={`text-body ${heading.className} flex items-center gap-2 font-bold text-[#0b1b33]`}>
-            {rich($t("LocalSeoDominate__t2", "Your Business "))}<BadgeCheck className="h-5 w-5 fill-blue-500 text-white" />
+            {rich($t("LocalSeoDominate__t2", "Your Business "))}<CmsIcon k="LocalSeoDominate__i1" icon={BadgeCheck} className="h-5 w-5 fill-blue-500 text-white" />
           </p>
           <p className="text-small mt-1 flex items-center gap-1.5 text-slate-600">
             {rich($t("LocalSeoDominate__t3", "4.9 "))}<Stars className="h-4 w-4" /> <span className="text-slate-400">{html($t("LocalSeoDominate__t4", "(256)"))}</span>
@@ -79,10 +80,10 @@ function ProfileCard() {
           <p className="text-small mt-0.5">{rich($t("LocalSeoDominate__t5m", "<span class=\"text-slate-700\">Open</span> <span class=\"text-slate-500\">· Closes 9 PM</span>"))}</p>
           <div className="mt-3 grid grid-cols-4 text-center text-[11px] text-slate-600">
             {[
-              { I: Phone, l: $t("LocalSeoDominate__t7", "Call") },
-              { I: CornerUpRight, l: $t("LocalSeoDominate__t8", "Directions") },
-              { I: Globe2, l: $t("LocalSeoDominate__t9", "Website") },
-              { I: Bookmark, l: $t("LocalSeoDominate__t10", "Save") },
+              { I: cmsIcon("LocalSeoDominate__i2", Phone), l: $t("LocalSeoDominate__t7", "Call") },
+              { I: cmsIcon("LocalSeoDominate__i3", CornerUpRight), l: $t("LocalSeoDominate__t8", "Directions") },
+              { I: cmsIcon("LocalSeoDominate__i4", Globe2), l: $t("LocalSeoDominate__t9", "Website") },
+              { I: cmsIcon("LocalSeoDominate__i5", Bookmark), l: $t("LocalSeoDominate__t10", "Save") },
             ].map(({ I, l }) => (
               <span key={l} className="flex flex-col items-center gap-1">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-[#0f766e] transition-colors hover:bg-teal-50">
@@ -101,14 +102,14 @@ function ProfileCard() {
           </div>
           <ul className="mt-3 space-y-2.5 text-[13px] text-slate-700">
             <li className="flex items-center gap-3">
-              <MapPin className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t16", "123 Main Street, Your City, ST 10001"))}</li>
+              <CmsIcon k="LocalSeoDominate__i6" icon={MapPin} className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t16", "123 Main Street, Your City, ST 10001"))}</li>
             <li className="flex items-center gap-3">
-              <Clock3 className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t17", "Open · Closes 9 PM "))}<ChevronDown className="h-3.5 w-3.5" />
+              <CmsIcon k="LocalSeoDominate__i7" icon={Clock3} className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t17", "Open · Closes 9 PM "))}<CmsIcon k="LocalSeoDominate__i8" icon={ChevronDown} className="h-3.5 w-3.5" />
             </li>
             <li className="flex items-center gap-3">
-              <Phone className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t18", "(555) 123-4567"))}</li>
+              <CmsIcon k="LocalSeoDominate__i9" icon={Phone} className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t18", "(555) 123-4567"))}</li>
             <li className="flex items-center gap-3">
-              <Globe2 className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t19", "yourbusiness.com"))}</li>
+              <CmsIcon k="LocalSeoDominate__i10" icon={Globe2} className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t19", "yourbusiness.com"))}</li>
           </ul>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {LS.gbpThumbs.map((src) => (
@@ -147,7 +148,7 @@ function ProfileCard() {
         transition={{ delay: 0.6, type: "spring", stiffness: 160, damping: 12 }}
         className="absolute right-[30%] top-[62%] hidden sm:block"
       >
-        <MapPin className="h-16 w-16 fill-[#0f766e] text-white drop-shadow-xl 2xl:h-20 2xl:w-20" strokeWidth={1.2} />
+        <CmsIcon k="LocalSeoDominate__i11" icon={MapPin} className="h-16 w-16 fill-[#0f766e] text-white drop-shadow-xl 2xl:h-20 2xl:w-20" strokeWidth={1.2} />
       </motion.span>
       {/* profile views mini card */}
       <motion.div
@@ -183,7 +184,7 @@ export default function LocalSeoDominate() {
           <div>
             <p className="text-caption flex items-center gap-2 font-semibold uppercase tracking-[0.12em] text-[#0f766e]">
               <span className="h-px w-8 bg-[#0f766e]/50" />
-              <MapPin className="h-4 w-4" /> {rich($t("LocalSeoDominate__t22", "Own Your Local Presence"))}</p>
+              <CmsIcon k="LocalSeoDominate__i12" icon={MapPin} className="h-4 w-4" /> {rich($t("LocalSeoDominate__t22", "Own Your Local Presence"))}</p>
             <LH2 className="mt-4 xl:whitespace-nowrap" size="text-[clamp(26px,1.95vw,38px)]">
               {$t("LocalSeoDominate__t23", "Dominate Local Search.")}<br />
               <T>{$t("LocalSeoDominate__t24", "Win More Customers.")}</T>
@@ -226,7 +227,7 @@ export default function LocalSeoDominate() {
             transition={{ duration: 0.8, ease }}
             className="relative z-10 rounded-3xl border border-slate-100 bg-white p-6 shadow-[0_30px_60px_-36px_rgba(15,40,80,.5)] 2xl:p-7"
           >
-            <MessageSquareQuote className="h-9 w-9 text-[#0f766e]" />
+            <CmsIcon k="LocalSeoDominate__i13" icon={MessageSquareQuote} className="h-9 w-9 text-[#0f766e]" />
             <p className={`${heading.className} mt-4 text-2xl font-bold leading-tight text-[#0b1b33]`}>
               {rich($t("LocalSeoDominate__t29", "Real Results."))}<br />
               <T>{$t("LocalSeoDominate__t30", "Real Growth.")}</T>
@@ -238,8 +239,8 @@ export default function LocalSeoDominate() {
             </div>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[
-                { I: Eye, l: $t("LocalSeoDominate__t36", "Profile Views"), v: 215 },
-                { I: Navigation, l: $t("LocalSeoDominate__t37", "Calls from Profile"), v: 160 },
+                { I: cmsIcon("LocalSeoDominate__i14", Eye), l: $t("LocalSeoDominate__t36", "Profile Views"), v: 215 },
+                { I: cmsIcon("LocalSeoDominate__i15", Navigation), l: $t("LocalSeoDominate__t37", "Calls from Profile"), v: 160 },
               ].map(({ I, l, v }) => (
                 <div key={l} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <p className="flex items-center gap-1.5 text-[10.5px] text-slate-500">

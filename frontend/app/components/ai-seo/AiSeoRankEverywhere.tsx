@@ -7,6 +7,7 @@ import { BarChart3, Eye, Mic, Search, TrendingUp, Users } from "lucide-react";
 import { AI, BrandIcon, ClientWordmarks, CtaButton, Pill, Spark, display, ease, type Brand, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const CHANNELS__cms: { brand: Brand; label: string }[] = [
   { brand: "google", label: "Google Search" },
@@ -154,12 +155,12 @@ export default function AiSeoRankEverywhere() {
           transition={{ duration: 0.7, delay: 0.15, ease }}
           className="mx-auto mt-8 flex max-w-[740px] items-center gap-3 rounded-full border border-slate-100 bg-white px-5 py-3.5 shadow-[0_18px_40px_-22px_rgba(15,40,80,.35)] sm:px-7 2xl:py-[18px] 2xl:text-lg"
         >
-          <Search className="h-5 w-5 shrink-0 text-slate-700" />
+          <CmsIcon k="AiSeoRankEverywhere__i1" icon={Search} className="h-5 w-5 shrink-0 text-slate-700" />
           <span className="min-w-0 flex-1 truncate text-sm text-slate-800 sm:text-base">
             {QUERY.slice(0, typed)}
             <span className="ai-anim ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-slate-700" style={{ animation: "aiBlink 1s step-end infinite" }} />
           </span>
-          <Mic className="h-5 w-5 shrink-0 text-slate-700" />
+          <CmsIcon k="AiSeoRankEverywhere__i2" icon={Mic} className="h-5 w-5 shrink-0 text-slate-700" />
         </motion.div>
 
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] 2xl:mt-12 gap-6 lg:mt-10 xl:grid-cols-[200px_minmax(0,1fr)_210px] xl:gap-14 2xl:grid-cols-[210px_minmax(0,740px)_222px] 2xl:justify-between 2xl:gap-0">

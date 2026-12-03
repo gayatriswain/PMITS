@@ -22,6 +22,7 @@ import CountUp from "../shared/CountUp";
 import { CtaButton, Hl, Pill, Spark, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const FEED__cms = [
   { Icon: Search, title: "New keyword opportunity found", sub: "High-intent keyword with strong potential", t: "2m ago" },
@@ -72,7 +73,7 @@ function LiveFeed() {
           </span>
           {rich($t("AiSeoNeverStops__t1", "Live AI Activity"))}<span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold normal-case text-emerald-600">{html($t("AiSeoNeverStops__t2", "● Live"))}</span>
         </p>
-        <ChevronDown className="h-4 w-4 text-slate-400" />
+        <CmsIcon k="AiSeoNeverStops__i1" icon={ChevronDown} className="h-4 w-4 text-slate-400" />
       </div>
       <ul className="mt-3 divide-y divide-slate-100">
         <AnimatePresence initial={false}>
@@ -126,7 +127,7 @@ function Core() {
       ))}
       <span className="ai-anim absolute inset-[28%] rounded-full bg-teal-300/30" style={{ animation: "aiPing 3s ease-out infinite" }} />
       <div className="absolute inset-[27%] flex flex-col items-center justify-center rounded-full border border-white bg-gradient-to-b from-white to-teal-50 text-center shadow-[0_0_60px_rgba(45,212,191,.45),inset_0_0_30px_rgba(45,212,191,.25)]">
-        <BrainCircuit className="h-9 w-9 text-[#0f766e] sm:h-10 sm:w-10" strokeWidth={1.6} />
+        <CmsIcon k="AiSeoNeverStops__i2" icon={BrainCircuit} className="h-9 w-9 text-[#0f766e] sm:h-10 sm:w-10" strokeWidth={1.6} />
         <p className={`${heading.className} mt-1 text-2xl font-extrabold leading-none text-[#0b1b33] sm:text-[28px]`}>{rich($t("AiSeoNeverStops__t5", "AI SEO"))}</p>
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0f766e]">{rich($t("AiSeoNeverStops__t6", "In Action"))}</p>
         <p className="mt-1.5 hidden text-[10px] leading-snug text-slate-500 sm:block">{rich($t("AiSeoNeverStops__t7m", "Learning. Analyzing.<br> Optimizing. Growing."))}</p>
@@ -144,7 +145,7 @@ function GrowthChart() {
       <div className="flex items-center justify-between">
         <p className="text-small font-bold text-[#0b1b33]">{rich($t("AiSeoNeverStops__t9", "Your Growth, Powered by AI"))}</p>
         <span className="flex items-center gap-1 text-[11px] text-slate-500">
-          {html($t("AiSeoNeverStops__t10", "30 Days "))}<ChevronDown className="h-3 w-3" />
+          {html($t("AiSeoNeverStops__t10", "30 Days "))}<CmsIcon k="AiSeoNeverStops__i3" icon={ChevronDown} className="h-3 w-3" />
         </span>
       </div>
       <div className="relative mt-3 flex gap-2">
@@ -254,9 +255,9 @@ export default function AiSeoNeverStops() {
             <div className={`${card} p-4 sm:p-5`}>
               <div className="flex items-center justify-between">
                 <p className="text-small flex items-center gap-2 font-bold text-[#0b1b33]">
-                  <CalendarDays className="h-4 w-4 text-slate-500" /> {rich($t("AiSeoNeverStops__t21", "Today's Impact"))}</p>
+                  <CmsIcon k="AiSeoNeverStops__i4" icon={CalendarDays} className="h-4 w-4 text-slate-500" /> {rich($t("AiSeoNeverStops__t21", "Today's Impact"))}</p>
                 <span className="flex items-center gap-1 text-[11px] text-slate-500">
-                  {html($t("AiSeoNeverStops__t22", "Today "))}<ChevronDown className="h-3 w-3" />
+                  {html($t("AiSeoNeverStops__t22", "Today "))}<CmsIcon k="AiSeoNeverStops__i5" icon={ChevronDown} className="h-3 w-3" />
                 </span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -310,7 +311,7 @@ export default function AiSeoNeverStops() {
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(90deg,#000,transparent_25%,transparent_75%,#000)]"
           />
-          <Sparkles className="relative h-9 w-9 shrink-0 text-[#14a39a]" strokeWidth={1.6} />
+          <CmsIcon k="AiSeoNeverStops__i6" icon={Sparkles} className="relative h-9 w-9 shrink-0 text-[#14a39a]" strokeWidth={1.6} />
           <div className="relative flex-1">
             <p className={`text-body ${heading.className} font-bold text-[#0b1b33]`}>{rich($t("AiSeoNeverStops__t24", "Your AI SEO Team Is Working Right Now"))}</p>
             <p className="text-small mt-1 text-slate-500">{rich($t("AiSeoNeverStops__t25", "Let our AI agents and SEO experts build more visibility, authority, and growth—every single day."))}</p>

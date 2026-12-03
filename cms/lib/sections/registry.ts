@@ -15,7 +15,7 @@ import generated from "./pages.generated.json";
 import contentFields from "./content.generated.json";
 import codedDefaults from "./coded-defaults.generated.json";
 
-export type FieldType = "text" | "textarea" | "richtext" | "richinline" | "image" | "link" | "number" | "boolean" | "select" | "list" | "href" | "textlist" | "group";
+export type FieldType = "text" | "textarea" | "richtext" | "richinline" | "image" | "link" | "number" | "boolean" | "select" | "list" | "href" | "textlist" | "group" | "icon";
 export type Field = {
   name: string;
   label: string;

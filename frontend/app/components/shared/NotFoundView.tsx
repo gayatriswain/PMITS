@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Code2, Home, Megaphone, MessageSquareText, Search, Smartphone } from "lucide-react";
 import Container from "./Container";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2333";
 const TEAL = "#0d9488";
@@ -12,10 +13,10 @@ const DEEP = "#0b3b35";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const LINKS = [
-  { label: "Website Development", href: "/web-software/website-development", icon: Code2 },
-  { label: "App Development", href: "/web-software/app-development", icon: Smartphone },
-  { label: "SEO Services", href: "/seo", icon: Search },
-  { label: "Digital Marketing", href: "/marketing-growth/google-ads", icon: Megaphone },
+  { label: "Website Development", href: "/web-software/website-development", icon: cmsIcon("NotFoundView__i1", Code2) },
+  { label: "App Development", href: "/web-software/app-development", icon: cmsIcon("NotFoundView__i2", Smartphone) },
+  { label: "SEO Services", href: "/seo", icon: cmsIcon("NotFoundView__i3", Search) },
+  { label: "Digital Marketing", href: "/marketing-growth/google-ads", icon: cmsIcon("NotFoundView__i4", Megaphone) },
 ];
 
 /** Animated 404 in the site's style: floating digits, orbiting dots and helpful links. */
@@ -102,7 +103,7 @@ export default function NotFoundView() {
               className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(11,59,53,0.7)] transition-transform hover:-translate-y-0.5"
               style={{ backgroundImage: `linear-gradient(135deg, ${TEAL}, ${DEEP})` }}
             >
-              <Home className="h-4 w-4" />
+              <CmsIcon k="NotFoundView__i5" icon={Home} className="h-4 w-4" />
               Back to Home
             </Link>
             <Link
@@ -110,7 +111,7 @@ export default function NotFoundView() {
               className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-[14px] font-semibold transition-colors hover:border-[#0d9488]/50"
               style={{ color: NAVY }}
             >
-              <MessageSquareText className="h-4 w-4" style={{ color: TEAL }} />
+              <CmsIcon k="NotFoundView__i6" icon={MessageSquareText} className="h-4 w-4" style={{ color: TEAL }} />
               Contact Us
             </Link>
             <button
@@ -118,7 +119,7 @@ export default function NotFoundView() {
               onClick={() => history.back()}
               className="inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[14px] font-semibold text-slate-600 transition-colors hover:text-[#0d9488]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <CmsIcon k="NotFoundView__i7" icon={ArrowLeft} className="h-4 w-4" />
               Go back
             </button>
           </motion.div>
@@ -138,7 +139,7 @@ export default function NotFoundView() {
                     <l.icon className="h-5 w-5 text-[#0d9488] transition-colors group-hover:text-white" />
                   </span>
                   <span className="flex-1 text-[14px] font-semibold" style={{ color: NAVY }}>{l.label}</span>
-                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#0d9488]" />
+                  <CmsIcon k="NotFoundView__i8" icon={ArrowRight} className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#0d9488]" />
                 </Link>
               </motion.li>
             ))}

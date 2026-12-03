@@ -305,9 +305,7 @@ function HeroVisual() {
               <p className="text-[10.5px] text-slate-500">{rich($t("WooHireHero__t17", "Businesses Worldwide"))}</p>
             </div>
             <div className="ml-1 flex -space-x-2">
-              {["#f3d2b6", "#d9b08f", "#c69676"].map((c) => (
-                <span key={c} className="h-7 w-7 rounded-full ring-2 ring-white" style={{ background: `linear-gradient(160deg, ${c}, #a87856)` }} />
-              ))}
+              <Image src={$t("WooHireHero__avatars", "/trusted-clients.webp")} alt={$t("WooHireHero__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-7 w-auto max-w-none" />
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-50 text-[15px] font-semibold ring-2 ring-white" style={{ color: TEAL }}>
                 +
               </span>

@@ -9,14 +9,15 @@ import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { submitEnquiry, goToThankYou } from "@/lib/forms";
 import Honeypot from "@/components/cms/Honeypot";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const MINT = "#3fd3b8";
 const TEAL = "#0f766e";
 const NAVY = "#0f2333";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const PILL_ICONS: LucideIcon[] = [Zap, ShieldCheck, Activity, CloudUpload];
-const ORBIT_ICONS: LucideIcon[] = [Gauge, Lock, CloudUpload, BarChart3];
+const PILL_ICONS: LucideIcon[] = [cmsIcon("WebHostingResponsibility__i1", Zap), cmsIcon("WebHostingResponsibility__i2", ShieldCheck), cmsIcon("WebHostingResponsibility__i3", Activity), cmsIcon("WebHostingResponsibility__i4", CloudUpload)];
+const ORBIT_ICONS: LucideIcon[] = [cmsIcon("WebHostingResponsibility__i5", Gauge), cmsIcon("WebHostingResponsibility__i6", Lock), cmsIcon("WebHostingResponsibility__i7", CloudUpload), cmsIcon("WebHostingResponsibility__i8", BarChart3)];
 
 const pills__cms = [{ label: "Fast" }, { label: "Secure" }, { label: "Monitored" }, { label: "Backed Up" }];
 const assurances__cms = [
@@ -78,7 +79,7 @@ export default function WebHostingResponsibility() {
             {/* left */}
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white/90">
-                <HeartHandshake className="h-4 w-4" style={{ color: MINT }} />
+                <CmsIcon k="WebHostingResponsibility__i9" icon={HeartHandshake} className="h-4 w-4" style={{ color: MINT }} />
                 {html($t("WebHostingResponsibility__t2", "Let us handle it"))}
               </span>
               <h2 className="text-h2 font-heading mt-5 font-bold leading-[1.08] text-white">{rich($t("WebHostingResponsibility__t3m", "<span class=\"block\">Your Website.</span><span class=\"block text-[#3fd3b8]\">Our Responsibility.</span>"))}</h2>
@@ -122,29 +123,29 @@ export default function WebHostingResponsibility() {
                 <form onSubmit={submit} noValidate className="relative mt-5 flex flex-col gap-3">
                   <Honeypot value={hp} onChange={setHp} />
                   <label className={field}>
-                    <User className="h-4 w-4 shrink-0" />
+                    <CmsIcon k="WebHostingResponsibility__i10" icon={User} className="h-4 w-4 shrink-0" />
                     <input className={input} value={form.name} onChange={set("name")} placeholder={$t("WebHostingResponsibility__t11", "Your Name")} autoComplete="name" />
                   </label>
                   <label className={field}>
-                    <Mail className="h-4 w-4 shrink-0" />
+                    <CmsIcon k="WebHostingResponsibility__i11" icon={Mail} className="h-4 w-4 shrink-0" />
                     <input className={input} type="email" value={form.email} onChange={set("email")} placeholder={$t("WebHostingResponsibility__t12", "Work Email")} autoComplete="email" />
                   </label>
                   <label className={field}>
-                    <Globe className="h-4 w-4 shrink-0" />
+                    <CmsIcon k="WebHostingResponsibility__i12" icon={Globe} className="h-4 w-4 shrink-0" />
                     <input className={input} type="text" inputMode="url" value={form.website} onChange={set("website")} placeholder={$t("WebHostingResponsibility__t13", "Your Website URL")} />
                   </label>
                   <p className="-mt-1 pl-11 text-[11px] text-slate-500">{html($t("WebHostingResponsibility__t14", "e.g., www.yoursite.com"))}</p>
                   {error && <p role="alert" className="text-caption font-semibold text-red-600">{error}</p>}
                   <button type="submit" disabled={sending} className="group mt-1 flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-70" style={{ background: TEAL }}>
                     {sending ? $t("WebHostingResponsibility__t15", "Sending…") : $t("WebHostingResponsibility__t16", "Get My Hosting Recommendation")}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <CmsIcon k="WebHostingResponsibility__i13" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 </form>
               )}
               <ul className="mt-5 grid grid-cols-3 gap-3">
                 {assurances.map((a, i) => (
                   <li key={i} className="flex gap-1.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: TEAL }} />
+                    <CmsIcon k="WebHostingResponsibility__i14" icon={CheckCircle2} className="mt-0.5 h-4 w-4 shrink-0" style={{ color: TEAL }} />
                     <span>
                       <span className="block text-[12px] font-bold" style={{ color: NAVY }}>{a.title}</span>
                       <span className="block text-[11px] leading-snug text-slate-500">{a.text}</span>
@@ -157,7 +158,7 @@ export default function WebHostingResponsibility() {
 
           <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/20"><Users className="h-6 w-6" style={{ color: MINT }} /></span>
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/20"><CmsIcon k="WebHostingResponsibility__i15" icon={Users} className="h-6 w-6" style={{ color: MINT }} /></span>
               <p className="text-small font-semibold text-white">{rich($t("WebHostingResponsibility__t17m", "You focus on your business.<span class=\"block text-[#3fd3b8]\">We'll take care of what keeps your website running.</span>"))}</p>
             </div>
             <p className="font-caveat text-[clamp(22px,2vw,30px)] -rotate-2" style={{ color: MINT }}>{html($t("WebHostingResponsibility__t19", "Let's build something great together."))}</p>

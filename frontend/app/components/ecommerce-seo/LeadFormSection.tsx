@@ -8,6 +8,7 @@ import { Rocket, Clock, ShieldCheck, Lock, ArrowRight } from 'lucide-react';
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 export default function LeadFormSection() {
   const $t = useCmsText();
@@ -73,7 +74,7 @@ export default function LeadFormSection() {
               <div className="flex flex-col sm:flex-row gap-6 mb-12">
                 <div className="flex gap-3 flex-1">
                   <div className="w-10 h-10 rounded-full border border-teal-500/40 flex items-center justify-center shrink-0">
-                    <Rocket size={16} className="text-white" />
+                    <CmsIcon k="LeadFormSection__i1" icon={Rocket} size={16} className="text-white" />
                   </div>
                   <div>
                     <h4 className="text-white text-[13px] font-bold mb-1">{html($t("LeadFormSection__t8", "Free SEO Strategy"))}</h4>
@@ -83,7 +84,7 @@ export default function LeadFormSection() {
                 
                 <div className="flex gap-3 flex-1">
                   <div className="w-10 h-10 rounded-full border border-teal-500/40 flex items-center justify-center shrink-0">
-                    <Clock size={16} className="text-white" />
+                    <CmsIcon k="LeadFormSection__i2" icon={Clock} size={16} className="text-white" />
                   </div>
                   <div>
                     <h4 className="text-white text-[13px] font-bold mb-1">{html($t("LeadFormSection__t10", "Quick Turnaround"))}</h4>
@@ -93,7 +94,7 @@ export default function LeadFormSection() {
                 
                 <div className="flex gap-3 flex-1">
                   <div className="w-10 h-10 rounded-full border border-teal-500/40 flex items-center justify-center shrink-0">
-                    <ShieldCheck size={16} className="text-white" />
+                    <CmsIcon k="LeadFormSection__i3" icon={ShieldCheck} size={16} className="text-white" />
                   </div>
                   <div>
                     <h4 className="text-white text-[13px] font-bold mb-1">{html($t("LeadFormSection__t12", "No Sales Pitch"))}</h4>
@@ -198,12 +199,12 @@ export default function LeadFormSection() {
                   className="disabled:opacity-70 w-full bg-[#0f766e] hover:bg-[#0c5a54] text-white font-bold rounded-lg py-3.5 mt-2 flex items-center justify-center gap-2 transition-colors text-[14px]"
                 >
                   {sending ? $t("LeadFormSection__t29", 'Sending...') : $t("LeadFormSection__t30", 'Get My Free SEO Strategy')}
-                  <ArrowRight size={16} />
+                  <CmsIcon k="LeadFormSection__i4" icon={ArrowRight} size={16} />
                 </button>
                 
                 {/* Footer Note */}
                 <div className="flex items-center justify-center gap-1.5 mt-2 text-[10px] text-slate-500 font-medium">
-                  <Lock size={10} className="text-slate-400" />
+                  <CmsIcon k="LeadFormSection__i5" icon={Lock} size={10} className="text-slate-400" />
                   <span>{html($t("LeadFormSection__t31", "Free consultation"))}</span>
                   <span className="w-1 h-1 rounded-full bg-slate-300 mx-1"></span>
                   <span>{html($t("LeadFormSection__t32", "No obligation"))}</span>

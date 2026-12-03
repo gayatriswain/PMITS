@@ -19,6 +19,26 @@ function imageHostAllowed(url: string) {
   }
 }
 
+const ICON_TAGS = new Set(["path", "circle", "rect", "line", "polyline", "polygon", "ellipse", "g"]);
+const ICON_ATTRS = new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "width", "height", "points", "fill", "stroke", "transform", "opacity", "stroke-width"]);
+
+/** An icon picked in the admin: { name, node } where node is the Lucide drawing (plain SVG shapes only). */
+function cleanIcon(value: unknown, path: string) {
+  const v = (value && typeof value === "object" ? value : {}) as { name?: unknown; node?: unknown };
+  const name = String(v.name ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+  if (v.node === undefined) return name ? { name } : undefined;
+  if (!Array.isArray(v.node) || v.node.length > 60) throw new HttpError(422, `Icon for ${path} is not valid`);
+  const node = v.node.map((el) => {
+    if (!Array.isArray(el) || !ICON_TAGS.has(String(el[0])) || !el[1] || typeof el[1] !== "object") throw new HttpError(422, `Icon for ${path} is not valid`);
+    const attrs: Record<string, string> = {};
+    for (const [k, a] of Object.entries(el[1] as Record<string, unknown>)) {
+      if (ICON_ATTRS.has(k) && (typeof a === "string" || typeof a === "number") && String(a).length <= 4000) attrs[k] = String(a);
+    }
+    return [String(el[0]), attrs];
+  });
+  return { name, node };
+}
+
 function cleanValue(field: Field, value: unknown, path: string): unknown {
   if (value === undefined || value === null) return undefined;
   switch (field.type) {
@@ -67,6 +87,8 @@ function cleanValue(field: Field, value: unknown, path: string): unknown {
       return (Array.isArray(value) ? value : []).slice(0, field.maxItems ?? 50).map((x) => String(x ?? "").slice(0, field.max ?? 1000));
     case "group":
       return cleanObject(field.fields ?? [], value, path);
+    case "icon":
+      return cleanIcon(value, path);
   }
 }
 

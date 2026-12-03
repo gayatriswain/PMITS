@@ -477,6 +477,16 @@ const MailSettingsSchema = new Schema(
 );
 export const MailSettings = model("MailSettings", MailSettingsSchema);
 
+/** Keys of outside services used by the website (Google PageSpeed for the speed checker). Stored encrypted, never returned by the API. */
+const IntegrationSettingsSchema = new Schema(
+  {
+    key: { type: String, default: "global", unique: true },
+    pagespeedKeyEnc: { type: String, select: false },
+  },
+  { timestamps: true },
+);
+export const IntegrationSettings = model("IntegrationSettings", IntegrationSettingsSchema);
+
 const ActivityLogSchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: "AdminUser", index: true },

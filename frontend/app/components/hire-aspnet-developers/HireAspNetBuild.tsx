@@ -6,6 +6,7 @@ import { Rocket, Puzzle, RefreshCw, Target, ShieldCheck, ChartColumn, Gauge, Use
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const display = { className: "font-heading" }; // global font from app/layout.tsx
 
@@ -185,7 +186,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.9 }}
       >
-        <Plus className="h-3 w-3" /> {html($t("HireAspNetBuild__t16", "Add Feature"))}</motion.span>
+        <CmsIcon k="HireAspNetBuild__i1" icon={Plus} className="h-3 w-3" /> {html($t("HireAspNetBuild__t16", "Add Feature"))}</motion.span>
 
       {/* chips sit on the lower part of the dashboard */}
       <motion.div
@@ -196,7 +197,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
         transition={{ duration: 0.7, delay: 1 }}
       >
         <motion.span className="flex items-center gap-2.5" animate={reduce ? undefined : { y: [0, -4, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
-          <Braces className="h-5 w-5" style={{ color: TEAL }} />
+          <CmsIcon k="HireAspNetBuild__i2" icon={Braces} className="h-5 w-5" style={{ color: TEAL }} />
           <span className="text-[8.5px] leading-tight text-slate-500">{rich($t("HireAspNetBuild__t17m", "<b class=\"block text-[9.5px] text-[#16264d]\">New Module</b>Integration"))}</span>
         </motion.span>
       </motion.div>
@@ -208,7 +209,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
         transition={{ duration: 0.7, delay: 1.15 }}
       >
         <motion.span className="flex items-center gap-2.5" animate={reduce ? undefined : { y: [0, 4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
-          <Database className="h-5 w-5" style={{ color: TEAL }} />
+          <CmsIcon k="HireAspNetBuild__i3" icon={Database} className="h-5 w-5" style={{ color: TEAL }} />
           <span className="text-[8.5px] leading-tight text-slate-500">{rich($t("HireAspNetBuild__t19m", "<b class=\"block text-[9.5px] text-[#16264d]\">API</b>Connection"))}</span>
         </motion.span>
       </motion.div>
@@ -221,7 +222,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
         viewport={{ once: true }}
         transition={{ type: "spring", stiffness: 260, damping: 14, delay: 1.4 }}
       >
-        <Plus className="h-5 w-5" />
+        <CmsIcon k="HireAspNetBuild__i4" icon={Plus} className="h-5 w-5" />
       </motion.span>
     </div>
   );
@@ -288,7 +289,7 @@ function ModernizeMock({ reduce }: { reduce: boolean }) {
             transition={{ type: "spring", stiffness: 260, damping: 13, delay: 1.3 }}
           >
             {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full opacity-25" style={{ background: TEAL }} />}
-            <Check className="relative h-6 w-6" strokeWidth={3} />
+            <CmsIcon k="HireAspNetBuild__i5" icon={Check} className="relative h-6 w-6" strokeWidth={3} />
           </motion.span>
           <p className="mt-3 text-[9px] text-slate-500">{rich($t("HireAspNetBuild__t29", "Faster. Secure. Scalable."))}</p>
         </motion.div>
@@ -419,7 +420,7 @@ export default function HireAspNetBuild() {
           <div className="flex items-center gap-4">
             <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#e2f2f3]" style={{ color: TEAL }}>
               {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#0d8a91]/15" />}
-              <Target className="relative h-7 w-7" strokeWidth={1.6} />
+              <CmsIcon k="HireAspNetBuild__i6" icon={Target} className="relative h-7 w-7" strokeWidth={1.6} />
             </span>
             <div>
               <h3 className="text-[15px] font-bold" style={{ color: NAVY }}>{html($t("HireAspNetBuild__t34", "Focused on your success"))}</h3>

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0a1f2c";
 const TEAL = "#0d9488";
@@ -130,7 +131,7 @@ export default function WhyChooseUsFutureReady() {
               
               {/* Top Left Quote */}
               <div className="absolute top-7 left-7 lg:top-9 lg:left-9 max-w-[300px] z-10">
-                <Quote size={30} className="text-[#0e7490] mb-3 rotate-180" fill="currentColor" strokeWidth={0} />
+                <CmsIcon k="WhyChooseUsFutureReady__i1" icon={Quote} size={30} className="text-[#0e7490] mb-3 rotate-180" fill="currentColor" strokeWidth={0} />
                 <h3 className="text-[clamp(19px,1.6vw,24px)] font-bold leading-snug text-[#0a1f2c] mb-2 tracking-tight">{rich($t("WhyChooseUsFutureReady__t7m", "We don't just keep up <br>with the future."))}</h3>
                 <h3 className="text-[clamp(19px,1.6vw,24px)] font-bold leading-snug text-[#0e7490] tracking-tight">
                   {html($t("WhyChooseUsFutureReady__t9", "We build it."))}</h3>
@@ -144,7 +145,7 @@ export default function WhyChooseUsFutureReady() {
                 {/* Stat 1 */}
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center bg-[#0ea5e9]/10 border border-[#0ea5e9]/20 shadow-[inset_0_0_10px_rgba(14,165,233,0.1)]">
-                    <Rocket size={22} className="text-[#0ea5e9]" strokeWidth={1.5} />
+                    <CmsIcon k="WhyChooseUsFutureReady__i2" icon={Rocket} size={22} className="text-[#0ea5e9]" strokeWidth={1.5} />
                   </div>
                   <div>
                     <h4 className="text-h5 text-white font-bold mb-1">{html($t("WhyChooseUsFutureReady__t10", "200+"))}</h4>
@@ -157,7 +158,7 @@ export default function WhyChooseUsFutureReady() {
                 {/* Stat 2 */}
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center bg-[#0ea5e9]/10 border border-[#0ea5e9]/20 shadow-[inset_0_0_10px_rgba(14,165,233,0.1)]">
-                    <Users size={22} className="text-[#0ea5e9]" strokeWidth={1.5} />
+                    <CmsIcon k="WhyChooseUsFutureReady__i3" icon={Users} size={22} className="text-[#0ea5e9]" strokeWidth={1.5} />
                   </div>
                   <div>
                     <h4 className="text-h5 text-white font-bold mb-1">98%</h4>
@@ -170,7 +171,7 @@ export default function WhyChooseUsFutureReady() {
                 {/* Stat 3 */}
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center bg-[#0ea5e9]/10 border border-[#0ea5e9]/20 shadow-[inset_0_0_10px_rgba(14,165,233,0.1)]">
-                    <Clock size={22} className="text-[#0ea5e9]" strokeWidth={1.5} />
+                    <CmsIcon k="WhyChooseUsFutureReady__i4" icon={Clock} size={22} className="text-[#0ea5e9]" strokeWidth={1.5} />
                   </div>
                   <div>
                     <h4 className="text-h5 text-white font-bold mb-1">{html($t("WhyChooseUsFutureReady__t13", "5+"))}</h4>
@@ -197,7 +198,7 @@ export default function WhyChooseUsFutureReady() {
           {/* Left: Icon & Text */}
           <div className="flex flex-col sm:flex-row items-center gap-5 relative z-10 text-center sm:text-left w-full md:w-auto">
             <div className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 shadow-lg" style={{ backgroundColor: NAVY }}>
-              <Send size={24} color="#bae6fd" />
+              <CmsIcon k="WhyChooseUsFutureReady__i5" icon={Send} size={24} color="#bae6fd" />
             </div>
             <div>
               <h3 className="text-h6 font-bold mb-1" style={{ color: NAVY }}>{rich($t("WhyChooseUsFutureReady__t15m", "Ready to build <span class=\"text-[#0d9488]\">what's next?</span>"))}</h3>
@@ -209,10 +210,10 @@ export default function WhyChooseUsFutureReady() {
           {/* Right: Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full md:w-auto justify-center md:justify-end mt-2 md:mt-0">
             <Link href={$t("WhyChooseUsFutureReady__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white text-[13px] font-bold transition-transform hover:scale-105 shadow-md whitespace-nowrap" style={{ backgroundColor: "#0f4c5c" }}>
-              {$t("WhyChooseUsFutureReady__t18", "Talk to an Expert")}<ArrowRight size={16} />
+              {$t("WhyChooseUsFutureReady__t18", "Talk to an Expert")}<CmsIcon k="WhyChooseUsFutureReady__i6" icon={ArrowRight} size={16} />
             </Link>
             <Link href={$t("WhyChooseUsFutureReady__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-[13px] font-bold transition-colors hover:bg-slate-50 border-[1.5px] whitespace-nowrap" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
-              {$t("WhyChooseUsFutureReady__t19", "View Our Work")}<ArrowRight size={16} />
+              {$t("WhyChooseUsFutureReady__t19", "View Our Work")}<CmsIcon k="WhyChooseUsFutureReady__i7" icon={ArrowRight} size={16} />
             </Link>
           </div>
         </motion.div>

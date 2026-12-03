@@ -6,6 +6,7 @@ import Container from "../shared/Container";
 import Link from "next/link";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import Image from "next/image";
 
 const TEAL = "#0d9488";
 const NAVY = "#0f2333";
@@ -361,9 +362,7 @@ export default function ShopifyProductDesign() {
             </Link>
             <div className="flex items-center gap-2 mr-1">
               <div className="flex -space-x-1.5">
-                {[1, 2, 3, 4].map((i) => (
-                  <span key={i} className="h-[22px] w-[22px] rounded-full ring-[1.5px] ring-[#f4fcf9] bg-slate-200 shadow-sm" />
-                ))}
+                <Image src={$t("ShopifyProductDesign__avatars", "/trusted-clients.webp")} alt={$t("ShopifyProductDesign__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-[22px] w-auto max-w-none" />
               </div>
               <span className="text-[10px] font-bold text-slate-600">{html($t("ShopifyProductDesign__t57", "Trusted by 100+ Shopify store owners"))}</span>
             </div>
