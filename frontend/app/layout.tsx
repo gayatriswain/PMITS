@@ -73,17 +73,14 @@ function withServiceDetails(items: NavItem[] | undefined, services: ServiceDoc[]
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [headerNav, servicesNav, settings, services, portfolio, mediaAlts] = await Promise.all([
+  const [headerNav, servicesNav, settings, services, mediaAlts] = await Promise.all([
     getNavigation("header"),
     getNavigation("services"),
     getSettings(),
     getCollection<ServiceDoc>("services"),
-    getCollection("portfolio", { limit: 1 }),
     getMediaAlts(),
   ]);
-  // The Portfolio link appears once at least one project is published (Admin → Portfolio); until then /portfolio is a 404.
-  const noProjects = portfolio !== null && !portfolio.items.length;
-  const headerItems = headerNav?.items ? headerNav.items.filter((i) => !(noProjects && i.href === "/portfolio")) : null;
+  const headerItems = headerNav?.items ?? null;
   const a = settings?.analytics ?? {};
   // IDs are validated so CMS values can never inject script code.
   const ga = a.googleAnalyticsId && GA.test(a.googleAnalyticsId) ? a.googleAnalyticsId : null;

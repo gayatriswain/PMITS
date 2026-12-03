@@ -58,11 +58,6 @@
         "label": "Home Hero"
       },
       {
-        "key": "growth-dashboard-card",
-        "component": "GrowthDashboardCard",
-        "label": "Growth Dashboard Card"
-      },
-      {
         "key": "core-expertise",
         "component": "CoreExpertise",
         "label": "Core Expertise"
@@ -1074,6 +1069,50 @@
         "key": "website-dev-comparison",
         "component": "WebsiteDevComparison",
         "label": "Website Dev Comparison"
+      },
+      {
+        "key": "faq-section",
+        "component": "FAQSection",
+        "label": "FAQ Section"
+      }
+    ]
+  },
+  {
+    "path": "/services",
+    "file": "app/services/page.tsx",
+    "title": "Our Services | ProManage IT Solution",
+    "description": "End-to-end digital solutions: web and app development, UI/UX design, digital marketing, eCommerce, AI and automation, and CRM solutions.",
+    "reorderable": false,
+    "sections": [
+      {
+        "key": "hero",
+        "component": "OurServicesHero",
+        "label": "Our Services Hero"
+      },
+      {
+        "key": "trusted-bar",
+        "component": "TrustedBar",
+        "label": "Trusted Bar"
+      },
+      {
+        "key": "core-expertise",
+        "component": "CoreExpertise",
+        "label": "Core Expertise"
+      },
+      {
+        "key": "services-list",
+        "component": "OurServicesList",
+        "label": "Our Services List"
+      },
+      {
+        "key": "our-work",
+        "component": "OurWork",
+        "label": "Our Work"
+      },
+      {
+        "key": "why-choose-us",
+        "component": "WhyChooseUs",
+        "label": "Why Choose Us"
       },
       {
         "key": "faq-section",

@@ -1,28 +1,6 @@
 [
   {
     "_id": {
-      "$oid": "6b043e9cdb56916197bb6efc"
-    },
-    "page": {
-      "$oid": "6b043e9cdb56916197bb6efb"
-    },
-    "key": "growth-dashboard-card",
-    "__v": 0,
-    "component": "GrowthDashboardCard",
-    "content": {},
-    "createdAt": {
-      "$date": "2026-11-23T13:24:44.051Z"
-    },
-    "enabled": true,
-    "hasUnpublishedChanges": false,
-    "label": "Growth Dashboard Card",
-    "order": 1,
-    "updatedAt": {
-      "$date": "2026-11-26T08:28:25.785Z"
-    }
-  },
-  {
-    "_id": {
       "$oid": "6b043e9cdb56916197bb6efe"
     },
     "page": {

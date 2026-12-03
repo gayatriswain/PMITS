@@ -387,76 +387,31 @@ export default async function Footer() {
 
         {/* Copyright bar */}
         <Container className="pb-8 pt-[460px] sm:pt-48 lg:pt-32">
-          {/* decorative dots + waves + icon */}
-          <div className="relative flex items-center justify-center">
-            <div
-              className="hidden h-16 flex-1 opacity-30 md:block"
-              style={{
-                backgroundImage: `radial-gradient(${TEAL} 1px, transparent 1px)`,
-                backgroundSize: "14px 14px",
-                maskImage: "linear-gradient(to right, transparent, black 40%, black 60%, transparent)",
-              }}
-            />
-
-            <div className="relative flex h-16 w-full max-w-md shrink-0 items-center justify-center md:w-[420px]">
-              <svg
-                className="absolute inset-0 h-full w-full text-teal-500/25"
-                viewBox="0 0 420 64"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <circle cx="210" cy="32" r="20" stroke="currentColor" />
-                <circle cx="210" cy="32" r="30" stroke="currentColor" opacity="0.5" />
-                <path d="M0 20c60-16 110 32 170 16" stroke="currentColor" />
-                <path d="M0 46c60 14 110-30 170-14" stroke="currentColor" opacity="0.6" />
-                <path d="M420 20c-60-16-110 32-170 16" stroke="currentColor" />
-                <path d="M420 46c-60 14-110-30-170-14" stroke="currentColor" opacity="0.6" />
-              </svg>
-              <span
-                className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border text-xl font-bold"
-                style={{ borderColor: "rgba(20,184,166,0.4)", color: TEAL, backgroundColor: "rgba(20,184,166,0.1)" }}
-              >
-                &lt;&gt;
-              </span>
-              <div
-                className="pointer-events-none absolute bottom-0 h-2 w-32 rounded-full blur-lg"
-                style={{ backgroundColor: "rgba(20,184,166,0.55)" }}
-              />
-            </div>
-
-            <div
-              className="hidden h-16 flex-1 opacity-30 md:block"
-              style={{
-                backgroundImage: `radial-gradient(${TEAL} 1px, transparent 1px)`,
-                backgroundSize: "14px 14px",
-                maskImage: "linear-gradient(to left, transparent, black 40%, black 60%, transparent)",
-              }}
-            />
-          </div>
-
-          <div className="mt-6 flex flex-col items-center gap-4 text-xs text-slate-400 sm:flex-row sm:justify-between">
-            <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-4">
+          {/* one row: copyright + legal links | footer artwork | made in */}
+          <div className="grid grid-cols-1 items-center gap-6 text-xs text-slate-400 md:grid-cols-[1fr_auto_1fr]">
+            <div className="order-2 flex flex-col items-center gap-2.5 md:order-1 md:items-start">
               <span>{f.copyright || "© 2024 ProManage. All rights reserved."}</span>
               {legal.length > 0 && (
-                <>
-                  <span className="hidden sm:inline">|</span>
-                  <span className="flex items-center gap-3">
-                    {legal.map((l, i) => (
-                      <span key={l.href} className="flex items-center gap-3">
-                        {i > 0 && <span>|</span>}
-                        <Link href={l.href} className="hover:text-white">
-                          {l.label}
-                        </Link>
-                      </span>
-                    ))}
-                  </span>
-                </>
+                <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                  {legal.map((l, i) => (
+                    <span key={l.href} className="flex items-center gap-4">
+                      {i > 0 && <span className="h-3 w-px bg-slate-600" aria-hidden />}
+                      <Link href={l.href} className="transition-colors hover:text-white">
+                        {l.label}
+                      </Link>
+                    </span>
+                  ))}
+                </span>
               )}
             </div>
 
-            <span className="flex items-center gap-1.5">
-              Made with <HeartIcon /> in {f.madeIn || "Noida"}
+            {/* artwork: the </> mark with dots, teal waves and a glow (public/footer.webp) */}
+            <div className="order-1 mx-auto w-full max-w-[420px] md:order-2 md:w-[380px] lg:w-[440px]">
+              <Image src="/footer.webp" alt="" width={2170} height={530} sizes="(min-width: 1024px) 440px, (min-width: 768px) 380px, 90vw" className="h-auto w-full select-none" />
+            </div>
+
+            <span className="order-3 flex items-center justify-center gap-1.5 md:justify-end">
+              Made with <HeartIcon className="text-rose-500" /> in {f.madeIn || "Noida"}
             </span>
           </div>
         </Container>
