@@ -103,7 +103,7 @@ export default function PortfolioShowcase({ cmsProjects = [] }: { cmsProjects?: 
   }, [items, selectedCategory]);
 
   return (
-    <section id="portfolio-grid" className="bg-white py-14 sm:py-20">
+    <section id="portfolio-grid" className="bg-white pt-6 pb-14 sm:pt-8 sm:pb-20">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 border-b border-slate-100 pb-8 md:flex-row md:items-end">
           <div>

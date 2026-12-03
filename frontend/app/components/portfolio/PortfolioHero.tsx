@@ -513,7 +513,7 @@ function ConcaveShowcaseStage() {
   return (
     <div
       ref={ref}
-      className="relative h-[460px] w-full sm:h-[520px] lg:h-[580px] xl:h-[630px]"
+      className="relative h-[390px] w-full sm:h-[430px] lg:h-[470px] xl:h-[500px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -550,7 +550,7 @@ export default function PortfolioHero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#effcf9_0%,#ffffff_55%,#f2fbf9_100%)] pt-10 pb-6 sm:pt-12 lg:pt-14">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#effcf9_0%,#ffffff_55%,#f2fbf9_100%)] pt-10 pb-0 sm:pt-12 lg:pt-14">
       {/* Flowing mint-aqua corner ribbons matching portfolio hero artwork */}
       <svg
         aria-hidden
@@ -639,7 +639,7 @@ export default function PortfolioHero() {
 
       {/* Desktop & Tablet: Full-width 3D Concave Keystone Curve with Smooth Continuous Glide */}
       <motion.div
-        className="relative z-10 -mt-14 hidden w-full sm:block lg:-mt-24"
+        className="relative z-10 -mt-8 hidden w-full sm:block lg:-mt-14"
         initial={reduce ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, delay: 0.15, ease: EASE }}
