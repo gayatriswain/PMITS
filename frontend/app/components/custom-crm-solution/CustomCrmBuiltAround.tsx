@@ -410,7 +410,7 @@ export default function CustomCrmBuiltAround() {
   const $t = useCmsText();
   const builtFor = useCmsData("CustomCrmBuiltAround__builtFor", builtFor__cms);
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f7fbfc_0%,#ffffff_55%,#f3f8fa_100%)] pt-14 sm:pt-20 pb-6 sm:pb-8 font-sans">
+    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f7fbfc_0%,#ffffff_55%,#f3f8fa_100%)] pt-10 sm:pt-12 pb-5 sm:pb-6 font-sans">
       <Container className="relative z-10">
         <div className="mx-auto w-[90%]">
           {/* ======================= HEADER ======================= */}

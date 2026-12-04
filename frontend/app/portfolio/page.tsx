@@ -5,7 +5,7 @@ import Container from "../components/shared/Container";
 import PortfolioHero from "../components/portfolio/PortfolioHero";
 import PortfolioShowcase, { type PortfolioCardItem } from "../components/portfolio/PortfolioShowcase";
 import TrustedBar from "../components/shared/TrustedBar";
-import CtaSection from "../components/shared/CtaSection";
+import FAQSection from "../components/shared/FAQSection";
 import { GlobalSlot } from "@/components/cms/CmsSections";
 
 /** Portfolio listing — new concave 3D portfolio hero + CMS/curated projects grid. */
@@ -66,9 +66,9 @@ export default async function PortfolioPage() {
       {/* 3. Interactive Portfolio Case Studies Grid */}
       <PortfolioShowcase cmsProjects={cmsCards} />
 
-      {/* 4. Final Consultation CTA */}
+      {/* 4. Frequently Asked Questions */}
       <GlobalSlot>
-        <CtaSection />
+        <FAQSection />
       </GlobalSlot>
     </main>
   );

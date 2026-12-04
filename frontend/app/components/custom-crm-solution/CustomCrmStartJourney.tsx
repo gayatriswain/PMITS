@@ -230,7 +230,7 @@ export default function CustomCrmStartJourney() {
   const $t = useCmsText();
   const logos = useCmsData("CustomCrmStartJourney__logos", logos__cms);
   return (
-    <section id="contact" className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f3f8fa_0%,#fbfdfd_100%)] pt-4 sm:pt-6 pb-14 sm:pb-20 font-sans scroll-mt-20">
+    <section id="contact" className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f3f8fa_0%,#fbfdfd_100%)] pt-4 sm:pt-5 pb-12 sm:pb-14 font-sans scroll-mt-20">
       {/* Dotted decoration */}
       <div className={`absolute -left-10 bottom-0 w-[360px] h-[200px] opacity-60 pointer-events-none ${dots} [mask-image:radial-gradient(ellipse_at_bottom_left,#000_10%,transparent_70%)]`} />
       <div className={`absolute -right-10 bottom-0 w-[360px] h-[200px] opacity-60 pointer-events-none ${dots} [mask-image:radial-gradient(ellipse_at_bottom_right,#000_10%,transparent_70%)]`} />

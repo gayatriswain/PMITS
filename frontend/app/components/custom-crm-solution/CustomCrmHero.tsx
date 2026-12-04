@@ -131,17 +131,32 @@ const LINE_STAGGER = 0.15;
 const lineDelay = (i: number) => LINE_START + i * LINE_STAGGER;
 const chipDelay = (i: number) => lineDelay(i) + LINE_DURATION * 0.8;
 
-/** The blank screen inside the frame picture, as % of the picture. The dashboard sits exactly here. */
-const SCREEN = { left: "14.6%", top: "10.48%", width: "72.13%", height: "75.27%" };
+/** The screen inside the frame picture, covering the outer blue frame rim with a crisp white/cyan tablet bezel seated between both speakers and atop the pedestal. */
+const SCREEN = { left: "13.9%", top: "7.4%", width: "74.2%", height: "79.1%" };
 
-/** Frame picture (speakers, screen, platform) with the live dashboard on its screen. */
+/** Frame picture (speakers, screen, platform) with the live dashboard fitted as the tablet screen. */
 function CrmVisual({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative">
       <Image src={src} alt={alt} width={671} height={372} priority className="pointer-events-none h-auto w-full select-none" />
-      <div className="absolute" style={SCREEN}>
+      <div
+        className="absolute overflow-hidden rounded-[11px] border-[2px] border-white/95 bg-white ring-1 ring-[#38bdf8]/75 shadow-[0_10px_26px_-8px_rgba(14,116,144,0.28),inset_0_1px_4px_rgba(15,35,64,0.08)] sm:rounded-[14px] lg:rounded-[16px]"
+        style={SCREEN}
+      >
         <CustomCrmDashboard />
+        {/* Subtle top glass sheen so the screen feels integrated with the luminous podium & funnels */}
+        <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-white/15 via-transparent to-[#0f172a]/[0.02]" />
       </div>
+      {/* Right horn badge: checkmark matching outcome flow */}
+      <span
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-white shadow-[0_1px_4px_rgba(15,35,51,0.18)]"
+        style={{ left: "94.4%", top: "48.7%", width: "3.5%", height: "6.3%" }}
+        aria-hidden
+      >
+        <svg viewBox="0 0 16 16" className="w-[65%] h-[65%] text-[#0f8a83]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3.5 8.5 6.5 11.5 12.5 4.8" />
+        </svg>
+      </span>
     </div>
   );
 }
@@ -162,14 +177,12 @@ function Chip({ chip }: { chip: FlowChip }) {
   );
 }
 
-// Frosted-glass tube shading: pale cyan rim, translucent white body, bright highlight nudged
-// upward and a faint cyan reflection along the lower edge. Widths and dy are px.
+// Slim frosted-glass tube shading: subtle cyan halo, crisp teal core, and thin highlight. Widths and dy are px.
 const PIPE_LAYERS = [
-  { stroke: "#8fe3ef", width: 10, opacity: 0.65, dy: 0 }, // glass rim
-  { stroke: "#f4fdff", width: 8, opacity: 0.85, dy: 0 }, // frosted body
-  { stroke: "#b9eff7", width: 5, opacity: 0.55, dy: 0.7 }, // inner tint, lower half
-  { stroke: "#7dd8e8", width: 1.5, opacity: 0.6, dy: 2.5 }, // lower edge reflection
-  { stroke: "#ffffff", width: 2.5, opacity: 0.95, dy: -1.8 }, // highlight
+  { stroke: "#99f6e4", width: 4, opacity: 0.35, dy: 0 }, // soft cyan halo
+  { stroke: "#e6fbff", width: 2.2, opacity: 0.9, dy: 0 }, // slim frosted body
+  { stroke: "#2dd4bf", width: 1.4, opacity: 0.72, dy: 0.4 }, // crisp teal core
+  { stroke: "#ffffff", width: 0.8, opacity: 0.95, dy: -0.5 }, // thin highlight
 ];
 
 // Pipes fan out across the speaker mouth instead of meeting at one point
@@ -200,11 +213,11 @@ function Pipe3D({ d, delay }: { d: string; delay: number }) {
       <motion.path
         d={d}
         stroke="#0f2333"
-        strokeOpacity={0.12}
-        strokeWidth={10}
+        strokeOpacity={0.08}
+        strokeWidth={3}
         strokeLinecap="round"
-        transform="translate(0 4)"
-        style={{ filter: "blur(4px)" }}
+        transform="translate(0 2)"
+        style={{ filter: "blur(2px)" }}
         {...grow}
       />
       {PIPE_LAYERS.map((layer) => (
@@ -249,11 +262,19 @@ export default function CustomCrmHero() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#eef5f7_0%,#f8fbfc_45%,#ffffff_100%)] pt-8 sm:pt-16 pb-8 lg:pt-7 font-sans">
-      {/* Soft ambient glows */}
-      <div className="absolute top-[38%] left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-cyan-300/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute -top-24 -left-24 w-[420px] h-[420px] bg-teal-100/50 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute -top-24 -right-24 w-[420px] h-[420px] bg-sky-100/60 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative w-full overflow-hidden bg-[#eef5f7] pt-8 sm:pt-12 pb-4 lg:pt-7 lg:pb-5 font-sans">
+      {/* Studio glass office background image */}
+      <Image
+        src={$t("CustomCrmHero__bg", "/Custom crm-hero.webp")}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none select-none object-cover object-bottom opacity-85"
+      />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-white/75 via-white/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent" />
+      <div className="absolute top-[40%] left-1/2 -translate-x-1/2 w-[920px] h-[420px] bg-cyan-300/20 rounded-full blur-[130px] pointer-events-none" />
 
       <Container className="relative z-10">
         {/* ======================= HEADLINE BLOCK ======================= */}
@@ -288,7 +309,7 @@ export default function CustomCrmHero() {
         </div>
 
         {/* ======================= DESKTOP VISUAL STAGE ======================= */}
-        <div ref={stageRef} className="relative hidden lg:block mt-6 w-full aspect-[1440/620] xl:-mt-10">
+        <div ref={stageRef} className="relative hidden lg:block mt-5 w-full aspect-[1440/620] xl:-mt-3">
           {/* 3D pipes in real px; drawn under the image and chips so both ends are hidden */}
           {stageSize.w > 0 && (
           <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox={`0 0 ${stageSize.w} ${stageSize.h}`} fill="none">
@@ -319,15 +340,16 @@ export default function CustomCrmHero() {
             <CrmVisual src={$t("CustomCrmHero__t10", "/custom-crm-hero-frame.webp")} alt={$t("CustomCrmHero__t11", "ProManage custom CRM dashboard")} />
           </motion.div>
 
-          {/* Left column: copy + source chips */}
+          {/* Left column: copy positioned cleanly above source chips */}
           <motion.div
-            className="absolute left-0 top-[-3%] w-[17%] xl:top-[-9%]"
+            className="absolute left-[1%] bottom-[74.5%]"
+            style={{ width: `${LEFT_CHIP_EDGE - 1}%` }}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: LINE_START }}
           >
-            <h3 className="text-[11px] font-black tracking-[0.16em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t12m", "From Disconnected<br><span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
-            <p className="text-caption mt-2 text-slate-600">
+            <h3 className="text-[11px] xl:text-[12px] font-black tracking-[0.14em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t12m", "From Disconnected<br><span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
+            <p className="mt-1.5 text-[11px] xl:text-[12px] leading-[1.45] text-slate-600">
               {rich($t("CustomCrmHero__t14", "Bring your people, data and processes together in one intelligent system."))}</p>
           </motion.div>
           {sources.map((c, i) => (
@@ -345,7 +367,7 @@ export default function CustomCrmHero() {
               </motion.div>
               {/* Connector point where the pipe meets the card */}
               <motion.span
-                className="absolute -right-[5px] top-1/2 -mt-[6px] w-[8px] h-[12px] rounded-[3px] bg-gradient-to-b from-[#7ee8f2] via-[#14b8a6] to-[#0d9488] ring-1 ring-white shadow-[0_0_6px_rgba(20,184,166,0.5)]"
+                className="absolute -right-[3px] top-1/2 -mt-[3px] w-[6px] h-[6px] rounded-full bg-gradient-to-b from-[#7ee8f2] via-[#14b8a6] to-[#0d9488] ring-1 ring-white shadow-[0_0_5px_rgba(20,184,166,0.45)]"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.3, ease: "easeOut", delay: lineDelay(i) + LINE_DURATION }}
@@ -353,15 +375,16 @@ export default function CustomCrmHero() {
             </div>
           ))}
 
-          {/* Right column: copy + outcome chips */}
+          {/* Right column: copy positioned cleanly above outcome chips */}
           <motion.div
-            className="absolute right-0 top-[-3%] w-[17%] xl:top-[-9%]"
+            className="absolute right-[1%] bottom-[71%]"
+            style={{ width: `${100 - RIGHT_CHIP_EDGE - 1}%` }}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: LINE_START }}
           >
-            <h3 className="text-[11px] font-black tracking-[0.16em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t15m", "Outcomes That<br><span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
-            <p className="text-caption mt-2 text-slate-600">
+            <h3 className="text-[11px] xl:text-[12px] font-black tracking-[0.14em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t15m", "Outcomes That<br><span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
+            <p className="mt-1.5 text-[11px] xl:text-[12px] leading-[1.45] text-slate-600">
               {rich($t("CustomCrmHero__t17", "Make smarter decisions, build stronger relationships and close more deals."))}</p>
           </motion.div>
           {outcomes.map((c, i) => (
@@ -379,7 +402,7 @@ export default function CustomCrmHero() {
               </motion.div>
               {/* Connector point where the pipe meets the card */}
               <motion.span
-                className="absolute -left-[5px] top-1/2 -mt-[6px] w-[8px] h-[12px] rounded-[3px] bg-gradient-to-b from-[#7ee8f2] via-[#14b8a6] to-[#0d9488] ring-1 ring-white shadow-[0_0_6px_rgba(20,184,166,0.5)]"
+                className="absolute -left-[3px] top-1/2 -mt-[3px] w-[6px] h-[6px] rounded-full bg-gradient-to-b from-[#7ee8f2] via-[#14b8a6] to-[#0d9488] ring-1 ring-white shadow-[0_0_5px_rgba(20,184,166,0.45)]"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.3, ease: "easeOut", delay: lineDelay(i) + LINE_DURATION }}

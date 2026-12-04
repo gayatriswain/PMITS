@@ -354,7 +354,7 @@ export default function CustomCrmSmartTools() {
   const $t = useCmsText();
   const tools = useCmsData("CustomCrmSmartTools__tools", tools__cms);
   return (
-    <section id="smart-tools" className="relative w-full bg-white py-16 sm:py-20 font-sans">
+    <section id="smart-tools" className="relative w-full bg-white py-10 sm:py-12 font-sans">
       <Container>
         {/* Header */}
         <motion.div

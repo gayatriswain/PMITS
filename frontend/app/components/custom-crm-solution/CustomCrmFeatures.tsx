@@ -549,7 +549,7 @@ export default function CustomCrmFeatures() {
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f7fafc_0%,#f1f6f9_100%)] py-16 sm:py-20 font-sans">
+    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f7fafc_0%,#f1f6f9_100%)] py-10 sm:py-12 font-sans">
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-cyan-200/30 rounded-full blur-[140px] pointer-events-none" />
 
       <Container className="relative z-10">

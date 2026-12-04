@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import Container from "../shared/Container";
+import IndustryCrmShowcase from "./IndustryCrmShowcase";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -97,11 +97,9 @@ interface Industry {
   statLabel: string;
   note: [string, string]; // handwritten annotation (two lines)
   Icon: (props: IconProps) => React.ReactElement;
-  image: string;
+  image?: string;
   href: string;
 }
-
-const CRM_IMAGE = "/crm2-cutout.webp";
 
 const industries__cms: Industry[] = [
   {
@@ -114,7 +112,6 @@ const industries__cms: Industry[] = [
     statLabel: "Increase in Conversions",
     note: ["One CRM. All Your", "Real Estate Operations."],
     Icon: BuildingIcon,
-    image: CRM_IMAGE,
     href: "#",
   },
   {
@@ -127,7 +124,6 @@ const industries__cms: Industry[] = [
     statLabel: "Increase in Admissions",
     note: ["One CRM. All Your", "Admission Operations."],
     Icon: CapIcon,
-    image: CRM_IMAGE,
     href: "#",
   },
   {
@@ -140,7 +136,6 @@ const industries__cms: Industry[] = [
     statLabel: "Fewer Missed Appointments",
     note: ["One CRM. All Your", "Patient Operations."],
     Icon: HeartPulseIcon,
-    image: CRM_IMAGE,
     href: "#",
   },
   {
@@ -153,7 +148,6 @@ const industries__cms: Industry[] = [
     statLabel: "Faster Delivery Turnaround",
     note: ["One CRM. All Your", "Logistics Operations."],
     Icon: TruckIcon,
-    image: CRM_IMAGE,
     href: "#",
   },
   {
@@ -166,7 +160,6 @@ const industries__cms: Industry[] = [
     statLabel: "Faster Client Onboarding",
     note: ["One CRM. All Your", "Finance Operations."],
     Icon: RupeeIcon,
-    image: CRM_IMAGE,
     href: "#",
   },
   {
@@ -179,7 +172,6 @@ const industries__cms: Industry[] = [
     statLabel: "Increase in Repeat Orders",
     note: ["One CRM. All Your", "Manufacturing Operations."],
     Icon: FactoryIcon,
-    image: CRM_IMAGE,
     href: "#",
   },
 ];
@@ -198,12 +190,12 @@ export default function CustomCrmIndustries() {
   const go = (dir: 1 | -1) => setIndex((i) => (i + dir + total) % total);
 
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f5f9fa_100%)] py-14 sm:py-20 font-sans">
+    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f5f9fa_100%)] py-10 sm:py-12 font-sans">
       <div className="absolute top-10 right-0 w-[640px] h-[520px] bg-cyan-100/50 rounded-full blur-[130px] pointer-events-none" />
 
       <Container className="relative z-10">
-        <div className="mx-auto w-[90%]">
-        <div className="grid grid-cols-1 lg:grid-cols-[38%_62%] gap-10 lg:gap-6 items-center">
+        <div className="mx-auto max-w-[1440px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,36fr)_minmax(0,64fr)] gap-8 lg:gap-3 items-center">
           {/* ======================= LEFT: COPY ======================= */}
           <div className="relative z-20">
             <span className="text-[11px] sm:text-xs font-black tracking-[0.2em] text-[#0f8a83] uppercase">
@@ -280,10 +272,10 @@ export default function CustomCrmIndustries() {
             </div>
           </div>
 
-          {/* ======================= RIGHT: IMAGE ======================= */}
-          <div className="relative lg:w-[112%]">
-            {/* Handwritten annotation */}
-            <div className="hidden sm:block absolute right-[12%] -top-2 z-10 pointer-events-none select-none text-right">
+          {/* ======================= RIGHT: LIVE SAAS CRM PREVIEW ======================= */}
+          <div className="relative w-full">
+            {/* Handwritten annotation seated cleanly ABOVE the tilted dashboard top edge */}
+            <div className="hidden sm:block absolute right-[16%] -top-1 sm:top-0 z-30 pointer-events-none select-none text-right">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.name}
@@ -298,30 +290,21 @@ export default function CustomCrmIndustries() {
                   <span className="text-[#0f8a83]">{active.note[1]}</span>
                 </motion.div>
               </AnimatePresence>
-              <svg className="w-12 h-10 text-[#0f2333] ml-auto -mr-6 mt-0.5" viewBox="0 0 60 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M46 4C34 6 18 14 14 36" />
-                <path d="M8 29l6 8 8-6" />
+              <svg className="w-9 h-7 text-[#0f2333] ml-auto mr-6 mt-0.5" viewBox="0 0 60 48" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M46 4C34 8 20 16 14 38" />
+                <path d="M8 30l6 9 8-6" />
               </svg>
             </div>
 
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.name}
-                initial={{ opacity: 0, scale: 0.97, x: 24 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                exit={{ opacity: 0, scale: 0.97, x: -24 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Image
-                  src={active.image}
-                  alt={`${active.title} dashboard`}
-                  width={1543}
-                  height={1019}
-                  priority
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="w-full h-auto select-none"
-                  style={{ filter: "drop-shadow(0 28px 36px rgba(15,35,51,0.16))" }}
-                />
+                <IndustryCrmShowcase index={index} workflow={active.workflow} />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -329,7 +312,7 @@ export default function CustomCrmIndustries() {
 
         {/* ======================= INDUSTRY SELECTOR ======================= */}
         <div className="mt-8 lg:mt-4">
-          <div className="relative rounded-3xl sm:rounded-full bg-white border border-slate-100 shadow-[0_22px_50px_-22px_rgba(15,35,51,0.28)] px-3 sm:px-5 py-4 flex items-center gap-2 sm:gap-4">
+          <div className="relative rounded-3xl sm:rounded-full bg-white border border-slate-100 shadow-[0_22px_50px_-22px_rgba(15,35,51,0.28)] px-3 sm:px-5 py-3 flex items-center gap-2 sm:gap-4">
             <button
               type="button"
               onClick={() => go(-1)}
@@ -339,7 +322,7 @@ export default function CustomCrmIndustries() {
               <Chevron dir="left" />
             </button>
 
-            <div className="flex-1 flex items-center overflow-x-auto" style={{ scrollbarWidth: "none" }}>
+            <div className="flex-1 flex items-center overflow-x-auto py-1.5 px-1" style={{ scrollbarWidth: "none" }}>
               {industries.map((item, i) => {
                 const isActive = i === index;
                 return (
@@ -359,11 +342,11 @@ export default function CustomCrmIndustries() {
                       <span
                         className={`rounded-full flex items-center justify-center transition-all duration-300 ${
                           isActive
-                            ? "w-16 h-16 bg-[#e8f6f4] ring-2 ring-[#2dd4bf]/50 text-[#0f8a83]"
-                            : "w-16 h-16 text-[#0f2333] group-hover:text-[#0f8a83]"
+                            ? "w-14 h-14 bg-[#e8f6f4] ring-2 ring-[#2dd4bf]/50 text-[#0f8a83]"
+                            : "w-14 h-14 text-[#0f2333] group-hover:text-[#0f8a83]"
                         }`}
                       >
-                        <item.Icon className="w-7 h-7" />
+                        <item.Icon className="w-6 h-6" />
                       </span>
                       <span
                         className={`text-[12.5px] sm:text-[13px] whitespace-nowrap transition-colors ${
