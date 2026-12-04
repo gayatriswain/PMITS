@@ -9,16 +9,24 @@ import { ArrowRight, BC, DotGrid, Eyebrow, Icon, QUOTE_HREF, ease, fadeUp, headi
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
-/* Stage 900×400 (from the design). Icons are 74 across. */
-const SW = 900, SH = 400, ICON = 74;
+/* Exact midpoints of the 6 frosted sectors inside coding.webp (r=214 around CX=490, CY=215), with compact 54px icons. */
+const SW = 980, SH = 430, ICON = 54;
 type F = { title: string; text: string; icon: IconName; x: number; y: number; side: "l" | "r" };
+const ORBIT_SLOTS: Array<{ x: number; y: number; side: "l" | "r" }> = [
+  { x: 352, y: 51, side: "l" },
+  { x: 278, y: 189, side: "l" },
+  { x: 318, y: 342, side: "l" },
+  { x: 630, y: 53, side: "r" },
+  { x: 702, y: 189, side: "r" },
+  { x: 662, y: 342, side: "r" },
+];
 const feats__cms: F[] = [
-  { title: "Custom Storefronts", text: "Design unique, conversion-focused storefronts that reflect your brand and captivate customers.", icon: "store", x: 302, y: 60, side: "l" },
-  { title: "Powerful Integrations", text: "Connect with 100+ apps and tools to streamline your workflow and extend your store’s capabilities.", icon: "puzzle", x: 230, y: 200, side: "l" },
-  { title: "Scalable Infrastructure", text: "Enterprise-grade platform that grows with your business—no matter the size or scale.", icon: "grid", x: 268, y: 357, side: "l" },
-  { title: "Secure & Reliable", text: "Bank-grade security with 99.99% uptime to keep your store and customer data always protected.", icon: "shieldCheck", x: 605, y: 60, side: "r" },
-  { title: "Performance Optimized", text: "Lightning-fast load times and optimized performance for higher conversions.", icon: "gauge", x: 672, y: 200, side: "r" },
-  { title: "Actionable Insights", text: "Real-time analytics and reports to track what matters and drive smarter growth.", icon: "chart", x: 630, y: 357, side: "r" },
+  { title: "Custom Storefronts", text: "Design unique, conversion-focused storefronts that reflect your brand and captivate customers.", icon: "store", ...ORBIT_SLOTS[0] },
+  { title: "Powerful Integrations", text: "Connect with 100+ apps and tools to streamline your workflow and extend your store’s capabilities.", icon: "puzzle", ...ORBIT_SLOTS[1] },
+  { title: "Scalable Infrastructure", text: "Enterprise-grade platform that grows with your business—no matter the size or scale.", icon: "grid", ...ORBIT_SLOTS[2] },
+  { title: "Secure & Reliable", text: "Bank-grade security with 99.99% uptime to keep your store and customer data always protected.", icon: "shieldCheck", ...ORBIT_SLOTS[3] },
+  { title: "Performance Optimized", text: "Lightning-fast load times and optimized performance for higher conversions.", icon: "gauge", ...ORBIT_SLOTS[4] },
+  { title: "Actionable Insights", text: "Real-time analytics and reports to track what matters and drive smarter growth.", icon: "chart", ...ORBIT_SLOTS[5] },
 ];
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -59,16 +67,16 @@ export default function BigCommerceFeatures() {
         </div>
 
         {/* desktop stage */}
-        <div ref={ref} className="relative mx-auto mt-8 hidden aspect-[900/400] w-full max-w-[1120px] xl:block 2xl:max-w-[1260px]" onMouseLeave={() => setHold(false)}>
-          {/* coding workspace inside its glowing ring (image 831 units wide at (72,-15)) */}
+        <div ref={ref} className="relative mx-auto mt-8 hidden aspect-[980/430] w-full max-w-[1160px] xl:block 2xl:max-w-[1280px]" onMouseLeave={() => setHold(false)}>
+          {/* coding workspace inside its glowing ring + baked concentric track sectors (centered at CX=490, CY=215) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={seen ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 1.1, ease }}
             className="absolute [container-type:inline-size]"
-            style={{ left: pct(72, SW), top: pct(-15, SH), width: pct(831, SW), aspectRatio: "1736 / 906" }}
+            style={{ left: pct(109, SW), top: pct(-10, SH), width: pct(831, SW), aspectRatio: "1736 / 906" }}
           >
-            <div className="absolute inset-0 [mask-image:radial-gradient(circle_at_45.5%_52%,black_36%,transparent_56%)]">
+            <div className="absolute inset-0 [mask-image:radial-gradient(circle_at_45.9%_51.9%,black_44%,transparent_66%)]">
               <Image src={BC.coding.src} alt={$t("BigCommerceFeatures__t7", "BigCommerce developer coding a storefront")} fill sizes="1000px" className="object-contain" />
             </div>
             {/* wordmark on the blank monitor */}
@@ -93,30 +101,34 @@ export default function BigCommerceFeatures() {
             )}
           </motion.div>
 
-          {/* connectors: dot by the title → icon */}
+          {/* L-shaped pin connectors: teal dot clear of title text → elbow → top-inner edge of icon */}
           <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${SW} ${SH}`} fill="none" aria-hidden>
             {feats.map((f, i) => {
-              const s = f.side === "l" ? -1 : 1;
-              const x1 = f.x + s * 50, y1 = f.y - 44, x2 = f.x + s * 26, y2 = f.y - 27;
+              const slot = ORBIT_SLOTS[i] ?? f;
+              const s = slot.side === "l" ? -1 : 1;
+              const x1 = slot.x + s * 46, y1 = slot.y - 25;
+              const xMid = slot.x + s * 31;
+              const x2 = slot.x + s * 20, y2 = slot.y - 18;
               const on = i === active;
               return (
                 <g key={f.title}>
                   <motion.path
-                    d={`M${x1} ${y1} L${x2} ${y2}`}
+                    d={`M${x1} ${y1} L${xMid} ${y1} L${x2} ${y2}`}
                     stroke="#0d8f9a"
-                    strokeOpacity={on ? 1 : 0.5}
-                    strokeWidth={on ? 1.8 : 1.2}
+                    strokeOpacity={on ? 0.95 : 0.48}
+                    strokeWidth={on ? 1.6 : 1.15}
                     initial={reduce ? false : { pathLength: 0 }}
                     animate={seen ? { pathLength: 1 } : undefined}
                     transition={{ duration: 0.6, delay: 0.8 + i * 0.1 }}
                   />
-                  <circle cx={x1} cy={y1} r={on ? 4 : 3} fill="#0d8f9a" />
+                  <circle cx={x1} cy={y1} r={on ? 3.5 : 2.6} fill="#0d8f9a" />
                 </g>
               );
             })}
           </svg>
 
           {feats.map((f, i) => {
+            const slot = ORBIT_SLOTS[i] ?? f;
             const on = i === active;
             return (
               <motion.button
@@ -127,11 +139,11 @@ export default function BigCommerceFeatures() {
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={seen ? { opacity: 1, scale: 1 } : undefined}
                 transition={{ duration: 0.6, delay: 0.5 + i * 0.1, type: "spring", stiffness: 200, damping: 16 }}
-                className="absolute aspect-square"
-                style={{ left: pct(f.x - ICON / 2, SW), top: pct(f.y - ICON / 2, SH), width: pct(ICON, SW) }}
+                className="absolute aspect-square z-10"
+                style={{ left: pct(slot.x - ICON / 2, SW), top: pct(slot.y - ICON / 2, SH), width: pct(ICON, SW) }}
               >
                 <span
-                  className={`relative flex h-full w-full items-center justify-center rounded-full bg-gradient-to-b from-white to-[#f3f7fb] shadow-[0_18px_34px_-16px_rgba(11,26,74,0.4)] ring-1 transition-all duration-300 ${
+                  className={`relative flex h-full w-full items-center justify-center rounded-full bg-gradient-to-b from-white to-[#f3f7fb] shadow-[0_14px_28px_-14px_rgba(11,26,74,0.36)] ring-1 transition-all duration-300 ${
                     on ? "scale-110 text-[#0d8f9a] ring-[#0d8f9a]/40" : "text-[#0d8f9a] ring-white"
                   }`}
                 >
@@ -139,11 +151,10 @@ export default function BigCommerceFeatures() {
                   <Icon name={f.icon} className="h-[46%] w-[46%]" />
                 </span>
                 <span
-                  className={`absolute w-[190px] ${f.side === "l" ? "right-[calc(100%+30px)] text-right" : "left-[calc(100%+30px)] text-left"}`}
-                  style={{ top: "-62%" }}
+                  className={`absolute top-1/2 -translate-y-1/2 w-[192px] ${slot.side === "l" ? "right-[calc(100%+48px)] text-right" : "left-[calc(100%+48px)] text-left"}`}
                 >
-                  <span className={`${heading.className} block text-[17px] font-semibold transition-colors ${on ? "text-[#0d8f9a]" : "text-[#0b1a4a]"}`}>{f.title}</span>
-                  <span className="mt-1.5 block text-[13px] leading-relaxed text-slate-600">{f.text}</span>
+                  <span className={`${heading.className} block text-[15.5px] font-semibold transition-colors ${on ? "text-[#0d8f9a]" : "text-[#0b1a4a]"}`}>{f.title}</span>
+                  <span className="mt-1 block text-[12px] leading-snug text-slate-600">{f.text}</span>
                 </span>
               </motion.button>
             );
