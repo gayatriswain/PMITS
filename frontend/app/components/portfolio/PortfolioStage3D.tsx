@@ -14,7 +14,7 @@ const CARD_TEX_H = 740;
 const MIRROR_TEX_H = 260;
 const TOTAL_TEX_H = CARD_TEX_H + MIRROR_TEX_H;
 const PANEL_HEIGHT = PANEL_CARD_HEIGHT * (TOTAL_TEX_H / CARD_TEX_H);
-const PANEL_Y_OFFSET = -0.04;
+const PANEL_Y_OFFSET = -0.08;
 const U_STEP = THREE.MathUtils.degToRad(19.6);
 const U_SPAN = THREE.MathUtils.degToRad(18.55);
 const SEGMENTS_X = 24;
@@ -846,7 +846,7 @@ function ShowcaseScene({
     }
 
     camera.position.set(0, 0.06, 2.08);
-    camera.lookAt(0, -0.16, -2.5);
+    camera.lookAt(0, -0.2, -2.5);
     if (!paused && !still) {
       phaseRef.current += Math.min(delta, 0.05) * GLIDE_SPEED;
     }

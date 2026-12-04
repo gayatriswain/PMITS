@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
@@ -513,7 +514,7 @@ function ConcaveShowcaseStage() {
   return (
     <div
       ref={ref}
-      className="relative h-[390px] w-full sm:h-[430px] lg:h-[470px] xl:h-[500px]"
+      className="relative h-[380px] w-full sm:h-[420px] lg:h-[455px] xl:h-[485px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -550,31 +551,21 @@ export default function PortfolioHero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#effcf9_0%,#ffffff_55%,#f2fbf9_100%)] pt-10 pb-0 sm:pt-12 lg:pt-14">
-      {/* Flowing mint-aqua corner ribbons matching portfolio hero artwork */}
-      <svg
+    <section className="relative overflow-hidden bg-white pt-10 pb-0 sm:pt-12 lg:pt-12">
+      {/* Official Portfolio Hero Studio Background (/Portfolio-hero.webp) */}
+      <Image
+        src="/Portfolio-hero.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none select-none object-cover object-bottom"
+      />
+      {/* Gentle bottom fade so hero transitions smoothly into PortfolioShowcase */}
+      <div
         aria-hidden
-        viewBox="0 0 1440 760"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <defs>
-          <linearGradient id="pf-rib-l" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#9ee7da" stopOpacity="0.65" />
-            <stop offset="55%" stopColor="#d7f6ef" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="pf-rib-r" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#9ee7da" stopOpacity="0.6" />
-            <stop offset="60%" stopColor="#d7f6ef" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d="M-80 280 C 60 120, 210 20, 440 -20" stroke="url(#pf-rib-l)" strokeWidth="95" fill="none" strokeLinecap="round" />
-        <path d="M-60 220 C 80 75, 210 0, 410 -40" stroke="#ffffff" strokeWidth="2.5" fill="none" opacity="0.85" />
-        <path d="M1520 340 C 1380 160, 1240 40, 1000 -20" stroke="url(#pf-rib-r)" strokeWidth="105" fill="none" strokeLinecap="round" />
-        <path d="M1500 280 C 1370 110, 1240 10, 1020 -40" stroke="#ffffff" strokeWidth="2.5" fill="none" opacity="0.85" />
-      </svg>
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-8 bg-gradient-to-t from-white to-transparent"
+      />
 
       <Container className="relative z-20 text-center">
         <motion.div
@@ -637,9 +628,9 @@ export default function PortfolioHero() {
         </div>
       </Container>
 
-      {/* Desktop & Tablet: Full-width 3D Concave Keystone Curve with Smooth Continuous Glide */}
+      {/* Desktop & Tablet: Full-width 3D Concave Keystone Curve sitting cleanly on /Portfolio-hero.webp studio floor */}
       <motion.div
-        className="relative z-10 -mt-8 hidden w-full sm:block lg:-mt-14"
+        className="relative z-10 -mt-6 hidden w-full sm:block lg:-mt-12"
         initial={reduce ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, delay: 0.15, ease: EASE }}

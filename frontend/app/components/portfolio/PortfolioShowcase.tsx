@@ -4,216 +4,420 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import {
+  ChevronDown,
+  Layers,
+  LayoutGrid,
+  Monitor,
+  PenTool,
+  Search,
+  SlidersHorizontal,
+  Smartphone,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import Container from "../shared/Container";
+import { CURATED_PORTFOLIO, type PortfolioCardItem } from "./portfolioData";
 
-const NAVY = "#0f2340";
-const TEAL = "#0d9488";
+export type { PortfolioCardItem };
+
+const NAVY = "#132a43";
+const TEAL = "#0d7d71";
+const ACCENT_GREEN = "#0be881";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export type PortfolioCardItem = {
-  id: string;
-  slug?: string;
-  name: string;
-  client?: string;
-  category: string;
-  summary: string;
-  impact?: string;
-  image?: string;
-  unoptimized?: boolean;
-  technologies: string[];
+type SortOption = "featured" | "newest" | "name";
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "All Projects": LayoutGrid,
+  "Web Design": Monitor,
+  "Mobile App": Smartphone,
+  "UI/UX Design": PenTool,
+  "SaaS Product": Layers,
 };
 
-const CURATED_PROJECTS: PortfolioCardItem[] = [
-  {
-    id: "gvs",
-    name: "Genuine Verification Services",
-    client: "GVS Global Screening",
-    category: "Web & CRM",
-    summary: "Enterprise verification portal with automated background checks, client workflows, and real-time reporting dashboards.",
-    impact: "3x faster candidate screening turnaround",
-    image: "/case-educlimb.webp",
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "REST APIs"],
-  },
-  {
-    id: "diasporaheart",
-    name: "DiasporaHeart Social Platform",
-    client: "DiasporaHeart Inc.",
-    category: "Mobile Apps",
-    summary: "Cross-platform mobile networking app featuring smart matching, real-time messaging, and verified user profiles.",
-    impact: "4.9★ rating & 50k+ active connections",
-    image: "/sneaker-mobile-showcase.webp",
-    technologies: ["React Native", "Firebase", "Node.js", "WebSockets"],
-  },
-  {
-    id: "lifestrong",
-    name: "LifeStrong Custom CRM",
-    client: "LifeStrong Enterprise",
-    category: "Web & CRM",
-    summary: "Custom B2B sales and appointment CRM tailored around automated lead nurturing, team scheduling, and analytics.",
-    impact: "42% boost in team pipeline efficiency",
-    image: "/saas-dashboard-showcase.webp",
-    technologies: ["React", "TypeScript", "Custom CRM", "Tailwind CSS"],
-  },
-  {
-    id: "praxis",
-    name: "Praxis Tracker SaaS",
-    client: "Praxis Operations",
-    category: "SaaS & HealthTech",
-    summary: "Agile project timeline & sprint tracking platform with interactive Gantt views and instant team progress sync.",
-    impact: "68% reduction in status-meeting overhead",
-    image: "/case-urban.webp",
-    technologies: ["Next.js", "GraphQL", "AWS", "Redis"],
-  },
-  {
-    id: "medidocx",
-    name: "MedidocX Patient Portal",
-    client: "MedidocX Health",
-    category: "SaaS & HealthTech",
-    summary: "HIPAA-ready telehealth dashboard connecting clinicians and patients with diagnostics tracking and virtual visits.",
-    impact: "120k+ digital consultations completed",
-    image: "/case-pawsome.webp",
-    technologies: ["CakePHP", "React", "AWS Cloud", "WebRTC"],
-  },
-  {
-    id: "silverwater",
-    name: "Silver Water eCommerce",
-    client: "Silver Water Co.",
-    category: "eCommerce",
-    summary: "High-converting minimalist Shopify storefront with custom product configurator, fast checkout, and subscription flows.",
-    impact: "+165% increase in online store revenue",
-    image: "/case-luxera.webp",
-    technologies: ["Shopify Plus", "Liquid", "Headless UI", "Klaviyo"],
-  },
-];
+const SORT_LABELS: Record<SortOption, string> = {
+  featured: "Featured",
+  newest: "Newest",
+  name: "Name (A–Z)",
+};
 
-export default function PortfolioShowcase({ cmsProjects = [] }: { cmsProjects?: PortfolioCardItem[] }) {
-  const items = cmsProjects.length ? cmsProjects : CURATED_PROJECTS;
+export default function PortfolioShowcase({
+  cmsProjects = [],
+}: {
+  cmsProjects?: PortfolioCardItem[];
+}) {
+  const items = useMemo(() => {
+    if (!cmsProjects.length) return CURATED_PORTFOLIO;
+    return cmsProjects.map((p, idx) => ({
+      ...p,
+      year: p.year || (idx % 2 === 0 ? "2025" : "2024"),
+    }));
+  }, [cmsProjects]);
 
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(items.map((p) => p.category).filter(Boolean)));
-    return ["All Projects", ...unique];
+  const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All Projects");
+  const [selectedTech, setSelectedTech] = useState<string>("All");
+  const [selectedYear, setSelectedYear] = useState<string>("All");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
+
+  const categoryEntries = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+      const cat = item.category || "Digital Solution";
+      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+    }
+    return [
+      { name: "All Projects", count: items.length },
+      ...Array.from(counts.entries()).map(([name, count]) => ({ name, count })),
+    ];
   }, [items]);
 
-  const [selectedCategory, setSelectedCategory] = useState("All Projects");
+  const allTechs = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of items) {
+      for (const t of p.technologies) set.add(t);
+    }
+    return ["All", ...Array.from(set).slice(0, 10)];
+  }, [items]);
+
+  const allYears = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of items) {
+      if (p.year) set.add(p.year);
+    }
+    return ["All", ...Array.from(set).sort((a, b) => b.localeCompare(a))];
+  }, [items]);
 
   const filtered = useMemo(() => {
-    if (selectedCategory === "All Projects") return items;
-    return items.filter((p) => p.category === selectedCategory);
-  }, [items, selectedCategory]);
+    const q = query.trim().toLowerCase();
+    const list = items.filter((p) => {
+      if (selectedCategory !== "All Projects" && p.category !== selectedCategory) {
+        return false;
+      }
+      if (selectedTech !== "All" && !p.technologies.includes(selectedTech)) {
+        return false;
+      }
+      if (selectedYear !== "All" && (p.year || "2024") !== selectedYear) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        p.name,
+        p.client,
+        p.category,
+        p.summary,
+        p.year,
+        ...p.technologies,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (sortBy === "newest") {
+      return [...list].sort((a, b) =>
+        (b.year || "2024").localeCompare(a.year || "2024")
+      );
+    }
+    if (sortBy === "name") {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [items, query, selectedCategory, selectedTech, selectedYear, sortBy]);
+
+  const hasActiveFilters =
+    query.trim().length > 0 ||
+    selectedCategory !== "All Projects" ||
+    selectedTech !== "All" ||
+    selectedYear !== "All";
+
+  const resetAll = () => {
+    setQuery("");
+    setSelectedCategory("All Projects");
+    setSelectedTech("All");
+    setSelectedYear("All");
+    setSortBy("featured");
+  };
 
   return (
-    <section id="portfolio-grid" className="bg-white pt-6 pb-14 sm:pt-8 sm:pb-20">
+    <section id="portfolio-grid" className="bg-white pt-8 pb-16 sm:pt-10 sm:pb-24">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-slate-100 pb-8 md:flex-row md:items-end">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: TEAL }}>
-              SELECTED CASE STUDIES
+        {/* Reference Eyebrow & Display Heading ("// Our Work") */}
+        <div>
+          <p
+            className="flex items-center gap-2 text-sm font-extrabold tracking-tight"
+            style={{ color: NAVY }}
+          >
+            <span aria-hidden style={{ color: ACCENT_GREEN }}>
+              {"//"}
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: NAVY }}>
-              Solutions Built for Real-World Growth
-            </h2>
+            Our Work
+          </p>
+          <h2
+            className="mt-2.5 text-3xl font-bold leading-[1.14] tracking-tight sm:text-4xl lg:text-[42px]"
+            style={{ color: NAVY }}
+          >
+            Projects That Reflect Our
+            <br />
+            Design Excellence
+          </h2>
+        </div>
+
+        {/* Search Input Bar */}
+        <div className="mt-7">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-[0_2px_18px_-12px_rgba(15,35,64,0.16)] transition focus-within:border-[#0d9488] focus-within:ring-2 focus-within:ring-[#0d9488]/15">
+            <Search className="h-4 w-4 shrink-0 text-slate-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search projects, technologies, or keywords..."
+              aria-label="Search portfolio projects"
+              className="w-full bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Category Pills + More Filters + Sort Bar */}
+        <div className="mt-4 rounded-2xl border border-slate-100 bg-white p-2 shadow-[0_2px_16px_-12px_rgba(15,35,64,0.12)]">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              {categoryEntries.map(({ name, count }) => {
+                const active = selectedCategory === name;
+                const Icon = CATEGORY_ICONS[name] ?? Layers;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => setSelectedCategory(name)}
+                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                      active
+                        ? "text-white shadow-xs"
+                        : "border border-slate-200/90 bg-white text-slate-700 hover:border-[#0d9488]/40 hover:text-[#0d7d71]"
+                    }`}
+                    style={active ? { backgroundColor: TEAL } : undefined}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      {name} ({count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5 lg:border-t-0 lg:border-l lg:pl-3 lg:pt-0">
+              <button
+                type="button"
+                onClick={() => setShowMoreFilters((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                  showMoreFilters || selectedTech !== "All" || selectedYear !== "All"
+                    ? "border-[#0d9488]/40 bg-emerald-50/70 text-[#0d7d71]"
+                    : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                More Filters
+              </button>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setSortMenuOpen((o) => !o)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+                >
+                  <span>Sort: {SORT_LABELS[sortBy]}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                </button>
+
+                {sortMenuOpen && (
+                  <div className="absolute right-0 top-full z-30 mt-2 w-40 rounded-xl border border-slate-100 bg-white p-1.5 shadow-lg">
+                    {(Object.keys(SORT_LABELS) as SortOption[]).map((key) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => {
+                          setSortBy(key);
+                          setSortMenuOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-xs font-medium transition cursor-pointer ${
+                          sortBy === key
+                            ? "bg-emerald-50 text-[#0d7d71]"
+                            : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                      >
+                        {SORT_LABELS[key]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
-          {/* Category filter pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
+          {/* Expandable Technology & Year filters */}
+          {showMoreFilters && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-1.5 pt-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Tech:
+                </span>
+                {allTechs.map((tech) => (
+                  <button
+                    key={tech}
+                    type="button"
+                    onClick={() => setSelectedTech(tech)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                      selectedTech === tech
+                        ? "bg-[#132a43] text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
+                    }`}
+                  >
+                    {tech}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Year:
+                </span>
+                {allYears.map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    onClick={() => setSelectedYear(yr)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                      selectedYear === yr
+                        ? "bg-[#132a43] text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
+                    }`}
+                  >
+                    {yr}
+                  </button>
+                ))}
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetAll}
+                    className="ml-2 text-[11px] font-semibold text-[#0d7d71] underline underline-offset-2 cursor-pointer"
+                  >
+                    Reset all
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* 2-Column Showcase Cards Grid matching reference image */}
+        {filtered.length > 0 ? (
+          <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-9 md:grid-cols-2">
+            {filtered.map((p, idx) => {
+              const href = p.slug ? `/portfolio/${p.slug}` : "/contact";
               return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#0d7d71] text-white shadow-sm"
-                      : "bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-[#0d7d71]"
-                  }`}
+                <motion.article
+                  key={p.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-30px" }}
+                  transition={{
+                    duration: 0.45,
+                    delay: Math.min(0.2, idx * 0.05),
+                    ease: EASE,
+                  }}
+                  className="group"
                 >
-                  {cat}
-                </button>
+                  <Link
+                    href={href}
+                    aria-label={`View ${p.name}`}
+                    className="relative block w-full overflow-hidden rounded-[22px] bg-slate-100 shadow-[0_8px_28px_-16px_rgba(15,35,64,0.16)]"
+                    style={{ aspectRatio: "595 / 440" }}
+                  >
+                    {p.image && (
+                      <Image
+                        src={p.image}
+                        alt={p.name}
+                        fill
+                        unoptimized={p.unoptimized}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        sizes="(min-width: 768px) 46vw, 94vw"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span
+                        className="translate-y-2 rounded-full bg-white px-5 py-2 text-xs font-bold shadow-lg transition-transform duration-300 group-hover:translate-y-0"
+                        style={{ color: NAVY }}
+                      >
+                        View Project
+                      </span>
+                    </div>
+                  </Link>
+
+                  <div className="mt-3.5 flex items-start justify-between gap-4 px-0.5">
+                    <div>
+                      <h3
+                        className="text-[15.5px] font-bold transition-colors group-hover:text-[#0d7d71]"
+                        style={{ color: NAVY }}
+                      >
+                        <Link href={href}>{p.name}</Link>
+                      </h3>
+                      {query.trim() && p.technologies.length > 0 && (
+                        <p className="mt-1 text-xs text-slate-400">
+                          {p.technologies.join(" · ")}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="shrink-0 text-right">
+                      <p
+                        className="text-xs font-semibold"
+                        style={{ color: NAVY }}
+                      >
+                        {p.year || "2025"}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-medium text-slate-400">
+                        {p.category}
+                      </p>
+                    </div>
+                  </div>
+                </motion.article>
               );
             })}
           </div>
-        </div>
-
-        {/* Project cards grid */}
-        <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p, idx) => {
-            const href = p.slug ? `/portfolio/${p.slug}` : "/contact";
-            return (
-              <motion.article
-                key={p.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: Math.min(0.25, idx * 0.06), ease: EASE }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_8px_30px_-14px_rgba(15,35,64,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_44px_-16px_rgba(13,148,136,0.2)]"
-              >
-                <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-slate-100">
-                  {p.image && (
-                    <Image
-                      src={p.image}
-                      alt={p.name}
-                      fill
-                      unoptimized={p.unoptimized}
-                      sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0d7d71] shadow-sm">
-                    {p.category}
-                  </span>
-                </Link>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-bold transition-colors group-hover:text-[#0d7d71]" style={{ color: NAVY }}>
-                        {p.name}
-                      </h3>
-                      {p.client && <p className="mt-0.5 text-xs font-medium text-slate-400">{p.client}</p>}
-                    </div>
-                    <Link
-                      href={href}
-                      aria-label={`View ${p.name}`}
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-slate-200 text-slate-500 transition-colors group-hover:border-[#0d7d71] group-hover:bg-[#0d7d71] group-hover:text-white"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{p.summary}</p>
-
-                  {p.impact && (
-                    <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50/70 px-3 py-2 text-xs font-semibold text-[#0b6b5e]">
-                      <CheckCircle2 className="h-4 w-4 shrink-0" />
-                      <span>{p.impact}</span>
-                    </div>
-                  )}
-
-                  {p.technologies.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {p.technologies.slice(0, 4).map((t) => (
-                        <span key={t} className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <Link
-                    href={href}
-                    className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-[#0d7d71] transition-colors hover:text-[#0b5c53]"
-                  >
-                    {p.slug ? "View case study" : "Discuss similar project"}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+        ) : (
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-14 text-center">
+            <p className="text-base font-semibold text-slate-700">
+              No projects matched &ldquo;{query}&rdquo;
+            </p>
+            <p className="mt-1.5 text-sm text-slate-500">
+              Try another keyword, technology, or reset your active filters.
+            </p>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="mt-5 inline-flex items-center rounded-full px-5 py-2.5 text-xs font-semibold text-white transition hover:brightness-110 cursor-pointer"
+              style={{ backgroundColor: TEAL }}
+            >
+              Reset Search &amp; Filters
+            </button>
+          </div>
+        )}
       </Container>
     </section>
   );

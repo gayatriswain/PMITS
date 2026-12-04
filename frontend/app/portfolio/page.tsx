@@ -54,17 +54,17 @@ export default async function PortfolioPage() {
       {/* 1. Concave 7-Screen 3D Showcase Hero */}
       <PortfolioHero />
 
-      {/* 2. Interactive Portfolio Case Studies Grid */}
-      <PortfolioShowcase cmsProjects={cmsCards} />
-
-      {/* 3. Trusted Brands Strip */}
-      <section className="bg-white pb-12 pt-4 sm:pb-16">
+      {/* 2. Trusted Partners / Brands Strip directly under Hero */}
+      <section className="bg-white pt-6 pb-4 sm:pt-8 sm:pb-6">
         <Container>
           <GlobalSlot>
             <TrustedBar />
           </GlobalSlot>
         </Container>
       </section>
+
+      {/* 3. Interactive Portfolio Case Studies Grid */}
+      <PortfolioShowcase cmsProjects={cmsCards} />
 
       {/* 4. Final Consultation CTA */}
       <GlobalSlot>

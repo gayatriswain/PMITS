@@ -365,7 +365,7 @@ function ServiceRing({
             style={{ background: "radial-gradient(closest-side, rgba(16,185,129,0.22), rgba(167,243,208,0.12) 60%, transparent)" }}
             initial={{ opacity: 0.9, scale: 0.75 }}
             animate={{ opacity: 0.2, scale: 1.15 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{ duration: 2.0, ease: "easeOut" }}
           />
         )}
 
@@ -538,11 +538,11 @@ export default function HomeHero() {
             }
             animate={{ y: 0, scale: 1, opacity: 1, filter: "blur(0px)", zIndex: 30 }}
             transition={{
-              y: { duration: 0.92, delay: 0.12, ease: HERO_RISE_EASE },
-              scale: { duration: 0.92, delay: 0.12, ease: HERO_RISE_EASE },
-              opacity: { duration: 0.55, delay: 0.16, ease: "easeOut" },
-              filter: { duration: 0.72, delay: 0.14 },
-              zIndex: { delay: 0.52 },
+              y: { duration: 1.85, delay: 0.15, ease: EASE },
+              scale: { duration: 1.85, delay: 0.15, ease: EASE },
+              opacity: { duration: 1.1, delay: 0.18, ease: "easeOut" },
+              filter: { duration: 1.45, delay: 0.2 },
+              zIndex: { delay: 0.95 },
             }}
           >
             {/* Instant-swap copy on card change (zero delay) */}
