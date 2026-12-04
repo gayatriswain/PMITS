@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -67,10 +67,9 @@ function ServiceCard({ service, content, quoteHref, quoteText, moreText }: { ser
   return (
     <motion.article
       className="relative overflow-hidden rounded-3xl bg-white p-6 shadow-[0_24px_50px_-34px_rgba(15,35,64,0.45)] ring-1 ring-slate-200/80 sm:p-7"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease: EASE }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: EASE }}
     >
       <WavePattern />
 
@@ -162,25 +161,23 @@ export default function OurServicesList({ navItems }: { navItems?: CmsNavItem[] 
   const groups = groupsFromCms(navItems) ?? SERVICE_GROUPS;
   const byHref = new Map(services.map((s) => [s.href, s]));
   const [active, setActive] = useState(0);
-  const groupRefs = useRef<(HTMLElement | null)[]>([]);
+  const gridRef = useRef<HTMLDivElement>(null);
 
-  // the main service whose cards are in the middle of the screen is highlighted on the left
-  useEffect(() => {
-    const els = groupRefs.current.filter((c): c is HTMLElement => !!c);
-    if (!els.length) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    els.forEach((c) => observer.observe(c));
-    return () => observer.disconnect();
-  }, [groups.length]);
+  const safeIndex = active < groups.length ? active : 0;
+  const activeGroup = groups[safeIndex] ?? groups[0];
+  const ActiveIcon = GROUP_ICONS[safeIndex % GROUP_ICONS.length];
 
-  const goTo = (i: number) => {
+  const selectTab = (i: number) => {
     setActive(i);
-    groupRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (gridRef.current) {
+      const top = gridRef.current.getBoundingClientRect().top;
+      if (top < 90) {
+        window.scrollTo({
+          top: window.scrollY + top - 110,
+          behavior: "smooth",
+        });
+      }
+    }
   };
 
   const quoteHref = $t("OurServicesList__t3", "/contact");
@@ -209,20 +206,49 @@ export default function OurServicesList({ navItems }: { navItems?: CmsNavItem[] 
           </h2>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[330px_minmax(0,1fr)]">
-          {/* ---------------- left: main services (as in the mega menu) ---------------- */}
+        <div ref={gridRef} className="mt-10 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[330px_minmax(0,1fr)]">
+          {/* ---------------- mobile & tablet horizontal category tabs ---------------- */}
+          <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden" role="tablist" aria-label="Service categories">
+            {groups.map((g, i) => {
+              const Icon = GROUP_ICONS[i % GROUP_ICONS.length];
+              const on = i === safeIndex;
+              return (
+                <button
+                  key={g.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  onClick={() => selectTab(i)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+                    on
+                      ? "bg-[#0d9488] text-white shadow-sm"
+                      : "border border-slate-200 bg-white text-[#0f2340] hover:bg-slate-50"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  <span>{g.title}</span>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${on ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"}`}>
+                    {g.items.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ---------------- left: category tabs (desktop sticky) ---------------- */}
           <nav aria-label="Main services" className="hidden lg:block">
-            <ul className="sticky top-32 flex flex-col gap-3 rounded-3xl bg-white/70 p-3 ring-1 ring-slate-200/70 backdrop-blur">
+            <ul className="sticky top-32 flex flex-col gap-3 rounded-3xl bg-white/70 p-3 ring-1 ring-slate-200/70 backdrop-blur" role="tablist">
               {groups.map((g, i) => {
                 const Icon = GROUP_ICONS[i % GROUP_ICONS.length];
-                const on = i === active;
+                const on = i === safeIndex;
                 return (
                   <li key={g.title}>
                     <button
                       type="button"
-                      onClick={() => goTo(i)}
-                      aria-current={on || undefined}
-                      className={`relative flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors duration-300 ${on ? "bg-teal-50/80" : "bg-white hover:bg-slate-50"} ring-1 ${on ? "ring-teal-200" : "ring-slate-200/80"}`}
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => selectTab(i)}
+                      className={`relative flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors duration-300 cursor-pointer ${on ? "bg-teal-50/80" : "bg-white hover:bg-slate-50"} ring-1 ${on ? "ring-teal-200" : "ring-slate-200/80"}`}
                     >
                       {on && <motion.span layoutId="os-active-bar" className="absolute bottom-2 left-0 top-2 w-1 rounded-full" style={{ backgroundColor: TEAL }} />}
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${on ? "bg-white text-[#0d9488] shadow-sm" : "bg-slate-50 text-[#0f2340]"}`}>
@@ -240,38 +266,33 @@ export default function OurServicesList({ navItems }: { navItems?: CmsNavItem[] 
             </ul>
           </nav>
 
-          {/* ---------------- right: a card for every service of each main service ---------------- */}
-          <div className="flex min-w-0 flex-col gap-12">
-            {groups.map((g, i) => {
-              const Icon = GROUP_ICONS[i % GROUP_ICONS.length];
-              return (
-                <div
-                  key={g.title}
-                  ref={(el) => {
-                    groupRefs.current[i] = el;
-                  }}
-                  data-index={i}
-                  className="scroll-mt-32"
-                >
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: NAVY }}>
-                      <Icon className="h-5 w-5" strokeWidth={1.8} />
-                    </span>
-                    <div>
-                      <p className="text-lg font-extrabold leading-tight" style={{ color: NAVY }}>{g.title}</p>
-                      <p className="text-xs text-slate-500">{summaries[i] || g.blurb}</p>
-                    </div>
-                    <span className="ml-auto h-px flex-1 bg-slate-200" />
-                  </div>
-                  <div className="flex flex-col gap-6">
-                    {g.items.map((s) => (
-                      <ServiceCard key={s.href} service={s} content={byHref.get(s.href)} quoteHref={quoteHref} quoteText={quoteText} moreText={moreText} />
-                    ))}
-                  </div>
+          {/* ---------------- right: cards of ONLY the active selected tab ---------------- */}
+          {activeGroup && (
+            <motion.div
+              key={activeGroup.title}
+              role="tabpanel"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="flex min-w-0 flex-col"
+            >
+              <div className="mb-5 flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: NAVY }}>
+                  <ActiveIcon className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                <div>
+                  <p className="text-lg font-extrabold leading-tight" style={{ color: NAVY }}>{activeGroup.title}</p>
+                  <p className="text-xs text-slate-500">{summaries[safeIndex] || activeGroup.blurb}</p>
                 </div>
-              );
-            })}
-          </div>
+                <span className="ml-auto h-px flex-1 bg-slate-200" />
+              </div>
+              <div className="flex flex-col gap-6">
+                {activeGroup.items.map((s) => (
+                  <ServiceCard key={s.href} service={s} content={byHref.get(s.href)} quoteHref={quoteHref} quoteText={quoteText} moreText={moreText} />
+                ))}
+              </div>
+            </motion.div>
+          )}
         </div>
       </Container>
     </section>
