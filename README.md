@@ -6,7 +6,6 @@ The monorepo for the ProManage IT Solution website.
 |---|---|---|
 | [`frontend/`](frontend/) | The public website (Next.js 16). Every page keeps its coded design and reads content, SEO, menus and settings from the CMS | 3000 |
 | [`cms/`](cms/) | **Backend + admin CMS** (Next.js 16 + MongoDB). Provides the admin panel at `/admin`, the public content API and every form endpoint | 4000 |
-| [`backend/`](backend/) | The **old** Express + MySQL API. It is kept unchanged for reference. The website no longer uses it: forms now post to the CMS, which accepts the same `/api/leads` and `/api/proposals` payloads | 5000 |
 
 ## Run locally
 
