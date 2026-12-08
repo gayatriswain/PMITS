@@ -180,14 +180,9 @@
         "label": "Contact Hero"
       },
       {
-        "key": "why-choose-us",
-        "component": "WhyChooseUs",
-        "label": "Why Choose Us"
-      },
-      {
-        "key": "faq-section",
-        "component": "FAQSection",
-        "label": "FAQ Section"
+        "key": "office-map",
+        "component": "ContactMapSection",
+        "label": "Contact Map Section"
       }
     ]
   },
@@ -1051,9 +1046,9 @@
         "label": "Portfolio Showcase"
       },
       {
-        "key": "cta-section",
-        "component": "CtaSection",
-        "label": "Cta Section"
+        "key": "faq-section",
+        "component": "FAQSection",
+        "label": "FAQ Section"
       }
     ]
   },
