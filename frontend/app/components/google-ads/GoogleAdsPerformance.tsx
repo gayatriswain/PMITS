@@ -30,7 +30,7 @@ export default function GoogleAdsPerformance() {
   const points = useCmsData("GoogleAdsPerformance__points", points__cms);
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-24">
       <Container>
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#eef6f5] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em]" style={{ color: INK }}>
@@ -44,7 +44,7 @@ export default function GoogleAdsPerformance() {
           <p className="text-body mx-auto mt-3 max-w-[520px] text-slate-600">{rich($t("GoogleAdsPerformance__t4", "Our data-driven Google Ads strategies deliver measurable results that grow your business."))}</p>
         </motion.div>
 
-        <div className="relative mx-auto mt-10 max-w-[1300px]">
+        <div className="relative mx-auto mt-6 sm:mt-10 max-w-[1300px]">
           {/* campaign scene (text on the left is live, the dashboard is the artwork) */}
           <div className="relative overflow-hidden rounded-[28px] bg-[#f3f4f4]">
             <Image

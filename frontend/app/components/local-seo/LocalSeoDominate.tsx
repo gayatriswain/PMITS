@@ -67,7 +67,7 @@ function ProfileCard() {
         <div className="relative aspect-[2.4] overflow-hidden rounded-2xl">
           <Image src={LS.gbpPhoto} alt={$t("LocalSeoDominate__t1", "Restaurant interior on the business profile")} fill sizes="420px" className="object-cover" />
         </div>
-        <span className="absolute -left-5 top-[22%] flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg sm:h-14 sm:w-14">
+        <span className="absolute -left-3 -top-3 z-10 flex sm:-left-5 sm:top-[22%] h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg sm:h-14 sm:w-14">
           <BrandIcon name="google" className="h-7 w-7 sm:h-8 sm:w-8" />
         </span>
         <div className="px-3 pb-2 pt-3">

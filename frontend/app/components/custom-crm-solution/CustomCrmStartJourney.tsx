@@ -198,7 +198,7 @@ function ConsultationForm() {
       <button
         type="submit"
         disabled={sending}
-        className="group mt-5 w-full h-[52px] rounded-full bg-[linear-gradient(90deg,#0b6b70_0%,#12a39c_100%)] text-white text-[15px] font-semibold shadow-[0_14px_30px_-12px_rgba(15,138,131,0.7)] flex items-center justify-between pl-8 pr-2 hover:brightness-105 transition disabled:opacity-70 cursor-pointer"
+        className="group mt-5 w-full h-[52px] rounded-full bg-[linear-gradient(90deg,#0b6b70_0%,#12a39c_100%)] text-white text-[13.5px] sm:text-[15px] font-semibold shadow-[0_14px_30px_-12px_rgba(15,138,131,0.7)] flex items-center justify-between pl-3 sm:pl-8 pr-2 hover:brightness-105 transition disabled:opacity-70 cursor-pointer"
       >
         <span className="flex-1 text-center">{sending ? $t("CustomCrmStartJourney__t9", "Sending...") : $t("CustomCrmStartJourney__t10", "Get My Free CRM Consultation")}</span>
         <span className="w-10 h-10 rounded-full bg-white text-[#0f8a83] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
@@ -236,7 +236,7 @@ export default function CustomCrmStartJourney() {
       <div className={`absolute -right-10 bottom-0 w-[360px] h-[200px] opacity-60 pointer-events-none ${dots} [mask-image:radial-gradient(ellipse_at_bottom_right,#000_10%,transparent_70%)]`} />
 
       <Container className="relative z-10">
-        <div className="mx-auto w-[90%]">
+        <div className="mx-auto w-full sm:w-[90%]">
           {/* ======================= MAIN PANEL ======================= */}
           <motion.div
             className="relative rounded-[28px] bg-white/90 border border-slate-100 shadow-[0_30px_70px_-35px_rgba(15,35,51,0.3)] overflow-hidden"
@@ -247,7 +247,7 @@ export default function CustomCrmStartJourney() {
           >
             <div className={`absolute right-0 top-10 w-[140px] h-[240px] opacity-50 pointer-events-none ${dots} [mask-image:linear-gradient(to_left,#000,transparent)]`} />
 
-            <div className="relative grid grid-cols-1 lg:grid-cols-[38%_62%] gap-8 lg:gap-4 items-center p-6 sm:p-10 lg:p-10 lg:pr-12">
+            <div className="relative grid grid-cols-1 lg:grid-cols-[38%_62%] gap-8 lg:gap-4 items-center px-4 py-6 sm:p-10 lg:p-10 lg:pr-12">
               {/* Left: copy */}
               <div className="lg:pr-6">
                 <div className="relative inline-block">
@@ -259,18 +259,18 @@ export default function CustomCrmStartJourney() {
                     <path d="m388 58 10 8-12 4" />
                   </svg>
                 </div>
-                <p className="text-body mt-16 lg:mt-20 text-slate-600 max-w-xs">
+                <p className="text-body mt-4 sm:mt-16 lg:mt-20 text-slate-600 sm:max-w-xs">
                   {rich($t("CustomCrmStartJourney__t16", "Book a free consultation and let our experts show you how we can build the right CRM for your business."))}</p>
               </div>
 
               {/* Right: form card */}
-              <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_20px_50px_-30px_rgba(15,35,51,0.3)] p-5 sm:p-7">
+              <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_20px_50px_-30px_rgba(15,35,51,0.3)] p-3 sm:p-7">
                 <ConsultationForm />
               </div>
             </div>
 
             {/* Trusted by */}
-            <div className="relative border-t border-slate-100 bg-[#fafcfd] px-6 py-7 sm:px-10">
+            <div className="relative border-t border-slate-100 bg-[#fafcfd] px-4 py-7 sm:px-10">
               <p className="text-caption text-center font-bold tracking-[0.16em] text-[#0f8a83] uppercase">
                 {rich($t("CustomCrmStartJourney__t17", "Trusted by businesses that grow with us"))}</p>
               <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-5">

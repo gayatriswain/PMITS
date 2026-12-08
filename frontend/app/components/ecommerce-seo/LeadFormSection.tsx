@@ -40,7 +40,7 @@ export default function LeadFormSection() {
   };
 
   return (
-    <section className="pt-8 pb-24 bg-white relative font-sans">
+    <section className="pt-8 pb-10 sm:pb-24 bg-white relative font-sans">
       <style>{`
       `}</style>
       
@@ -60,7 +60,7 @@ export default function LeadFormSection() {
           {/* Subtle Background Glow/Texture */}
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-teal-500/10 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 md:gap-14 p-8 md:p-14 items-center relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6 sm:gap-10 md:gap-14 p-5 sm:p-8 md:p-14 items-center relative z-10">
             
             {/* Left Content */}
             <div>
@@ -68,10 +68,10 @@ export default function LeadFormSection() {
               
               <h2 className="text-h2 font-black text-white mb-6 tracking-tight">{rich($t("LeadFormSection__t3m", "Ready to Grow<br>Your Store?"))}</h2>
               
-              <p className="text-body text-white/90 mb-10 font-medium">{rich($t("LeadFormSection__t5m", "<span class=\"text-[#34d399]\">Give us your store.</span> We'll show you<br class=\"hidden md:block\"> where SEO can take it."))}</p>
+              <p className="text-body text-white/90 mb-6 sm:mb-10 font-medium">{rich($t("LeadFormSection__t5m", "<span class=\"text-[#34d399]\">Give us your store.</span> We'll show you<br class=\"hidden md:block\"> where SEO can take it."))}</p>
               
               {/* Trust Features */}
-              <div className="flex flex-col sm:flex-row gap-6 mb-12">
+              <div className="flex flex-col sm:flex-row gap-5 sm:gap-6 mb-6 sm:mb-12">
                 <div className="flex gap-3 flex-1">
                   <div className="w-10 h-10 rounded-full border border-teal-500/40 flex items-center justify-center shrink-0">
                     <CmsIcon k="LeadFormSection__i1" icon={Rocket} size={16} className="text-white" />

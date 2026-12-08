@@ -186,7 +186,7 @@ export default function CareerWhyLove() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="relative mt-[calc(-75px-32vw)] w-full"
+        className="relative mt-[-10vw] w-full md:mt-[calc(-75px-32vw)]"
         style={{ aspectRatio: "1376 / 768" }}
       >
         <Image

@@ -115,7 +115,6 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     blurb: "Get found",
     tone: "amber",
     items: [
-      { label: "Digital Marketing", href: "/marketing-growth/digital-marketing", desc: "Full-funnel growth campaigns", icon: TrendingUp },
       { label: "Social Media Marketing", href: "/marketing-growth/social-media-marketing", desc: "Content that builds community", icon: Share2 },
       { label: "Google Ads", href: "/marketing-growth/google-ads", desc: "High-intent paid traffic", icon: Target },
       { label: "AI SEO", href: "/marketing-growth/ai-seo", desc: "Rank in search and AI answers", icon: Sparkles, badge: "New" },

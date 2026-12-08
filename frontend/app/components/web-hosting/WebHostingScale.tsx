@@ -96,7 +96,7 @@ export default function WebHostingScale() {
   const promises = useCmsData("WebHostingScale__promises", promises__cms);
 
   return (
-    <section className="relative overflow-hidden bg-[#f7f9fb] py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-[#f7f9fb] py-10 sm:py-16 lg:py-24">
       <Container className="relative">
         <div className="relative mx-auto max-w-[1140px]">
           {/* header */}
@@ -123,7 +123,7 @@ export default function WebHostingScale() {
           </motion.div>
 
           {/* stages */}
-          <div className="relative mt-12 lg:mt-16">
+          <div className="relative mt-7 sm:mt-12 lg:mt-16">
             <svg aria-hidden viewBox="0 0 1000 120" preserveAspectRatio="none" className="pointer-events-none absolute -top-16 left-[18%] hidden h-24 w-[66%] lg:block" fill="none">
               <motion.path d="M0 110 C 200 60, 420 40, 560 45 S 800 40, 990 5" stroke="#5fb8aa" strokeWidth="2" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: "easeOut" }} />
               <circle cx="560" cy="45" r="6" fill={TEAL} />

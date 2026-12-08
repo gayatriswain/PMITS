@@ -507,7 +507,7 @@ export default function UiUxClientStories() {
               transition={{ duration: 0.5, delay: idx * 0.12 }}
             >
               {/* White Icon Badge Container */}
-              <div className="w-12 h-12 rounded-2xl bg-teal-50/80 border border-teal-200/60 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#0d9488] group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-teal-50/80 border border-teal-200/60 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#0d9488] group-hover:text-white group-hover:[&_svg]:text-white [&_svg]:transition-colors transition-colors">
                 {b.icon}
               </div>
 

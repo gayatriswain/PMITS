@@ -31,7 +31,7 @@ function OutcomeNode({ o, i }: { o: (typeof outcomes__cms)[number]; i: number })
       transition={{ duration: 0.6, delay: 0.6 + i * 0.15, ease }}
       className="group relative"
     >
-      <span className={`absolute text-[40px] font-light leading-none text-slate-300/90 ${i === 0 ? "-left-1 top-[64px] lg:-left-12 lg:top-[38px]" : "-top-12 left-12"}`} aria-hidden>
+      <span className={`max-lg:hidden absolute text-[40px] font-light leading-none text-slate-300/90 ${i === 0 ? "-left-1 top-[64px] lg:-left-12 lg:top-[38px]" : "-top-12 left-12"}`} aria-hidden>
         {o.n}
       </span>
       <div className="relative z-10 flex h-[58px] w-[58px] items-center justify-center rounded-full border border-slate-100 bg-white text-[#0d9488] shadow-[0_12px_28px_-14px_rgba(12,30,61,0.45)] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#0d9488] group-hover:text-white">
@@ -72,7 +72,7 @@ export default function MagentoOutcome() {
           </div>
 
           {/* timeline */}
-          <div className="relative mt-16 lg:mt-24">
+          <div className="relative mt-8 lg:mt-24">
             {/* centre emblem (desktop) */}
             <div className="pointer-events-none absolute left-1/2 top-[-150px] hidden h-[240px] w-[240px] -translate-x-1/2 lg:block">
               {[0, 1, 2].map((k) => (
@@ -113,7 +113,7 @@ export default function MagentoOutcome() {
               />
             </svg>
 
-            <div className="relative grid gap-12 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_220px_1fr_1fr] lg:gap-6">
+            <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-12 lg:grid-cols-[1fr_1fr_220px_1fr_1fr] lg:gap-6">
               <OutcomeNode o={outcomes[0]} i={0} />
               <OutcomeNode o={outcomes[1]} i={1} />
               <div className="hidden lg:block" />
@@ -131,8 +131,8 @@ export default function MagentoOutcome() {
             className="relative mt-12 rounded-2xl border border-slate-200/80 px-5 pb-6 pt-8 sm:px-8"
             onMouseLeave={() => setRow(null)}
           >
-            <span className="absolute -top-3 left-[18%] rounded-md bg-[#0c1e3d] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{html($t("MagentoOutcome__t6", "What we do"))}</span>
-            <span className="absolute -top-3 right-[18%] rounded-md bg-[#0d9488] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white md:right-auto md:left-[62%]">{html($t("MagentoOutcome__t7", "What you get"))}</span>
+            <span className="absolute -top-3 left-3 whitespace-nowrap sm:left-[18%] rounded-md bg-[#0c1e3d] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{html($t("MagentoOutcome__t6", "What we do"))}</span>
+            <span className="absolute -top-3 right-3 whitespace-nowrap sm:right-[18%] rounded-md bg-[#0d9488] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white md:right-auto md:left-[62%]">{html($t("MagentoOutcome__t7", "What you get"))}</span>
 
             <div className="grid gap-0 md:grid-cols-[1fr_80px_1fr]">
               <ul className="divide-y divide-slate-100">

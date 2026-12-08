@@ -166,7 +166,7 @@ export default function EcommerceSeoResults() {
   } satisfies ChartConfig;
 
   return (
-    <section className="pt-8 pb-24 bg-slate-50 relative overflow-hidden">
+    <section className="pt-8 pb-10 sm:pb-24 bg-slate-50 relative overflow-hidden">
       <div className="max-w-[1640px] mx-auto relative z-10 px-5">
         
         {/* Header */}
@@ -174,7 +174,7 @@ export default function EcommerceSeoResults() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-4xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-8 sm:mb-16"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px bg-slate-300 w-12"></div>
@@ -216,9 +216,9 @@ export default function EcommerceSeoResults() {
               <div className="flex flex-col lg:flex-row">
                 
                 {/* Left Column: Mockup */}
-                <motion.div variants={itemVariants} className="lg:w-[35%] p-4">
-                  <div className="bg-[#09090b] rounded-2xl h-full p-8 text-white relative overflow-hidden flex flex-col min-h-[450px]">
-                    <div className="flex justify-between items-center mb-12 relative z-10 gap-4">
+                <motion.div variants={itemVariants} className="lg:w-[35%] p-2 sm:p-4">
+                  <div className="bg-[#09090b] rounded-2xl h-full p-6 sm:p-8 text-white relative overflow-hidden flex flex-col min-h-[380px] sm:min-h-[450px]">
+                    <div className="flex justify-between items-center mb-6 sm:mb-12 relative z-10 gap-4">
                       <div className="font-bold text-lg tracking-tight truncate mr-auto">{currentData.company}</div>
                       <div className="flex gap-2 xl:gap-4 text-[10px] xl:text-[11px] font-medium text-slate-400 hidden sm:flex shrink-0">
                         <span className="text-white hover:text-white cursor-pointer transition-colors">{html($t("EcommerceSeoResults__t8", "Shop"))}</span>
@@ -256,7 +256,7 @@ export default function EcommerceSeoResults() {
                 </motion.div>
 
                 {/* Middle Column: Info */}
-                <motion.div variants={itemVariants} className="lg:w-[27%] p-8 lg:p-10 lg:pl-6 border-b lg:border-b-0 lg:border-r border-slate-100">
+                <motion.div variants={itemVariants} className="lg:w-[27%] p-4 sm:p-8 lg:p-10 lg:pl-6 border-b lg:border-b-0 lg:border-r border-slate-100">
                   <div className="text-teal-600 font-bold text-[13px] tracking-widest uppercase mb-4">{currentData.company}</div>
                   <h3 className="text-h5 font-bold text-[#132a43] mb-4">{currentData.title}</h3>
                   <p className="text-small text-slate-500 mb-8">
@@ -295,25 +295,25 @@ export default function EcommerceSeoResults() {
                 </motion.div>
 
                 {/* Right Column: Metrics & Graph */}
-                <motion.div variants={itemVariants} className="lg:w-[38%] p-8 lg:p-10 lg:px-7 flex flex-col">
+                <motion.div variants={itemVariants} className="lg:w-[38%] p-4 sm:p-8 lg:p-10 lg:px-7 flex flex-col">
                   <div className="text-[11px] font-bold text-slate-400 tracking-widest uppercase mb-6">{html($t("EcommerceSeoResults__t16", "Organic Traffic"))}</div>
                   
-                  <div className="flex items-center gap-6 mb-8">
+                  <div className="flex items-center gap-3 sm:gap-6 mb-8">
                     <div>
                       <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t17", "Before SEO"))}</div>
-                      <div className="text-3xl font-bold text-slate-800">{currentData.beforeTraffic}</div>
+                      <div className="text-2xl sm:text-3xl font-bold text-slate-800">{currentData.beforeTraffic}</div>
                       <div className="text-[12px] text-slate-400">{html($t("EcommerceSeoResults__t18", "visits / month"))}</div>
                     </div>
-                    <div className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full border border-slate-200 flex items-center justify-center">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </div>
                     <div>
                       <div className="text-[11px] font-semibold text-teal-600 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t19", "After SEO"))}</div>
-                      <div className="text-3xl font-bold text-teal-700">{currentData.afterTraffic}</div>
+                      <div className="text-2xl sm:text-3xl font-bold text-teal-700">{currentData.afterTraffic}</div>
                       <div className="text-[12px] text-slate-400">{html($t("EcommerceSeoResults__t20", "visits / month"))}</div>
                     </div>
                     <div className="ml-auto text-right">
-                      <div className="text-2xl font-bold text-teal-600">{currentData.trafficIncrease}</div>
+                      <div className="text-xl sm:text-2xl font-bold text-teal-600">{currentData.trafficIncrease}</div>
                       <div className="text-[12px] font-medium text-teal-700">{html($t("EcommerceSeoResults__t21", "Increase"))}</div>
                     </div>
                   </div>
@@ -388,7 +388,7 @@ export default function EcommerceSeoResults() {
 
                   {/* 3 Mini Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 xl:gap-3">
-                    <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-center sm:justify-start">
+                    <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
                       <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
                       </div>
@@ -397,7 +397,7 @@ export default function EcommerceSeoResults() {
                         <div className="text-[9.5px] xl:text-[10.5px] text-[#132a43] font-semibold leading-[1.2]">{rich($t("EcommerceSeoResults__t24m", "Organic<br>Revenue"))}</div>
                       </div>
                     </div>
-                    <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-center sm:justify-start">
+                    <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
                       <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
                       </div>
@@ -406,7 +406,7 @@ export default function EcommerceSeoResults() {
                         <div className="text-[9.5px] xl:text-[10.5px] text-[#132a43] font-semibold leading-[1.2]">{html($t("EcommerceSeoResults__t26", "Transactions"))}</div>
                       </div>
                     </div>
-                    <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-center sm:justify-start">
+                    <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
                       <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                       </div>
@@ -420,21 +420,21 @@ export default function EcommerceSeoResults() {
               </div>
 
               {/* Bottom Row: Testimonial */}
-              <motion.div variants={itemVariants} className="border-t border-slate-100 bg-[#f8fafc] py-5 px-8 flex items-center justify-between rounded-b-[2rem]">
+              <motion.div variants={itemVariants} className="border-t border-slate-100 bg-[#f8fafc] py-5 px-5 sm:px-8 grid grid-cols-2 gap-x-4 gap-y-5 lg:flex lg:gap-0 lg:items-center lg:justify-between rounded-b-[2rem]">
                 
                 {/* Quote and Text */}
-                <div className="flex gap-4 items-start flex-1 pr-6">
+                <div className="col-span-2 flex gap-4 items-start flex-1 lg:pr-6">
                   <div className="text-[#0f766e] font-serif text-[54px] leading-[0.6] pt-4 mt-2 font-black tracking-tighter shrink-0">“</div>
-                  <p className="text-small text-[#132a43] font-semibold max-w-[280px]">
+                  <p className="text-small text-[#132a43] font-semibold lg:max-w-[280px]">
                     {currentData.quote}
                   </p>
                 </div>
 
                 {/* Divider */}
-                <div className="w-px h-12 bg-slate-200 shrink-0"></div>
+                <div className="max-lg:hidden w-px h-12 bg-slate-200 shrink-0"></div>
                 
                 {/* Profile */}
-                <div className="flex items-center gap-3 px-8 shrink-0">
+                <div className="col-span-2 flex items-center gap-3 border-t border-slate-200 pt-4 lg:border-t-0 lg:pt-0 lg:px-8 shrink-0">
                   <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 shadow-sm border border-slate-200">
                     <img src={$t("EcommerceSeoResults__t29", "https://i.pravatar.cc/150?img=11")} alt={$t("EcommerceSeoResults__t30", "Rohan Mehta")} className="w-full h-full object-cover" />
                   </div>
@@ -445,10 +445,10 @@ export default function EcommerceSeoResults() {
                 </div>
                 
                 {/* Divider */}
-                <div className="w-px h-12 bg-slate-200 shrink-0"></div>
+                <div className="max-lg:hidden w-px h-12 bg-slate-200 shrink-0"></div>
                 
                 {/* Duration */}
-                <div className="flex items-center gap-3 px-8 shrink-0">
+                <div className="flex items-center gap-3 lg:px-8 shrink-0">
                   <div className="w-10 h-10 rounded-full bg-[#ecfdf5] flex items-center justify-center shrink-0">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
                   </div>
@@ -459,10 +459,10 @@ export default function EcommerceSeoResults() {
                 </div>
 
                 {/* Divider */}
-                <div className="w-px h-12 bg-slate-200 shrink-0"></div>
+                <div className="max-lg:hidden w-px h-12 bg-slate-200 shrink-0"></div>
 
                 {/* Industry */}
-                <div className="flex items-center gap-3 pl-8 shrink-0">
+                <div className="flex items-center gap-3 lg:pl-8 shrink-0">
                   <div className="w-10 h-10 rounded-full bg-[#ecfdf5] flex items-center justify-center shrink-0">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><path d="m15 5 4 4"/><path d="M13 14 8.5 9.5a2.12 2.12 0 0 0-3 0l-1 1a2.12 2.12 0 0 0 0 3l4.5 4.5a2.12 2.12 0 0 0 3 0l1-1a2.12 2.12 0 0 0 0-3Z"/><path d="M17.5 15 15 17.5a2.12 2.12 0 0 1-3 0l-6-6"/><path d="M17.5 15 22 10.5a2.12 2.12 0 0 0 0-3l-1-1a2.12 2.12 0 0 0-3 0L13.5 11"/></svg>
                   </div>
@@ -479,7 +479,7 @@ export default function EcommerceSeoResults() {
         </div>
 
         {/* Logos Bar (Carousel indicators) */}
-        <div className="flex flex-wrap justify-center items-center gap-12 mt-12 mb-12 text-[#132a43]">
+        <div className="grid grid-cols-3 justify-items-center items-center gap-x-3 gap-y-5 mt-8 mb-8 text-center sm:flex sm:flex-wrap sm:justify-center sm:gap-12 sm:mt-12 sm:mb-12 text-[#132a43]">
           {SLIDES.map((slide, index) => (
             <div key={slide.id} onClick={() => setActiveSlide(index)} className={`font-bold text-[14px] tracking-wide cursor-pointer transition-colors ${activeSlide === index ? 'border-b-2 border-[#132a43] pb-1 text-[#132a43]' : 'text-slate-400 hover:text-slate-600'}`}>
               {slide.tabTitle}
@@ -501,12 +501,12 @@ export default function EcommerceSeoResults() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-[#0f766e] rounded-2xl p-6 px-10 flex flex-col md:flex-row items-center justify-between shadow-lg relative overflow-hidden"
+          className="bg-[#0f766e] rounded-2xl p-5 sm:p-6 sm:px-10 flex flex-col md:flex-row items-center justify-between shadow-lg relative overflow-hidden"
         >
           {/* Decorative background pattern */}
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
           
-          <div className="flex items-center gap-6 relative z-10">
+          <div className="flex items-center gap-4 sm:gap-6 relative z-10">
             <div className="w-14 h-14 rounded-full border border-teal-500/50 flex items-center justify-center shrink-0">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
             </div>
@@ -516,7 +516,7 @@ export default function EcommerceSeoResults() {
             </div>
           </div>
           
-          <Link href={$t("EcommerceSeoResults__u1", "/contact")} className="mt-6 md:mt-0 relative z-10 bg-white text-teal-900 px-8 py-3.5 rounded-xl font-bold text-sm flex items-center gap-3 hover:bg-slate-50 transition-colors shadow-sm">
+          <Link href={$t("EcommerceSeoResults__u1", "/contact")} className="mt-5 md:mt-0 w-full justify-center sm:w-auto relative z-10 bg-white text-teal-900 px-5 sm:px-8 py-3.5 rounded-xl font-bold text-sm flex items-center gap-3 hover:bg-slate-50 transition-colors shadow-sm">
             {$t("EcommerceSeoResults__t41", "Get My Free SEO Strategy ")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </Link>
         </motion.div>

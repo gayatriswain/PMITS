@@ -8,7 +8,7 @@ import { html, rich } from "@/components/cms/rich";
 export default function EcommerceSeoLayers() {
   const $t = useCmsText();
   return (
-    <section className="bg-[#fafdfc] py-24 relative overflow-hidden font-sans">
+    <section className="bg-[#fafdfc] py-10 sm:py-16 lg:py-24 relative overflow-hidden font-sans">
       <div className="max-w-[1640px] mx-auto relative z-10 px-5">
         
         {/* Header Section */}
@@ -24,7 +24,7 @@ export default function EcommerceSeoLayers() {
         </div>
 
         {/* Main Diagram Area */}
-        <div className="relative flex flex-col xl:flex-row items-center justify-center gap-6 xl:gap-12 mb-20">
+        <div className="relative flex flex-col xl:flex-row items-center justify-center gap-6 xl:gap-12 mb-10 sm:mb-20">
           
           {/* Left Cards */}
           <div className="w-full xl:w-[320px] flex flex-col gap-6 relative z-20 shrink-0">
@@ -243,7 +243,7 @@ export default function EcommerceSeoLayers() {
         </div>
 
         {/* Bottom Horizontal Bar */}
-        <div className="w-full bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-slate-100 p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden">
+        <div className="w-full bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-slate-100 p-4 sm:p-6 flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row items-center justify-between gap-6 overflow-hidden">
           
           <div className="flex items-center gap-4 flex-1">
             <div className="w-12 h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
@@ -291,7 +291,7 @@ export default function EcommerceSeoLayers() {
             </div>
           </div>
 
-          <div className="shrink-0 mt-4 md:mt-0">
+          <div className="shrink-0 mt-4 md:mt-0 md:col-span-2 md:justify-self-center">
             <Link href={$t("EcommerceSeoLayers__u1", "#what-we-optimize")} className="bg-[#00605a] hover:bg-[#004e48] text-white px-6 py-3 rounded-xl font-bold text-xs flex items-center gap-2 transition-colors">
               {$t("EcommerceSeoLayers__t61", "See What We Optimize ")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </Link>

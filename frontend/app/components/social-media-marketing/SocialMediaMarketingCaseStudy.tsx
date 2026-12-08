@@ -558,21 +558,21 @@ export default function SocialMediaMarketingCaseStudy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mt-10 lg:mt-14 rounded-2xl border border-slate-200 p-6 lg:px-8 lg:py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+          className="mt-10 lg:mt-14 rounded-2xl border border-slate-200 p-6 lg:px-8 lg:py-6 flex flex-col lg:flex-row items-center sm:items-start lg:items-center justify-between gap-6"
         >
-          <div>
+          <div className="text-center sm:text-left">
             <h3 className="text-h5 font-serif font-bold" style={{ color: NAVY }}>{rich($t("SocialMediaMarketingCaseStudy__t9m", "We don't chase<br>vanity metrics."))}</h3>
             <p className="text-body font-serif italic mt-1" style={{ color: TEAL }}>
               {rich($t("SocialMediaMarketingCaseStudy__t11", "We drive real business impact."))}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="grid w-full grid-cols-[max-content] justify-center gap-y-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-3">
             {FOOTER_FEATURES.map((f) => (
-              <div key={f.title} className="flex flex-col items-center text-center gap-1.5 w-[92px]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4" }}>
+              <div key={f.title} className="flex items-center gap-3 sm:w-[92px] sm:flex-col sm:gap-1.5 sm:text-center">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4" }}>
                   <f.Icon />
                 </span>
-                <p className="text-[11px] font-semibold leading-snug" style={{ color: NAVY }}>{f.title}</p>
+                <p className="text-[13px] sm:text-[11px] font-semibold leading-snug" style={{ color: NAVY }}>{f.title}</p>
               </div>
             ))}
           </div>

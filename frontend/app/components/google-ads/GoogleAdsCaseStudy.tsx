@@ -177,7 +177,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
   const leadsAreaPath = `M${leadsPts[0][0]},${leadsPts[0][1]} ${leadsPts.slice(1).map(([x, y]) => `L${x},${y}`).join(" ")} L100,100 L0,100 Z`;
 
   return (
-    <section className="py-12 lg:py-14 bg-[#fafdfc] overflow-hidden">
+    <section className="py-8 sm:py-12 lg:py-14 bg-[#fafdfc] overflow-hidden">
       <Container>
         {/* Section Header */}
         <div className="text-center mb-8 lg:mb-10">
@@ -216,11 +216,11 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
         >
           
           {/* Navigation Arrows */}
-          <button type="button" onClick={prev} aria-label="Previous case study" className="absolute -left-3 xl:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center z-30 cursor-pointer text-[#004e48] transition-all hover:scale-110 hover:bg-[#e0f2f1] active:scale-95">
+          <button type="button" onClick={prev} aria-label="Previous case study" className="max-lg:hidden absolute -left-3 xl:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center z-30 cursor-pointer text-[#004e48] transition-all hover:scale-110 hover:bg-[#e0f2f1] active:scale-95">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           
-          <button type="button" onClick={next} aria-label="Next case study" className="absolute -right-3 xl:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#004e48] rounded-full shadow-md flex items-center justify-center z-30 cursor-pointer text-white transition-all hover:scale-110 hover:bg-[#003d38] active:scale-95">
+          <button type="button" onClick={next} aria-label="Next case study" className="max-lg:hidden absolute -right-3 xl:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#004e48] rounded-full shadow-md flex items-center justify-center z-30 cursor-pointer text-white transition-all hover:scale-110 hover:bg-[#003d38] active:scale-95">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
@@ -296,30 +296,36 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00897b" strokeWidth="3"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
                   {rich($t("GoogleAdsCaseStudy__t17", "The Results"))}</p>
                 
-                <div className="grid grid-cols-3 gap-4 mb-7">
-                  <div>
-                    <div className="w-12 h-12 bg-[#e0f2f1] rounded-2xl flex items-center justify-center text-[#00897b] mb-4">
+                <div className="grid grid-cols-1 gap-4 mb-3 sm:grid-cols-3 sm:mb-7">
+                  <div className="flex items-center gap-4 sm:block">
+                    <div className="w-12 h-12 shrink-0 bg-[#e0f2f1] rounded-2xl flex items-center justify-center text-[#00897b] sm:mb-4">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
-                    <h4 className="text-h4 font-bold text-[#00897b] mb-1">{story.stat1}</h4>
-                    <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat1Label}</p>
-                    <p className="text-[10px] text-slate-400">{story.stat1Note}</p>
+                    <div>
+                      <h4 className="text-h4 font-bold text-[#00897b] mb-1">{story.stat1}</h4>
+                      <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat1Label}</p>
+                      <p className="text-[10px] text-slate-400">{story.stat1Note}</p>
+                    </div>
                   </div>
-                  <div>
-                    <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-500 mb-4 border border-slate-100">
+                  <div className="flex items-center gap-4 sm:block">
+                    <div className="w-12 h-12 shrink-0 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-500 sm:mb-4 border border-slate-100">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                     </div>
-                    <h4 className="text-h4 font-bold text-[#132a43] mb-1">{story.stat2}</h4>
-                    <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat2Label}</p>
-                    <p className="text-[10px] text-slate-400">{story.stat2Note}</p>
+                    <div>
+                      <h4 className="text-h4 font-bold text-[#132a43] mb-1">{story.stat2}</h4>
+                      <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat2Label}</p>
+                      <p className="text-[10px] text-slate-400">{story.stat2Note}</p>
+                    </div>
                   </div>
-                  <div>
-                    <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-[#00897b] mb-4 border border-slate-100">
+                  <div className="flex items-center gap-4 sm:block">
+                    <div className="w-12 h-12 shrink-0 bg-slate-50 rounded-2xl flex items-center justify-center text-[#00897b] sm:mb-4 border border-slate-100">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
                     </div>
-                    <h4 className="text-h4 font-bold text-[#00897b] mb-1">{story.stat3}</h4>
-                    <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat3Label}</p>
-                    <p className="text-[10px] text-slate-400">{story.stat3Note}</p>
+                    <div>
+                      <h4 className="text-h4 font-bold text-[#00897b] mb-1">{story.stat3}</h4>
+                      <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat3Label}</p>
+                      <p className="text-[10px] text-slate-400">{story.stat3Note}</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -436,7 +442,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   </motion.div>
 
                   {/* X Axis labels */}
-                  <div className="absolute bottom-0 left-0 w-full flex justify-between text-[10px] text-slate-400 font-medium">{rich($t("GoogleAdsCaseStudy__t30m", "<span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>"))}</div>
+                  <div className="absolute -bottom-3 sm:bottom-0 left-0 w-full flex justify-between text-[10px] text-slate-400 font-medium">{rich($t("GoogleAdsCaseStudy__t30m", "<span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>"))}</div>
                 </div>
               </div>
             </div>
@@ -476,6 +482,9 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
 
           {/* Pagination Dots */}
           <div className="flex items-center justify-center gap-2 mt-4">
+            <button type="button" onClick={prev} aria-label="Previous case study" className="lg:hidden mr-3 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#004e48] shadow-sm active:scale-95">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
             {stories.map((_, i) => (
               <button
                 key={i}
@@ -498,6 +507,9 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                 </span>
               </button>
             ))}
+            <button type="button" onClick={next} aria-label="Next case study" className="lg:hidden ml-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#004e48] text-white shadow-sm active:scale-95">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
           </div>
         </div>
 

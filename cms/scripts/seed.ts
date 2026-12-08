@@ -113,7 +113,6 @@ const SERVICE_GROUPS: (Item & { children: Item[] })[] = [
   },
   {
     label: "Marketing & Growth", description: "Get found", accent: "amber", children: [
-      { label: "Digital Marketing", href: "/marketing-growth/digital-marketing", description: "Full-funnel growth campaigns", icon: "TrendingUp" },
       { label: "Social Media Marketing", href: "/marketing-growth/social-media-marketing", description: "Content that builds community", icon: "Share2" },
       { label: "Google Ads", href: "/marketing-growth/google-ads", description: "High-intent paid traffic", icon: "Target" },
       { label: "AI SEO", href: "/marketing-growth/ai-seo", description: "Rank in search and AI answers", icon: "Sparkles", badge: "New" },

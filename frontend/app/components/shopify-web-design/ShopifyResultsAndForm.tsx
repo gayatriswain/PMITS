@@ -119,7 +119,7 @@ export default function ShopifyResultsAndForm() {
       </div>
 
       {/* --- BOTTOM SECTION: Form Card --- */}
-      <div className="max-w-[1640px] mx-auto pb-16 relative z-10 px-5">
+      <div className="max-w-[1640px] mx-auto pb-0 sm:pb-16 relative z-10 px-5">
         <div className="bg-white rounded-[32px] md:rounded-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-slate-100 p-6 md:p-12 pb-6 md:pb-8 flex flex-col">
           
           <div className="flex flex-col lg:flex-row gap-12 border-b border-slate-100 pb-12 mb-8">

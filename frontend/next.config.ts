@@ -30,8 +30,6 @@ const nextConfig: NextConfig = {
       { source: "/custom-ar-vr-solution", destination: "/design-innovation/custom-ar-vr-solution", permanent: true },
       { source: "/services/custom-agentic-ai-solution", destination: "/design-innovation/custom-agentic-ai-solution", permanent: true },
       { source: "/custom-agentic-ai-solution", destination: "/design-innovation/custom-agentic-ai-solution", permanent: true },
-      { source: "/services/digital-marketing", destination: "/marketing-growth/digital-marketing", permanent: true },
-      { source: "/digital-marketing", destination: "/marketing-growth/digital-marketing", permanent: true },
       { source: "/services/social-media-marketing", destination: "/marketing-growth/social-media-marketing", permanent: true },
       { source: "/social-media-marketing", destination: "/marketing-growth/social-media-marketing", permanent: true },
       { source: "/services/google-ads", destination: "/marketing-growth/google-ads", permanent: true },

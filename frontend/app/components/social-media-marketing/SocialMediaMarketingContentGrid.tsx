@@ -219,7 +219,7 @@ export default function SocialMediaMarketingContentGrid() {
   const columnSpeeds = isMobile ? MOBILE_COLUMN_SPEEDS : DESKTOP_COLUMN_SPEEDS;
 
   return (
-    <section className="relative w-full bg-white pt-8 pb-16 lg:pt-10 lg:pb-24 overflow-hidden">
+    <section className="relative w-full bg-white pt-8 pb-8 sm:pb-16 lg:pt-10 lg:pb-24 overflow-hidden">
       <Container>
         {/* Header */}
         <motion.div
@@ -315,7 +315,7 @@ export default function SocialMediaMarketingContentGrid() {
           className="relative z-10 mt-10 flex flex-col items-center text-center"
         >
           <p className="text-caption font-medium text-slate-500 mb-4">{rich($t("SocialMediaMarketingContentGrid__t9", "Your audience is everywhere. So are we."))}</p>
-          <div className="relative w-[40%] mx-auto overflow-hidden">
+          <div className="relative w-full sm:w-[40%] mx-auto overflow-hidden">
             <div className="flex w-max items-center gap-2.5 animate-ticker-x">
               {[...PLATFORMS, ...PLATFORMS].map((p, i) => (
                 <a
@@ -334,8 +334,8 @@ export default function SocialMediaMarketingContentGrid() {
                 </a>
               ))}
             </div>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-white to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-white to-transparent" />
           </div>
         </motion.div>
       </Container>

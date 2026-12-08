@@ -8,8 +8,8 @@ import { html, rich } from "@/components/cms/rich";
 export default function GoogleAdsBottomBanner() {
   const $t = useCmsText();
   return (
-    <section className="bg-[#fafdfc] py-16  px-6 relative z-40">
-      <div className="max-w-[1640px] mx-auto relative rounded-[2rem] overflow-hidden flex flex-col lg:flex-row items-center justify-between p-8 lg:p-12 gap-8 lg:gap-12 shadow-2xl">
+    <section className="bg-[#fafdfc] py-8 px-5 sm:py-16 sm:px-6 relative z-40">
+      <div className="max-w-[1640px] mx-auto relative rounded-[2rem] overflow-hidden flex flex-col lg:flex-row items-center justify-between p-6 sm:p-8 lg:p-12 gap-6 sm:gap-8 lg:gap-12 shadow-2xl">
 
         {/* Background Image */}
         <img

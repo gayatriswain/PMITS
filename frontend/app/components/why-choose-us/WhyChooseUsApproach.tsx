@@ -66,7 +66,7 @@ export default function WhyChooseUsApproach() {
   const $t = useCmsText();
   const STEPS = useCmsData("WhyChooseUsApproach__STEPS", STEPS__cms);
   return (
-    <section className="py-24 bg-white overflow-hidden relative">
+    <section className="py-12 sm:py-24 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -81,7 +81,7 @@ export default function WhyChooseUsApproach() {
         </div>
 
         {/* Main Content Layout */}
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 -mt-8 relative z-0">
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 mt-8 lg:-mt-8 relative z-0">
           
           {/* Left Card: Challenge */}
           <motion.div 
@@ -118,7 +118,7 @@ export default function WhyChooseUsApproach() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative w-[440px] h-[440px] shrink-0 flex items-center justify-center my-8 lg:my-0 z-20"
+            className="relative w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] shrink-0 flex items-center justify-center lg:my-0 z-20"
           >
             {/* The Image from public folder */}
             <Image 
@@ -188,7 +188,7 @@ export default function WhyChooseUsApproach() {
         </div>
 
         {/* --- ADDED BOTTOM SECTION --- */}
-        <div className="-mt-8 relative z-10">
+        <div className="mt-8 lg:-mt-8 relative z-10">
           {/* Process Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {STEPS.map((step, index) => (

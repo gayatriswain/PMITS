@@ -26,14 +26,14 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 export default function WebHostingSecurity() {
   const $t = useCmsText();
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-10 sm:py-24 bg-white overflow-hidden">
       <Container>
 
         {/* ── Top Two-Column Layout ── */}
         {/* Needs real room for the floating cards beside the browser mockup, so the 2-column
             layout only kicks in at xl (1280px+) rather than lg — below that there just isn't
             enough width for both the browser and the side cards without them overlapping. */}
-        <div className="grid grid-cols-1 xl:grid-cols-[420px_1fr] gap-12 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 xl:grid-cols-[420px_1fr] gap-6 sm:gap-12 xl:gap-16 items-center">
 
           {/* ── LEFT: Text & Cards ── */}
           <motion.div
@@ -48,7 +48,7 @@ export default function WebHostingSecurity() {
 
             <h2 className="text-h2 font-black text-[#0f2923] mb-5">{rich($t("WebHostingSecurity__t2m", "Protected Before<br><span class=\"text-[#0f766e]\">Problems Happen.</span>"))}</h2>
 
-            <p className="text-body text-slate-500 mb-10 max-w-sm">
+            <p className="text-body text-slate-500 mb-6 sm:mb-10 max-w-sm">
               {rich($t("WebHostingSecurity__t4", "Enterprise-grade security that works quietly in the background, so your website stays protected while you focus on your business."))}</p>
 
             {/* Protection Toggle Card */}
@@ -109,14 +109,14 @@ export default function WebHostingSecurity() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative flex items-center justify-center w-full max-w-[880px] mx-auto"
-            style={{ height: 600, overflow: 'visible' }}
+            className="relative flex max-md:flex-col items-center justify-center w-full max-w-[880px] mx-auto md:h-[600px]"
           >
             {/* SVG background: rings + shield + connector lines — fixed absolute fill. Every
                 coordinate here is in the same 0-600 viewBox space that the HTML cards below use
                 (as %), so the connector dots always line up with the cards regardless of how wide
                 this box actually renders. */}
             <svg
+              className="max-md:hidden"
               viewBox="0 0 600 600"
               xmlns="http://www.w3.org/2000/svg"
               style={{
@@ -186,7 +186,7 @@ export default function WebHostingSecurity() {
                   <div className="w-3 h-3 rounded-full bg-[#f59e0b]"></div>
                   <div className="w-3 h-3 rounded-full bg-[#10b981]"></div>
                 </div>
-                <div className="absolute left-1/2 -translate-x-1/2 h-5 w-52 bg-[#263547] rounded flex items-center justify-center gap-1.5 px-3">
+                <div className="absolute left-1/2 -translate-x-1/2 h-5 w-40 sm:w-52 bg-[#263547] rounded flex items-center justify-center gap-1.5 px-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#10b981]"></div>
                   <span className="text-[9px] text-slate-300 font-medium tracking-wide">{html($t("WebHostingSecurity__t17", "yourwebsite.com"))}</span>
                 </div>
@@ -201,7 +201,7 @@ export default function WebHostingSecurity() {
                 </div>
 
                 {/* Content row */}
-                <div className="grid grid-cols-[1fr_180px] gap-4 items-start">
+                <div className="grid grid-cols-[1fr_120px] sm:grid-cols-[1fr_180px] gap-4 items-start">
                   <div>
                     <h3 className="text-h5 font-black text-[#0f2923] mb-2">{rich($t("WebHostingSecurity__t24m", "We Build Websites<br>That <span class=\"text-[#0f766e]\">Drive Results.</span>"))}</h3>
                     <p className="text-[10px] text-slate-400 mb-5">{rich($t("WebHostingSecurity__t27", "Fast. Secure. Reliable."))}</p>
@@ -252,7 +252,7 @@ export default function WebHostingSecurity() {
 
             {/* ── TOP floating card: SSL Encryption ── */}
             <motion.div
-              className="absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5 flex items-center gap-3"
+              className="max-md:hidden absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5 flex items-center gap-3"
               style={{ top: '2%', left: '50%', transform: 'translateX(-50%)', width: 230 }}
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0 }}
@@ -268,7 +268,7 @@ export default function WebHostingSecurity() {
 
             {/* ── LEFT floating card: Firewall Protection ── */}
             <motion.div
-              className="absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5"
+              className="max-md:hidden absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5"
               style={{ left: '4%', top: '38%', transform: 'translateY(-50%)', width: 180 }}
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
@@ -284,7 +284,7 @@ export default function WebHostingSecurity() {
 
             {/* ── RIGHT floating card: Malware Protection ── */}
             <motion.div
-              className="absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5"
+              className="max-md:hidden absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5"
               style={{ right: '4%', top: '38%', transform: 'translateY(-50%)', width: 180 }}
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
@@ -300,7 +300,7 @@ export default function WebHostingSecurity() {
 
             {/* ── BOTTOM floating card: Daily Backups ── */}
             <motion.div
-              className="absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5 flex items-center gap-3"
+              className="max-md:hidden absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5 flex items-center gap-3"
               style={{ bottom: '2%', left: '50%', transform: 'translateX(-50%)', width: 240 }}
               animate={{ y: [0, 7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
@@ -316,7 +316,7 @@ export default function WebHostingSecurity() {
 
             {/* ── BOTTOM-LEFT floating card: Protected Data ── */}
             <motion.div
-              className="absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5"
+              className="max-md:hidden absolute z-20 bg-white rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-slate-100 p-3.5"
               style={{ left: '0%', bottom: '8%', width: 170 }}
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
@@ -330,6 +330,27 @@ export default function WebHostingSecurity() {
               <p className="text-[10px] text-slate-500 leading-relaxed">{rich($t("WebHostingSecurity__t44", "Your data stays safe and private."))}</p>
             </motion.div>
 
+            {/* Phones: the same five points as a grid, so nothing overlaps the mockup */}
+            <div className="md:hidden grid grid-cols-2 gap-2.5 mt-3 w-full max-w-[420px]">
+              {[
+                { Icon: Lock, k: "WebHostingSecurity__i9", title: $t("WebHostingSecurity__t31", "SSL Encryption"), text: $t("WebHostingSecurity__t32m", "Encrypt every connection<br>with SSL certificates.") },
+                { Icon: Server, k: "WebHostingSecurity__i10", title: $t("WebHostingSecurity__t34m", "Firewall<br>Protection"), text: $t("WebHostingSecurity__t36", "Advanced firewall blocks malicious traffic and attacks.") },
+                { Icon: Bug, k: "WebHostingSecurity__i11", title: $t("WebHostingSecurity__t37m", "Malware<br>Protection"), text: $t("WebHostingSecurity__t39", "Continuous scanning and monitoring keeps your site clean.") },
+                { Icon: Database, k: "WebHostingSecurity__i13", title: $t("WebHostingSecurity__t43", "Protected Data"), text: $t("WebHostingSecurity__t44", "Your data stays safe and private.") },
+                { Icon: RefreshCcw, k: "WebHostingSecurity__i12", title: $t("WebHostingSecurity__t40", "Daily Backups"), text: $t("WebHostingSecurity__t41m", "Automatic daily backups<br>so you can recover anytime.") },
+              ].map((c, i) => (
+                <div key={c.k} className={`rounded-2xl border border-slate-100 bg-white p-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)] ${i === 4 ? "col-span-2 flex items-center gap-3" : ""}`}>
+                  <div className={`w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center shrink-0 ${i === 4 ? "" : "mb-2"}`}>
+                    <CmsIcon k={c.k} icon={c.Icon} size={16} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="text-caption font-bold text-[#0f2923]">{rich(c.title)}</p>
+                    <p className="text-[11px] text-slate-500 leading-snug mt-1">{rich(c.text)}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
           </motion.div>
         </div>
 
@@ -339,7 +360,7 @@ export default function WebHostingSecurity() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-20 bg-[#f8fafc] rounded-3xl p-6 md:p-8 border border-slate-100 flex flex-col xl:flex-row items-center justify-between gap-8"
+          className="mt-8 sm:mt-20 bg-[#f8fafc] rounded-3xl p-6 md:p-8 border border-slate-100 flex flex-col xl:flex-row items-center justify-between gap-8"
         >
           {/* Left */}
           <div className="flex items-center gap-5">

@@ -259,12 +259,12 @@ export default function SocialMediaMarketingFinalCTA() {
         >
           {/* Width-driven (not height-driven) so the box, and everything inside it sized in %,
               scales down cleanly on narrow phones and tablets instead of overflowing them. */}
-          <div className="relative w-[290px] sm:w-[300px] md:w-[360px] lg:w-[520px]" style={{ aspectRatio: "600/500" }}>
+          <div className="relative w-full max-w-[380px] aspect-square sm:w-[300px] sm:aspect-[6/5] md:w-[360px] lg:w-[520px]">
             {/* Peeks — start hidden right behind the phone, slide out to their resting, smaller/
                 fainter offset, each tilted in 3D (pivoting on its right/outer edge, left edge
-                receding into the page). Only the 2 closest cards show on mobile — the rest would
-                just be clipped off-screen anyway on a narrow phone. */}
-            {(isMobile ? [2, 1] : [6, 5, 4, 3, 2, 1]).map((depth) => {
+                receding into the page). On phones the phone sits in the middle instead, with 2
+                cards fanned out on each side. */}
+            {(isMobile ? [4, 3, 2, 1] : [6, 5, 4, 3, 2, 1]).map((depth) => {
               // At rest (before the grid image has zoomed), the peek stack just mirrors the same
               // photos already visible in the phone's own grid, in order — nothing here moves on
               // its own. Only once `zoomed` flips true does it switch to the flowing, +1-offset
@@ -275,6 +275,12 @@ export default function SocialMediaMarketingFinalCTA() {
               // Card 1 (closest to the phone) keeps the full height; every card after that gets
               // a little shorter, tapering down to the farthest (depth 6) card.
               const heightRatio = 19 - Math.max(depth - 1, 0) * 0.7;
+              // Phone layout: odd depths go right, even depths go left; 3 and 4 are the outer pair.
+              const side = depth % 2 === 1 ? 1 : -1;
+              const outer = depth > 2;
+              const restLeft = isMobile ? `${33 + side * (outer ? 33 : 21)}%` : `${10 + depth * 15}%`;
+              const restScale = isMobile ? (outer ? 0.78 : 0.9) : Math.max(1 - depth * 0.06, 0.6);
+              const restRotate = isMobile ? side * -22 : -30;
               return (
                 <motion.div
                   key={depth}
@@ -285,15 +291,15 @@ export default function SocialMediaMarketingFinalCTA() {
                     top: "50%",
                     zIndex: 7 - depth,
                     transformPerspective: 1000,
-                    transformOrigin: "right center",
+                    transformOrigin: isMobile ? "center" : "right center",
                   }}
-                  initial={{ left: "18%", y: "-50%", scale: 0.3, opacity: 0, rotateY: 0 }}
+                  initial={{ left: isMobile ? "33%" : "18%", y: "-50%", scale: 0.3, opacity: 0, rotateY: 0 }}
                   whileInView={{
-                    left: `${10 + depth * 15}%`,
+                    left: restLeft,
                     y: "-50%",
-                    scale: Math.max(1 - depth * 0.06, 0.6),
+                    scale: restScale,
                     opacity: 1,
-                    rotateY: -30,
+                    rotateY: restRotate,
                   }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 1.2, ease: EASE, delay: 0.2 + depth * 0.12 }}
@@ -314,10 +320,10 @@ export default function SocialMediaMarketingFinalCTA() {
               );
             })}
 
-            {/* Phone — the foreground element, z-10, positioned at the left of the composition */}
+            {/* Phone — the foreground element, z-10: centred on phones, left of the composition from sm up */}
             <div
-              className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-[32px] bg-[#0e1117] p-[5px] shadow-[0_35px_70px_-25px_rgba(15,23,42,0.45)]"
-              style={{ width: "38%", aspectRatio: "9/19", border: "1px solid #2a2f3a" }}
+              className="absolute left-[27.5%] w-[45%] sm:left-0 sm:w-[38%] top-1/2 z-10 -translate-y-1/2 rounded-[32px] bg-[#0e1117] p-[5px] shadow-[0_35px_70px_-25px_rgba(15,23,42,0.45)]"
+              style={{ aspectRatio: "9/19", border: "1px solid #2a2f3a" }}
             >
               {/* side buttons — subtle, for realism */}
               <span className="absolute -left-[1.5px] top-[18%] h-[7%] w-[2px] rounded-r-sm bg-[#2a2f3a]" />

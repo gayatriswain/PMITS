@@ -15,6 +15,7 @@ export const GLOBAL_SECTIONS = [
   { key: "why-choose-us", component: "WhyChooseUs", label: "Why choose us", carousel: false },
   { key: "cta-section", component: "CtaSection", label: "Call to action banner", carousel: false },
   { key: "website-dev-comparison", component: "WebsiteDevComparison", label: "Us vs others comparison", carousel: false },
+  { key: "blog-post", component: "BlogPostView", label: "Blog article page (labels & sidebar)", carousel: false },
 ] as const;
 
 export type GlobalKey = (typeof GLOBAL_SECTIONS)[number]["key"];

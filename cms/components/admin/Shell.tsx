@@ -32,6 +32,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
       { href: "/admin/global/trusted-bar", label: "Client logos slider", icon: BadgeCheck, perm: "pages.read" },
       { href: "/admin/global/client-stories", label: "Client stories slider", icon: Quote, perm: "pages.read" },
       { href: "/admin/global/before-after", label: "Before / after showcase", icon: SplitSquareHorizontal, perm: "pages.read" },
+      { href: "/admin/global/blog-post", label: "Blog article page", icon: BookOpen, perm: "pages.read" },
     ],
   },
   {

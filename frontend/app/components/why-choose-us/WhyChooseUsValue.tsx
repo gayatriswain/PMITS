@@ -59,7 +59,7 @@ export default function WhyChooseUsValue() {
   const $t = useCmsText();
   const VALUES = useCmsData("WhyChooseUsValue__VALUES", VALUES__cms);
   return (
-    <section className="py-20 lg:py-24 bg-[#f8f7f5] overflow-hidden relative">
+    <section className="py-12 sm:py-20 lg:py-24 bg-[#f8f7f5] overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -90,7 +90,7 @@ export default function WhyChooseUsValue() {
             </svg>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5 md:gap-8 lg:gap-6 relative z-10">
             {VALUES.map((val, idx) => (
               <motion.div 
                 key={idx}
@@ -98,11 +98,11 @@ export default function WhyChooseUsValue() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.15, duration: 0.6 }}
-                className="flex flex-col items-start lg:items-center text-left lg:text-left relative group"
+                className="flex flex-row md:flex-col items-center md:items-start lg:items-center gap-3 md:gap-0 text-left relative group"
               >
                 
                 {/* Icon inside organic blob */}
-                <div className="w-36 h-36 relative flex items-center justify-center mb-6 mx-auto self-center transition-transform duration-500 group-hover:-translate-y-2">
+                <div className="w-24 h-24 md:w-36 md:h-36 shrink-0 relative flex items-center justify-center md:mb-6 md:mx-auto self-center transition-transform duration-500 group-hover:-translate-y-2">
                   {/* Organic Blob SVG Background */}
                   <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full text-[#dcecef] transition-colors duration-500 group-hover:text-[#cfe6ea] -z-10" xmlns="http://www.w3.org/2000/svg">
                     <path fill="currentColor" transform="translate(100 100) scale(1.1)" d={val.blobPath} />
@@ -110,7 +110,7 @@ export default function WhyChooseUsValue() {
                   
                   {/* The Icon */}
                   {val.image ? (
-                    <Image src={val.image} alt="" width={140} height={140} className="h-[118px] w-auto select-none object-contain drop-shadow-[0_18px_22px_rgba(13,148,136,0.25)]" />
+                    <Image src={val.image} alt="" width={140} height={140} className="h-[78px] md:h-[118px] w-auto select-none object-contain drop-shadow-[0_18px_22px_rgba(13,148,136,0.25)]" />
                   ) : (
                     <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-white">
                       <val.icon size={28} strokeWidth={2.5} style={{ color: TEAL }} />
@@ -119,7 +119,7 @@ export default function WhyChooseUsValue() {
                 </div>
 
                 {/* Content Layout with Left Borders for Separators */}
-                <div className={`w-full text-left pt-2 px-4 lg:px-0 ${idx > 0 ? 'lg:border-l lg:border-slate-200 lg:pl-6' : 'lg:pr-4'}`}>
+                <div className={`flex-1 min-w-0 md:flex-none md:w-full text-left md:pt-2 md:px-4 lg:px-0 ${idx > 0 ? 'lg:border-l lg:border-slate-200 lg:pl-6' : 'lg:pr-4'}`}>
                   {/* Number */}
                   <span className="block text-h4 font-heading font-bold tracking-tight mb-2" style={{ color: "#0e7490" }}>
                     {val.id}

@@ -76,7 +76,7 @@ export default function ShopifyProductDesign() {
     <section className="py-10 sm:py-12 lg:py-14 bg-white overflow-hidden">
       <Container>
         {/* ── Main 2-column: Left text | Right visual ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[380px_1fr] min-[85.375rem]:grid-cols-[440px_1fr] min-[90rem]:grid-cols-[500px_1fr] min-[100rem]:grid-cols-[560px_1fr] gap-10 xl:gap-8 items-center">
 
           {/* ════ LEFT: Text content ════ */}
           <motion.div
@@ -94,7 +94,7 @@ export default function ShopifyProductDesign() {
             {/* teal accent dash */}
             <div className="w-10 h-1.5 rounded-full mb-5" style={{ background: TEAL }} />
 
-            <p className="text-body text-slate-500 mb-10 max-w-[280px]">{rich($t("ShopifyProductDesign__t4m", "Every element on your product page is designed to <span class=\"font-bold text-[#0f2333]\">build confidence</span> and <span class=\"font-bold text-[#0f2333]\">drive action.</span>"))}</p>
+            <p className="text-body text-slate-500 mb-10 max-w-[280px] xl:max-w-[360px] min-[90rem]:max-w-[480px]">{rich($t("ShopifyProductDesign__t4m", "Every element on your product page is designed to <span class=\"font-bold text-[#0f2333]\">build confidence</span> and <span class=\"font-bold text-[#0f2333]\">drive action.</span>"))}</p>
 
             {/* 3 stat icons */}
             <div className="flex gap-7">
@@ -163,7 +163,7 @@ export default function ShopifyProductDesign() {
                 {/* Browser nav */}
                 <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100 bg-white">
                   <span className="text-[12px] font-black tracking-widest text-[#0f2333]">{html($t("ShopifyProductDesign__t16", "LUMEN"))}</span>
-                  <div className="flex gap-3 text-[8px] font-medium text-slate-400">
+                  <div className="hidden sm:flex gap-3 text-[8px] font-medium text-slate-400">
                     {[$t("ShopifyProductDesign__t17", "Shop"),$t("ShopifyProductDesign__t18", "Best Sellers"),$t("ShopifyProductDesign__t19", "About"),$t("ShopifyProductDesign__t20", "Journal")].map(n=><span key={n}>{n}</span>)}
                   </div>
                   <div className="flex gap-2">
@@ -176,10 +176,10 @@ export default function ShopifyProductDesign() {
                 </div>
 
                 {/* Product body */}
-                <div className="flex p-3 gap-4">
+                <div className="flex flex-col sm:flex-row p-3 gap-4">
 
-                  {/* Main image container */}
-                  <div className="relative shrink-0 overflow-hidden rounded-xl" style={{width: 220, height: 320}}>
+                  {/* Main image container (full width on phones, details sit below it) */}
+                  <div className="relative shrink-0 overflow-hidden rounded-xl w-full sm:w-[220px] h-[320px]">
                     <img
                       src={$t("ShopifyProductDesign__t21", "/images/lumen-serum.webp")}
                       alt={$t("ShopifyProductDesign__t22", "Lumen Hydrating Face Serum")}
@@ -219,57 +219,57 @@ export default function ShopifyProductDesign() {
                   {/* Product info */}
                   <div className="flex-1 py-1 pr-1 flex flex-col justify-between overflow-hidden" style={{minWidth:0}}>
                     <div>
-                      <h3 className="text-[14px] font-black text-[#0f2333] leading-tight mb-1.5">{html($t("ShopifyProductDesign__t26", "Hydrating Face Serum"))}</h3>
+                      <h3 className="text-[14px] max-sm:text-[19px] font-black text-[#0f2333] leading-tight mb-1.5">{html($t("ShopifyProductDesign__t26", "Hydrating Face Serum"))}</h3>
 
                       {/* Stars */}
                       <div className="flex items-center gap-0.5 mb-1.5">
                         {[1,2,3,4].map(i=><StarIcon key={i} filled/>)}
                         <StarIcon filled={false}/>
-                        <span className="text-[7.5px] text-slate-400 ml-1">{html($t("ShopifyProductDesign__t27", "(125 reviews)"))}</span>
+                        <span className="text-[7.5px] max-sm:text-[12px] text-slate-400 ml-1">{html($t("ShopifyProductDesign__t27", "(125 reviews)"))}</span>
                       </div>
 
                       <p className="text-body font-black text-[#0f2333] mb-2">{rich($t("ShopifyProductDesign__t28", "$49.00"))}</p>
-                      <p className="text-[8px] text-slate-400 leading-snug mb-2.5">{rich($t("ShopifyProductDesign__t29", "Deeply hydrates and nourishes for radiant, healthy-looking skin."))}</p>
+                      <p className="text-[8px] max-sm:text-[13px] text-slate-400 leading-snug mb-2.5">{rich($t("ShopifyProductDesign__t29", "Deeply hydrates and nourishes for radiant, healthy-looking skin."))}</p>
 
                       {/* Benefits */}
                       <div className="space-y-1.5 mb-3">
                         {[$t("ShopifyProductDesign__t30", "Free shipping on orders $50+"),$t("ShopifyProductDesign__t31", "30-day returns"),$t("ShopifyProductDesign__t32", "Secure checkout")].map(t=>(
                           <div key={t} className="flex items-center gap-1.5">
-                            <CheckCircle/><span className="text-[8px] text-slate-500">{t}</span>
+                            <CheckCircle/><span className="text-[8px] max-sm:text-[12px] text-slate-500">{t}</span>
                           </div>
                         ))}
                       </div>
 
                       {/* Size */}
-                      <p className="text-[8px] font-bold text-slate-500 mb-1">{rich($t("ShopifyProductDesign__t33", "Size"))}</p>
-                      <div className="flex gap-1 mb-3">
+                      <p className="text-[8px] max-sm:text-[12px] font-bold text-slate-500 mb-1">{rich($t("ShopifyProductDesign__t33", "Size"))}</p>
+                      <div className="flex gap-1 max-sm:gap-2 mb-3">
                         {[$t("ShopifyProductDesign__t34", "30 ml"),$t("ShopifyProductDesign__t35", "60 ml"),$t("ShopifyProductDesign__t36", "120 ml")].map((s,i)=>(
-                          <button key={s} className={`text-[7px] font-bold px-2 py-0.5 rounded-md border transition-colors ${i===0?'border-[#0d9488] text-[#0d9488] bg-[#f0fdfa]':'border-slate-200 text-slate-400'}`}>{s}</button>
+                          <button key={s} className={`text-[7px] max-sm:text-[12px] font-bold px-2 py-0.5 max-sm:px-4 max-sm:py-1.5 rounded-md border transition-colors${i===0?'border-[#0d9488] text-[#0d9488] bg-[#f0fdfa]':'border-slate-200 text-slate-400'}`}>{s}</button>
                         ))}
                       </div>
 
                       {/* Quantity */}
-                      <p className="text-[8px] font-bold text-slate-500 mb-1">{rich($t("ShopifyProductDesign__t37", "Quantity"))}</p>
+                      <p className="text-[8px] max-sm:text-[12px] font-bold text-slate-500 mb-1">{rich($t("ShopifyProductDesign__t37", "Quantity"))}</p>
                       <div className="flex items-center gap-2 mb-3">
-                        <button className="w-5 h-5 rounded-md border border-slate-200 flex items-center justify-center text-slate-400 text-[11px] font-bold">−</button>
-                        <span className="text-[11px] font-bold text-[#0f2333]">{html($t("ShopifyProductDesign__t38", "1"))}</span>
-                        <button className="w-5 h-5 rounded-md border border-slate-200 flex items-center justify-center text-slate-400 text-[11px] font-bold">+</button>
+                        <button className="w-5 h-5 max-sm:w-8 max-sm:h-8 rounded-md border border-slate-200 flex items-center justify-center text-slate-400 text-[11px] max-sm:text-[15px] font-bold">−</button>
+                        <span className="text-[11px] max-sm:text-[14px] max-sm:px-1 font-bold text-[#0f2333]">{html($t("ShopifyProductDesign__t38", "1"))}</span>
+                        <button className="w-5 h-5 max-sm:w-8 max-sm:h-8 rounded-md border border-slate-200 flex items-center justify-center text-slate-400 text-[11px] max-sm:text-[15px] font-bold">+</button>
                       </div>
                     </div>
 
                     {/* CTA */}
                     <div>
                       <div className="flex items-center gap-1.5 mb-2">
-                        <button className="flex-1 bg-[#0d9488] text-white text-[9px] font-bold py-2 rounded-lg flex items-center justify-center gap-1.5">
+                        <button className="flex-1 bg-[#0d9488] text-white text-[9px] max-sm:text-[14px] font-bold py-2 max-sm:h-11 rounded-lg flex items-center justify-center gap-1.5">
                           {html($t("ShopifyProductDesign__t39", "Add to Cart"))}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                         </button>
-                        <button className="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center shrink-0">
+                        <button className="w-8 h-8 max-sm:w-11 max-sm:h-11 rounded-lg border border-slate-200 flex items-center justify-center shrink-0">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         </button>
                       </div>
                       <div className="flex items-center gap-1">
                         <div className="w-1.5 h-1.5 rounded-full bg-[#10b981]"/>
-                        <p className="text-[7px] text-slate-400">{rich($t("ShopifyProductDesign__t40", "People are viewing this right now"))}</p>
+                        <p className="text-[7px] max-sm:text-[11px] text-slate-400">{rich($t("ShopifyProductDesign__t40", "People are viewing this right now"))}</p>
                       </div>
                     </div>
                   </div>

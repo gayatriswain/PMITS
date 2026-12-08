@@ -66,7 +66,7 @@ export default function WebHostingResponsibility() {
   const input = "w-full bg-transparent text-slate-700 outline-none placeholder:text-slate-500";
 
   return (
-    <section id="hosting-recommendation" className="bg-white pb-16 lg:pb-24">
+    <section id="hosting-recommendation" className="bg-white pb-10 sm:pb-16 lg:pb-24">
       <Container>
         <motion.div
           className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[28px] bg-[radial-gradient(ellipse_at_20%_30%,#0d4752_0%,#062b37_45%,#04212c_100%)] px-6 pb-6 pt-8 shadow-[0_30px_70px_-30px_rgba(4,33,44,0.8)] sm:px-10"
@@ -142,7 +142,7 @@ export default function WebHostingResponsibility() {
                   </button>
                 </form>
               )}
-              <ul className="mt-5 grid grid-cols-3 gap-3">
+              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {assurances.map((a, i) => (
                   <li key={i} className="flex gap-1.5">
                     <CmsIcon k="WebHostingResponsibility__i14" icon={CheckCircle2} className="mt-0.5 h-4 w-4 shrink-0" style={{ color: TEAL }} />

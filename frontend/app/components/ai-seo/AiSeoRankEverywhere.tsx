@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BarChart3, Eye, Mic, Search, TrendingUp, Users } from "lucide-react";
-import { AI, BrandIcon, ClientWordmarks, CtaButton, Pill, Spark, display, ease, type Brand, Inner, Panel } from "../shared/AiSeoShared";
+import { AI, BrandIcon, CtaButton, Pill, Spark, display, ease, type Brand, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
@@ -97,7 +97,7 @@ function Spine({ side }: { side: "left" | "right" }) {
   );
 }
 
-export default function AiSeoRankEverywhere() {
+export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: React.ReactNode }) {
   const $t = useCmsText();
   const CHANNELS = useCmsData("AiSeoRankEverywhere__CHANNELS", CHANNELS__cms);
   const NEEDS = useCmsData("AiSeoRankEverywhere__NEEDS", NEEDS__cms);
@@ -282,10 +282,8 @@ export default function AiSeoRankEverywhere() {
             {$t("AiSeoRankEverywhere__t17", "See How It Works")}</CtaButton>
         </div>
 
-        <div className="mt-12 border-t border-slate-100 pt-6 text-center">
-          <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-slate-500">{rich($t("AiSeoRankEverywhere__t18", "Trusted by 100+ businesses growing through modern search"))}</p>
-          <ClientWordmarks className="mt-5" />
-        </div>
+        {/* trusted: the same logo bar as the other pages */}
+        <div className="mt-8 sm:mt-12">{trustedSlot}</div>
       </Inner>
     </Panel>
   );

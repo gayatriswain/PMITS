@@ -61,8 +61,8 @@ export default function WebsiteDevHero({ slot1 }: { slot1: ReactNode }) {
           </div>
         </div>
 
-        {/* Right Column Visual Composition */}
-        <div className="relative w-full flex justify-center lg:justify-end mt-12 lg:mt-0">
+        {/* Right Column Visual Composition (not shown on phones) */}
+        <div className="relative w-full flex justify-center lg:justify-end mt-12 lg:mt-0 max-sm:hidden">
           {slot1}
         </div>
       </Container>

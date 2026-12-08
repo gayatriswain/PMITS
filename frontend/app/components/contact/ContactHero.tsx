@@ -215,7 +215,7 @@ export default function ContactHero({
             </p>
 
             {/* 3 Feature Pillars Row */}
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
               <div className="flex flex-col items-start">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0d9488]/20 bg-[#eaf8f4] text-[#0d7d71]">
                   <CmsIcon k="ContactHero__i2" icon={Zap} className="h-4 w-4" />

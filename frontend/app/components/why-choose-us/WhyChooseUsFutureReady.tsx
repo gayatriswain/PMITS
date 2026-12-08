@@ -55,7 +55,7 @@ export default function WhyChooseUsFutureReady() {
   const $t = useCmsText();
   const FEATURES = useCmsData("WhyChooseUsFutureReady__FEATURES", FEATURES__cms);
   return (
-    <section className="py-24 bg-white overflow-hidden relative">
+    <section className="py-12 sm:py-24 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

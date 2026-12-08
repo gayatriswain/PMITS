@@ -310,7 +310,7 @@ export default function ArVrHero() {
         {/* Headset frame: bottom of the stage, below the text */}
         <div
           ref={lensRef}
-          className="relative mt-auto w-full shrink-0 -mb-[1vw] z-[4] pointer-events-none"
+          className="relative mt-auto w-full shrink-0 -mb-[1vw] max-sm:mb-auto z-[4] pointer-events-none"
         >
           <motion.div
             style={{ scale, y, opacity: frameOpacity, transformOrigin: `50% ${LENS_CENTER_Y * 100}%` }}

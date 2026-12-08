@@ -9,6 +9,7 @@ import CtaSection from "@/app/components/shared/CtaSection";
 import WebsiteDevComparison from "@/app/components/shared/WebsiteDevComparison";
 import ClientStories from "@/app/components/shared/ClientStories";
 import BeforeAfterShowcase from "@/app/components/website-development/BeforeAfterShowcase";
+import BlogPostView from "@/app/components/blog/BlogPostView";
 
 type Entry = readonly [key: string, element: ReactElement];
 
@@ -20,6 +21,7 @@ const GLOBAL_BY_COMPONENT = new Map<unknown, GlobalKey>([
   [CtaSection, "cta-section"],
   [WebsiteDevComparison, "website-dev-comparison"],
   [BeforeAfterShowcase, "before-after"],
+  [BlogPostView, "blog-post"],
 ]);
 
 /**

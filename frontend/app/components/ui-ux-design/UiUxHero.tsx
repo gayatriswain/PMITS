@@ -398,7 +398,7 @@ export default function UiUxHero() {
           </div>
 
           {/* ---- Side + centre objects ---- */}
-          <div className="mt-10 flex flex-col items-center gap-10 sm:flex-row sm:items-end sm:justify-center sm:gap-8 lg:mt-0 lg:contents">
+          <div className="mt-10 flex flex-col items-center gap-10 max-sm:hidden sm:flex-row sm:items-end sm:justify-center sm:gap-8 lg:mt-0 lg:contents">
             {/* LEFT: design-system glass card */}
             <div className="relative order-2 sm:order-1 lg:absolute lg:-left-[1%] lg:top-[58px] lg:z-10">
               <motion.div

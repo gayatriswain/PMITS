@@ -45,17 +45,17 @@ const CustomDevFeatures = () => {
   ];
 
   return (
-    <section className="py-24 bg-[#f8fafc] relative overflow-hidden font-sans">
+    <section className="py-24 max-sm:py-8 bg-[#f8fafc] relative overflow-hidden font-sans">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 max-sm:mb-8">
           <h3 className="text-teal-600 font-bold tracking-[0.15em] uppercase text-xs mb-4">
             {html($t("CustomDevFeatures__t13", "Custom isn't extra. It's everything."))}</h3>
           <h2 className="text-h2 font-extrabold text-slate-900 mb-6">
             {html($t("CustomDevFeatures__t14", "Design It. Build It. Scale It."))}<br/>
             <span className="text-teal-600 relative inline-block mt-2">
-              {html($t("CustomDevFeatures__t15", "Exactly How You Want."))}<svg className="absolute w-full h-[12px] -bottom-1 left-0 text-teal-500 opacity-60" viewBox="0 0 200 12" preserveAspectRatio="none">
+              {html($t("CustomDevFeatures__t15", "Exactly How You Want."))}<svg className="absolute w-full max-sm:w-[40%] h-[12px] max-sm:h-[8px] -bottom-1 left-0 max-sm:left-[30%] text-teal-500 opacity-60" viewBox="0 0 200 12" preserveAspectRatio="none">
                 <path d="M 0,8 Q 100,0 200,8 L 200,12 Q 100,4 0,12 Z" fill="currentColor"/>
               </svg>
             </span>
@@ -211,7 +211,7 @@ const CustomDevFeatures = () => {
           </div>
           
           {/* Right Column (6 Feature Cards) */}
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 content-start">
+          <div className="lg:col-span-2 grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 content-start">
             {features.map((item, idx) => (
               <motion.div 
                 key={idx}
@@ -219,13 +219,13 @@ const CustomDevFeatures = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white rounded-[24px] p-6 shadow-sm border border-slate-100 flex flex-col hover:shadow-md transition-shadow"
+                className="bg-white rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 shadow-sm border border-slate-100 flex flex-col hover:shadow-md transition-shadow"
               >
                 <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center mb-4 border border-teal-100/50">
                   {React.cloneElement(item.icon as React.ReactElement<{ className?: string }>, { className: 'w-5 h-5 text-teal-600' })}
                 </div>
-                <h4 className="text-[17px] font-bold text-slate-900 mb-2">{item.title}</h4>
-                <p className="text-small text-slate-500">
+                <h4 className="text-[14px] sm:text-[17px] font-bold text-slate-900 mb-2">{item.title}</h4>
+                <p className="text-small max-sm:text-[12px] text-slate-500">
                   {item.desc}
                 </p>
               </motion.div>

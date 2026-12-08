@@ -5,11 +5,14 @@ import Image from "next/image";
 import { motion, type MotionProps } from "framer-motion";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { useFitScale } from "../shared/useFitScale";
 
 const ENTRY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 // Last element (conversion card) finishes entering at 1.3s + 1.2s
 const ALL_ENTERED_AT = 2.5;
 const POP_DURATION = 0.6;
+// Below lg the whole desktop composition is scaled down as one picture: this much of it must fit the screen
+const FIT_WIDTH = 680;
 
 // Bottom panels: same entry as before, then pop slightly forward once everything has entered
 function bottomPanelMotion(delay: number, xOut: number): MotionProps {
@@ -36,22 +39,29 @@ export default function WebsiteDevHeroVisual() {
   const score = $t("WebsiteDevHeroVisual__t28", "98%");
   // the ring fills as far as the number in the score says
   const scoreFill = Math.min(100, Math.max(0, parseFloat(score) || 0));
+  const { ref, scale: fit } = useFitScale(FIT_WIDTH);
   return (
-    <div className="relative w-full max-w-[560px] lg:w-[145%] lg:max-w-none lg:shrink-0 lg:mr-0 lg:-ml-[45%] h-[400px] lg:h-[480px] flex items-end justify-center perspective-[1000px] mx-auto">
-      <div className="absolute inset-0 w-full h-full origin-bottom scale-[0.75] sm:scale-[0.8] lg:scale-[0.85] flex items-end justify-center">
+    <div
+      ref={ref}
+      style={{ "--fit": fit || 0.5 } as React.CSSProperties}
+      className="relative mx-auto w-full max-w-[680px] h-[calc(540px*var(--fit))] lg:h-[480px] lg:w-[145%] lg:max-w-none lg:shrink-0 lg:mr-0 lg:-ml-[45%]"
+    >
+    <div className="absolute left-1/2 top-0 h-[540px] w-[800px] origin-top pt-4 [transform:translateX(-50%)_scale(var(--fit))] lg:inset-0 lg:h-full lg:w-full lg:pt-0 lg:[transform:none]">
+    <div className="relative h-[480px] w-full lg:h-full flex items-end justify-center perspective-[1000px]">
+      <div className="absolute inset-0 w-full h-full origin-bottom scale-[0.85] flex items-end justify-center">
         {/* BASE PLATFORM IMAGE */}
-        <div className="absolute z-0 w-[135%] lg:w-[90%] bottom-[-15%] lg:bottom-[-20%] h-[200px] lg:h-[250px] pointer-events-none left-1/2 -translate-x-1/2">
+        <div className="absolute z-0 w-[90%] bottom-[-20%] h-[250px] pointer-events-none left-1/2 -translate-x-1/2">
           <Image
             src={$t("WebsiteDevHeroVisual__t1", "/website-dev.webp")}
             alt={$t("WebsiteDevHeroVisual__t2", "Base Platform")}
             fill
-            className="object-contain lg:object-fill object-bottom"
+            className="object-fill object-bottom"
             priority
           />
         </div>
 
         {/* Container for floating elements, shifted up from the base so they rest on top */}
-        <div className="relative w-full h-[85%] flex items-center justify-center z-10 -translate-y-28 lg:-translate-y-32 scale-[0.85] sm:scale-95 lg:scale-100">
+        <div className="relative w-full h-[85%] flex items-center justify-center z-10 -translate-y-32">
 
           {/* ALL ELEMENTS CONTAINER (Everything except the base) */}
           <div
@@ -64,7 +74,7 @@ export default function WebsiteDevHeroVisual() {
               initial={{ opacity: 0, y: 60, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute z-10 w-[90%] md:w-[78%] lg:w-[66%] h-[420px] md:h-[500px] bg-[#ECEFF2] rounded-3xl shadow-[0_40px_60px_-15px_rgba(0,0,0,0.2),inset_10px_0_20px_rgba(255,255,255,1),-8px_0_15px_rgba(0,0,0,0.05)] border-l-4 border-slate-50 overflow-hidden"
+              className="absolute z-10 w-[66%] h-[500px] bg-[#ECEFF2] rounded-3xl shadow-[0_40px_60px_-15px_rgba(0,0,0,0.2),inset_10px_0_20px_rgba(255,255,255,1),-8px_0_15px_rgba(0,0,0,0.05)] border-l-4 border-slate-50 overflow-hidden"
             >
               {/* Header */}
               <div className="w-full h-12 flex items-center justify-between px-5 border-b border-slate-200/60 backdrop-blur-md">
@@ -74,13 +84,13 @@ export default function WebsiteDevHeroVisual() {
                   </div>
                   <span className="text-[9px] font-bold text-slate-800">{html($t("WebsiteDevHeroVisual__t3", "Your Brand"))}</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-4 text-[8px] font-bold text-slate-600">{rich($t("WebsiteDevHeroVisual__t4m", "<span class=\"text-slate-900\">Home</span><span>About</span><span>Services</span><span>Work</span><span>Contact</span>"))}</div>
+                <div className="flex items-center gap-4 text-[8px] font-bold text-slate-600">{rich($t("WebsiteDevHeroVisual__t4m", "<span class=\"text-slate-900\">Home</span><span>About</span><span>Services</span><span>Work</span><span>Contact</span>"))}</div>
                 <div className="bg-[#0d827f] text-white text-[8px] font-bold px-3 py-1.5 rounded-full shadow-sm shadow-[#0d827f]/20">
                   {html($t("WebsiteDevHeroVisual__t9", "Get Started"))}</div>
               </div>
               {/* Content */}
               <div className="flex h-[calc(100%-3rem)] p-6 gap-5">
-                <div className="flex-[1.1] flex flex-col justify-start pt-4 md:pt-8">
+                <div className="flex-[1.1] flex flex-col justify-start pt-8">
                   <h2 className="text-h5 text-[#132a43] font-extrabold mb-3 font-sans tracking-tight">{rich($t("WebsiteDevHeroVisual__t10m", "A Website<br>That Works<br>As Hard As<br><span class=\"text-[#0d827f]\">You Do</span>"))}</h2>
                   <p className="text-[9px] font-medium text-slate-500 mb-4 max-w-[150px] leading-relaxed">
                     {rich($t("WebsiteDevHeroVisual__t14", "Custom websites built for performance, built for growth, built for you."))}</p>
@@ -95,7 +105,7 @@ export default function WebsiteDevHeroVisual() {
             </motion.div>
 
             {/* BOTTOM 3 PANELS GROUP */}
-            <div className="absolute bottom-[-60px] md:bottom-[-70px] w-full flex justify-center items-end gap-[28px] z-30 pointer-events-none">
+            <div className="absolute bottom-[-70px] w-full flex justify-center items-end gap-[28px] z-30 pointer-events-none">
 
               {/* LEFT FLOATING BLACK CODE PANEL */}
               <motion.div
@@ -252,7 +262,7 @@ export default function WebsiteDevHeroVisual() {
               initial={{ opacity: 0, scale: 0.9, y: 60 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute z-20 right-[-2%] md:right-[3%] top-[5%] w-[120px]"
+              className="absolute z-20 right-[3%] top-[5%] w-[120px]"
             >
               <motion.div
                 animate={{ y: [0, -6, 0] }}
@@ -276,7 +286,7 @@ export default function WebsiteDevHeroVisual() {
               initial={{ opacity: 0, scale: 0.9, y: 60 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute z-20 right-[-8%] md:right-[5%] top-[45%] w-[140px]"
+              className="absolute z-20 right-[5%] top-[45%] w-[140px]"
             >
               <motion.div
                 animate={{ y: [0, -5, 0] }}
@@ -295,6 +305,8 @@ export default function WebsiteDevHeroVisual() {
           </div>
         </div>
       </div>
+    </div>
+    </div>
     </div>
   );
 }

@@ -136,17 +136,20 @@ const stepItem: Variants = {
 
 function StepDot({ step, align }: { step: (typeof LEFT_STEPS__cms)[number]; align: "left" | "right" }) {
   return (
-    <motion.div variants={stepItem} className={`flex flex-col items-center text-center w-[104px] sm:w-[120px] ${align === "left" ? "" : ""}`}>
+    <motion.div variants={stepItem} className={`flex w-full items-center gap-3.5 text-left md:w-[120px] md:flex-col md:gap-0 md:text-center ${align === "left" ? "" : ""}`}>
       <span
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_25px_-10px_rgba(15,40,60,0.25)] ring-1 ring-slate-100"
+        className="flex h-12 w-12 shrink-0 md:h-14 md:w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_25px_-10px_rgba(15,40,60,0.25)] ring-1 ring-slate-100"
         style={{ color: DEEP_TEAL }}
       >
         <step.Icon color={DEEP_TEAL} size={22} />
       </span>
-      <p className="text-[11px] font-bold uppercase tracking-wide mt-3" style={{ color: NAVY }}>
-        {step.num}. {step.label}
-      </p>
-      <p className="text-[10.5px] text-slate-500 leading-snug mt-1.5">{step.desc}</p>
+      {/* beside the icon on phones, under it from tablets up */}
+      <div className="min-w-0 md:contents">
+        <p className="text-[12px] md:text-[11px] font-bold uppercase tracking-wide md:mt-3" style={{ color: NAVY }}>
+          {step.num}. {step.label}
+        </p>
+        <p className="text-[12px] md:text-[10.5px] text-slate-500 leading-snug mt-1 md:mt-1.5">{step.desc}</p>
+      </div>
     </motion.div>
   );
 }
@@ -255,7 +258,7 @@ export default function AppDevProcess() {
   const RIGHT_STEPS = useCmsData("AppDevProcess__RIGHT_STEPS", RIGHT_STEPS__cms);
   const TRUST_BADGES = useCmsData("AppDevProcess__TRUST_BADGES", TRUST_BADGES__cms);
   return (
-    <section className="relative w-full bg-white py-14 lg:py-20 overflow-x-clip">
+    <section className="relative w-full bg-white py-10 md:py-14 lg:py-20 overflow-x-clip">
       <Container>
         {/* Header */}
         <motion.div
@@ -263,7 +266,7 @@ export default function AppDevProcess() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="flex flex-col items-center text-center mb-16 lg:mb-20"
+          className="flex flex-col items-center text-center mb-8 md:mb-16 lg:mb-20"
         >
           <span
             className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold tracking-[0.15em] uppercase mb-5"
@@ -282,9 +285,9 @@ export default function AppDevProcess() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
-          className="relative flex flex-col lg:flex-row items-center lg:items-start justify-center gap-y-10 mt-6 lg:mt-10"
+          className="relative flex flex-col lg:flex-row items-center lg:items-start justify-center gap-y-7 md:gap-y-10 md:mt-6 lg:mt-10"
         >
-          <div className="flex items-start justify-center mt-8 lg:mt-12">
+          <div className="flex w-full max-w-sm flex-col gap-4 md:w-auto md:max-w-none md:flex-row md:items-start md:justify-center md:gap-0 md:mt-8 lg:mt-12">
             {LEFT_STEPS.map((s, i) => (
               <React.Fragment key={s.num}>
                 <StepDot step={s} align="left" />
@@ -321,7 +324,7 @@ export default function AppDevProcess() {
 
           <Wave className="w-12 lg:w-16 -mx-4 mt-[60px] lg:mt-[76px]" />
 
-          <div className="flex items-start justify-center mt-8 lg:mt-12">
+          <div className="flex w-full max-w-sm flex-col gap-4 md:w-auto md:max-w-none md:flex-row md:items-start md:justify-center md:gap-0 md:mt-8 lg:mt-12">
             {RIGHT_STEPS.map((s, i) => (
               <React.Fragment key={s.num}>
                 {i > 0 && <Wave className="w-16 lg:w-20 -mx-2 mt-7" />}
@@ -337,15 +340,15 @@ export default function AppDevProcess() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="relative z-0 -mt-16 lg:-mt-24 w-full rounded-[28px] border border-slate-100 shadow-[0_20px_50px_-30px_rgba(15,40,60,0.25)] overflow-visible"
+          className="relative z-0 mt-10 lg:-mt-24 w-full rounded-[28px] border border-slate-100 shadow-[0_20px_50px_-30px_rgba(15,40,60,0.25)] overflow-visible"
           style={{ background: `linear-gradient(135deg, ${CREAM}, #F9FAF9)` }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-10 lg:gap-0 p-8 lg:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-7 lg:gap-0 px-5 py-8 sm:px-8 lg:p-10 text-center lg:text-left">
             {/* Left */}
-            <div className="flex flex-col justify-center lg:pr-10 lg:border-r border-slate-200/80">
+            <div className="flex flex-col items-center lg:items-stretch justify-center lg:pr-10 lg:border-r border-slate-200/80">
               <h3 className="text-h4 font-serif font-bold" style={{ color: NAVY }}>
-                {html($t("AppDevProcess__t30", "From an idea in your mind"))}<br />
-                to <span className="relative" style={{ color: TEAL }}>
+                {html($t("AppDevProcess__t30", "From an idea in your mind"))}<br className="max-sm:hidden" />
+                {" "}to <span className="relative inline-block" style={{ color: TEAL }}>
                   {html($t("AppDevProcess__t31", "millions in their hands."))}<svg className="absolute -bottom-1.5 left-0 w-full h-2" viewBox="0 0 200 10" fill="none" preserveAspectRatio="none" aria-hidden>
                     <path d="M2 8 Q 100 -2 198 8" stroke={GOLD} strokeWidth="2.5" fill="none" />
                   </svg>
@@ -357,7 +360,7 @@ export default function AppDevProcess() {
 
             {/* Center: button + caption */}
             <div className="relative flex flex-col items-center justify-center px-10 lg:px-16 lg:border-r border-slate-200/80">
-              <div className="relative z-20 flex flex-col items-center mt-10 lg:mt-14">
+              <div className="relative z-20 flex flex-col items-center lg:mt-14">
                 <Link
                   href={$t("AppDevProcess__t33", "/contact")}
                   aria-label="Take the first step"
@@ -374,8 +377,8 @@ export default function AppDevProcess() {
             </div>
 
             {/* Right */}
-            <div className="flex flex-col justify-center lg:pl-10">
-              <div className="flex items-center gap-2.5 mb-4">
+            <div className="flex flex-col items-center lg:items-stretch justify-center lg:pl-10">
+              <div className="flex items-center gap-2.5 mb-4 text-left">
                 <div className="flex -space-x-2">
                   <Image src={$t("AppDevProcess__avatars", "/trusted-clients.webp")} alt={$t("AppDevProcess__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-7 w-auto max-w-none" />
                 </div>
@@ -386,13 +389,13 @@ export default function AppDevProcess() {
 
               <Link
                 href={$t("AppDevProcess__t40", "/contact")}
-                className="mt-4 inline-flex w-fit items-center gap-2 rounded-lg px-5 py-3 text-[13px] font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
+                className="mt-4 inline-flex w-fit lg:self-start items-center gap-2 rounded-lg px-5 py-3 text-[13px] font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: DEEP_TEAL }}
               >
                 {$t("AppDevProcess__t41", "Start Your Project ")}<ArrowRightIcon color="#fff" size={15} />
               </Link>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 mt-5">
                 {TRUST_BADGES.map((b) => (
                   <div key={b.label} className="flex items-center gap-1.5">
                     <b.Icon color={DEEP_TEAL} size={13} />

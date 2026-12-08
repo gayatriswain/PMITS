@@ -131,9 +131,9 @@ export default function WebHostingSpeed() {
   }, [isInView18]);
 
   return (
-    <section className="py-24 bg-[#FAFCFF] overflow-hidden">
+    <section className="py-10 sm:py-24 bg-[#FAFCFF] overflow-hidden">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr_0.8fr] gap-8 lg:gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr_0.8fr] gap-6 sm:gap-8 lg:gap-12 mb-8 sm:mb-16">
           
           {/* Left Column - Text Content */}
           <motion.div 
@@ -223,10 +223,10 @@ export default function WebHostingSpeed() {
             <motion.div variants={itemVariants} className="bg-white rounded-2xl p-6 md:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-slate-100 relative">
               
               {/* Subtle dotted background grid in the center */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-[radial-gradient(circle_at_center,#10b981_1px,transparent_1px)] bg-[size:8px_8px] opacity-10"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-sm:hidden w-40 h-40 bg-[radial-gradient(circle_at_center,#10b981_1px,transparent_1px)] bg-[size:8px_8px] opacity-10"></div>
 
               {/* Center Circle Gauge */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center w-[150px] h-[150px] bg-white rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.08)] z-20">
+              <div className="relative mx-auto mt-2 mb-6 sm:m-0 sm:absolute sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 flex flex-col items-center justify-center w-[150px] h-[150px] bg-white rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.08)] z-20">
                 
                 {/* White cover to hide circle stroke behind the badge */}
                 <div className="absolute -top-2 w-20 h-6 bg-white z-10"></div>
@@ -270,10 +270,10 @@ export default function WebHostingSpeed() {
                 <span className="text-[15px] font-bold text-[#0f766e] mt-1 z-20">{html($t("WebHostingSpeed__t17", "Faster"))}</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-12 md:gap-20 h-full relative z-10 px-2 md:px-4">
+              <div className="grid grid-cols-2 gap-4 sm:gap-12 md:gap-20 sm:h-full relative z-10 sm:px-2 md:px-4">
                 {/* Left Side (Red) */}
-                <div className="flex flex-col justify-between pr-8 md:pr-12 pb-2 border-b border-transparent">
-                  <span className="text-[13px] text-slate-500 font-medium">{html($t("WebHostingSpeed__t18", "Without Optimization"))}</span>
+                <div className="flex flex-col justify-between sm:pr-8 md:pr-12 pb-2 border-b border-transparent">
+                  <span className="text-[13px] text-slate-500 font-medium max-sm:min-h-[40px]">{html($t("WebHostingSpeed__t18", "Without Optimization"))}</span>
                   <div className="mt-5">
                     <div className="text-[36px] font-black text-[#0f2923] leading-none">{html($t("WebHostingSpeed__t19", "5.6"))}<span className="text-[20px] ml-1">s</span></div>
                     <span className="text-[12px] text-slate-500 font-medium mt-1 block">{html($t("WebHostingSpeed__t20", "Average Load Time"))}</span>
@@ -308,8 +308,8 @@ export default function WebHostingSpeed() {
                 </div>
 
                 {/* Right Side (Green) */}
-                <div className="flex flex-col justify-between pl-8 md:pl-12 pb-2 border-b border-transparent text-right">
-                  <span className="text-[13px] font-bold text-[#0f766e]">{html($t("WebHostingSpeed__t21", "With ProManage Hosting"))}</span>
+                <div className="flex flex-col justify-between sm:pl-8 md:pl-12 pb-2 border-b border-transparent text-right">
+                  <span className="text-[13px] font-bold text-[#0f766e] max-sm:min-h-[40px]">{html($t("WebHostingSpeed__t21", "With ProManage Hosting"))}</span>
                   <div className="mt-5">
                     <div className="text-[36px] font-black text-[#0f766e] leading-none">{html($t("WebHostingSpeed__t22", "1.8"))}<span className="text-[20px] ml-1">s</span></div>
                     <span className="text-[12px] text-slate-500 font-medium mt-1 block">{html($t("WebHostingSpeed__t23", "Average Load Time"))}</span>
@@ -578,8 +578,8 @@ export default function WebHostingSpeed() {
                 {rich($t("WebHostingSpeed__t32", "See how your site performs and discover opportunities to make it faster."))}</p>
 
               {/* Inline Input & Button */}
-              <form onSubmit={submit} noValidate className={`flex p-1.5 bg-white rounded-full border shadow-[0_8px_30px_rgba(0,0,0,0.04)] w-full xl:max-w-3xl ${inputError ? "border-rose-300 mb-2" : "border-slate-200 mb-8"}`}>
-                <div className="flex-1 flex items-center pl-4 relative">
+              <form onSubmit={submit} noValidate className={`flex flex-col sm:flex-row gap-2 sm:gap-0 p-2 sm:p-1.5 bg-white rounded-3xl sm:rounded-full border shadow-[0_8px_30px_rgba(0,0,0,0.04)] w-full xl:max-w-3xl ${inputError ? "border-rose-300 mb-2" : "border-slate-200 mb-8"}`}>
+                <div className="sm:flex-1 flex items-center pl-3 sm:pl-4 relative">
                   <CmsIcon k="WebHostingSpeed__i12" icon={Globe} className="text-slate-400 shrink-0" size={18} />
                   <input 
                     type="text" 
@@ -590,7 +590,7 @@ export default function WebHostingSpeed() {
                     value={url}
                     onChange={(e) => { setUrl(e.target.value); if (inputError) setInputError(""); }}
                     placeholder={$t("WebHostingSpeed__t33", "Enter your website URL (e.g., yoursite.com)")} 
-                    className="w-full h-12 pl-3 pr-4 bg-transparent border-none focus:outline-none text-[14px] text-slate-700 placeholder-slate-400"
+                    className="w-full min-w-0 h-12 pl-3 pr-2 sm:pr-4 bg-transparent border-none focus:outline-none text-[14px] text-slate-700 placeholder-slate-400"
                   />
                 </div>
                 <button type="submit" disabled={busy} className="h-12 px-6 sm:px-8 bg-[#0f766e] hover:bg-[#0d645e] disabled:opacity-80 disabled:cursor-wait transition-colors text-white text-[14px] font-bold rounded-full flex items-center justify-center gap-2 shrink-0">
@@ -604,7 +604,7 @@ export default function WebHostingSpeed() {
               {inputError && <p role="alert" className="mb-6 pl-5 text-[13px] font-medium text-rose-600">{inputError}</p>}
 
               {/* Feature Pills */}
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-4">
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
                   <CmsIcon k="WebHostingSpeed__i14" icon={Zap} size={14} className="text-[#0f766e] fill-[#0f766e]" />
                   <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t35", "Instant Results"))}</span>

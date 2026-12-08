@@ -177,6 +177,71 @@ const industries__cms: Industry[] = [
 ];
 
 /* =========================================================================
+   SELECTOR CAROUSEL (below lg): active CRM centred, neighbours dimmed
+   ========================================================================= */
+
+function IndustryCarousel({
+  items,
+  activeIndex,
+  onSelect,
+  onStep,
+}: {
+  items: typeof industries__cms;
+  activeIndex: number;
+  onSelect: (i: number) => void;
+  onStep: (dir: 1 | -1) => void;
+}) {
+  const n = items.length;
+  return (
+    <motion.div
+      className="relative h-[128px] overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_22px_50px_-22px_rgba(15,35,51,0.28)] lg:hidden"
+      style={{ touchAction: "pan-y" }}
+      onPanEnd={(_, info) => {
+        if (Math.abs(info.offset.x) > 30) onStep(info.offset.x < 0 ? 1 : -1);
+      }}
+    >
+      {items.map((item, i) => {
+        // Shortest way round the loop: -1 is the left neighbour, 1 the right.
+        let d = (((i - activeIndex) % n) + n) % n;
+        if (d > n / 2) d -= n;
+        const isActive = d === 0;
+        const shown = Math.abs(d) <= 1;
+        return (
+          <motion.button
+            key={item.name}
+            type="button"
+            onClick={() => onSelect(i)}
+            aria-pressed={isActive}
+            aria-hidden={!shown}
+            tabIndex={shown ? 0 : -1}
+            className="absolute top-4 flex w-[33%] cursor-pointer flex-col items-center gap-2"
+            style={{ x: "-50%", pointerEvents: shown ? "auto" : "none" }}
+            initial={false}
+            animate={{ left: `${50 + d * 33}%`, opacity: isActive ? 1 : shown ? 0.5 : 0, scale: isActive ? 1.06 : 0.88 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span
+              className={`flex h-14 w-14 items-center justify-center rounded-full transition-colors duration-300 ${
+                isActive ? "bg-[#e8f6f4] text-[#0f8a83] ring-2 ring-[#2dd4bf]/50" : "bg-slate-50 text-[#0f2333]"
+              }`}
+            >
+              <item.Icon className="h-6 w-6" />
+            </span>
+            <span
+              className={`max-w-[104px] text-center text-[12.5px] leading-tight ${
+                isActive ? "font-bold text-[#0f8a83]" : "font-medium text-[#0f2333]"
+              }`}
+            >
+              {item.name}
+            </span>
+          </motion.button>
+        );
+      })}
+    </motion.div>
+  );
+}
+
+/* =========================================================================
    MAIN SECTION
    ========================================================================= */
 
@@ -312,7 +377,9 @@ export default function CustomCrmIndustries() {
 
         {/* ======================= INDUSTRY SELECTOR ======================= */}
         <div className="mt-8 lg:mt-4">
-          <div className="relative rounded-3xl sm:rounded-full bg-white border border-slate-100 shadow-[0_22px_50px_-22px_rgba(15,35,51,0.28)] px-3 sm:px-5 py-3 flex items-center gap-2 sm:gap-4">
+          <IndustryCarousel items={industries} activeIndex={index} onSelect={setIndex} onStep={go} />
+
+          <div className="relative hidden lg:flex rounded-full bg-white border border-slate-100 shadow-[0_22px_50px_-22px_rgba(15,35,51,0.28)] px-5 py-3 items-center gap-4">
             <button
               type="button"
               onClick={() => go(-1)}
@@ -372,7 +439,15 @@ export default function CustomCrmIndustries() {
           </div>
 
           {/* Pagination dots */}
-          <div className="mt-5 flex items-center justify-center gap-2">
+          <div className="mt-4 lg:mt-5 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous CRM"
+              className="lg:hidden mr-3 w-10 h-10 rounded-full border border-slate-200 bg-white text-[#0f2333] flex items-center justify-center active:border-[#0f8a83] active:text-[#0f8a83] cursor-pointer"
+            >
+              <Chevron dir="left" />
+            </button>
             {industries.map((item, i) => (
               <button
                 key={item.name}
@@ -384,6 +459,14 @@ export default function CustomCrmIndustries() {
                 }`}
               />
             ))}
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next CRM"
+              className="lg:hidden ml-3 w-10 h-10 rounded-full border border-slate-200 bg-white text-[#0f2333] flex items-center justify-center active:border-[#0f8a83] active:text-[#0f8a83] cursor-pointer"
+            >
+              <Chevron dir="right" />
+            </button>
           </div>
         </div>
         </div>

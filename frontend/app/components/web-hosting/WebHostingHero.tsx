@@ -14,7 +14,7 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 export default function WebHostingHero() {
   const $t = useCmsText();
   return (
-    <section className="relative bg-gradient-to-r from-white to-[#D7E3F0] pt-0 pb-16 overflow-hidden font-sans flex flex-col justify-start">
+    <section className="relative bg-gradient-to-r from-white to-[#D7E3F0] pt-0 pb-6 sm:pb-16 overflow-hidden font-sans flex flex-col justify-start">
       
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -30,7 +30,7 @@ export default function WebHostingHero() {
 
       <Container className="relative z-10 flex-1 flex flex-col">
         
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.5fr_1fr] gap-8 items-center flex-1 mt-4 lg:mt-0 pt-4 lg:pt-0">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.5fr_1fr] gap-5 sm:gap-8 items-center flex-1 mt-4 lg:mt-0 pt-4 lg:pt-0">
           
           {/* Left Content */}
           <div className="max-w-[650px] flex flex-col justify-center pt-0 lg:pt-4">
@@ -108,7 +108,7 @@ export default function WebHostingHero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="relative w-full h-[300px] lg:h-[500px] flex items-center justify-center mix-blend-multiply"
+            className="relative w-full h-[260px] sm:h-[300px] lg:h-[500px] flex items-center justify-center mix-blend-multiply"
           >
             <Image 
               src={$t("WebHostingHero__t10", "/web-hosting-hero.webp")} 
@@ -124,7 +124,7 @@ export default function WebHostingHero() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-col gap-6 justify-center relative pl-8 lg:pl-12"
+            className="flex flex-col gap-3 sm:gap-6 justify-center relative sm:pl-8 lg:pl-12"
           >
             {/* Main Vertical Dashed Line */}
             <div className="absolute left-0 lg:left-1 top-[45px] bottom-[45px] border-l-[2px] border-dashed border-[#14b8a6]/50 hidden sm:block"></div>
@@ -211,10 +211,10 @@ export default function WebHostingHero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
-          className="w-full mt-8 bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-slate-100 py-6 px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 relative z-20"
+          className="w-full mt-8 bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-slate-100 py-1 sm:py-6 px-5 sm:px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 relative z-20"
         >
           {/* Stat 1 */}
-          <div className="flex items-center gap-4 pt-4 sm:pt-0">
+          <div className="flex items-center gap-4 py-3.5 sm:py-0">
             <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0 border border-[#ccfbf1]">
               <CmsIcon k="WebHostingHero__i11" icon={ShieldCheck} size={24} className="text-[#0f766e]" strokeWidth={1.5} />
             </div>
@@ -226,7 +226,7 @@ export default function WebHostingHero() {
           </div>
           
           {/* Stat 2 */}
-          <div className="flex items-center gap-4 sm:pl-8 pt-4 sm:pt-0">
+          <div className="flex items-center gap-4 sm:pl-8 py-3.5 sm:py-0">
             <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0 border border-[#ccfbf1]">
               <CmsIcon k="WebHostingHero__i12" icon={Headphones} size={24} className="text-[#0f766e]" strokeWidth={1.5} />
             </div>
@@ -238,7 +238,7 @@ export default function WebHostingHero() {
           </div>
           
           {/* Stat 3 */}
-          <div className="flex items-center gap-4 lg:pl-8 pt-4 sm:pt-0">
+          <div className="flex items-center gap-4 lg:pl-8 py-3.5 sm:py-0">
             <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0 border border-[#ccfbf1]">
               <CmsIcon k="WebHostingHero__i13" icon={CloudLightning} size={24} className="text-[#0f766e]" strokeWidth={1.5} />
             </div>
@@ -250,7 +250,7 @@ export default function WebHostingHero() {
           </div>
           
           {/* Stat 4 */}
-          <div className="flex items-center gap-4 sm:pl-8 pt-4 sm:pt-0">
+          <div className="flex items-center gap-4 sm:pl-8 py-3.5 sm:py-0">
             <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0 border border-[#ccfbf1]">
               <CmsIcon k="WebHostingHero__i14" icon={Lock} size={24} className="text-[#0f766e]" strokeWidth={1.5} />
             </div>

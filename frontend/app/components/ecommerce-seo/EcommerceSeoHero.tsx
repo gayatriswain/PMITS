@@ -12,7 +12,7 @@ export default function EcommerceSeoHero() {
     <section className="bg-[#fafdfc] overflow-hidden relative">
       <div className="max-w-[1640px] mx-auto py-8 relative z-10 px-5">
         
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-8 mb-16">
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-16 lg:gap-8 mb-8 md:mb-16">
           
           {/* Left Content */}
           <div className="w-full lg:w-[35%] flex flex-col justify-center shrink-0">
@@ -54,7 +54,7 @@ export default function EcommerceSeoHero() {
           </div>
 
           {/* Right Visual Dashboard */}
-          <div className="w-full lg:w-[65%] relative min-h-[520px]">
+          <div className="w-full lg:w-[65%] relative md:min-h-[520px]">
             
             {/* Top Flow */}
             <div className="absolute top-0 left-0 right-0 mx-auto w-full max-w-[680px] hidden md:flex flex-col items-center z-10">
@@ -107,7 +107,7 @@ export default function EcommerceSeoHero() {
             </div>
 
             {/* Middle Section (Before / After SEO) */}
-            <div className="absolute top-[180px] lg:top-[160px] xl:top-[180px] left-0 w-full flex justify-center items-center gap-0 z-20 origin-left lg:scale-[0.80] xl:scale-[0.95]">
+            <div className="relative md:absolute md:top-[180px] lg:top-[160px] xl:top-[180px] left-0 w-full flex justify-center items-center gap-0 z-20 origin-left lg:scale-[0.80] xl:scale-[0.95]">
               
               {/* Before SEO Wireframe */}
               <div className="hidden md:flex w-[200px] bg-white rounded-2xl shadow-lg border border-slate-100 flex-col p-4 scale-95 shrink-0 origin-right relative z-10">
@@ -153,7 +153,7 @@ export default function EcommerceSeoHero() {
               </div>
 
               {/* After SEO Google Shopping Card */}
-              <div className="w-full max-w-[420px] bg-white rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.12)] border border-slate-100 p-6 relative z-30">
+              <div className="w-full max-w-[420px] bg-white rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.12)] border border-slate-100 p-4 sm:p-6 relative z-30">
                 <div className="mb-4">
                   <p className="text-[#00897b] text-[10px] font-bold tracking-wider uppercase mb-1">{rich($t("EcommerceSeoHero__t28", "AFTER SEO"))}</p>
                   <div className="flex items-center gap-2">
@@ -162,13 +162,13 @@ export default function EcommerceSeoHero() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex items-center">
-                    <img src={$t("EcommerceSeoHero__t31", "/Google_2015_logo.svg.webp")} alt={$t("EcommerceSeoHero__t32", "Google")} className="h-6 w-auto object-contain" />
+                <div className="flex items-center gap-2.5 sm:gap-4 mb-4">
+                  <div className="flex items-center shrink-0">
+                    <img src={$t("EcommerceSeoHero__t31", "/Google_2015_logo.svg.webp")} alt={$t("EcommerceSeoHero__t32", "Google")} className="h-5 sm:h-6 w-auto object-contain" />
                   </div>
-                  <div className="flex-1 bg-white border border-slate-200 rounded-full h-10 px-4 flex items-center justify-between shadow-sm">
-                    <span className="text-sm text-[#132a43] font-medium">{html($t("EcommerceSeoHero__t33", "women's running jacket"))}</span>
-                    <div className="flex gap-3 items-center">
+                  <div className="flex-1 min-w-0 gap-2 bg-white border border-slate-200 rounded-full h-10 px-3 sm:px-4 flex items-center justify-between shadow-sm">
+                    <span className="min-w-0 truncate text-[12.5px] sm:text-sm text-[#132a43] font-medium">{html($t("EcommerceSeoHero__t33", "women's running jacket"))}</span>
+                    <div className="flex shrink-0 gap-2 sm:gap-3 items-center">
                       <svg width="12" height="16" viewBox="0 0 24 24" fill="none" stroke="none">
                          <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="#4285F4"/>
                          <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3" fill="#EA4335"/><path d="M5 11h1.7c0 3 2.54 5.1 5.3 5.1" fill="#34A853"/><path d="M12 17.72C8.72 17.23 6 14.41 6 11H4.3c0 3.73 3.01 6.86 6.7 7.22" fill="#FBBC05"/>
@@ -190,8 +190,8 @@ export default function EcommerceSeoHero() {
                 </div>
 
                 {/* The Product Result */}
-                <div className="border border-[#00897b] rounded-2xl p-4 flex gap-4 bg-white relative overflow-hidden">
-                  <div className="w-[110px] h-[110px] bg-white rounded-xl flex items-center justify-center shrink-0">
+                <div className="border border-[#00897b] rounded-2xl p-3 sm:p-4 flex gap-3 sm:gap-4 bg-white relative overflow-hidden">
+                  <div className="w-[92px] h-[110px] sm:w-[110px] bg-white rounded-xl flex items-center justify-center shrink-0">
                     <img src={$t("EcommerceSeoHero__t39", "/red-jacket.webp")} alt={$t("EcommerceSeoHero__t40", "Running Jacket")} className="w-full h-full object-contain scale-110" />
                   </div>
                   <div>
@@ -289,15 +289,15 @@ export default function EcommerceSeoHero() {
         {/* Bottom Horizontal Nav / Categories */}
         <div className="w-full bg-white rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.06)] border border-slate-100 mb-6 flex flex-col xl:flex-row items-center overflow-hidden">
           
-          <div className="p-8 xl:pr-12 xl:border-r border-slate-100 shrink-0 text-center xl:text-left">
+          <div className="p-5 pb-3 sm:p-8 xl:pr-12 xl:border-r border-slate-100 shrink-0 text-center xl:text-left">
             <h4 className="text-[#132a43] font-bold text-lg leading-tight mb-1">{html($t("EcommerceSeoHero__t52", "Whatever You Sell,"))}</h4>
             <p className="text-body text-[#00897b] font-bold">{rich($t("EcommerceSeoHero__t53", "We Help It Get Found."))}</p>
           </div>
 
           <div className="flex-1 overflow-x-auto w-full no-scrollbar">
-            <div className="flex items-center px-4 py-6 min-w-max">
+            <div className="flex flex-wrap justify-center gap-3 px-4 pt-2 pb-5 lg:flex-nowrap lg:items-center lg:justify-start lg:gap-0 lg:py-6 lg:min-w-max">
               
-              <div className="flex flex-col items-center justify-center w-[120px] h-[100px] px-2 py-2 bg-[#f0f9f8] rounded-xl border border-[#00897b] cursor-pointer group relative shrink-0">
+              <div className="flex flex-col items-center justify-center w-[calc((100%-1.5rem)/3)] h-[92px] sm:w-[120px] sm:h-[100px] px-2 py-2 bg-[#f0f9f8] rounded-xl border border-[#00897b] cursor-pointer group relative shrink-0">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00897b" strokeWidth="1.5" className="mb-2"><path d="M22 13h-4.32a2 2 0 0 1-1.89-1.37L13 3.65a2 2 0 0 0-3.79 0l-2.79 7.98A2 2 0 0 1 4.53 13H2"/><path d="M11 20.35L8.5 21l-1.5-2"/><path d="M13 20.35L15.5 21l1.5-2"/></svg>
                 <span className="text-[10px] font-bold text-[#00897b] text-center leading-tight">{html($t("EcommerceSeoHero__t54", "Fashion & Apparel"))}</span>
                 <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#f0f9f8] border-b border-r border-[#00897b] rotate-45"></div>
@@ -311,7 +311,7 @@ export default function EcommerceSeoHero() {
                 { icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/></svg>, label: $t("EcommerceSeoHero__t59", "Sports & Outdoors") },
                 { icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>, label: $t("EcommerceSeoHero__t60", "More Industries") },
               ].map((item, idx) => (
-                <div key={idx} className="flex flex-col items-center justify-center w-[120px] h-[100px] px-2 py-2 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 hover:border-slate-200 transition-colors text-[#00897b]/70 hover:text-[#00897b] shrink-0 ml-3">
+                <div key={idx} className="flex flex-col items-center justify-center w-[calc((100%-1.5rem)/3)] h-[92px] sm:w-[120px] sm:h-[100px] px-2 py-2 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 hover:border-slate-200 transition-colors text-[#00897b]/70 hover:text-[#00897b] shrink-0 lg:ml-3">
                   <div className="mb-2">{item.icon}</div>
                   <span className="text-[10px] font-bold text-slate-500 text-center leading-tight">{item.label}</span>
                 </div>
@@ -344,7 +344,7 @@ export default function EcommerceSeoHero() {
             </div>
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex gap-4 p-6 xl:p-8 flex-1 w-full">
             <div className="w-12 h-12 rounded-full bg-[#f0f9f8] text-[#00897b] flex items-center justify-center shrink-0">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>

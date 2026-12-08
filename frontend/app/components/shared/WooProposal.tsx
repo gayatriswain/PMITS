@@ -426,7 +426,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="group relative mt-5 flex h-[58px] w-full items-center justify-center gap-3 rounded-xl text-[15px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_18px_35px_-14px_rgba(45,212,191,0.6)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
+            className="group relative mt-5 flex h-[58px] w-full items-center justify-center gap-2 rounded-xl pl-3 pr-14 text-[13px] font-bold uppercase tracking-[0.03em] text-white sm:gap-3 sm:px-14 sm:text-[15px] sm:tracking-[0.06em] shadow-[0_18px_35px_-14px_rgba(45,212,191,0.6)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
             style={{ background: "linear-gradient(90deg, #0f766e, #14b8a6 55%, #0f766e)" }}
           >
             {status === "submitting" ? (

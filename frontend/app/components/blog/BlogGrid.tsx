@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Grid, Search, Sparkles, ShoppingCart, MapPin, Monitor, 
-  TrendingUp, Filter, Calendar, Clock, ChevronDown, ChevronLeft, ChevronRight 
+  TrendingUp, Filter, Calendar, Clock, ChevronDown, ChevronLeft, ChevronRight, FileText, ArrowRight 
 } from 'lucide-react';
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
@@ -194,11 +194,11 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
   );
 
   return (
-    <section id="all-articles" className="py-12 lg:py-16 bg-white relative z-20">
+    <section id="all-articles" className="py-8 lg:py-12 bg-white relative z-20">
       <div className="max-w-[1640px] mx-auto px-5">
         
         {/* Top Header Label */}
-        <div className="flex items-center justify-center gap-4 mb-12">
+        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
           <div className="h-px bg-gradient-to-r from-transparent to-[#14b8a6]/40 w-16"></div>
           <span className="text-[#0f766e] text-[10px] font-extrabold uppercase tracking-widest">
             {html($t("BlogGrid__t1", "EXPLORE INSIGHTS BY TOPIC"))}</span>
@@ -206,7 +206,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
         </div>
 
         {/* Categories & Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
           <div className="flex flex-wrap items-center gap-3">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
@@ -236,7 +236,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
         </div>
 
         {/* Title & Sort Bar */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div className="max-w-2xl">
             <h2 className="text-h2 font-extrabold text-[#0f2923] mb-4">
               {activeCategory === 'All' ? $t("BlogGrid__t3", 'All Insights') : `${activeCategory} Insights`}
@@ -245,6 +245,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
               {rich($t("BlogGrid__t4", "In-depth articles, expert opinions, and practical guides to help your business grow with SEO, AI, and digital strategies."))}</p>
           </div>
 
+          {filteredArticles.length > 0 && (
           <div className="flex items-center gap-3 whitespace-nowrap">
             <span className="text-sm text-slate-500 font-medium">{html($t("BlogGrid__t5", "Sort by:"))}</span>
             <div className="relative">
@@ -259,11 +260,13 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
               <CmsIcon k="BlogGrid__i3" icon={ChevronDown} size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             </div>
           </div>
+          )}
         </div>
 
         {/* Grid Container */}
+        {filteredArticles.length > 0 && (
         <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           <AnimatePresence mode="wait">
             {currentArticles.map((article) => (
@@ -324,10 +327,11 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
             ))}
           </AnimatePresence>
         </motion.div>
+        )}
 
         {/* Pagination */}
-        {totalPages > 0 && (
-          <div className="flex flex-col items-center">
+        {totalPages > 1 && (
+          <div className="flex flex-col items-center mt-10">
             <div className="flex items-center gap-2 mb-4">
               <button 
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
@@ -372,8 +376,27 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
         )}
 
         {filteredArticles.length === 0 && (
-          <div className="text-center py-20 text-slate-500">
-            {html($t("BlogGrid__t11", "No articles found for this category."))}</div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-3xl border border-dashed border-[#14b8a6]/35 bg-gradient-to-b from-[#f2faf9] to-white px-6 py-10 text-center"
+          >
+            <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-40 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#99f6e4]/35 blur-3xl" />
+            <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#14b8a6]/20 bg-white text-[#0f766e] shadow-[0_14px_30px_-14px_rgba(15,118,110,0.45)]">
+              <CmsIcon k="BlogGrid__i8" icon={FileText} size={28} strokeWidth={1.6} />
+            </span>
+            <h3 className="relative mt-5 text-lg sm:text-xl font-extrabold text-[#0f2923]">
+              {html($t("BlogGrid__t11", "No articles found for this category."))}</h3>
+            <p className="relative mx-auto mt-2 max-w-md text-sm text-slate-500">
+              {rich($t("BlogGrid__t12", "New articles on this topic are on the way. Until then, explore the rest of our insights."))}</p>
+            <Link
+              href={`${categoryHref('All')}#all-articles`}
+              className="relative mt-6 inline-flex items-center gap-2 rounded-full bg-[#0f766e] px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:gap-3 hover:bg-[#0c5f58]"
+            >
+              {$t("BlogGrid__t13", "View all insights")}<CmsIcon k="BlogGrid__i9" icon={ArrowRight} size={16} />
+            </Link>
+          </motion.div>
         )}
 
       </div>

@@ -165,7 +165,7 @@ function ProofStrip() {
       variants={stagger(0.1, 0.1)}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      className="relative mt-14 lg:mt-16 bg-white/80 backdrop-blur-sm rounded-[24px] border border-white shadow-[0_25px_60px_-30px_rgba(60,40,20,0.3)] px-6 py-8 lg:px-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,0.75fr))_minmax(0,1fr)_minmax(0,1.4fr)] gap-8 xl:gap-0 items-center overflow-hidden"
+      className="relative mt-14 lg:mt-16 bg-white/80 backdrop-blur-sm rounded-[24px] border border-white shadow-[0_25px_60px_-30px_rgba(60,40,20,0.3)] px-4 sm:px-6 py-8 lg:px-8 grid grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,0.75fr))_minmax(0,1fr)_minmax(0,1.4fr)] gap-x-3 gap-y-8 sm:gap-8 xl:gap-0 items-start xl:items-center overflow-hidden"
     >
       {/* decorative contour lines */}
       <svg className="pointer-events-none absolute -right-6 -bottom-10 w-48 h-48 opacity-40" viewBox="0 0 200 200" fill="none" aria-hidden>
@@ -175,7 +175,7 @@ function ProofStrip() {
       </svg>
 
       {/* Testimonial */}
-      <motion.div variants={item} className="xl:pr-8 md:col-span-2 xl:col-span-1">
+      <motion.div variants={item} className="xl:pr-8 col-span-2 xl:col-span-1">
         <div className="flex gap-4 mb-5">
           <span className={`${caveat.className} shrink-0 text-6xl leading-[0.6]`} style={{ color: GOLD }}>&ldquo;</span>
           <p className="text-small text-slate-700">
@@ -245,11 +245,11 @@ function ProofStrip() {
           {rich($t("WebsiteDevStrategyCta__t6", "/5"))}</p>
         <p className="text-caption text-slate-600 mb-3">{rich($t("WebsiteDevStrategyCta__t7", "Client Rating"))}</p>
         <span className="block w-8 h-[2px] mb-3" style={{ backgroundColor: GOLD }} />
-        <p className="text-[11px] text-slate-500 whitespace-nowrap">{rich($t("WebsiteDevStrategyCta__t8", "Google | Clutch | GoodFirms"))}</p>
+        <p className="text-[11px] text-slate-500 sm:whitespace-nowrap">{rich($t("WebsiteDevStrategyCta__t8", "Google | Clutch | GoodFirms"))}</p>
       </motion.div>
 
       {/* CTA */}
-      <motion.div variants={item} className="relative md:col-span-2 xl:col-span-1 xl:border-l border-[#e2d7c7] xl:pl-8">
+      <motion.div variants={item} className="relative col-span-2 xl:col-span-1 xl:border-l border-[#e2d7c7] xl:pl-8">
         <h3 className="text-h5 font-serif font-semibold mb-3">{rich($t("WebsiteDevStrategyCta__t9m", "<span class=\"block text-[#132a43]\">Let's build something</span><span class=\"block text-[#0f5c56]\">extraordinary together.</span>"))}</h3>
         <p className="text-caption text-slate-600 mb-5">
           {rich($t("WebsiteDevStrategyCta__t11", "Tell us about your project and let's create a website that sets you ahead of your competition."))}</p>
@@ -276,7 +276,7 @@ export default function WebsiteDevStrategyCta() {
         alt=""
         fill
         sizes="100vw"
-        className="object-cover object-right pointer-events-none select-none"
+        className="object-cover object-right pointer-events-none select-none max-sm:hidden"
         aria-hidden
       />
 
@@ -350,7 +350,7 @@ export default function WebsiteDevStrategyCta() {
           <motion.div
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-            className="relative bg-white/90 backdrop-blur-sm rounded-[28px] border border-white shadow-[0_40px_80px_-30px_rgba(60,40,20,0.3)] px-7 sm:px-9 py-9"
+            className="relative bg-white/90 backdrop-blur-sm rounded-[28px] border border-white shadow-[0_40px_80px_-30px_rgba(60,40,20,0.3)] px-5 sm:px-9 py-9"
           >
             <div className="flex items-center gap-4 mb-6">
               <motion.span
@@ -400,7 +400,7 @@ export default function WebsiteDevStrategyCta() {
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href={$t("WebsiteDevStrategyCta__t27", "/contact")}
-                className="group relative overflow-hidden flex items-center justify-center gap-3 w-full rounded-xl px-6 py-4 text-white text-[14px] font-semibold shadow-[0_15px_30px_-12px_rgba(15,92,86,0.7)]"
+                className="group relative overflow-hidden flex items-center justify-center gap-2 sm:gap-3 w-full rounded-xl px-3 sm:px-6 py-4 text-center text-white text-[13px] sm:text-[14px] font-semibold shadow-[0_15px_30px_-12px_rgba(15,92,86,0.7)]"
                 style={{ backgroundColor: DEEP_TEAL }}
               >
                 {/* shine sweep */}
@@ -409,13 +409,13 @@ export default function WebsiteDevStrategyCta() {
                   animate={{ x: ["0%", "450%"] }}
                   transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 2.5, ease: "easeInOut" }}
                 />
-                <svg {...svgBase("#ffffff", 18)}>
+                <svg {...svgBase("#ffffff", 18)} className="shrink-0 max-[374px]:hidden">
                   <rect x="3" y="5" width="18" height="16" rx="2" />
                   <path d="M16 3 V7 M8 3 V7 M3 11 H21" />
                   <rect x="8" y="14" width="3" height="3" rx="0.5" />
                 </svg>
                 <span className="relative">{html($t("WebsiteDevStrategyCta__t28", "Book My Free Strategy Session"))}</span>
-                <svg {...svgBase("#ffffff", 18)} className="relative ml-auto transition-transform group-hover:translate-x-1">
+                <svg {...svgBase("#ffffff", 18)} className="relative shrink-0 sm:ml-auto transition-transform group-hover:translate-x-1">
                   <path d="M5 12h14" />
                   <path d="M12 5l7 7-7 7" />
                 </svg>

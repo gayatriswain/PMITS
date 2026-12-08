@@ -59,7 +59,7 @@ export default function WhyChooseUsProposalForm() {
   };
 
   return (
-    <section className="py-20 lg:py-24 bg-[#f6f7f8] overflow-hidden relative">
+    <section className="py-12 sm:py-20 lg:py-24 bg-[#f6f7f8] overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="flex flex-col lg:flex-row items-stretch gap-12 lg:gap-8">

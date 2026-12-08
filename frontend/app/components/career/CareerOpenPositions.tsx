@@ -260,7 +260,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
           <motion.p
             variants={fadeUp}
             className="text-body mt-3.5 text-slate-600 max-w-xl mx-auto"
-          >{rich($t("CareerOpenPositions__t4m", "Explore roles where your skills can <strong class=\"font-bold text-[#00a8b5]\">create impact</strong><br class=\"hidden sm:inline\">and your ideas can <strong class=\"font-bold text-[#00a8b5]\">shape the future</strong>."))}</motion.p>
+          >{rich($t("CareerOpenPositions__t4m", "Explore roles where your skills can <strong class=\"font-bold text-[#00a8b5]\">create impact</strong> <br class=\"hidden sm:inline\">and your ideas can <strong class=\"font-bold text-[#00a8b5]\">shape the future</strong>."))}</motion.p>
         </motion.div>
 
         {/* ========================================================

@@ -120,10 +120,10 @@ export default function GoogleAdsEcosystem() {
   const INTENTS = useCmsData("GoogleAdsEcosystem__INTENTS", INTENTS__cms);
   const OUTCOMES = useCmsData("GoogleAdsEcosystem__OUTCOMES", OUTCOMES__cms);
   return (
-    <section className="py-16 lg:py-24 bg-white overflow-hidden relative">
+    <section className="py-10 sm:py-16 lg:py-24 bg-white overflow-hidden relative">
       <Container>
         {/* Headings */}
-        <div className="text-center mb-12 lg:mb-20">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-20">
           <div className="flex items-center justify-center gap-4 mb-4">
             <span className="h-px w-8 bg-[#00acc1]"></span>
             <span className="text-[#00acc1] font-bold text-xs tracking-widest uppercase">{html($t("GoogleAdsEcosystem__t1", "Why Google Ads"))}</span>
@@ -178,7 +178,7 @@ export default function GoogleAdsEcosystem() {
           </div>
 
           {/* MOBILE LAYOUT (Fallback Stack) */}
-          <div className="lg:hidden w-full flex flex-col gap-10">
+          <div className="lg:hidden w-full flex flex-col gap-6 sm:gap-10">
             {/* Customer Intent */}
             <div className="w-full flex flex-col gap-3">
               <p className="text-caption font-bold text-slate-800 uppercase tracking-widest pl-4 mb-2">{rich($t("GoogleAdsEcosystem__t13", "Customer Intent"))}</p>
@@ -191,7 +191,7 @@ export default function GoogleAdsEcosystem() {
             </div>
 
             {/* Mobile Image */}
-            <div className="w-full max-w-[400px] mx-auto relative z-10 shrink-0">
+            <div className="max-sm:hidden w-full max-w-[400px] mx-auto relative z-10 shrink-0">
               <Image src={$t("GoogleAdsEcosystem__t14", "/google-ads.webp")} alt={$t("GoogleAdsEcosystem__t15", "Google Ads Ecosystem")} width={500} height={500} className="w-full h-auto drop-shadow-xl" />
             </div>
 
@@ -214,9 +214,9 @@ export default function GoogleAdsEcosystem() {
         </div>
 
         {/* Bottom Section */}
-        <div className="mt-20 lg:mt-32">
+        <div className="mt-10 sm:mt-20 lg:mt-32">
           {/* Heading */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <h3 className="text-h4 font-bold text-[#132a43] font-serif flex flex-col items-center">
               <span>{html($t("GoogleAdsEcosystem__t17", "The Goal Was Never More Clicks."))}</span>
               <span className="relative mt-2">
@@ -227,7 +227,7 @@ export default function GoogleAdsEcosystem() {
           </div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 lg:gap-0 max-w-6xl mx-auto">
             {FEATURES.map((feature, idx) => (
               <div key={feature.title} className={`flex items-start gap-4 px-4 ${idx !== 3 ? 'lg:border-r lg:border-slate-200' : ''}`}>
                 <div className="w-14 h-14 rounded-full bg-teal-50/50 border border-teal-100 flex items-center justify-center shrink-0">

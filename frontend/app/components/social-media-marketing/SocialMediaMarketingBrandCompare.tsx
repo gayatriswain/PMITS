@@ -144,16 +144,6 @@ const FEATURES__cms = [
   { title: "Strategy", desc: "Data-driven campaigns that deliver real growth.", Icon: RocketIcon },
 ];
 
-// Drop each logo file into frontend/public/ with these exact names and it'll show up here automatically.
-const BRANDS__cms = [
-  { name: "bont", logo: "/brand-bont.png" },
-  { name: "The Urban Collective", logo: "/brand-urban-collective.png" },
-  { name: "Luna", logo: "/brand-luna.png" },
-  { name: "Northfield Coffee", logo: "/brand-northfield-coffee.png" },
-  { name: "eden Wellness", logo: "/brand-eden-wellness.png" },
-  { name: "Verde Living", logo: "/brand-verde-living.png" },
-];
-
 /* ------------------------------------------------------------------ */
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */
@@ -183,10 +173,10 @@ function StatsBar() {
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, ease: EASE }}
-      className="w-full sm:w-[70%] mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] p-6 lg:p-7 grid grid-cols-1 sm:grid-cols-3 gap-y-6 gap-x-4"
+      className="w-full sm:w-[70%] mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] p-6 lg:p-7 grid grid-cols-[max-content] justify-center sm:grid-cols-3 sm:justify-normal gap-y-5 sm:gap-y-6 gap-x-4"
     >
       {STATS.map((stat, i) => (
-        <div key={stat.label} className={`flex items-center justify-center gap-3 px-2 ${i > 0 ? "sm:border-l border-slate-100" : ""}`}>
+        <div key={stat.label} className={`flex items-center sm:justify-center gap-3 px-2 ${i > 0 ? "sm:border-l border-slate-100" : ""}`}>
           <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center" style={{ backgroundColor: "#e6f6f4" }}>
             <stat.Icon />
           </span>
@@ -242,13 +232,12 @@ function FeaturesBar() {
 
 /* ------------------------------------------------------------------ */
 
-export default function SocialMediaMarketingBrandCompare() {
+export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trustedSlot?: React.ReactNode }) {
   const $t = useCmsText();
   const LEFT_ISSUES = useCmsData("SocialMediaMarketingBrandCompare__LEFT_ISSUES", LEFT_ISSUES__cms);
   const RIGHT_WINS = useCmsData("SocialMediaMarketingBrandCompare__RIGHT_WINS", RIGHT_WINS__cms);
-  const BRANDS = useCmsData("SocialMediaMarketingBrandCompare__BRANDS", BRANDS__cms);
   return (
-    <section className="relative w-full bg-[#F7F9FA] pt-16 pb-10 lg:pt-24 lg:pb-14 overflow-hidden">
+    <section className="relative w-full bg-[#F7F9FA] pt-10 pb-10 sm:pt-16 lg:pt-24 lg:pb-14 overflow-hidden">
       <Container className="flex flex-col gap-12 lg:gap-16">
         {/* Top: text + phone comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.6fr] gap-12 lg:gap-8 items-center">
@@ -297,10 +286,10 @@ export default function SocialMediaMarketingBrandCompare() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.3 }}
-                className="mt-5 flex w-full flex-col gap-3"
+                className="mt-5 flex w-full flex-col gap-2"
               >
                 {LEFT_ISSUES.map((it) => (
-                  <motion.li key={it.label} variants={listItem} className="flex items-center gap-2">
+                  <motion.li key={it.label} variants={listItem} className="flex min-h-9 items-center gap-2">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100">
                       <it.Icon size={12} />
                     </span>
@@ -319,18 +308,18 @@ export default function SocialMediaMarketingBrandCompare() {
             >
               <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-center" style={{ color: TEAL }}>{html($t("SocialMediaMarketingBrandCompare__t10", "ProManage Brand"))}</span>
               <span className="text-[11px] text-slate-400 mb-3 text-center">{html($t("SocialMediaMarketingBrandCompare__t11", "Built to Stand Out"))}</span>
-              <div className="relative w-[120px] sm:w-[170px]" style={{ aspectRatio: "500/941" }}>
-                <Image src={$t("SocialMediaMarketingBrandCompare__t12", "/social media2.webp")} alt={$t("SocialMediaMarketingBrandCompare__t13", "ProManage's consistent, branded social feed")} fill sizes="170px" className="object-contain" />
+              <div className="relative w-[120px] sm:w-[170px]" style={{ aspectRatio: "501/970" }}>
+                <Image src={$t("SocialMediaMarketingBrandCompare__t12", "/social media2.webp")} alt={$t("SocialMediaMarketingBrandCompare__t13", "ProManage's consistent, branded social feed")} fill sizes="170px" className="object-fill" />
               </div>
               <motion.ul
                 variants={listContainer}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.3 }}
-                className="mt-5 flex w-full flex-col gap-3"
+                className="mt-5 flex w-full flex-col gap-2"
               >
                 {RIGHT_WINS.map((label) => (
-                  <motion.li key={label} variants={listItemRight} className="flex items-center gap-2">
+                  <motion.li key={label} variants={listItemRight} className="flex min-h-9 items-center gap-2">
                     <CheckMark />
                     <span className="text-[11px] font-bold" style={{ color: NAVY }}>{label}</span>
                   </motion.li>
@@ -423,23 +412,8 @@ export default function SocialMediaMarketingBrandCompare() {
           <FeaturesBar />
         </div>
 
-        {/* Trusted by */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="flex flex-col items-center text-center"
-        >
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-slate-400 mb-5">{rich($t("SocialMediaMarketingBrandCompare__t23m", "Trusted by <span class=\"text-[#0f5c56]\">Ambitious Brands</span> Worldwide"))}</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-            {BRANDS.map((b) => (
-              <span key={b.name} className="relative h-7 sm:h-8 w-[110px] opacity-60 grayscale">
-                <Image src={b.logo} alt={b.name} fill sizes="110px" className="object-contain object-center" />
-              </span>
-            ))}
-          </div>
-        </motion.div>
+        {/* Trusted by: the same logo bar as the other pages */}
+        {trustedSlot}
       </Container>
     </section>
   );

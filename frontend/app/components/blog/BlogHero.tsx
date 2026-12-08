@@ -1,48 +1,150 @@
 "use client";
 
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Search, FileText, Users, Calendar, Sparkles, Target, BarChart3, Lightbulb, ShieldCheck, ArrowRight, ShoppingCart, TrendingUp } from 'lucide-react';
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 
-export default function BlogHero() {
+/* Desktop/tablet artwork is drawn on a fixed canvas and scaled to the column, so nothing drifts or gets cut off. */
+const STAGE_W = 660;
+const STAGE_H = 390;
+
+function HeroVisual() {
   const $t = useCmsText();
-  const cardRef = useRef<HTMLDivElement>(null);
-  
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
 
-  const mouseXSpring = useSpring(x, { stiffness: 150, damping: 20 });
-  const mouseYSpring = useSpring(y, { stiffness: 150, damping: 20 });
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const ro = new ResizeObserver(() => setScale(box.clientWidth / STAGE_W));
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["12deg", "-12deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-12deg", "12deg"]);
+  const badge = <span className="inline-block rounded-full bg-[#0f766e] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">{html($t("BlogHero__t14", "Featured Insight"))}</span>;
+  const title = rich($t("BlogHero__t15m", "How AI Search<br>Is Changing<br>SEO in 2026"));
+  const text = rich($t("BlogHero__t18", "AI search, evolving SERPs, and changing user behavior are reshaping how businesses get discovered online."));
+  const link = (
+    <Link href={$t("BlogHero__u1", "#all-articles")} className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0f766e] transition-all hover:gap-2.5">
+      {$t("BlogHero__t19", "Read Insight ")}<CmsIcon k="BlogHero__i7" icon={ArrowRight} size={14} />
+    </Link>
+  );
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    
-    x.set(xPct);
-    y.set(yPct);
-  };
+  const tag = "absolute z-20 whitespace-nowrap rounded-full border border-teal-100/70 bg-white font-bold text-[#0f766e] shadow-sm";
+  const orb = (
+    <>
+      <img
+        src={$t("BlogHero__t23", "/Blog.webp")}
+        alt={$t("BlogHero__t24", "AI Hologram Illustration")}
+        className="h-full w-full object-contain mix-blend-multiply"
+        onError={(e) => { e.currentTarget.src = "/blog-vector.webp"; }}
+      />
+      <motion.span animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity }} className={`${tag} right-0 top-0 px-1.5 py-0.5 text-[8px] sm:px-2 sm:py-1 sm:text-[9px]`}>{html($t("BlogHero__t20", "AI Overviews"))}</motion.span>
+      <motion.span animate={{ y: [0, -4, 0] }} transition={{ duration: 3.5, repeat: Infinity }} className={`${tag} left-0 top-[32%] px-1.5 py-0.5 text-[8px] sm:px-2 sm:py-1 sm:text-[9px]`}>{html($t("BlogHero__t22", "Search"))}</motion.span>
+      <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 4, repeat: Infinity }} className={`${tag} bottom-[8%] left-[2%] px-1.5 py-0.5 text-[8px] sm:px-2 sm:py-1 sm:text-[9px]`}>{html($t("BlogHero__t21", "Intent"))}</motion.span>
+    </>
+  );
 
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const stack = (
+    <>
+      <div className="absolute inset-0 origin-center -translate-x-4 -rotate-[6deg] rounded-3xl bg-gradient-to-br from-[#14a89b] to-[#0b7a70] shadow-xl sm:-translate-x-7" />
+      <div className="absolute inset-0 origin-center -translate-x-2 -rotate-[3deg] rounded-3xl border border-slate-200 bg-[#f6fafb] shadow-lg sm:-translate-x-3.5" />
+    </>
+  );
+
+  const widgets = [
+    { pos: "left-[34px] top-0 w-[84px]", delay: 0.5, icon: <CmsIcon k="BlogHero__i8" icon={Search} size={20} className="text-[#0f766e]" />, label: html($t("BlogHero__t25", "SEO")) },
+    { pos: "right-[70px] top-[6px] w-[84px]", delay: 0.2, icon: <CmsIcon k="BlogHero__i10" icon={Sparkles} size={20} className="text-[#14b8a6]" />, label: html($t("BlogHero__t27", "AI & GEO")) },
+    { pos: "left-0 top-[222px] w-[96px]", delay: 1, icon: <CmsIcon k="BlogHero__i9" icon={ShoppingCart} size={20} className="text-[#0f766e]" />, label: html($t("BlogHero__t26", "Ecommerce")) },
+    { pos: "right-[40px] top-[262px] w-[108px]", delay: 1.4, icon: <CmsIcon k="BlogHero__i11" icon={TrendingUp} size={20} className="text-[#0f766e]" />, label: html($t("BlogHero__t28", "Digital Growth")) },
+  ];
 
   return (
-    <section className="py-12 lg:py-16 bg-[#fafdfc] relative overflow-hidden font-sans flex flex-col justify-center">
+    <>
+      {/* tablet and desktop */}
+      <div ref={boxRef} className="relative mx-auto hidden w-full max-w-[760px] sm:block" style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
+        <div className="absolute left-0 top-0" style={{ width: STAGE_W, height: STAGE_H, zoom: scale || 1, visibility: scale ? "visible" : "hidden" }}>
+          {/* dashed orbit with dots */}
+          <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 660 390" fill="none">
+            <ellipse cx="330" cy="195" rx="296" ry="170" stroke="#5eead4" strokeOpacity="0.55" strokeDasharray="4 7" />
+            {[[70, 108], [118, 336], [560, 108], [614, 150], [470, 360]].map(([cx, cy]) => (
+              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.5" fill="#14b8a6" fillOpacity="0.7" />
+            ))}
+          </svg>
+
+          <div className="absolute left-[124px] top-[24px] h-[344px] w-[420px]">
+              {stack}
+              <div className="relative h-full w-full rounded-3xl border border-slate-100 bg-white shadow-[0_24px_60px_rgba(15,40,60,0.14)]">
+                <div className="relative z-10 flex h-full w-[208px] flex-col items-start justify-center pl-8">
+                  {badge}
+                  <h3 className="mt-5 text-[25px] font-bold leading-[1.18] tracking-[-0.01em] text-[#0f2923]">{title}</h3>
+                  <p className="mt-4 text-[12px] leading-[1.7] text-slate-500">{text}</p>
+                  <div className="mt-5">{link}</div>
+                </div>
+                <div className="absolute right-3 top-[66px] h-[222px] w-[206px]">{orb}</div>
+              </div>
+          </div>
+
+          {widgets.map((w) => (
+            <motion.div
+              key={w.pos}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, delay: w.delay }}
+              className={`absolute z-20 flex h-[80px] flex-col items-center justify-center gap-2 rounded-2xl border border-slate-50 bg-white shadow-[0_15px_40px_rgba(15,40,60,0.12)] ${w.pos}`}
+            >
+              {w.icon}
+              <span className="text-[11px] font-bold text-[#0f2923]">{w.label}</span>
+            </motion.div>
+          ))}
+
+          {/* handwritten note pointing at the last tile */}
+          <div className="absolute right-0 top-[164px] z-30 flex w-[100px] flex-col items-center">
+            <p className="font-handwriting text-center text-[18px] leading-tight text-[#0f766e]">{rich($t("BlogHero__t29m", "Insights<br>That Matters"))}</p>
+            <svg width="34" height="40" viewBox="0 0 34 40" fill="none" className="mt-1 text-[#0f766e]" aria-hidden>
+              <path d="M24 3C28 17 21 29 7 34M7 34L14 25M7 34L18 36" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* phones: the same card, with the four tiles in a row below */}
+      <div className="sm:hidden">
+        <div className="relative ml-4 mr-1 mt-3">
+          {stack}
+          <div className="relative rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_20px_50px_rgba(15,40,60,0.12)]">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                {badge}
+                <h3 className="mt-3 text-[19px] font-bold leading-[1.2] text-[#0f2923]">{title}</h3>
+              </div>
+              <div className="relative h-[128px] w-[118px] shrink-0">{orb}</div>
+            </div>
+            <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{text}</p>
+            <div className="mt-3">{link}</div>
+          </div>
+        </div>
+        <div className="mt-6 grid grid-cols-4 gap-2">
+          {widgets.map((w) => (
+            <div key={w.pos} className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-100 bg-white px-1 py-3 text-center shadow-[0_8px_20px_rgba(15,40,60,0.07)]">
+              {w.icon}
+              <span className="text-[9.5px] font-bold leading-tight text-[#0f2923]">{w.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function BlogHero() {
+  const $t = useCmsText();
+
+  return (
+    <section className="pt-8 sm:pt-12 lg:pt-16 pb-4 bg-[#fafdfc] relative overflow-hidden font-sans flex flex-col justify-center">
       
       {/* Background Decorative Elements */}
       <div className="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none z-0">
@@ -55,7 +157,7 @@ export default function BlogHero() {
       <div className="max-w-[1640px] mx-auto relative z-10 w-full px-5">
         
         {/* Top Split Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-8 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-8 items-center mb-8 sm:mb-16">
           
           {/* Left Content */}
           <div className="max-w-xl">
@@ -86,7 +188,7 @@ export default function BlogHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-body text-slate-600 mb-10 font-medium max-w-[460px]"
+              className="text-body text-slate-600 mb-6 sm:mb-10 font-medium max-w-[460px]"
             >
               {rich($t("BlogHero__t5", "Practical insights on SEO, AI, ecommerce, websites, and digital growth—without the jargon."))}</motion.p>
             
@@ -95,7 +197,7 @@ export default function BlogHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="relative w-full max-w-[460px] mb-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-xl"
+              className="relative w-full max-w-[460px] mb-7 sm:mb-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-xl"
             >
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <CmsIcon k="BlogHero__i2" icon={Search} size={18} className="text-slate-400" />
@@ -118,8 +220,8 @@ export default function BlogHero() {
                 <span className="text-[11px] font-bold text-[#0f766e] uppercase tracking-wider">{html($t("BlogHero__t7", "Latest from the blog"))}</span>
               </div>
               
-              <div className="flex flex-wrap items-center gap-6 md:gap-10">
-                <div className="flex items-center gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-6 xl:gap-10">
+                <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#e8f7f5] flex items-center justify-center shrink-0">
                     <CmsIcon k="BlogHero__i4" icon={FileText} size={18} className="text-[#0f766e]" />
                   </div>
@@ -129,7 +231,7 @@ export default function BlogHero() {
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#e8f7f5] flex items-center justify-center shrink-0">
                     <CmsIcon k="BlogHero__i5" icon={Users} size={18} className="text-[#0f766e]" />
                   </div>
@@ -139,7 +241,7 @@ export default function BlogHero() {
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#e8f7f5] flex items-center justify-center shrink-0">
                     <CmsIcon k="BlogHero__i6" icon={Calendar} size={18} className="text-[#0f766e]" />
                   </div>
@@ -153,111 +255,29 @@ export default function BlogHero() {
             
           </div>
           
-          {/* Right Vector Graphic (Custom Composite Layout) */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+          {/* Right artwork */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="relative flex justify-center lg:justify-end w-full h-[450px] lg:h-[550px]"
+            className="relative w-full min-w-0"
           >
-
-
-            <div className="relative z-10 flex items-center justify-center w-full h-full mt-4 lg:mt-0">
-              
-              {/* The Main Card Stack */}
-              <div 
-                className="relative cursor-pointer" 
-                style={{ perspective: 1200 }}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-                ref={cardRef}
-              >
-                <motion.div
-                  style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  className="relative w-full h-full transition-all duration-200"
-                >
-                  {/* Back Card 1 (Darkest) */}
-                  <motion.div style={{ transform: "translateZ(-40px)" }} className="absolute inset-0 bg-[#0d9488] rounded-3xl transform -rotate-[6deg] scale-[1.02] -translate-y-1 -translate-x-6 shadow-xl transition-transform origin-center"></motion.div>
-                  {/* Back Card 2 (Light) */}
-                  <motion.div style={{ transform: "translateZ(-20px)" }} className="absolute inset-0 bg-[#f8fafc] rounded-3xl transform -rotate-[3deg] scale-[1.01] -translate-y-0.5 -translate-x-3 shadow-lg border border-slate-200 transition-transform origin-center"></motion.div>
-                  
-                  {/* Top Main Card */}
-                  <motion.div style={{ transform: "translateZ(20px)" }} className="relative bg-white rounded-3xl shadow-[0_20px_60px_rgba(15,40,60,0.1)] p-6 lg:p-8 w-[320px] lg:w-[460px] flex flex-col md:flex-row items-center gap-6 lg:gap-8 border border-slate-100">
-                  
-                  {/* Left Content inside card */}
-                  <div className="flex-1">
-                    <div className="bg-[#0f766e] text-white text-[9px] lg:text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full inline-block mb-4 shadow-sm">{html($t("BlogHero__t14", "Featured Insight"))}</div>
-                    <h3 className="text-h5 font-bold text-[#0f2923] mb-3">{rich($t("BlogHero__t15m", "How AI Search<br>Is Changing<br>SEO in 2026"))}</h3>
-                    <p className="text-caption text-slate-500 mb-5">{rich($t("BlogHero__t18", "AI search, evolving SERPs, and changing user behavior are reshaping how businesses get discovered online."))}</p>
-                    <Link href={$t("BlogHero__u1", "#all-articles")} className="text-[#0f766e] text-xs font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all">{$t("BlogHero__t19", "Read Insight ")}<CmsIcon k="BlogHero__i7" icon={ArrowRight} size={14} /></Link>
-                  </div>
-                  
-                  {/* Right Hologram inside card */}
-                  <div className="w-[120px] lg:w-[150px] h-[150px] lg:h-[180px] relative flex items-center justify-center shrink-0">
-                    
-                    {/* Small floating tags around hologram */}
-                    <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity }} className="absolute top-0 right-0 bg-[#e8f7f5] text-[#0f766e] text-[8px] font-bold px-2 py-1 rounded-full whitespace-nowrap shadow-sm border border-teal-100/50 z-20">{html($t("BlogHero__t20", "AI Overviews"))}</motion.div>
-                    <motion.div animate={{ y: [0, 5, 0] }} transition={{ duration: 4, repeat: Infinity }} className="absolute bottom-4 -left-6 bg-white text-slate-600 text-[8px] font-bold px-2 py-1 rounded-full whitespace-nowrap shadow-sm border border-slate-100 z-20">{html($t("BlogHero__t21", "Intent"))}</motion.div>
-                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ duration: 3.5, repeat: Infinity }} className="absolute top-12 -left-4 bg-white text-slate-600 text-[8px] font-bold px-2 py-1 rounded-full whitespace-nowrap shadow-sm border border-slate-100 z-20">{html($t("BlogHero__t22", "Search"))}</motion.div>
-
-                    {/* Static Image replacing the SVG Hologram */}
-                    <img 
-                      src={$t("BlogHero__t23", "/Blog.webp")} 
-                      alt={$t("BlogHero__t24", "AI Hologram Illustration")} 
-                      className="w-[180%] h-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[45%] object-contain z-10"
-                      onError={(e) => { e.currentTarget.src = "/blog-vector.webp"; }}
-                    />
-                  </div>
-                  </motion.div>
-                </motion.div>
-              </div>
-
-              {/* Floating Widgets */}
-              <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, delay: 0.5 }} className="absolute top-[5%] lg:top-[10%] left-[5%] lg:-left-[10%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i8" icon={Search} size={20} className="text-[#0f766e]" /></div>
-                <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t25", "SEO"))}</span>
-              </motion.div>
-
-              <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity, delay: 1 }} className="absolute bottom-[10%] left-0 lg:-left-[5%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i9" icon={ShoppingCart} size={20} className="text-[#0f766e]" /></div>
-                <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t26", "Ecommerce"))}</span>
-              </motion.div>
-
-              <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 4.5, repeat: Infinity, delay: 0.2 }} className="absolute top-[0%] lg:top-[5%] right-[5%] lg:-right-[5%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i10" icon={Sparkles} size={20} className="text-[#14b8a6]" /></div>
-                <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t27", "AI & GEO"))}</span>
-              </motion.div>
-
-              <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 5.5, repeat: Infinity, delay: 1.5 }} className="absolute bottom-[5%] lg:bottom-[15%] right-[0%] lg:-right-[10%] bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] w-[90px] lg:w-[100px] h-[90px] lg:h-[100px] flex flex-col items-center justify-center border border-slate-50 z-20">
-                <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center mb-1"><CmsIcon k="BlogHero__i11" icon={TrendingUp} size={20} className="text-[#0f766e]" /></div>
-                <span className="text-[10px] font-bold text-[#0f2923]">{html($t("BlogHero__t28", "Digital Growth"))}</span>
-              </motion.div>
-
-              {/* Handwriting Annotations */}
-              <div className="absolute right-[-15%] top-1/2 transform -translate-y-1/2 hidden xl:flex flex-col items-center z-30">
-                <p className="text-body font-handwriting text-[#0f766e] text-center mb-2" style={{ textShadow: "1px 1px 2px rgba(15,118,110,0.1)" }}>{rich($t("BlogHero__t29m", "Insights<br>That Matters"))}</p>
-                {/* Hand drawn arrow pointing to Digital Growth */}
-                <svg width="40" height="40" viewBox="0 0 50 50" fill="none" className="transform -scale-x-100 rotate-45 text-[#0f766e]">
-                  <path d="M5 5C15 20 30 40 45 45M45 45L30 40M45 45L40 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-
-            </div>
+            <HeroVisual />
           </motion.div>
-          
+
         </div>
-        
+
         {/* Bottom Banner Component */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="w-full mt-12 bg-gradient-to-r from-[#f0f9f8] to-[#f8fcfb] rounded-2xl shadow-[0_15px_40px_rgba(15,40,60,0.06)] border border-[#e6f4f1] overflow-hidden relative"
+          className="w-full sm:mt-12 bg-gradient-to-r from-[#f0f9f8] to-[#f8fcfb] rounded-2xl shadow-[0_15px_40px_rgba(15,40,60,0.06)] border border-[#e6f4f1] overflow-hidden relative"
         >
-          <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 lg:gap-10 pr-6 md:pr-12">
+          <div className="relative z-10 flex flex-col md:flex-row items-center gap-2 md:gap-6 lg:gap-10 md:pr-12">
             
             {/* Book Image */}
-            <div className="shrink-0 relative w-48 md:w-[320px] flex items-end justify-start self-stretch">
+            <div className="shrink-0 relative w-40 md:w-[320px] flex items-end justify-center md:justify-start md:self-stretch">
                <img 
                  src={$t("BlogHero__t31", "/blog2.webp")} 
                  alt={$t("BlogHero__t32", "Knowledge Book")} 
@@ -266,12 +286,12 @@ export default function BlogHero() {
                />
             </div>
             
-            <div className="flex-1 text-center md:text-left py-6 md:py-8 pl-6 md:pl-0">
+            <div className="flex-1 text-center md:text-left md:py-8 px-5 md:px-0">
               <h3 className="text-h5 font-extrabold text-[#0f2923] mb-2">{html($t("BlogHero__t33", "Knowledge that drives growth."))}</h3>
               <p className="text-small text-slate-600">{rich($t("BlogHero__t34m", "Actionable insights. Real strategies.<br class=\"hidden md:block\"> Better decisions."))}</p>
             </div>
             
-            <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-6 md:gap-0 flex-1 py-6 md:py-8">
+            <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-y-5 md:gap-0 flex-1 w-full pt-4 pb-6 md:py-8">
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">

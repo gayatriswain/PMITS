@@ -110,9 +110,9 @@ const DottedConnector = () => (
 export default function GoogleAdsIntent() {
   const $t = useCmsText();
   return (
-    <section className="py-20 bg-[#fbfdfd] overflow-hidden">
+    <section className="py-10 sm:py-20 bg-[#fbfdfd] overflow-hidden">
       <Container>
-        <div className="flex flex-col xl:flex-row gap-16 lg:gap-12">
+        <div className="flex flex-col xl:flex-row gap-6 sm:gap-16 lg:gap-12">
 
           {/* Left Column */}
           <div className="xl:w-[35%] flex flex-col items-start relative z-10">
@@ -121,9 +121,9 @@ export default function GoogleAdsIntent() {
               <span className="h-px w-8 bg-[#00acc1]"></span>
             </div>
 
-            <h2 className="text-h2 font-bold text-[#132a43] mb-6 font-serif">{rich($t("GoogleAdsIntent__t4m", "Your Customers<br>Are Searching.<br><span class=\"text-[#0B4F55]\">We Make Sure</span><br><span class=\"text-[#00acc1]\">They Find You.</span>"))}</h2>
+            <h2 className="text-h2 font-bold text-[#132a43] mb-4 sm:mb-6 font-serif">{rich($t("GoogleAdsIntent__t4m", "Your Customers<br>Are Searching.<br><span class=\"text-[#0B4F55]\">We Make Sure</span><br><span class=\"text-[#00acc1]\">They Find You.</span>"))}</h2>
 
-            <p className="text-body text-slate-600 mb-10 max-w-sm">
+            <p className="text-body text-slate-600 mb-6 sm:mb-10 max-w-sm">
               {rich($t("GoogleAdsIntent__t8", "Google Ads puts your business in front of people at the exact moment they're ready to take action."))}</p>
 
             <Link href={$t("GoogleAdsIntent__u1", "#how-it-works")} className="flex items-center gap-4 text-[#0B4F55] font-bold text-sm tracking-wider uppercase group">
@@ -133,12 +133,12 @@ export default function GoogleAdsIntent() {
             </Link>
 
             {/* Illustration */}
-            <div className="mt-16 relative w-full flex justify-center lg:justify-start">
+            <div className="mt-4 sm:mt-16 relative w-full flex justify-center lg:justify-start">
               <TargetIllustration />
 
               {/* Floating Box */}
               <motion.div
-                className="absolute right-0 bottom-10 bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-4 flex items-center gap-4 max-w-[180px] border border-slate-50 z-20"
+                className="absolute right-0 bottom-2 sm:bottom-10 bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-4 flex items-center gap-4 max-w-[180px] border border-slate-50 z-20"
                 initial={{ y: 20, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
@@ -156,9 +156,9 @@ export default function GoogleAdsIntent() {
           </div>
 
           {/* Right Column */}
-          <div className="xl:w-[65%] relative z-10 w-full mt-10 xl:mt-0">
+          <div className="xl:w-[65%] relative z-10 w-full sm:mt-10 xl:mt-0">
             {/* Search Bar Mockup */}
-            <div className="w-full max-w-[480px] bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.08)] border border-slate-200 py-3 px-5 flex items-center justify-between mb-16 xl:mb-20">
+            <div className="w-full max-w-[480px] bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.08)] border border-slate-200 py-3 px-5 flex items-center justify-between mb-8 sm:mb-16 xl:mb-20">
               <div className="flex items-center gap-3">
                 <Image src={$t("GoogleAdsIntent__t12", "/Google_2015_logo.svg.webp")} alt={$t("GoogleAdsIntent__t13", "Google")} width={32} height={32} className="object-contain shrink-0" />
                 <p className="text-small text-slate-600">{rich($t("GoogleAdsIntent__t14m", "Someone <span class=\"font-bold text-[#132a43]\">searches</span> on Google..."))}</p>
@@ -199,7 +199,7 @@ export default function GoogleAdsIntent() {
               </div>
 
               {/* === ROW 2: Images + content grid === */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-end">
 
                 {/* Step 1 */}
                 <div className="flex flex-col items-center bg-transparent group">
@@ -222,9 +222,9 @@ export default function GoogleAdsIntent() {
                   <div className="relative -mt-6 bg-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-10 border border-slate-50">
                     <PhoneIcon />
                   </div>
-                  <div className="text-center mt-6">
+                  <div className="text-center mt-3 sm:mt-6">
                     <h3 className="text-lg font-bold text-[#132a43] mb-2">{html($t("GoogleAdsIntent__t22", "High Intent"))}</h3>
-                    <p className="text-caption text-slate-500 mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t23", "They are actively looking for a solution like yours."))}</p>
+                    <p className="text-caption text-slate-500 mb-3 sm:mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t23", "They are actively looking for a solution like yours."))}</p>
                     <div className="bg-slate-50 rounded-xl p-4 w-full text-left">
                       <div className="inline-block bg-teal-50 text-teal-600 text-[10px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t24", "Example Searches"))}</div>
                       <ul className="flex flex-col gap-3">
@@ -256,9 +256,9 @@ export default function GoogleAdsIntent() {
                   <div className="relative -mt-6 bg-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-10 border border-slate-50">
                     <CalendarIcon />
                   </div>
-                  <div className="text-center mt-6">
+                  <div className="text-center mt-3 sm:mt-6">
                     <h3 className="text-lg font-bold text-[#132a43] mb-2">{html($t("GoogleAdsIntent__t31", "Decision Intent"))}</h3>
-                    <p className="text-caption text-slate-500 mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t32", "They compare, evaluate and decide."))}</p>
+                    <p className="text-caption text-slate-500 mb-3 sm:mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t32", "They compare, evaluate and decide."))}</p>
                     <div className="bg-slate-50 rounded-xl p-4 w-full text-left">
                       <div className="inline-block bg-green-50 text-green-600 text-[10px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t33", "Example Searches"))}</div>
                       <ul className="flex flex-col gap-3">
@@ -290,9 +290,9 @@ export default function GoogleAdsIntent() {
                   <div className="relative -mt-6 bg-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-10 border border-slate-50">
                     <ChartIcon />
                   </div>
-                  <div className="text-center mt-6">
+                  <div className="text-center mt-3 sm:mt-6">
                     <h3 className="text-lg font-bold text-[#132a43] mb-2">{html($t("GoogleAdsIntent__t40", "Solution Intent"))}</h3>
-                    <p className="text-caption text-slate-500 mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t41", "They're ready to take action and invest."))}</p>
+                    <p className="text-caption text-slate-500 mb-3 sm:mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t41", "They're ready to take action and invest."))}</p>
                     <div className="bg-slate-50 rounded-xl p-4 w-full text-left">
                       <div className="inline-block bg-purple-50 text-purple-600 text-[10px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t42", "Example Searches"))}</div>
                       <ul className="flex flex-col gap-3">
@@ -310,7 +310,7 @@ export default function GoogleAdsIntent() {
         </div>
 
         {/* Bottom Banner */}
-        <div className=" w-full bg-[#0B4F55] rounded-3xl p-8 lg:p-10 flex flex-col xl:flex-row items-center gap-10 shadow-2xl relative overflow-hidden">
+        <div className="max-sm:mt-8 w-full bg-[#0B4F55] rounded-3xl p-5 sm:p-8 lg:p-10 flex flex-col xl:flex-row items-center gap-6 sm:gap-10 shadow-2xl relative overflow-hidden">
           {/* Background decorative elements */}
           <div className="absolute -top-20 -left-20 w-60 h-60 bg-teal-600/30 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-teal-800/50 rounded-full blur-3xl pointer-events-none"></div>
@@ -319,7 +319,7 @@ export default function GoogleAdsIntent() {
             <h3 className="text-h5 font-bold text-white">{rich($t("GoogleAdsIntent__t46m", "When we put your business in front of the <span class=\"text-[#00acc1]\">right person</span>, you get:"))}</h3>
           </div>
 
-          <div className="xl:w-2/3 z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+          <div className="xl:w-2/3 z-10 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-6 w-full">
             <div className="flex flex-col items-center xl:items-start text-center xl:text-left gap-3">
               <div className="w-12 h-12 bg-white text-[#0B4F55] rounded-full flex items-center justify-center shadow-lg">
                 <EyeIcon />

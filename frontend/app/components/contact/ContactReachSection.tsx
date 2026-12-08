@@ -19,6 +19,41 @@ const NAVY = "#0f233e";
 const TEAL = "#0d7d71";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+// Inline SVG flags: Windows has no flag emoji and shows "IN" / "US" instead.
+const FLAG = "h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10";
+
+function IndiaFlag() {
+  return (
+    <svg viewBox="0 0 30 20" className={FLAG} aria-hidden>
+      <path fill="#fff" d="M0 0h30v20H0z" />
+      <path fill="#ff9933" d="M0 0h30v6.67H0z" />
+      <path fill="#138808" d="M0 13.33h30V20H0z" />
+      <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.8" />
+      <circle cx="15" cy="10" r="0.7" fill="#000080" />
+    </svg>
+  );
+}
+
+function UsaFlag() {
+  return (
+    <svg viewBox="0 0 30 20" className={FLAG} aria-hidden>
+      <path fill="#fff" d="M0 0h30v20H0z" />
+      <path
+        stroke="#b22234"
+        strokeWidth="1.54"
+        d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"
+      />
+      <path fill="#3c3b6e" d="M0 0h13v10.77H0z" />
+      <path
+        stroke="#fff"
+        strokeWidth="1"
+        strokeDasharray="1 1.6"
+        d="M1.2 2h11M2.5 4.2h9M1.2 6.4h11M2.5 8.6h9"
+      />
+    </svg>
+  );
+}
+
 export type ContactReachProps = {
   email?: string;
 };
@@ -34,14 +69,15 @@ export default function ContactReachSection({ email }: ContactReachProps) {
           "radial-gradient(65% 85% at 100% 0%, rgba(153, 246, 228, 0.38) 0%, rgba(224, 250, 245, 0.22) 45%, rgba(255, 255, 255, 0) 78%)",
       }}
     >
-      {/* Full-bleed Studio Background Layer 1: Top-right aqua waves from /contact-us.webp */}
+      {/* Phones/tablets: top-right aqua waves (the section is too tall for one image) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-70 lg:hidden"
         style={{
-          maskImage: "linear-gradient(to left, #000 32%, transparent 62%)",
+          maskImage:
+            "radial-gradient(110% 45% at 100% 0%, #000 20%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to left, #000 32%, transparent 62%)",
+            "radial-gradient(110% 45% at 100% 0%, #000 20%, transparent 100%)",
         }}
       >
         <Image
@@ -53,15 +89,11 @@ export default function ContactReachSection({ email }: ContactReachProps) {
         />
       </div>
 
-      {/* Full-bleed Studio Background Layer 2: Seamless bottom-left glass building & green foliage */}
+      {/* Desktop: one full image, so there is no seam. Phones/tablets: bottom
+          building only, with the fade on the image itself. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden"
-        style={{
-          maskImage: "linear-gradient(to bottom, transparent 0%, #000 22%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, #000 22%)",
-        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden lg:top-0 lg:-bottom-28 lg:-left-32 2xl:-bottom-12 2xl:left-0"
       >
         <Image
           src="/contact-us.webp"
@@ -69,7 +101,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
           width={1938}
           height={812}
           sizes="100vw"
-          className="h-auto w-[900px] max-w-none translate-y-[26%] select-none sm:w-full lg:translate-y-[24%] xl:translate-y-[26%]"
+          className="h-auto w-[900px] max-w-none translate-y-[26%] select-none [mask-image:linear-gradient(to_bottom,transparent,#000_30%)] sm:w-full lg:h-full lg:translate-y-0 lg:object-cover lg:object-left-bottom lg:[mask-image:none]"
         />
       </div>
 
@@ -81,7 +113,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.65, ease: EASE }}
-            className="pb-6 sm:pb-10 lg:pb-48 xl:pb-56"
+            className="pb-6 sm:pb-10 lg:pb-36 xl:pb-40"
           >
             <span
               className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#e6f7f2]/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] shadow-2xs"
@@ -142,7 +174,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
             </p>
 
             {/* 3 Highlight Badges */}
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4">
               <div>
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#0d9488]/20 bg-[#eaf8f4] text-[#0d7d71]">
                   <Zap className="h-4 w-4" />
@@ -190,7 +222,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
             className="rounded-[28px] border border-slate-100/90 bg-white/98 p-6 shadow-[0_24px_70px_-22px_rgba(15,35,62,0.2)] backdrop-blur-xs sm:p-8"
           >
             {/* Row 1: Email Us */}
-            <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:flex-wrap sm:items-center">
               <div className="flex items-start gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eaf8f4] text-[#0d7d71]">
                   <Mail className="h-5 w-5" />
@@ -207,7 +239,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
 
               <a
                 href={`mailto:${contactEmail}`}
-                className="inline-flex max-w-full min-w-0 items-center justify-center gap-2 rounded-full border border-[#0d7d71]/40 bg-white px-4 py-2 text-xs font-semibold text-[#0d7d71] transition hover:bg-emerald-50"
+                className="inline-flex max-w-full min-w-0 items-center sm:shrink-0 justify-center gap-2 rounded-full border border-[#0d7d71]/40 bg-white px-4 py-2 text-xs font-semibold text-[#0d7d71] transition hover:bg-emerald-50"
               >
                 <span className="truncate">{contactEmail}</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -236,7 +268,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                   className="flex items-center justify-between gap-4 rounded-xl px-2 py-1 transition hover:bg-slate-50"
                 >
                   <span className="flex items-center gap-2.5 text-xs text-slate-500">
-                    <span aria-hidden>🇮🇳</span>
+                    <IndiaFlag />
                     <span>India:</span>
                     <strong className="font-bold text-[#0f233e]">
                       +91 9958653780
@@ -252,7 +284,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                   className="flex items-center justify-between gap-4 rounded-xl px-2 py-1 transition hover:bg-slate-50"
                 >
                   <span className="flex items-center gap-2.5 text-xs text-slate-500">
-                    <span aria-hidden>🇺🇸</span>
+                    <UsaFlag />
                     <span>USA:</span>
                     <strong className="font-bold text-[#0f233e]">
                       1 (877) 405-8560
@@ -289,7 +321,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                       className="flex items-center gap-2 text-sm font-bold"
                       style={{ color: NAVY }}
                     >
-                      <span aria-hidden>🇮🇳</span>
+                      <IndiaFlag />
                       India Office
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-slate-600">
@@ -318,7 +350,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                       className="flex items-center gap-2 text-sm font-bold"
                       style={{ color: NAVY }}
                     >
-                      <span aria-hidden>🇺🇸</span>
+                      <UsaFlag />
                       United States Office
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-slate-600">

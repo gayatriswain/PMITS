@@ -604,11 +604,11 @@ export default function SeoHero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8, ease: EASE }}
-          className="w-full bg-white rounded-[32px] shadow-[0_12px_40px_rgb(0,0,0,0.06)] border border-slate-100 p-6 lg:p-8 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-4"
+          className="w-full bg-white rounded-[32px] shadow-[0_12px_40px_rgb(0,0,0,0.06)] border border-slate-100 p-5 lg:p-8 grid grid-cols-2 gap-x-3 gap-y-6 lg:flex lg:flex-row items-center justify-between lg:gap-4"
         >
           {SEO_STATS.map((stat, i) => (
             <React.Fragment key={i}>
-              <div className="flex items-center gap-4 lg:gap-5 w-full lg:w-auto lg:flex-1 justify-center lg:justify-start lg:pl-6 first:lg:pl-2">
+              <div className="flex flex-col lg:flex-row items-center self-start lg:self-auto text-center lg:text-left gap-2 lg:gap-5 w-full lg:w-auto lg:flex-1 justify-start lg:pl-6 first:lg:pl-2">
                 <div
                   className="w-14 h-14 lg:w-16 lg:h-16 shrink-0 rounded-full flex items-center justify-center text-white"
                   style={{ backgroundColor: DEEP_TEAL }}
@@ -632,7 +632,7 @@ export default function SeoHero() {
               {i < SEO_STATS.length - 1 && (
                 <>
                   <div className="hidden lg:block w-px h-16 bg-slate-100" />
-                  <div className="block lg:hidden w-full h-px bg-slate-100" />
+                  
                 </>
               )}
             </React.Fragment>

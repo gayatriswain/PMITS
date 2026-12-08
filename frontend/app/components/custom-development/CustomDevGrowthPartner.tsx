@@ -152,7 +152,7 @@ export default function CustomDevGrowthPartner() {
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
-              className="flex flex-col gap-3.5"
+              className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-5 lg:flex lg:flex-col lg:gap-3.5"
             >
               {FEATURES.map((f) => (
               <motion.li
@@ -189,7 +189,7 @@ export default function CustomDevGrowthPartner() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
-            className="flex flex-col items-center lg:items-end gap-8"
+            className="flex flex-col md:flex-row md:justify-center lg:flex-col items-center lg:items-end gap-8"
           >
             <div className="flex items-start gap-2">
               <CurvedArrowIcon />

@@ -136,8 +136,6 @@ const NUMBERS__cms = [
   { value: "98%", label: "Client Satisfaction" },
 ];
 
-const TRUST__cms = ["Google", "Clutch", "GoodFirms", "Upwork", "Trustpilot"];
-
 const SERVICES__cms = ["Website Design & Development", "SEO", "Digital Marketing", "E-commerce Store", "App Development", "Something else"];
 
 /* ---------- Form ---------- */
@@ -384,7 +382,6 @@ export default function TestimonialsStrategy() {
   const $t = useCmsText();
   const BENEFITS = useCmsData("TestimonialsStrategy__BENEFITS", BENEFITS__cms);
   const NUMBERS = useCmsData("TestimonialsStrategy__NUMBERS", NUMBERS__cms);
-  const TRUST = useCmsData("TestimonialsStrategy__TRUST", TRUST__cms);
   return (
     <section
       id="strategy-session"
@@ -501,17 +498,6 @@ export default function TestimonialsStrategy() {
                 </div>
               ))}
             </motion.div>
-
-            <div className="mt-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">{rich($t("TestimonialsStrategy__t33", "Trusted by businesses worldwide"))}</p>
-              <ul className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-3">
-                {TRUST.map((t) => (
-                  <li key={t} className="text-[18px] font-bold tracking-tight text-slate-400">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <motion.div

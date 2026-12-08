@@ -351,14 +351,14 @@ export default function GrowthPartnerSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white rounded-[16px] border border-slate-100 p-5 md:px-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col md:flex-row items-center justify-between gap-6 mb-8 relative z-10"
+          className="bg-white rounded-[16px] border border-slate-100 p-5 md:px-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row items-start md:items-center justify-between gap-5 md:gap-6 mb-6 md:mb-8 relative z-10"
         >
           <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i8" icon={ShieldCheck} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t25", "No Obligation")} desc={$t("GrowthPartnerSection__t26", "100% free. No pressure ever.")} />
-          <div className="hidden md:block w-px h-10 bg-slate-100"></div>
+          <div className="hidden lg:block w-px h-10 bg-slate-100"></div>
           <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i9" icon={Lock} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t27", "Your Data is Safe")} desc={$t("GrowthPartnerSection__t28", "We respect your privacy. Always.")} />
-          <div className="hidden md:block w-px h-10 bg-slate-100"></div>
+          <div className="hidden lg:block w-px h-10 bg-slate-100"></div>
           <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i10" icon={User} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t29", "Expert Review")} desc={$t("GrowthPartnerSection__t30", "Real humans. Real insights.")} />
-          <div className="hidden md:block w-px h-10 bg-slate-100"></div>
+          <div className="hidden lg:block w-px h-10 bg-slate-100"></div>
           <TrustMarker icon={<CmsIcon k="GrowthPartnerSection__i11" icon={Target} size={18} strokeWidth={2} />} title={$t("GrowthPartnerSection__t31", "Actionable Plan")} desc={$t("GrowthPartnerSection__t32", "Clear next steps that drive growth.")} />
         </motion.div>
 

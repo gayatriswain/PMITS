@@ -372,9 +372,9 @@ export default function GoogleAdsHero() {
   const FEATURES = useCmsData("GoogleAdsHero__FEATURES", FEATURES__cms);
   const STATS = useCmsData("GoogleAdsHero__STATS", STATS__cms);
   return (
-    <section className="relative w-full bg-white pt-10 pb-12 lg:pt-14 lg:pb-16 overflow-x-clip">
+    <section className="relative w-full bg-white pt-6 pb-8 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16 overflow-x-clip">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-10 items-center">
           {/* Left content */}
           <motion.div variants={container} initial="hidden" animate="show" className="relative z-10 max-w-xl">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 rounded-full border border-slate-200 pl-2.5 pr-4 py-1.5 mb-5">
@@ -438,7 +438,7 @@ export default function GoogleAdsHero() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mt-14 lg:mt-16 bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] p-6 lg:p-7 grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-4"
+          className="mt-8 sm:mt-14 lg:mt-16 bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] p-5 sm:p-6 lg:p-7 grid grid-cols-1 sm:grid-cols-4 gap-y-5 sm:gap-y-6 gap-x-4"
         >
           {STATS.map((stat, i) => (
             <div key={stat.label} className={`flex items-center gap-3 px-2 ${i > 0 ? "sm:border-l border-slate-100" : ""}`}>

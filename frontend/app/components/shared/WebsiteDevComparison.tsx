@@ -262,10 +262,10 @@ function StatsStrip() {
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, ease: EASE }}
-      className="w-full max-w-4xl mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-20px_rgba(15,40,60,0.2)] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] gap-6 lg:gap-0 items-center"
+      className="w-full max-w-4xl mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-20px_rgba(15,40,60,0.2)] p-5 grid grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] gap-x-3 gap-y-6 sm:gap-6 lg:gap-0 items-center"
     >
       {/* Brand statement */}
-      <div className="flex items-center gap-3 lg:pr-4 sm:col-span-2 lg:col-span-1">
+      <div className="flex items-center gap-3 lg:pr-4 col-span-2 lg:col-span-1">
         <span
           className="shrink-0 w-14 h-14 rounded-full flex items-center justify-center"
           style={{ backgroundColor: DEEP_TEAL }}
@@ -294,7 +294,7 @@ function StatsStrip() {
               {inView ? <Counter target={stat.target} suffix={stat.suffix} /> : `0${stat.suffix}`}
             </span>
           </div>
-          <p className="text-[11px] text-slate-600 whitespace-nowrap">{stat.label}</p>
+          <p className="text-[11px] text-slate-600 sm:whitespace-nowrap">{stat.label}</p>
         </div>
       ))}
     </motion.div>
@@ -405,10 +405,10 @@ export default function WebsiteDevComparison() {
                   <span className="shrink-0 w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center">
                     <TheirIcon />
                   </span>
-                  <span className="w-[42%] text-[13px] font-semibold" style={{ color: NAVY }}>{label}</span>
+                  <span className="w-[38%] shrink-0 text-[13px] font-semibold sm:w-[42%]" style={{ color: NAVY }}>{label}</span>
                   <span className="flex items-center gap-1.5 text-[12px] text-slate-500 min-w-0">
                     <XMark />
-                    <span className="truncate">{theirs}</span>
+                    <span className="leading-snug sm:truncate">{theirs}</span>
                   </span>
                 </motion.li>
               ))}

@@ -9,7 +9,8 @@ import SocialMediaMarketingFinalCTA from "../../components/social-media-marketin
 import { getInstagramMedia } from "../../lib/instagram";
 import { cmsMetadata } from "../../../lib/seo";
 import { getSettings } from "../../../lib/cms";
-import CmsSections from "../../../components/cms/CmsSections";
+import CmsSections, { GlobalSlot } from "../../../components/cms/CmsSections";
+import TrustedBar from "../../components/shared/TrustedBar";
 import JsonLd from "../../../components/cms/JsonLd";
 
 const staticMetadata: Metadata = {
@@ -39,7 +40,7 @@ export default async function SocialMediaMarketingPage() {
         sections={[
           ["hero", <SocialMediaMarketingHero key="hero" />],
           ["content-grid", <SocialMediaMarketingContentGrid key="content-grid" />],
-          ["brand-compare", <SocialMediaMarketingBrandCompare key="brand-compare" />],
+          ["brand-compare", <SocialMediaMarketingBrandCompare key="brand-compare" trustedSlot={<GlobalSlot><TrustedBar /></GlobalSlot>} />],
           ["content-types", <SocialMediaMarketingContentTypes key="content-types" liveMedia={liveMedia} socialLinks={socialLinks} />],
           ["benefits", <SocialMediaMarketingBenefits key="benefits" />],
           ["case-study", <SocialMediaMarketingCaseStudy key="case-study" />],

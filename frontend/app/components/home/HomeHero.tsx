@@ -7,9 +7,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useMotionValueEvent,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
   type MotionValue,
@@ -45,7 +43,6 @@ const GREEN = "#0b6b5e";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const HERO_RISE_EASE = [0.16, 1, 0.3, 1] as const;
 const DEFAULT_INDEX = 2; // AI & Automation centered on initial load (matches hero showcase)
-const SCROLL_SEQUENCE = [2, 3, 4, 5, 6] as const;
 
 /** Icon names the CMS may use for the ring cards. */
 const ICONS: Record<string, LucideIcon> = { Code2: cmsIcon("HomeHero__i1", Code2), PenTool: cmsIcon("HomeHero__i2", PenTool), Sparkles: cmsIcon("HomeHero__i3", Sparkles), ShoppingCart: cmsIcon("HomeHero__i4", ShoppingCart), Megaphone: cmsIcon("HomeHero__i5", Megaphone), LayoutDashboard: cmsIcon("HomeHero__i6", LayoutDashboard), Search: cmsIcon("HomeHero__i7", Search) };
@@ -55,7 +52,6 @@ const ringServices__cms = [
   { icon: "PenTool", title: "UI/UX<br>Design", href: "/design-innovation/ui-ux-design" },
   { icon: "Sparkles", title: "AI &amp;<br>Automation", href: "/design-innovation/custom-agentic-ai-solution" },
   { icon: "ShoppingCart", title: "eCommerce<br>Solutions", href: "/web-software/shopify-web-design" },
-  { icon: "Megaphone", title: "Digital<br>Marketing", href: "/marketing-growth/digital-marketing" },
   { icon: "LayoutDashboard", title: "CRM &amp; Business<br>Solutions", href: "/web-software/custom-crm-solution" },
   { icon: "Search", title: "SEO &amp;<br>AI SEO", href: "/marketing-growth/ai-seo" },
 ];
@@ -103,14 +99,6 @@ const SLIDE_COPY__cms: Record<number, HeroSlideCopy> = {
       "Custom Shopify, WooCommerce, Magento, and BigCommerce builds engineered for faster checkouts, higher order values, and seamless growth.",
   },
   4: {
-    badge: "ROI-DRIVEN PERFORMANCE MARKETING",
-    line1: "Data-Led Growth Campaigns",
-    line2Prefix: "That Multiply ",
-    line2Em: "Your Revenue",
-    description:
-      "Targeted Google Ads, social media strategy, and full-funnel conversion optimization built to bring qualified global traffic and measurable ROI.",
-  },
-  5: {
     badge: "TAILORED ENTERPRISE WORKFLOWS",
     line1: "Smart CRM & Business Systems",
     line2Prefix: "Built Around ",
@@ -118,7 +106,7 @@ const SLIDE_COPY__cms: Record<number, HeroSlideCopy> = {
     description:
       "Custom CRM platforms, automated lead pipelines, and seamless integrations that eliminate manual bottlenecks and accelerate team output.",
   },
-  6: {
+  5: {
     badge: "NEXT-GEN SEARCH & AI VISIBILITY",
     line1: "Rank Higher In Search",
     line2Prefix: "& Generative ",
@@ -469,54 +457,27 @@ export default function HomeHero() {
   const stats = useCmsData("HomeHero__stats", stats__cms);
   const reduce = useSafeReducedMotion();
 
-  const sectionRef = useRef<HTMLElement>(null);
   const belt = buildBelt(services);
   const totalSlots = belt.length;
   const safeDefault = DEFAULT_INDEX < totalSlots ? DEFAULT_INDEX : 0;
 
   const [activeSlot, setActiveSlot] = useState(safeDefault);
   const [paused, setPaused] = useState(false);
-  const [scrollControlled, setScrollControlled] = useState(false);
 
-  // Scroll-linked transitions across the sticky runway on desktop
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 120px", "end end"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (typeof window === "undefined" || window.innerWidth < 1024 || totalSlots < 2) return;
-    if (latest <= 0.02) {
-      if (scrollControlled) {
-        setScrollControlled(false);
-        setActiveSlot(safeDefault);
-      }
-      return;
-    }
-    setScrollControlled(true);
-    const progress = Math.min(1, (latest - 0.02) / 0.98);
-    const step = Math.min(SCROLL_SEQUENCE.length - 1, 1 + Math.floor(progress * (SCROLL_SEQUENCE.length - 1)));
-    const nextSlot = SCROLL_SEQUENCE[step] % totalSlots;
-    setActiveSlot((prev) => (prev === nextSlot ? prev : nextSlot));
-  });
-
-  // Gentle autoplay when sitting at top and not hovered or manually scrolling
+  // The ring turns by itself (never with the page scroll); it waits while a card is hovered
   useEffect(() => {
-    if (paused || scrollControlled || reduce || totalSlots < 2) return;
+    if (paused || reduce || totalSlots < 2) return;
     const t = setInterval(() => setActiveSlot((s) => (s + 1) % totalSlots), AUTOPLAY_MS);
     return () => clearInterval(t);
-  }, [paused, scrollControlled, reduce, totalSlots]);
+  }, [paused, reduce, totalSlots]);
 
   const activeServiceIndex = belt[activeSlot]?.serviceIndex ?? 0;
   const currentSlide = SLIDE_COPY[activeServiceIndex % Object.keys(SLIDE_COPY).length] ?? SLIDE_COPY[2];
   const isDefaultSlide = activeServiceIndex === safeDefault;
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-x-clip bg-white lg:h-[190vh]"
-    >
-      <div className="relative overflow-hidden lg:sticky lg:top-[110px] lg:flex lg:min-h-[calc(100vh-110px)] lg:flex-col lg:justify-center">
+    <section className="relative overflow-x-clip bg-white">
+      <div className="relative overflow-hidden lg:flex lg:min-h-[calc(100vh-110px)] lg:flex-col lg:justify-center">
         {/* Background studio image (/Hero-bg.webp) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <Image
@@ -550,6 +511,35 @@ export default function HomeHero() {
           >
             {/* Instant-swap copy on card change (zero delay) */}
             <div className="grid">
+              {/* Phones: unseen copies of every slide hold the tallest height, so the page doesn't jump as the text changes */}
+              {[
+                ...Object.values(SLIDE_COPY).map((c) => ({
+                  badge: c.badge,
+                  title: (
+                    <>
+                      {c.line1}
+                      <br />
+                      {c.line2Prefix}
+                      <em>{c.line2Em}</em>
+                    </>
+                  ),
+                  text: <>{c.description}</>,
+                })),
+                {
+                  badge: $t("HomeHero__t1", SLIDE_COPY[2].badge),
+                  title: <>{rich($t("HomeHero__t2m", "Web, App &amp; Digital Solutions<br>That Drive <em>Business Growth</em>"))}</>,
+                  text: <>{rich($t("HomeHero__t3m", "We design, develop, and scale digital products — from websites and mobile apps<br class=\"hidden md:block\"> to eCommerce, AI solutions, and digital marketing — that turn ideas into real business results."))}</>,
+                },
+              ].map((c, i) => (
+                <div key={i} className="invisible col-start-1 row-start-1 sm:hidden" aria-hidden>
+                  <span className="inline-flex items-center gap-2 border px-3 py-1.5 text-[10px] font-bold tracking-[0.04em]">
+                    <BadgeCheck className="h-4 w-4" />
+                    {html(c.badge)}
+                  </span>
+                  <p className="mt-3.5 text-[26px] font-extrabold leading-[1.1] tracking-tight">{c.title}</p>
+                  <p className="mt-3.5 text-[14px] leading-relaxed">{c.text}</p>
+                </div>
+              ))}
               <AnimatePresence initial={false}>
                 <motion.div
                   key={`hero-copy-${activeServiceIndex}`}
@@ -562,7 +552,7 @@ export default function HomeHero() {
                   <div className="flex items-center justify-center gap-4">
                     <span className="hidden h-px w-16 bg-gradient-to-r from-transparent to-slate-300/80 sm:block" />
                     <span
-                      className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white/85 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] shadow-sm backdrop-blur-sm"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white/85 px-3 py-1.5 text-[10px] font-bold tracking-[0.04em] shadow-sm backdrop-blur-sm sm:px-3.5 sm:text-[11px] sm:tracking-[0.08em]"
                       style={{ color: NAVY }}
                     >
                       <CmsIcon k="HomeHero__i8" icon={BadgeCheck} className="h-4 w-4 text-[#0b6b5e]" />
@@ -573,7 +563,7 @@ export default function HomeHero() {
 
                   <div className="relative mx-auto w-fit">
                     <h1
-                      className="mt-3.5 text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[42px] lg:text-[48px] xl:text-[54px]"
+                      className="mt-3.5 text-[26px] font-extrabold leading-[1.1] tracking-tight sm:text-[42px] lg:text-[48px] xl:text-[54px]"
                       style={{ color: NAVY }}
                     >
                       {isDefaultSlide ? (
@@ -663,39 +653,10 @@ export default function HomeHero() {
             <ServiceRing
               belt={belt}
               activeSlot={activeSlot}
-              onSelect={(slotIdx) => {
-                setScrollControlled(false);
-                setActiveSlot(slotIdx);
-              }}
+              onSelect={setActiveSlot}
               onHoverChange={setPaused}
             />
           </motion.div>
-
-          {/* Phones: clean responsive grid of the services */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:hidden">
-            {services.map((s, i) => {
-              const Icon = ICONS[s.icon] ?? Code2;
-              const isSelected = i === activeServiceIndex;
-              return (
-                <button
-                  key={`${s.title}-${i}`}
-                  type="button"
-                  onClick={() => {
-                    const foundSlot = belt.findIndex((b) => b.serviceIndex === i);
-                    setActiveSlot(foundSlot >= 0 ? foundSlot : 0);
-                  }}
-                  className={`flex items-center gap-2.5 rounded-2xl px-3 py-3 text-left text-[13px] font-bold leading-tight ring-1 transition-all ${
-                    isSelected
-                      ? "bg-gradient-to-br from-[#0f7d6d] to-[#06473f] text-white ring-emerald-300/40 shadow-md"
-                      : "bg-white/90 text-[#0f2340] ring-slate-200"
-                  }`}
-                >
-                  <Icon className="h-5 w-5 shrink-0" strokeWidth={1.7} />
-                  <span>{rich(s.title.replace(/<br\s*\/?>/gi, " "))}</span>
-                </button>
-              );
-            })}
-          </div>
 
           {/* -------------------------- proof strip -------------------------- */}
           <motion.div

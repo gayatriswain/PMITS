@@ -339,7 +339,7 @@ export default function GoogleAdsFunnel() {
   const inOrder = [...slotItems].sort((a, b) => a.num.localeCompare(b.num));
 
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fbfd_0%,#f1f6fa_55%,#f8fbfd_100%)] py-14 lg:py-16">
+    <section id="how-it-works" className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fbfd_0%,#f1f6fa_55%,#f8fbfd_100%)] py-10 sm:py-14 lg:py-16">
       {/* soft background decoration */}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_46%_42%_at_50%_56%,rgba(255,255,255,0.95),transparent_72%)]" />
       <span aria-hidden className="pointer-events-none absolute left-0 top-6 h-56 w-56 opacity-50 [background-image:radial-gradient(#c3d8e6_1.2px,transparent_1.4px)] [background-size:14px_14px] [mask-image:radial-gradient(circle_at_0_0,#000,transparent_70%)]" />

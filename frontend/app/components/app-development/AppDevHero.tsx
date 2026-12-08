@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
@@ -290,14 +290,14 @@ function FoodScreen() {
         </span>
       </div>
 
-      <div className="mx-4 mb-3 flex items-center gap-2 rounded-full bg-slate-100 px-3 py-2">
+      <div className="mx-4 mb-2 flex shrink-0 items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round">
           <circle cx="11" cy="11" r="6.5" /><path d="M16 16 L20.5 20.5" />
         </svg>
         <span className="text-[8.5px] text-slate-400">{html($t("AppDevHero__t3", "Search for restaurants or dishes"))}</span>
       </div>
 
-      <div className="relative mx-4 mb-4 overflow-hidden rounded-2xl p-3.5" style={{ backgroundColor: "#ea580c" }}>
+      <div className="relative mx-4 mb-2.5 shrink-0 overflow-hidden rounded-2xl p-2.5" style={{ backgroundColor: "#ea580c" }}>
         <p className="inline-block rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-extrabold" style={{ color: "#ea580c" }}>{rich($t("AppDevHero__t4", "30% OFF"))}</p>
         <p className="text-[10px] font-semibold leading-snug text-white mt-1.5 max-w-[62%]">{rich($t("AppDevHero__t5", "on your first order"))}</p>
         <span className="inline-block mt-2 rounded-full bg-white px-2.5 py-1 text-[8px] font-bold" style={{ color: "#ea580c" }}>{html($t("AppDevHero__t6", "Order Now"))}</span>
@@ -308,7 +308,7 @@ function FoodScreen() {
         <p className="text-[9.5px] font-bold" style={{ color: NAVY }}>{rich($t("AppDevHero__t7", "Popular Near You"))}</p>
         <p className="text-[8px] font-semibold" style={{ color: "#ea580c" }}>{rich($t("AppDevHero__t8", "View all"))}</p>
       </div>
-      <div className="px-4 mb-3 flex items-center justify-between">
+      <div className="px-4 mb-2 flex items-center justify-between">
         {QUICK_ICONS.map((q) => (
           <div key={q.label} className="flex flex-col items-center gap-1">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-50 text-[13px]">{q.emoji}</span>
@@ -321,17 +321,17 @@ function FoodScreen() {
         </div>
       </div>
 
-      <div className="px-4 flex flex-1 flex-col pb-2">
-        <p className="text-[9.5px] font-bold mb-2" style={{ color: NAVY }}>{rich($t("AppDevHero__t10", "Top Restaurants"))}</p>
-        <div className="flex flex-1 flex-col justify-between">
+      <div className="px-4 flex min-h-0 flex-1 flex-col overflow-hidden pb-1">
+        <p className="text-[9.5px] font-bold mb-1.5" style={{ color: NAVY }}>{rich($t("AppDevHero__t10", "Top Restaurants"))}</p>
+        <div className="flex flex-1 flex-col justify-between gap-0.5">
           {RESTAURANTS.map((r) => (
-            <div key={r.name} className="flex items-center gap-2 rounded-xl bg-slate-50 px-2 py-1.5">
-              <span className="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-orange-100">
+            <div key={r.name} className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-1.5 py-0.5">
+              <span className="relative flex h-[26px] w-[26px] shrink-0 overflow-hidden rounded-md bg-orange-100">
                 <Image src={$t("AppDevHero__t11", "/project4.webp")} alt={r.name} fill className="object-cover" sizes="32px" />
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 leading-tight">
                 <p className="text-[9px] font-bold truncate" style={{ color: NAVY }}>{r.name}</p>
-                <p className="flex items-center gap-1 text-[7.5px] text-slate-400"><StarFillIcon />{r.rating} • {r.time}</p>
+                <p className="flex items-center gap-0.5 whitespace-nowrap text-[7px] text-slate-400"><StarFillIcon />{r.rating} • {r.time}</p>
               </div>
               <span className="shrink-0 text-[7px] font-semibold text-emerald-600">{r.fee}</span>
             </div>
@@ -594,7 +594,7 @@ function BottomNav({ color, labels }: { color: string; labels: [string, string, 
     <svg key="3" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>,
   ];
   return (
-    <div className="mt-auto flex items-center justify-around border-t border-slate-100 px-2 pt-2 pb-3">
+    <div className="mt-auto flex shrink-0 items-center justify-around border-t border-slate-100 px-2 pt-2 pb-3">
       {labels.map((label, i) => (
         <div key={label} className="flex flex-col items-center gap-0.5" style={{ color: i === 0 ? color : "#cbd5e1" }}>
           {icons[i]}
@@ -627,12 +627,31 @@ function ScreenBody({ id }: { id: string }) {
 /* rendering the same screen content scaled down.                     */
 /* ------------------------------------------------------------------ */
 
+/** True on phone-width screens (false on the server and during hydration). */
+const PHONE_QUERY = "(max-width: 639px)";
+function useIsPhone() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(PHONE_QUERY);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
+}
+
 function PeekCard({ cat, side, depth }: { cat: Category; side: "left" | "right"; depth: 0 | 1 }) {
   const $t = useCmsText();
   // Upright, no rotation — flat open cards behind the phone, pushed out so ~70% of each is visible.
   // Near-card offset chosen so only ~10% of the card sits behind the phone (≈90% visible);
   // far cards get a smaller extra push so they don't overshoot past the section edge again.
-  const translateX = side === "left" ? -170 - depth * 110 : 170 + depth * 110;
+  // Phones: tucked in close behind the main phone so they stay on screen
+  const isPhone = useIsPhone();
+  const offset = isPhone ? 112 + depth * 24 : 170 + depth * 110;
+  const translateX = side === "left" ? -offset : offset;
+  // the screen inside is laid out at the same width everywhere, then shrunk to fit the card
+  const screenScale = isPhone ? 0.5 : 0.58;
   const aspectClass = depth === 0 ? "aspect-[9/26]" : "aspect-[9/23.5]";
   const finalOpacity = depth === 0 ? 1 : 0.9;
   const finalScale = 1 - depth * 0.07;
@@ -652,7 +671,7 @@ function PeekCard({ cat, side, depth }: { cat: Category; side: "left" | "right";
       transition={{ duration: 0.9, delay: enterDelay, ease: EASE }}
       aria-hidden
     >
-      <div className="h-full w-full" style={{ transform: "scale(0.58)", transformOrigin: "top left", width: "172.4%", height: "172.4%" }}>
+      <div className="h-full w-full" style={{ transform: `scale(${screenScale})`, transformOrigin: "top left", width: `${100 / screenScale}%`, height: `${100 / screenScale}%` }}>
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-4 pt-3 pb-1 text-[9px] font-semibold" style={{ color: NAVY }}>
             <span>{html($t("AppDevHero__t97", "9:41"))}</span>
@@ -701,6 +720,74 @@ function PhoneScreen({ cat }: { cat: Category }) {
 
 /* ------------------------------------------------------------------ */
 
+/**
+ * Phones: the categories as a looping carousel. The active one sits large in the middle with its
+ * neighbours either side; it follows the autoplay and can be swiped or tapped.
+ */
+function CategoryCarousel({ items, activeIndex, onSelect, onStep }: { items: Category[]; activeIndex: number; onSelect: (id: string) => void; onStep: (dir: 1 | -1) => void }) {
+  const n = items.length;
+  return (
+    <div className="md:hidden">
+      <motion.div
+        className="relative h-[100px] overflow-hidden"
+        style={{ touchAction: "pan-y" }}
+        onPanEnd={(_, info) => {
+          if (Math.abs(info.offset.x) > 30) onStep(info.offset.x < 0 ? 1 : -1);
+        }}
+      >
+        {items.map((cat, i) => {
+          // shortest way round the loop: -2, -1, 0 (active), 1, 2, 3
+          let d = (((i - activeIndex) % n) + n) % n;
+          if (d > n / 2) d -= n;
+          const isActive = d === 0;
+          const shown = Math.abs(d) <= 1;
+          return (
+            <motion.button
+              key={cat.id}
+              type="button"
+              onClick={() => onSelect(cat.id)}
+              aria-pressed={isActive}
+              tabIndex={shown ? 0 : -1}
+              aria-hidden={!shown}
+              className="absolute top-2 flex w-[34%] flex-col items-center gap-2 outline-none"
+              style={{ x: "-50%", pointerEvents: shown ? "auto" : "none" }}
+              initial={false}
+              animate={{ left: `${50 + d * 33}%`, opacity: isActive ? 1 : shown ? 0.55 : 0, scale: isActive ? 1.08 : 0.88 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <span
+                className="flex h-[52px] w-[52px] items-center justify-center rounded-full transition-colors duration-300"
+                style={{
+                  backgroundColor: isActive ? "#e6f4f1" : "#fff",
+                  color: isActive ? DEEP_TEAL : "#64748b",
+                  boxShadow: isActive ? `0 0 0 2px ${DEEP_TEAL}, 0 10px 20px -10px ${DEEP_TEAL}aa` : "0 4px 14px -8px rgba(15,23,42,0.35)",
+                }}
+              >
+                <cat.Icon size={20} />
+              </span>
+              <span className="whitespace-nowrap text-[12px] font-semibold" style={{ color: isActive ? DEEP_TEAL : "#64748b" }}>
+                {cat.label}
+              </span>
+            </motion.button>
+          );
+        })}
+      </motion.div>
+      <div className="mt-1 flex justify-center gap-1.5">
+        {items.map((cat, i) => (
+          <button
+            key={cat.id}
+            type="button"
+            aria-label={cat.label}
+            onClick={() => onSelect(cat.id)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${i === activeIndex ? "w-5" : "w-1.5 bg-slate-300"}`}
+            style={i === activeIndex ? { backgroundColor: DEEP_TEAL } : undefined}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function AppDevHero() {
   const $t = useCmsText();
   const CATEGORIES = useCmsData("AppDevHero__CATEGORIES", CATEGORIES__cms);
@@ -709,6 +796,7 @@ export default function AppDevHero() {
   const AVATARS = useCmsData("AppDevHero__AVATARS", AVATARS__cms);
   const [activeId, setActiveId] = useState<string>(CATEGORIES[0].id);
   const [isPaused, setIsPaused] = useState(false);
+  const isPhone = useIsPhone();
 
   const activeIndex = useMemo(() => CATEGORIES.findIndex((c) => c.id === activeId), [activeId]);
   const active = CATEGORIES[activeIndex];
@@ -829,11 +917,12 @@ export default function AppDevHero() {
 
             {/* phone frame — zooms in into place (starts small, grows to its normal size) */}
             <motion.div
-              className="absolute left-1/2 top-1/2 z-20 w-[200px] sm:w-[230px] aspect-[9/19] rounded-[38px] bg-[#0b0f1a] shadow-[0_35px_70px_-25px_rgba(15,23,42,0.45)] p-2"
+              className="absolute left-1/2 top-1/2 z-20 w-[230px] aspect-[9/19] rounded-[38px] bg-[#0b0f1a] shadow-[0_35px_70px_-25px_rgba(15,23,42,0.45)] p-2"
               style={{ border: "2px solid #1e2534" }}
               transformTemplate={(_, generated) => `translate(-50%, -50%) ${generated}`}
               initial={{ scale: 0.55, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
+              // phones show the same 230px phone slightly smaller, so its screen doesn't get squeezed
+              animate={{ scale: isPhone ? 200 / 230 : 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: EASE }}
             >
               {/* notch */}
@@ -845,7 +934,10 @@ export default function AppDevHero() {
           </div>
 
           {/* Category switcher */}
-          <div className="relative mt-12 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="mt-9 md:hidden">
+            <CategoryCarousel items={CATEGORIES} activeIndex={activeIndex} onSelect={setActiveId} onStep={go} />
+          </div>
+          <div className="relative mt-12 hidden items-center justify-between gap-2 sm:gap-4 md:flex">
             <button
               type="button"
               onClick={() => go(-1)}
@@ -860,7 +952,7 @@ export default function AppDevHero() {
               </svg>
             </button>
 
-            <div className="relative flex flex-1 items-start justify-center gap-3 sm:gap-7 overflow-x-auto no-scrollbar px-2 py-2.5">
+            <div className="relative flex flex-1 items-start gap-7 overflow-x-auto no-scrollbar px-2 py-2.5 [justify-content:safe_center]">
               <span aria-hidden className="pointer-events-none absolute inset-x-4 top-[33px] border-t border-dashed border-slate-200" />
               {CATEGORIES.map((cat) => {
                 const isActive = cat.id === active.id;
@@ -939,7 +1031,7 @@ export default function AppDevHero() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-0 sm:divide-x sm:divide-slate-200 flex-1 w-full">
             {STATS.map((stat) => (
-              <div key={stat.label} className="flex items-center gap-3.5 sm:justify-center sm:px-4">
+              <div key={stat.label} className="flex flex-col items-center gap-2.5 text-center sm:px-4 lg:flex-row lg:justify-center lg:gap-3.5 lg:text-left">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full ring-1 ring-[#d7ece8] [&_svg]:h-[22px] [&_svg]:w-[22px]" style={{ backgroundColor: "#eef7f5" }}>
                   {stat.icon}
                 </span>

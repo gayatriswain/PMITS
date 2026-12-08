@@ -614,20 +614,20 @@ function ProjectCarousel({ onChange }: { onChange: (i: number) => void }) {
   const slides = Array.from({ length: 7 }, (_, i) => pos - 2 + i);
 
   return (
-    <div className="mx-auto flex w-full lg:w-[80%] items-center gap-3 sm:gap-5 rounded-[22px] bg-white border border-slate-100 shadow-[0_20px_45px_-30px_rgba(15,40,60,0.35)] px-3 py-3 sm:px-5">
+    <div className="mx-auto flex w-full xl:w-[80%] items-center gap-1.5 sm:gap-5 rounded-[22px] bg-white border border-slate-100 shadow-[0_20px_45px_-30px_rgba(15,40,60,0.35)] px-2 py-3 sm:px-5">
       <button
         type="button"
         aria-label="Previous project"
         onClick={() => go(pos - 1)}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 shadow-sm transition hover:border-teal-300 hover:-translate-x-0.5"
+        className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 shadow-sm transition hover:border-teal-300 hover:-translate-x-0.5"
       >
         <ChevronIcon dir="left" />
       </button>
 
-      <div className="relative h-[104px] flex-1 min-w-0 overflow-hidden">
+      <div className="relative h-[112px] sm:h-[104px] flex-1 min-w-0 overflow-hidden">
         {/* The track is one slide wide; each slide sits at k × 100% inside it. */}
         <motion.div
-          className="absolute inset-y-0 left-0 w-full md:w-1/3"
+          className="absolute inset-y-0 left-0 w-full md:w-1/2 xl:w-1/3"
           initial={false}
           animate={{ x: `${-pos * 100}%` }}
           transition={SLIDE_TRANSITION}
@@ -640,20 +640,20 @@ function ProjectCarousel({ onChange }: { onChange: (i: number) => void }) {
                 <button
                   type="button"
                   onClick={() => go(k)}
-                  className={`relative flex h-full w-full items-center gap-4 rounded-2xl px-4 text-left transition-all duration-700 ${
+                  className={`relative flex h-full w-full items-center gap-2.5 sm:gap-4 rounded-2xl px-2.5 sm:px-4 text-left transition-all duration-700 ${
                     isActive ? "bg-white shadow-[0_15px_35px_-18px_rgba(15,40,60,0.35)] ring-1 ring-slate-100" : "hover:bg-slate-50"
                   }`}
                 >
                   {!isActive && <span className="absolute -left-1.5 top-3 bottom-3 w-px bg-slate-100" aria-hidden />}
                   <span
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border transition-colors duration-700"
+                    className="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl border transition-colors duration-700"
                     style={isActive ? { backgroundColor: DEEP_TEAL, borderColor: DEEP_TEAL } : { backgroundColor: "#f1f7f6", borderColor: "#e2ecea" }}
                   >
                     <p.Icon color={isActive ? "#fff" : TEAL} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[14px] font-bold leading-snug" style={{ color: NAVY }}>{p.name}</span>
-                    <span className="mt-1 block text-[12.5px] leading-snug text-slate-500">{p.short}</span>
+                    <span className="line-clamp-2 text-[13px] sm:text-[14px] font-bold leading-snug" style={{ color: NAVY }}>{p.name}</span>
+                    <span className="mt-1 line-clamp-2 text-[11.5px] sm:text-[12.5px] leading-snug text-slate-500">{p.short}</span>
                   </span>
                 </button>
               </div>
@@ -666,7 +666,7 @@ function ProjectCarousel({ onChange }: { onChange: (i: number) => void }) {
         type="button"
         aria-label="Next project"
         onClick={() => go(pos + 1)}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 shadow-sm transition hover:border-teal-300 hover:translate-x-0.5"
+        className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 shadow-sm transition hover:border-teal-300 hover:translate-x-0.5"
       >
         <ChevronIcon />
       </button>
@@ -788,10 +788,10 @@ export default function CustomDevOurWork() {
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
-              className="relative mt-8 flex flex-col gap-7"
+              className="relative mt-8 flex flex-col gap-7 md:grid md:grid-cols-3 md:gap-5 lg:flex lg:gap-7"
             >
               {/* connecting line */}
-              <span className="absolute left-[31px] top-16 bottom-16 w-px bg-slate-200" aria-hidden />
+              <span className="absolute left-[31px] top-16 bottom-16 w-px bg-slate-200 md:hidden lg:block" aria-hidden />
               {STEPS.map((s) => (
                 <motion.li
                   key={s.num}

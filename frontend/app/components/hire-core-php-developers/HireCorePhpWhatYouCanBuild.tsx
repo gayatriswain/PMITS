@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
@@ -236,20 +236,22 @@ function BuildCardView({
 /* Dark glass hexagon with "Core php" wordmark */
 function CoreHex({ className = "" }: { className?: string }) {
   const $t = useCmsText();
+  // two copies are rendered (desktop + phone); each needs its own gradient ids
+  const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 200 224" className={className} fill="none">
       <defs>
-        <linearGradient id="coreHexBody" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`coreHexBody${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#14456b" />
           <stop offset="0.5" stopColor="#0a2a4d" />
           <stop offset="1" stopColor="#071a36" />
         </linearGradient>
-        <linearGradient id="coreHexRim" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`coreHexRim${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#7fe3e8" />
           <stop offset="1" stopColor="#3b8fd0" />
         </linearGradient>
       </defs>
-      <polygon points="100 8, 188 58, 188 166, 100 216, 12 166, 12 58" fill="url(#coreHexBody)" stroke="url(#coreHexRim)" strokeWidth="9" strokeLinejoin="round" />
+      <polygon points="100 8, 188 58, 188 166, 100 216, 12 166, 12 58" fill={`url(#coreHexBody${id})`} stroke={`url(#coreHexRim${id})`} strokeWidth="9" strokeLinejoin="round" />
       <polygon points="100 22, 176 65, 176 159, 100 202, 24 159, 24 65" fill="none" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="1.5" strokeLinejoin="round" />
       <text x="100" y="82" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="700" fontFamily="system-ui, sans-serif">{$t("HireCorePhpWhatYouCanBuild__t1", "Core")}</text>
       <text x="100" y="140" textAnchor="middle" fill="#ffffff" fontSize="64" fontWeight="500" fontStyle="italic" fontFamily="system-ui, sans-serif" letterSpacing="-2">php</text>
@@ -437,7 +439,7 @@ export default function HireCorePhpWhatYouCanBuild() {
             </div>
           </div>
 
-          <div className="relative flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-white/10">
+          <div className="relative flex-1 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-6 lg:gap-0 lg:divide-x divide-white/10">
             {bottomPillars.map((p, i) => (
               <motion.div
                 key={p.title}

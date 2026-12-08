@@ -254,18 +254,6 @@
         },
         "children": [
           {
-            "label": "Digital Marketing",
-            "href": "/marketing-growth/digital-marketing",
-            "description": "Full-funnel growth campaigns",
-            "icon": "TrendingUp",
-            "external": false,
-            "visible": true,
-            "_id": {
-              "$oid": "6b043e9c2b529b2619d326d3"
-            },
-            "children": []
-          },
-          {
             "label": "Social Media Marketing",
             "href": "/marketing-growth/social-media-marketing",
             "description": "Content that builds community",

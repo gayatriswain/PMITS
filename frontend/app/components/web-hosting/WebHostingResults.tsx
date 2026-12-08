@@ -57,9 +57,9 @@ export default function WebHostingResults() {
   const tab = tabs[Math.min(active, tabs.length - 1)];
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-24">
       <Container>
-        <div className="mx-auto max-w-[1100px] rounded-[28px] border border-slate-100 bg-white px-4 py-10 shadow-[0_24px_60px_-40px_rgba(15,35,51,0.35)] sm:px-8">
+        <div className="mx-auto max-w-[1100px] rounded-[28px] border border-slate-100 bg-white px-4 py-6 sm:py-10 shadow-[0_24px_60px_-40px_rgba(15,35,51,0.35)] sm:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#eef7f5] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: TEAL }}>
               <CmsIcon k="WebHostingResults__i15" icon={BarChart3} className="h-4 w-4" />
@@ -104,7 +104,7 @@ export default function WebHostingResults() {
                     {html($t("WebHostingResults__t5", "yourclientwebsite.com"))}
                   </span>
                 </div>
-                <div className="p-5">
+                <div className="p-4 sm:p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-[14px] font-bold" style={{ color: NAVY }}>{html($t("WebHostingResults__t6", "YourClient"))}</span>
                     <span className="hidden items-center gap-4 text-[10px] text-slate-600 sm:flex">
@@ -112,15 +112,15 @@ export default function WebHostingResults() {
                       <span className="rounded px-2 py-1 font-semibold text-white" style={{ background: TEAL }}>{html($t("WebHostingResults__t7", "Get Started"))}</span>
                     </span>
                   </div>
-                  <div className="mt-4 grid grid-cols-[1fr_0.9fr] items-center gap-4">
+                  <div className="mt-3 sm:mt-4 grid grid-cols-1 sm:grid-cols-[1fr_0.9fr] items-center gap-4">
                     <div>
-                      <p className="text-h5 font-heading font-bold leading-tight" style={{ color: NAVY }}>{rich($t("WebHostingResults__t8m", "Digital solutions that drive <span class=\"text-[#0f766e]\">real growth.</span>"))}</p>
-                      <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{html($t("WebHostingResults__t10", "We help businesses build fast, secure and high-performing websites."))}</p>
-                      <span className="mt-3 inline-flex items-center gap-1 rounded px-3 py-1.5 text-[10px] font-semibold text-white" style={{ background: TEAL }}>{html($t("WebHostingResults__t11", "Explore Services"))} →</span>
+                      <p className="text-h5 max-sm:text-[22px] font-heading font-bold leading-tight" style={{ color: NAVY }}>{rich($t("WebHostingResults__t8m", "Digital solutions that drive <span class=\"text-[#0f766e]\">real growth.</span>"))}</p>
+                      <p className="mt-2 text-[11px] max-sm:text-[13px] leading-relaxed text-slate-500">{html($t("WebHostingResults__t10", "We help businesses build fast, secure and high-performing websites."))}</p>
+                      <span className="mt-3 inline-flex items-center justify-center gap-1 whitespace-nowrap rounded px-3 py-1.5 text-[10px] max-sm:w-full max-sm:rounded-lg max-sm:py-2.5 max-sm:text-[13px] font-semibold text-white" style={{ background: TEAL }}>{html($t("WebHostingResults__t11", "Explore Services"))} →</span>
                     </div>
-                    <Image src={$t("WebHostingResults__t12", "/web-hosting/client-building.webp")} alt={$t("WebHostingResults__t13", "Modern office building")} width={289} height={315} className="h-auto w-full rounded-lg object-cover" />
+                    <Image src={$t("WebHostingResults__t12", "/web-hosting/client-building.webp")} alt={$t("WebHostingResults__t13", "Modern office building")} width={289} height={315} className="h-auto w-full rounded-lg object-cover max-sm:order-first max-sm:aspect-[16/10]" />
                   </div>
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-400">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-x-1.5 gap-y-2 sm:gap-2 text-[10px] sm:text-[11px] font-semibold text-slate-400">
                     {clientLogos.map((l) => <span key={l}>{l}</span>)}
                   </div>
                 </div>

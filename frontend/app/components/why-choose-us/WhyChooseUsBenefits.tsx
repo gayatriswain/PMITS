@@ -156,7 +156,7 @@ export default function WhyChooseUsBenefits() {
   const RIGHT_CARDS = useCmsData("WhyChooseUsBenefits__RIGHT_CARDS", RIGHT_CARDS__cms);
   const STATS = useCmsData("WhyChooseUsBenefits__STATS", STATS__cms);
   return (
-    <section className="relative w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white py-12 sm:py-20 lg:py-24 overflow-hidden">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -168,7 +168,7 @@ export default function WhyChooseUsBenefits() {
           <span className="inline-flex items-center gap-1.5 text-[13px] font-bold tracking-[0.16em] uppercase" style={{ color: TEAL }}>
             {html($t("WhyChooseUsBenefits__t1", "Why Choose Us?"))}</span>
           <span className="block mx-auto mt-2 h-[3px] w-10 rounded-full" style={{ backgroundColor: TEAL }} />
-          <h2 className="text-h2 font-heading mt-5 font-bold leading-[1.12] tracking-[-0.025em]" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t2m", "Because You Deserve More<br>Than Just a <span class=\"text-[#0d9488]\">Service Provider.</span>"))}</h2>
+          <h2 className="text-h2 max-sm:!text-[26px] font-heading mt-5 font-bold leading-[1.12] tracking-[-0.025em]" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t2m", "Because You Deserve More<br>Than Just a <span class=\"text-[#0d9488]\">Service Provider.</span>"))}</h2>
           <p className="text-body mx-auto mt-5 max-w-[620px] text-slate-600">{rich($t("WhyChooseUsBenefits__t5m", "We combine strategy, creativity, and technology to build digital solutions that drive growth, engagement, and <span class=\"font-semibold text-[#0d9488]\">real business impact.</span>"))}</p>
         </motion.div>
 

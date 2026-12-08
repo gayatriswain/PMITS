@@ -167,7 +167,7 @@ export default function WooWhy() {
           {/* Reason cards */}
           <motion.ul
             variants={stagger}
-            className="mt-10 grid w-full max-w-[1320px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5"
+            className="mt-8 sm:mt-10 grid w-full max-w-[1320px] grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5"
             onMouseLeave={() => setActive(2)}
           >
             {REASONS.map((r, i) => {
@@ -177,11 +177,11 @@ export default function WooWhy() {
                   key={r.title}
                   variants={fadeUp}
                   onMouseEnter={() => setActive(i)}
-                  className={`group relative flex flex-col items-center rounded-2xl border bg-white px-5 pb-6 pt-7 text-center transition-all duration-300 ${
+                  className={`group relative flex flex-col items-center rounded-2xl border bg-white px-3 pb-4 pt-4 sm:px-5 sm:pb-6 sm:pt-7 text-center transition-all duration-300 ${
                     isActive
                       ? "-translate-y-1.5 border-teal-300 shadow-[0_22px_45px_-20px_rgba(13,148,136,0.55)]"
                       : "border-slate-100 shadow-[0_15px_35px_-25px_rgba(15,40,60,0.35)]"
-                  } ${i === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+                  } ${i === 4 ? "col-span-2 lg:col-span-1" : ""}`}
                 >
                   <span
                     className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-colors duration-300 ${

@@ -418,7 +418,7 @@ function StartProjectForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="group relative flex h-14 w-full items-center justify-center rounded-full text-[16px] font-semibold text-white shadow-[0_18px_35px_-15px_rgba(13,148,136,0.8)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
+            className="group relative flex h-14 w-full items-center justify-center rounded-full pl-4 pr-14 sm:px-14 text-center leading-tight text-[14px] sm:text-[16px] font-semibold text-white shadow-[0_18px_35px_-15px_rgba(13,148,136,0.8)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
             style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
           >
             {status === "submitting" ? (
@@ -454,7 +454,7 @@ function ContactStrip() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.6, ease: EASE }}
-      className="mt-10 flex flex-col lg:flex-row items-center gap-6 lg:gap-8 rounded-[22px] border border-slate-100 bg-white px-6 py-6 sm:px-8 shadow-[0_20px_45px_-30px_rgba(15,40,60,0.35)]"
+      className="relative z-10 mt-10 flex flex-col lg:flex-row items-center gap-6 lg:gap-8 rounded-[22px] border border-slate-100 bg-white px-6 py-6 sm:px-8 shadow-[0_20px_45px_-30px_rgba(15,40,60,0.35)]"
     >
       <p className="text-body relative font-serif italic shrink-0" style={{ color: DEEP_TEAL }}>
         {rich($t("CustomDevStartProject__t15", "Prefer to talk?"))}<Squiggle className="-bottom-2 h-2.5" />
@@ -530,7 +530,7 @@ export default function CustomDevStartProject() {
             </h2>
             <p className="text-body mt-6 max-w-md text-slate-500">{rich($t("CustomDevStartProject__t28m", "Share your vision in a few words and we'll show you how we can <span class=\"font-semibold text-[#0d9488]\">build it to scale.</span>"))}</p>
 
-            <ul className="mt-7 flex flex-col gap-5">
+            <ul className="mt-7 flex flex-col gap-5 md:grid md:grid-cols-3 md:gap-4 lg:flex lg:gap-5">
               {FEATURES.map((f) => (
                 <li key={f.title} className="flex items-start gap-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white border border-slate-100 shadow-[0_10px_25px_-12px_rgba(15,40,60,0.25)]">

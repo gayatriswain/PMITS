@@ -9,7 +9,8 @@ import AiSeoNeverStops from "../../components/ai-seo/AiSeoNeverStops";
 import AiSeoProof from "../../components/ai-seo/AiSeoProof";
 import AiSeoStrategy from "../../components/ai-seo/AiSeoStrategy";
 import { cmsMetadata } from "../../../lib/seo";
-import CmsSections from "../../../components/cms/CmsSections";
+import CmsSections, { GlobalSlot } from "../../../components/cms/CmsSections";
+import TrustedBar from "../../components/shared/TrustedBar";
 import JsonLd from "../../../components/cms/JsonLd";
 
 const staticMetadata: Metadata = {
@@ -23,6 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AiSeoPage() {
+  const trusted = <GlobalSlot><TrustedBar /></GlobalSlot>;
+
   return (
     <main className="relative min-h-screen overflow-x-clip bg-white text-[#0b1b33]">
       <JsonLd path="/marketing-growth/ai-seo" />
@@ -30,8 +33,8 @@ export default function AiSeoPage() {
       <CmsSections
         path="/marketing-growth/ai-seo"
         sections={[
-          ["hero", <AiSeoHero key="hero" />],
-          ["rank-everywhere", <AiSeoRankEverywhere key="rank-everywhere" />],
+          ["hero", <AiSeoHero key="hero" trustedSlot={trusted} />],
+          ["rank-everywhere", <AiSeoRankEverywhere key="rank-everywhere" trustedSlot={trusted} />],
           ["team", <AiSeoTeam key="team" />],
           ["experts", <AiSeoExperts key="experts" />],
           ["difference", <AiSeoDifference key="difference" />],

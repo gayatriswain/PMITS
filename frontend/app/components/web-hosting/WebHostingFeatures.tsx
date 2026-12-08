@@ -93,10 +93,10 @@ export default function WebHostingFeatures() {
   const radialFeatures = useCmsData("WebHostingFeatures__radialFeatures", radialFeatures__cms);
   const bottomFeatures = useCmsData("WebHostingFeatures__bottomFeatures", bottomFeatures__cms);
   return (
-    <section className="pt-36 pb-24 bg-white overflow-x-hidden relative">
+    <section className="pt-8 pb-10 sm:pt-36 sm:pb-24 bg-white overflow-x-hidden relative">
       <Container>
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-16 relative z-10">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -168,18 +168,18 @@ export default function WebHostingFeatures() {
         </div>
 
         {/* Mobile fallback for features */}
-        <div className="grid grid-cols-1 gap-6 mb-16 md:hidden">
+        <div className="grid grid-cols-1 gap-3 sm:gap-6 mb-6 sm:mb-16 md:hidden">
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative w-full h-[250px] mix-blend-multiply"
+            className="relative w-full h-[200px] sm:h-[250px] mix-blend-multiply"
           >
             <Image src={$t("WebHostingFeatures__t6", "/web-hosting-2.webp")} alt={$t("WebHostingFeatures__t7", "Dashboard")} fill className="object-contain" />
           </motion.div>
           
           {radialFeatures.map(f => (
-             <div key={f.id} className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-start gap-4">
+             <div key={f.id} className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0 border border-[#ccfbf1]">
                   {f.icon}
                 </div>
@@ -198,7 +198,7 @@ export default function WebHostingFeatures() {
           viewport={{ once: true }}
           className="bg-white rounded-2xl shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-slate-100 p-6 md:p-8 relative z-20"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
             {bottomFeatures.map((item, i) => (
               <div key={i} className={`flex items-start gap-4 ${i !== 0 ? 'lg:border-l lg:border-slate-100 lg:pl-8' : ''}`}>
                 <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0">

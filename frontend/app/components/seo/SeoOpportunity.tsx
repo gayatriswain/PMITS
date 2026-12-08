@@ -357,7 +357,7 @@ export default function SeoOpportunity() {
                   <path d="M6 17l5-5-5-5" />
                 </svg>
               </div>
-              <div className="flex md:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[44px] h-[44px] bg-white rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-50 items-center justify-center z-20 text-teal-800 rotate-90">
+              <div className="flex md:hidden relative self-center shrink-0 -mt-3 w-[44px] h-[44px] bg-white rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-slate-50 items-center justify-center z-20 text-teal-800 rotate-90">
                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="translate-x-[1.5px]">
                   <path d="M13 17l5-5-5-5" />
                   <path d="M6 17l5-5-5-5" />

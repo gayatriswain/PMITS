@@ -649,10 +649,10 @@ export default function WebsiteDevGrowthPlan() {
                 ))}
               </motion.ul>
 
-              <div className="flex flex-nowrap items-center gap-3">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-nowrap sm:items-center">
                 <Link
                   href={$t("WebsiteDevGrowthPlan__t9", "/contact")}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-white text-[12px] font-semibold whitespace-nowrap shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-white text-[12px] font-semibold whitespace-nowrap shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
                   style={{ backgroundColor: DEEP_TEAL }}
                 >
                   {$t("WebsiteDevGrowthPlan__t10", "Discuss Your Project")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -660,7 +660,7 @@ export default function WebsiteDevGrowthPlan() {
                     <path d="M12 5l7 7-7 7" />
                   </svg>
                 </Link>
-                <Link href={$t("WebsiteDevGrowthPlan__t11", "/portfolio")} className="group shrink-0 inline-flex items-center gap-2 text-[12px] font-semibold whitespace-nowrap" style={{ color: DEEP_TEAL }}>
+                <Link href={$t("WebsiteDevGrowthPlan__t11", "/portfolio")} className="group shrink-0 inline-flex items-center justify-center gap-2 text-[12px] font-semibold whitespace-nowrap" style={{ color: DEEP_TEAL }}>
                   <span className="border-b" style={{ borderColor: DEEP_TEAL }}>{html($t("WebsiteDevGrowthPlan__t12", "View Our Work"))}</span>
                   <span className="w-7 h-7 rounded-full border flex items-center justify-center transition-transform group-hover:translate-x-1" style={{ borderColor: DEEP_TEAL }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

@@ -374,9 +374,9 @@ export default function HireCorePhpWhyChooseUs() {
 
           <HubCircle className="mt-8 mx-auto w-[180px] h-[180px]" />
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
             {features.map((f) => (
-              <div key={f.id} className="rounded-2xl bg-white/90 border border-white shadow-[0_18px_36px_-20px_rgba(15,35,80,0.3)] p-5 text-center flex flex-col items-center">
+              <div key={f.id} className="rounded-2xl bg-white/90 border border-white shadow-[0_18px_36px_-20px_rgba(15,35,80,0.3)] p-3 sm:p-5 text-center flex flex-col items-center [&:last-child:nth-child(odd)]:max-sm:col-span-2">
                 <span className="text-[#0f7f8f] [&_svg]:w-9 [&_svg]:h-9">{f.icon}</span>
                 <h3 className="mt-3 text-[14px] font-bold text-[#0c1e3d]">{f.title}</h3>
                 <p className="text-caption mt-1.5 text-slate-500">{f.desc}</p>

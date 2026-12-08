@@ -16,7 +16,7 @@ const LINKS = [
   { label: "Website Development", href: "/web-software/website-development", icon: cmsIcon("NotFoundView__i1", Code2) },
   { label: "App Development", href: "/web-software/app-development", icon: cmsIcon("NotFoundView__i2", Smartphone) },
   { label: "SEO Services", href: "/seo", icon: cmsIcon("NotFoundView__i3", Search) },
-  { label: "Digital Marketing", href: "/marketing-growth/google-ads", icon: cmsIcon("NotFoundView__i4", Megaphone) },
+  { label: "Google Ads", href: "/marketing-growth/google-ads", icon: cmsIcon("NotFoundView__i4", Megaphone) },
 ];
 
 /** Animated 404 in the site's style: floating digits, orbiting dots and helpful links. */

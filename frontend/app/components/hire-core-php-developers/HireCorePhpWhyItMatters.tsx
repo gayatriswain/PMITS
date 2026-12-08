@@ -107,11 +107,11 @@ export default function HireCorePhpWhyItMatters() {
         </motion.div>
 
         {/* ---------------- FEATURE CARDS ---------------- */}
-        <div className="relative mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+        <div className="relative mt-8 sm:mt-16 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
           {features.map((f, i) => (
             <motion.div
               key={f.id}
-              className="relative group rounded-3xl bg-white/70 backdrop-blur border border-white shadow-[0_18px_40px_-20px_rgba(15,35,80,0.18)] px-5 pt-7 pb-8 flex flex-col items-center text-center"
+              className="relative group rounded-3xl bg-white/70 backdrop-blur border border-white shadow-[0_18px_40px_-20px_rgba(15,35,80,0.18)] px-3 pt-5 pb-5 sm:px-5 sm:pt-7 sm:pb-8 flex flex-col items-center text-center [&:last-child:nth-child(odd)]:max-sm:col-span-2"
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -147,7 +147,7 @@ export default function HireCorePhpWhyItMatters() {
                 </div>
               )}
 
-              <h3 className="mt-9 text-[15px] font-bold text-[#0c1e3d] group-hover:text-[#0f8a83] transition-colors">{f.title}</h3>
+              <h3 className="mt-4 sm:mt-9 text-[15px] font-bold text-[#0c1e3d] group-hover:text-[#0f8a83] transition-colors">{f.title}</h3>
               <span className="mt-3 w-5 h-[2px] rounded-full bg-[#1aa6a6]" />
               <p className="text-caption mt-4 text-slate-500 max-w-[170px]">{f.desc}</p>
             </motion.div>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { BarChart3, Brain, Clock3, Crown, Globe2, Search, TrendingUp } from "lucide-react";
 import CountUp from "../shared/CountUp";
-import { AI, BrandIcon, ClientWordmarks, CtaButton, Inner, Panel, Pill, Sparkle, ease, fadeUp, heading, oval, type Brand } from "../shared/AiSeoShared";
+import { AI, BrandIcon, CtaButton, Inner, Panel, Pill, ease, fadeUp, heading, oval, type Brand } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -47,7 +47,7 @@ function AgentCard({ brand, title, sub, className = "" }: { brand: Brand; title:
   );
 }
 
-export default function AiSeoHero() {
+export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNode }) {
   const $t = useCmsText();
   const AGENTS = useCmsData("AiSeoHero__AGENTS", AGENTS__cms);
   const STATS = useCmsData("AiSeoHero__STATS", STATS__cms);
@@ -224,12 +224,8 @@ export default function AiSeoHero() {
           ))}
         </div>
 
-        {/* trusted row */}
-        <div className="mt-10 text-center">
-          <p className="flex items-center justify-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-slate-500">
-            <Sparkle className="h-3 w-3 text-[#0f766e]" /> {rich($t("AiSeoHero__t20", "Trusted by businesses growing through AI search"))}</p>
-          <ClientWordmarks className="mt-6" />
-        </div>
+        {/* trusted: the same logo bar as the other pages */}
+        <div className="mt-8 sm:mt-10">{trustedSlot}</div>
       </Inner>
     </Panel>
   );

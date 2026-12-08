@@ -11,11 +11,11 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 export default function EcommerceSeoProcessSection() {
   const $t = useCmsText();
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-10 sm:py-16 lg:py-24 bg-white relative overflow-hidden">
       <div className="max-w-[1640px] mx-auto relative z-10 px-5">
         
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 sm:mb-16">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px w-8 bg-slate-300"></div>
             <span className="text-[13px] font-bold text-[#0f766e] tracking-[0.2em] uppercase">{html($t("EcommerceSeoProcessSection__t1", "What We Do"))}</span>
@@ -27,24 +27,27 @@ export default function EcommerceSeoProcessSection() {
         </div>
 
         {/* 3-Column Grid */}
-        <div className="flex flex-col xl:flex-row items-center xl:items-stretch justify-center gap-8 xl:gap-4 mb-16 relative">
+        <div className="flex flex-col xl:flex-row items-stretch justify-center gap-5 sm:gap-6 xl:gap-4 mb-10 sm:mb-16 relative">
           
           {/* Left Column (01, 03, 05) */}
-          <div className="w-full xl:w-[35%] flex flex-col gap-6 z-10">
+          <div className="max-xl:contents xl:w-[35%] xl:flex xl:flex-col xl:gap-6 xl:z-10">
             <ProcessCard 
               number="01" 
+              order="max-xl:order-1"
               title={$t("EcommerceSeoProcessSection__t5", "Search Intent")} 
               desc={$t("EcommerceSeoProcessSection__t6", "We uncover what your buyers search, compare and want to buy.")}
               ui={<SearchIntentUI />}
             />
             <ProcessCard 
               number="03" 
+              order="max-xl:order-3"
               title={$t("EcommerceSeoProcessSection__t7", "Technical SEO")} 
               desc={$t("EcommerceSeoProcessSection__t8", "We fix technical issues and build a fast, crawlable, future-proof store.")}
               ui={<TechnicalSeoUI />}
             />
             <ProcessCard 
               number="05" 
+              order="max-xl:order-5"
               title={$t("EcommerceSeoProcessSection__t9", "Schema & Rich Results")} 
               desc={$t("EcommerceSeoProcessSection__t10", "We implement schema that earns rich results and boosts CTR.")}
               ui={<SchemaUI />}
@@ -52,9 +55,9 @@ export default function EcommerceSeoProcessSection() {
           </div>
 
           {/* Center Column (Image & Icons) */}
-          <div className="w-full xl:w-[35%] flex items-center justify-center relative py-12 xl:py-0 z-10 shrink-0 min-h-[500px]">
+          <div className="w-full xl:w-[35%] flex items-center justify-center relative sm:py-4 xl:py-0 z-10 shrink-0 xl:min-h-[500px]">
             {/* Center Container for precise positioning */}
-            <div className="relative w-[320px] h-[320px] md:w-[500px] md:h-[500px] flex items-center justify-center">
+            <div className="relative w-[250px] h-[250px] sm:w-[320px] sm:h-[320px] xl:w-[500px] xl:h-[500px] flex items-center justify-center">
               
               {/* Radial Dotted Arrows (Desktop Only) */}
               <div className="hidden xl:block absolute inset-0 pointer-events-none">
@@ -157,13 +160,13 @@ export default function EcommerceSeoProcessSection() {
               </div>
 
               {/* Center Image */}
-              <img src={$t("EcommerceSeoProcessSection__t11", "/e-commerce1.webp")} alt={$t("EcommerceSeoProcessSection__t12", "Ecommerce SEO Process")} className="w-[45%] h-[45%] object-contain relative z-10 drop-shadow-2xl" 
+              <img src={$t("EcommerceSeoProcessSection__t11", "/e-commerce1.webp")} alt={$t("EcommerceSeoProcessSection__t12", "Ecommerce SEO Process")} className="w-[55%] h-[55%] sm:w-[45%] sm:h-[45%] object-contain relative z-10 drop-shadow-2xl" 
                 onError={(e) => {
                   e.currentTarget.src = 'https://placehold.co/400x400/transparent/0f766e?text=Cart+Image';
                 }}
               />
               
-              <div className="absolute bottom-[20px] left-1/2 -translate-x-1/2 text-[#0f766e] text-[10px] md:text-[11px] font-bold text-center tracking-widest leading-relaxed whitespace-nowrap z-20 bg-white/95 px-5 py-2.5 rounded-full shadow-md border border-slate-100">{rich($t("EcommerceSeoProcessSection__t13m", "BETTER VISIBILITY<br>MORE TRAFFIC<br>HIGHER REVENUE"))}</div>
+              <div className="absolute bottom-0 sm:bottom-[20px] left-1/2 -translate-x-1/2 text-[#0f766e] text-[10px] md:text-[11px] font-bold text-center tracking-widest leading-relaxed whitespace-nowrap z-20 bg-white/95 px-5 py-2.5 rounded-full shadow-md border border-slate-100">{rich($t("EcommerceSeoProcessSection__t13m", "BETTER VISIBILITY<br>MORE TRAFFIC<br>HIGHER REVENUE"))}</div>
 
               {/* Orbiting Icons (Desktop Only) */}
               <div className="hidden xl:block absolute inset-0 pointer-events-none">
@@ -179,21 +182,24 @@ export default function EcommerceSeoProcessSection() {
           </div>
 
           {/* Right Column (02, 04, 06) */}
-          <div className="w-full xl:w-[35%] flex flex-col gap-6 z-10">
+          <div className="max-xl:contents xl:w-[35%] xl:flex xl:flex-col xl:gap-6 xl:z-10">
             <ProcessCard 
               number="02" 
+              order="max-xl:order-2"
               title={$t("EcommerceSeoProcessSection__t16", "Product & Category SEO")} 
               desc={$t("EcommerceSeoProcessSection__t17", "We optimize product and category pages that rank higher & convert better.")}
               ui={<ProductSeoUI />}
             />
             <ProcessCard 
               number="04" 
+              order="max-xl:order-4"
               title={$t("EcommerceSeoProcessSection__t18", "Content That Drives Traffic")} 
               desc={$t("EcommerceSeoProcessSection__t19", "We create content that answers, ranks and moves buyers forward.")}
               ui={<ContentSeoUI />}
             />
             <ProcessCard 
               number="06" 
+              order="max-xl:order-6"
               title={$t("EcommerceSeoProcessSection__t20", "Authority & Link Building")} 
               desc={$t("EcommerceSeoProcessSection__t21", "We build relevant authority that strengthens rankings and long-term growth.")}
               ui={<LinkBuildingUI />}
@@ -202,12 +208,12 @@ export default function EcommerceSeoProcessSection() {
         </div>
 
         {/* Features Row */}
-        <div className="bg-slate-50 border border-slate-100 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-8 mb-6">
-          <div className="md:w-1/4">
+        <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5 sm:p-6 md:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 md:gap-8 mb-6">
+          <div className="lg:w-1/4">
             <h4 className="text-h6 font-bold text-[#132a43]">{rich($t("EcommerceSeoProcessSection__t22m", "Everything works<br>together. That's the<br><span class=\"text-[#0f766e]\">Promanage advantage.</span>"))}</h4>
           </div>
           
-          <div className="md:w-3/4 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="lg:w-3/4 grid grid-cols-2 lg:grid-cols-4 gap-6">
             <FeatureItem icon="🎯" title={$t("EcommerceSeoProcessSection__t25", "Integrated Strategy")} desc={$t("EcommerceSeoProcessSection__t26", "All SEO areas aligned for maximum impact.")} />
             <FeatureItem icon="📊" title={$t("EcommerceSeoProcessSection__t27", "Data-Driven Decisions")} desc={$t("EcommerceSeoProcessSection__t28", "We act on data, not guesswork.")} />
             <FeatureItem icon="📋" title={$t("EcommerceSeoProcessSection__t29", "Transparent Reporting")} desc={$t("EcommerceSeoProcessSection__t30", "Clear insights. Real results.")} />
@@ -216,12 +222,12 @@ export default function EcommerceSeoProcessSection() {
         </div>
 
         {/* CTA Banner */}
-        <div className="bg-[#0b514b] rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden text-white shadow-xl">
+        <div className="bg-[#0b514b] rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden text-white shadow-xl">
           <div className="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none">
             <svg viewBox="0 0 100 100" className="w-full h-full fill-current" preserveAspectRatio="none"><pattern id="dots" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" /></pattern><rect x="0" y="0" width="100%" height="100%" fill="url(#dots)" /></svg>
           </div>
           
-          <div className="flex items-center gap-6 relative z-10">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center gap-4 sm:gap-6 relative z-10">
             <div className="w-16 h-16 rounded-full border-2 border-white/20 flex items-center justify-center shrink-0 bg-white/5">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 3.86-12A22 22 0 0 1 12 15z"/><path d="m15 12-3-3a22 22 0 0 1 12-3.86A22 22 0 0 1 15 12z"/></svg>
             </div>
@@ -231,7 +237,7 @@ export default function EcommerceSeoProcessSection() {
             </div>
           </div>
           
-          <Link href={$t("EcommerceSeoProcessSection__u1", "/contact")} className="bg-white text-[#0f766e] font-bold px-8 py-4 rounded-xl flex items-center gap-2 hover:bg-slate-50 transition-colors shrink-0 relative z-10 shadow-lg">
+          <Link href={$t("EcommerceSeoProcessSection__u1", "/contact")} className="bg-white text-[#0f766e] font-bold px-5 sm:px-8 py-4 rounded-xl flex w-full justify-center sm:w-auto items-center gap-2 hover:bg-slate-50 transition-colors shrink-0 relative z-10 shadow-lg">
             {$t("EcommerceSeoProcessSection__t35", "Get My Free SEO Strategy")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </Link>
         </div>
@@ -243,9 +249,9 @@ export default function EcommerceSeoProcessSection() {
 
 // Subcomponents
 
-function ProcessCard({ number, title, desc, ui }: { number: string, title: string, desc: string, ui: React.ReactNode }) {
+function ProcessCard({ number, title, desc, ui, order }: { number: string, title: string, desc: string, ui: React.ReactNode, order: string }) {
   return (
-    <div className="bg-white border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] rounded-2xl p-4 md:p-4 flex flex-col md:flex-row gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-shadow">
+    <div className={`${order} bg-white border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] rounded-2xl p-4 md:p-4 flex flex-col md:flex-row gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-shadow`}>
       <div className="flex-1">
         <div className="flex items-start gap-3 mb-2">
           <span className="text-3xl font-black text-slate-200 leading-none">{number}</span>

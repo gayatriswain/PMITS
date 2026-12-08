@@ -72,26 +72,26 @@ const FeatureBox = ({ icon: Icon, title, desc, delay, align }: any) => (
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, amount: 0.8 }}
     transition={{ duration: 0.6, delay }}
-    className={`flex items-start gap-4 ${align === "left" ? "text-right flex-row-reverse" : "text-left"} w-full max-w-[280px]`}
+    className={`flex items-start gap-4 text-left ${align === "left" ? "lg:text-right lg:flex-row-reverse" : ""} w-full max-w-[340px] lg:max-w-[280px]`}
   >
     <div className="shrink-0 flex items-center justify-center w-[52px] h-[52px] bg-white rounded-2xl shadow-[0_8px_30px_-8px_rgba(13,148,136,0.15)] border border-slate-50 relative z-10">
       <Icon />
     </div>
     <div className="pt-1">
-      <h3 className="font-bold text-slate-800 text-[13px] mb-1.5">{title}</h3>
-      <p className="text-[11px] text-slate-500 leading-relaxed font-medium">{desc}</p>
+      <h3 className="font-bold text-slate-800 text-[14px] lg:text-[13px] mb-1.5">{title}</h3>
+      <p className="text-[12.5px] lg:text-[11px] text-slate-500 leading-relaxed font-medium">{desc}</p>
     </div>
   </motion.div>
 );
 
 const TrustItem = ({ icon, title, sub }: any) => (
-  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 px-2 sm:px-6">
+  <div className="flex flex-col lg:flex-row items-center lg:items-start gap-2.5 lg:gap-4 px-1 lg:px-6">
     <div className="shrink-0 bg-teal-50 w-10 h-10 rounded-full flex items-center justify-center">
       {icon}
     </div>
-    <div className="text-center sm:text-left">
-      <h4 className="font-bold text-slate-800 text-[12px] whitespace-nowrap">{title}</h4>
-      <p className="text-[10px] text-slate-500 mt-0.5 whitespace-nowrap">{sub}</p>
+    <div className="text-center lg:text-left">
+      <h4 className="font-bold text-slate-800 text-[12px] lg:whitespace-nowrap">{title}</h4>
+      <p className="text-[10.5px] lg:text-[10px] text-slate-500 mt-0.5 lg:whitespace-nowrap">{sub}</p>
     </div>
   </div>
 );
@@ -260,7 +260,7 @@ const CentralIsometric = () => {
 export default function CustomDevHero() {
   const $t = useCmsText();
   return (
-    <section className="relative w-full bg-[#f8fafc] pt-20 pb-16 overflow-hidden">
+    <section className="relative w-full bg-[#f8fafc] pt-10 pb-2 sm:pb-10 md:pt-16 lg:pt-20 lg:pb-16 overflow-hidden">
       {/* Decorative background gradients */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-teal-100/30 blur-[100px]" />
@@ -269,7 +269,7 @@ export default function CustomDevHero() {
 
       <Container className="relative z-10">
         {/* Header Content */}
-        <div className="text-center mb-16 max-w-4xl mx-auto">
+        <div className="text-center mb-8 lg:mb-16 max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -282,7 +282,7 @@ export default function CustomDevHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-h1 font-extrabold text-slate-800 tracking-tight mb-6"
+            className="text-h1 max-sm:text-[32px] font-extrabold text-slate-800 tracking-tight mb-6"
           >
             {$t("CustomDevHero__t3", "Your Vision, Our Code.")}<br />
             {$t("CustomDevHero__t4", "100% Custom. ")}<span className="text-teal-600 relative inline-block">{html($t("CustomDevHero__t5", "100% Yours."))}<svg className="absolute w-full h-3 -bottom-1 left-0 text-teal-300 opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 8 Q 50 0 100 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg></span>
@@ -298,7 +298,7 @@ export default function CustomDevHero() {
         </div>
 
         {/* Orbit Layout Section */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-12 my-16 lg:my-24 max-w-7xl mx-auto relative px-4 xl:px-0">
+        <div className="grid grid-cols-1 justify-items-center gap-5 md:grid-cols-2 md:gap-x-8 lg:flex lg:flex-row lg:items-center lg:justify-between lg:gap-12 my-6 md:my-10 lg:my-24 max-w-7xl mx-auto relative px-1 md:px-4 xl:px-0">
 
           {/* Connecting Lines for Desktop */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none z-0">
@@ -306,19 +306,19 @@ export default function CustomDevHero() {
           </div>
 
           {/* Left Features */}
-          <div className="flex flex-col gap-6 sm:gap-6 w-full lg:w-[320px] relative z-10">
+          <div className="flex flex-col items-center md:items-end lg:items-start gap-5 lg:gap-6 w-full lg:w-[320px] relative z-10">
             <FeatureBox align="left" icon={PuzzleIcon} delay={2.0} title={$t("CustomDevHero__t7", "Custom Features")} desc={$t("CustomDevHero__t8", "Only the features you need, built the way you want.")} />
             <FeatureBox align="left" icon={LayoutIcon} delay={2.4} title={$t("CustomDevHero__t9", "Custom Design")} desc={$t("CustomDevHero__t10", "Pixel-perfect UI/UX that represents your brand.")} />
             <FeatureBox align="left" icon={SitemapIcon} delay={2.8} title={$t("CustomDevHero__t11", "Custom Workflows")} desc={$t("CustomDevHero__t12", "Built around your process, not the other way around.")} />
           </div>
 
           {/* Central Graphic */}
-          <div className="flex justify-center w-full lg:w-auto relative z-0 lg:scale-110 my-8 lg:my-0 -mt-[20px] lg:-mt-[40px]">
+          <div className="order-first md:col-span-2 lg:order-none flex justify-center w-full lg:w-auto relative z-0 max-sm:scale-[0.74] lg:scale-110 -my-14 sm:-my-6 md:my-0 lg:-mt-[40px]">
             <CentralIsometric />
           </div>
 
           {/* Right Features */}
-          <div className="flex flex-col gap-6 sm:gap-6 w-full lg:w-[320px] relative z-10 items-end lg:items-start">
+          <div className="flex flex-col items-center md:items-start gap-5 lg:gap-6 w-full lg:w-[320px] relative z-10">
             <FeatureBox align="right" icon={LinkIcon} delay={2.2} title={$t("CustomDevHero__t13", "Seamless Integrations")} desc={$t("CustomDevHero__t14", "Connect with any system, API, or third-party tools.")} />
             <FeatureBox align="right" icon={SlidersIcon} delay={2.6} title={$t("CustomDevHero__t15", "Complete Control")} desc={$t("CustomDevHero__t16", "Full flexibility to customize, manage, and extend.")} />
             <FeatureBox align="right" icon={ChartIcon} delay={3.0} title={$t("CustomDevHero__t17", "Built to Scale")} desc={$t("CustomDevHero__t18", "Future-ready architecture that grows with your business.")} />
@@ -331,9 +331,9 @@ export default function CustomDevHero() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="mt-16 sm:mt-24 w-full bg-white rounded-3xl p-6 sm:py-8 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] border border-slate-100 relative z-20"
+          className="mt-8 lg:mt-24 w-full bg-white rounded-3xl p-5 sm:p-6 sm:py-8 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] border border-slate-100 relative z-20"
         >
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center sm:justify-between items-center sm:items-start gap-y-8 gap-x-4 sm:divide-x sm:divide-slate-100">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 max-md:[&>*:last-child]:col-span-2 md:grid-cols-3 lg:flex lg:flex-row lg:flex-wrap lg:justify-between lg:items-start lg:gap-x-4 lg:gap-y-8 lg:divide-x lg:divide-slate-100">
             <TrustItem icon={<ShieldIcon />} title={$t("CustomDevHero__t19", "100% Custom Built")} sub="Built For You, Not for Everyone" />
             <TrustItem icon={<LockIcon />} title={$t("CustomDevHero__t20", "Secure & Reliable")} sub="Enterprise Grade Security" />
             <TrustItem icon={<LayersIcon />} title={$t("CustomDevHero__t21", "Modern & Scalable")} sub="Future-Ready Architecture" />

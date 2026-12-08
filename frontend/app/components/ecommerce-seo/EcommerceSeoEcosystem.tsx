@@ -7,31 +7,31 @@ import { html, rich } from "@/components/cms/rich";
 export default function EcommerceSeoEcosystem() {
   const $t = useCmsText();
   return (
-    <section id="what-we-optimize" className="pt-24 pb-8 bg-[#f8fafc] overflow-hidden">
+    <section id="what-we-optimize" className="pt-10 sm:pt-16 lg:pt-24 pb-8 bg-[#f8fafc] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-[1px] w-12 bg-teal-200"></div>
             <span className="text-teal-600 text-[11px] font-bold tracking-widest uppercase">
               {html($t("EcommerceSeoEcosystem__t1", "Be Found Where It Matters"))}</span>
             <div className="h-[1px] w-12 bg-teal-200"></div>
           </div>
-          <h2 className="text-h2 font-extrabold text-[#132a43] mb-6 tracking-tight">{rich($t("EcommerceSeoEcosystem__t2m", "Where Your Products Get <span class=\"text-teal-600\">Discovered.</span>"))}</h2>
-          <p className="text-body text-slate-600">{rich($t("EcommerceSeoEcosystem__t4m", "We help your store show up across the most valuable search channels<br class=\"hidden md:block\">so more shoppers find you, visit you and buy."))}</p>
+          <h2 className="text-h2 font-extrabold text-[#132a43] mb-4 sm:mb-6 tracking-tight">{rich($t("EcommerceSeoEcosystem__t2m", "Where Your Products Get <span class=\"text-teal-600\">Discovered.</span>"))}</h2>
+          <p className="text-body text-slate-600">{rich($t("EcommerceSeoEcosystem__t4m", "We help your store show up across the most valuable search channels <br class=\"hidden md:block\">so more shoppers find you, visit you and buy."))}</p>
         </div>
 
         {/* Main Layout */}
-        <div className="flex flex-col xl:flex-row items-center justify-center gap-8 xl:gap-12 relative">
+        <div className="flex flex-col xl:flex-row items-center justify-center gap-4 sm:gap-8 xl:gap-12 relative">
           
           {/* Background Dotted Circle */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full border border-dashed border-slate-300 z-0 pointer-events-none hidden xl:block"></div>
 
           {/* Left Cards */}
-          <div className="w-full xl:w-[320px] flex flex-col gap-8 relative z-20 shrink-0">
+          <div className="w-full xl:w-[320px] flex flex-col gap-4 sm:gap-8 relative z-20 shrink-0">
             {/* Card 1: Google Search */}
-            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 relative">
+            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-5 sm:p-6 relative">
               <svg className="absolute hidden xl:block top-1/2 left-[100%] w-[50px] h-[100px] pointer-events-none z-0" style={{ transform: 'translate(0px, -20px)', overflow: 'visible' }}>
                 <path d="M 0 20 C 25 20, 25 80, 50 80" fill="none" stroke="#0d9488" strokeWidth="1.5" />
                 <circle cx="50" cy="80" r="4" fill="#0d9488" />
@@ -56,7 +56,7 @@ export default function EcommerceSeoEcosystem() {
             </div>
 
             {/* Card 2: Google Shopping */}
-            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 relative">
+            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-5 sm:p-6 relative">
               <svg className="absolute hidden xl:block bottom-1/2 left-[100%] w-[50px] h-[100px] pointer-events-none z-0" style={{ transform: 'translate(0px, 20px)', overflow: 'visible' }}>
                 <path d="M 0 80 C 25 80, 25 20, 50 20" fill="none" stroke="#0d9488" strokeWidth="1.5" />
                 <circle cx="50" cy="20" r="4" fill="#0d9488" />
@@ -85,7 +85,7 @@ export default function EcommerceSeoEcosystem() {
           <div className="w-full max-w-[640px] flex flex-col items-center gap-4 relative z-10 shrink-0">
             
             {/* Floating Tabs Bar */}
-            <div className="bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 px-6 pt-3 pb-0 flex items-center justify-between w-[92%] z-20">
+            <div className="bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 px-3 sm:px-6 pt-3 pb-0 flex items-center justify-between w-full sm:w-[92%] z-20 max-sm:[&_svg]:hidden max-sm:[&_span]:text-[11.5px] max-sm:[&_span]:whitespace-nowrap">
               <div className="flex items-center gap-2 text-teal-700 pb-3 border-b-[3px] border-teal-500 cursor-pointer">
                 <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -113,16 +113,16 @@ export default function EcommerceSeoEcosystem() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 w-full overflow-hidden relative z-10 p-6 px-8">
+            <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 w-full overflow-hidden relative z-10 p-4 sm:p-6 sm:px-8">
               
               {/* Search Bar Row */}
-              <div className="flex items-center gap-6 mb-8">
-                <div className="font-sans font-bold text-[26px] tracking-tighter">
+              <div className="flex items-center gap-3 sm:gap-6 mb-5 sm:mb-8">
+                <div className="font-sans font-bold text-[20px] sm:text-[26px] tracking-tighter shrink-0">
                   <span className="text-[#4285F4]">{html($t("EcommerceSeoEcosystem__t17", "G"))}</span><span className="text-[#EA4335]">o</span><span className="text-[#FBBC05]">o</span><span className="text-[#4285F4]">g</span><span className="text-[#34A853]">l</span><span className="text-[#EA4335]">e</span>
                 </div>
-                <div className="flex-1 h-12 rounded-full border border-slate-200 bg-white shadow-sm flex items-center px-5 justify-between">
-                  <span className="text-[14px] text-slate-800">{html($t("EcommerceSeoEcosystem__t18", "minimalist leather backpack"))}</span>
-                  <div className="flex items-center gap-4 text-slate-400">
+                <div className="flex-1 min-w-0 h-10 sm:h-12 rounded-full border border-slate-200 bg-white shadow-sm flex items-center gap-2 px-3 sm:px-5 justify-between">
+                  <span className="min-w-0 truncate text-[12px] sm:text-[14px] text-slate-800">{html($t("EcommerceSeoEcosystem__t18", "minimalist leather backpack"))}</span>
+                  <div className="flex shrink-0 items-center gap-2 sm:gap-4 text-slate-400">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA4335" strokeWidth="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4285F4" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
                   </div>
@@ -130,22 +130,22 @@ export default function EcommerceSeoEcosystem() {
               </div>
 
               {/* Product Result */}
-              <div className="flex gap-8 items-start border-l-4 border-transparent">
-                <div className="w-[200px] h-[240px] bg-slate-50 rounded-xl overflow-hidden shrink-0 flex items-center justify-center relative p-2 shadow-inner">
+              <div className="flex gap-3 sm:gap-8 items-start sm:border-l-4 border-transparent">
+                <div className="w-[112px] h-[150px] sm:w-[200px] sm:h-[240px] bg-slate-50 rounded-xl overflow-hidden shrink-0 flex items-center justify-center relative p-2 shadow-inner">
                   <img src={$t("EcommerceSeoEcosystem__t19", "/backpack.webp")} alt={$t("EcommerceSeoEcosystem__t20", "Minimalist Leather Backpack")} className="w-full h-full object-contain mix-blend-multiply" />
                 </div>
                 
-                <div className="flex-1 pt-1">
-                  <div className="flex items-start gap-3 mb-2">
+                <div className="flex-1 min-w-0 pt-1">
+                  <div className="flex items-start gap-2 sm:gap-3 mb-2">
                     {/* Starburst Badge */}
-                    <div className="relative w-8 h-8 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="relative w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center shrink-0 mt-0.5">
                       <svg viewBox="0 0 24 24" className="absolute inset-0 w-full h-full text-amber-400 fill-current" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2l2.4 2.8 3.7-1 1.7 3.4 3.8 1.4-.7 3.8 2.8 2.4-2.8 2.4.7 3.8-3.8 1.4-1.7 3.4-3.7-1L12 22l-2.4-2.8-3.7 1-1.7-3.4-3.8-1.4.7-3.8L-1.3 12l2.8-2.4-.7-3.8 3.8-1.4 1.7-3.4 3.7 1z"/>
                       </svg>
                       <span className="text-[12px] font-bold text-slate-900 relative z-10">{html($t("EcommerceSeoEcosystem__t21", "1"))}</span>
                     </div>
                     <div>
-                      <h3 className="text-[#1a0dab] text-[18px] font-medium leading-tight hover:underline cursor-pointer">
+                      <h3 className="text-[#1a0dab] text-[14.5px] sm:text-[18px] font-medium leading-tight hover:underline cursor-pointer">
                         {html($t("EcommerceSeoEcosystem__t22", "Minimalist Leather Backpack"))}</h3>
                       <p className="text-small text-slate-500 mt-1">{rich($t("EcommerceSeoEcosystem__t23", "Stylish • Durable • Everyday Use"))}</p>
                     </div>
@@ -160,7 +160,7 @@ export default function EcommerceSeoEcosystem() {
                     <span className="text-[13px] text-slate-500">{html($t("EcommerceSeoEcosystem__t24", "(320)"))}</span>
                   </div>
                   
-                  <div className="mb-1 text-[22px] font-bold text-[#132a43]">{html($t("EcommerceSeoEcosystem__t25", "$79.99"))}</div>
+                  <div className="mb-1 text-[19px] sm:text-[22px] font-bold text-[#132a43]">{html($t("EcommerceSeoEcosystem__t25", "$79.99"))}</div>
                   <div className="text-[13px] text-green-700 font-semibold mb-4">{html($t("EcommerceSeoEcosystem__t26", "In Stock"))}</div>
                   
                   <div className="flex items-center gap-1.5 text-[13px] text-slate-600 font-medium">
@@ -171,7 +171,7 @@ export default function EcommerceSeoEcosystem() {
             </div>
 
             {/* Bottom Floating Card */}
-            <div className="bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.06)] border border-slate-100 p-5 flex items-center gap-5 w-[92%] z-20">
+            <div className="bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.06)] border border-slate-100 p-4 sm:p-5 flex items-center gap-3 sm:gap-5 w-full sm:w-[92%] z-20">
               <div className="w-14 h-14 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
               </div>
@@ -183,9 +183,9 @@ export default function EcommerceSeoEcosystem() {
           </div>
 
           {/* Right Cards */}
-          <div className="w-full xl:w-[320px] flex flex-col gap-6 relative z-20 shrink-0">
+          <div className="w-full xl:w-[320px] flex flex-col gap-4 sm:gap-6 relative z-20 shrink-0">
             {/* Card 3: Google Images */}
-            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 relative">
+            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-5 sm:p-6 relative">
               <svg className="absolute hidden xl:block top-1/2 right-[100%] w-[50px] h-[100px] pointer-events-none z-0" style={{ transform: 'translate(0px, -20px)', overflow: 'visible' }}>
                 <path d="M 50 20 C 25 20, 25 80, 0 80" fill="none" stroke="#6366f1" strokeWidth="1.5" />
                 <circle cx="0" cy="80" r="4" fill="#6366f1" />
@@ -205,7 +205,7 @@ export default function EcommerceSeoEcosystem() {
             </div>
 
             {/* Card 4: AI & Voice */}
-            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 relative">
+            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-5 sm:p-6 relative">
               <svg className="absolute hidden xl:block top-1/2 right-[100%] w-[50px] h-[40px] pointer-events-none z-0" style={{ transform: 'translate(0px, -20px)', overflow: 'visible' }}>
                 <path d="M 50 20 L 0 20" fill="none" stroke="#10b981" strokeWidth="1.5" />
                 <circle cx="0" cy="20" r="4" fill="#10b981" />
@@ -225,7 +225,7 @@ export default function EcommerceSeoEcosystem() {
             </div>
 
             {/* Card 5: YouTube */}
-            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 relative">
+            <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 p-5 sm:p-6 relative">
               <svg className="absolute hidden xl:block bottom-1/2 right-[100%] w-[50px] h-[120px] pointer-events-none z-0" style={{ transform: 'translate(0px, 20px)', overflow: 'visible' }}>
                 <path d="M 50 100 C 25 100, 25 0, 0 0" fill="none" stroke="#ef4444" strokeWidth="1.5" />
                 <circle cx="0" cy="0" r="4" fill="#ef4444" />
@@ -247,11 +247,11 @@ export default function EcommerceSeoEcosystem() {
         </div>
 
         {/* Bottom Logos Bar */}
-        <div className="mt-10 max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-100 p-6 relative z-20">
+        <div className="mt-6 sm:mt-10 max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-100 p-6 relative z-20">
           <div className="text-center mb-6">
             <span className="text-sm font-bold text-[#132a43]">{html($t("EcommerceSeoEcosystem__t39", "Helping Stores Get Found Across All Major Channels"))}</span>
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 max-sm:[&>div>div]:flex max-sm:[&>div>div]:h-7 max-sm:[&>div>div]:items-center sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-8 md:gap-12">
             
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
               <div className="font-sans font-bold text-xl tracking-tighter">

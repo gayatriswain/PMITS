@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
@@ -301,6 +301,26 @@ const STEPS__cms = [
 export default function ShopifyStoreArchitecture() {
   const $t = useCmsText();
   const STEPS = useCmsData("ShopifyStoreArchitecture__STEPS", STEPS__cms);
+
+  // Below lg the journey is a swipeable row: the icon row highlights whichever step is centred.
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const fromCentre = (el: Element, track: Element) => {
+    const a = el.getBoundingClientRect();
+    const b = track.getBoundingClientRect();
+    return a.left + a.width / 2 - (b.left + b.width / 2);
+  };
+  const onTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const gaps = Array.from(track.children, (c) => Math.abs(fromCentre(c, track)));
+    setActiveStep(gaps.indexOf(Math.min(...gaps)));
+  };
+  const showStep = (i: number) => {
+    const track = trackRef.current;
+    const step = track?.children[i];
+    if (track && step) track.scrollBy({ left: fromCentre(step, track), behavior: "smooth" });
+  };
   return (
     <section className="relative w-full bg-[#fcfdfd] py-16 overflow-hidden border-t border-slate-100">
       <div className="max-w-[1600px] mx-auto px-4 md:px-8">
@@ -345,7 +365,7 @@ export default function ShopifyStoreArchitecture() {
           </div>
 
           {/* Right Column (Horizontal Flow - Scaled Down) */}
-          <div className="flex-1 w-full relative">
+          <div className="flex-1 w-full min-w-0 relative">
             
             {/* Top Badge */}
             <div className="flex justify-center mb-8 w-full">
@@ -357,14 +377,44 @@ export default function ShopifyStoreArchitecture() {
             </div>
 
 
-            <div className="flex flex-wrap md:flex-nowrap justify-center xl:justify-start items-start gap-3 md:gap-4 lg:gap-5 relative z-10 w-full max-w-[1100px]">
+            {/* Below lg: all step icons in one row; tapping one slides its screen into view */}
+            <div className="relative grid grid-cols-5 mb-6 lg:hidden max-w-[520px] mx-auto">
+              <span aria-hidden className="absolute top-6 left-[10%] right-[10%] border-t-[1.5px] border-dashed border-[#bce4d6]" />
+              {STEPS.map((step, i) => (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => showStep(i)}
+                  aria-label={`Show ${step.title}`}
+                  aria-pressed={i === activeStep}
+                  className="relative flex min-w-0 flex-col items-center gap-1.5"
+                >
+                  <span
+                    className={`flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-sm transition-colors duration-300 ${
+                      i === activeStep ? "border-[#0d9488] bg-[#e6f4f1]" : "border-white bg-white"
+                    }`}
+                  >
+                    <span className="flex scale-[0.68]">{step.icon}</span>
+                  </span>
+                  <span className={`text-[10.5px] max-[374px]:text-[9px] leading-tight ${i === activeStep ? "font-bold text-[#0b3b35]" : "font-medium text-slate-500"}`}>
+                    {step.title}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div
+              ref={trackRef}
+              onScroll={onTrackScroll}
+              className="flex items-start lg:justify-center xl:justify-start gap-4 lg:gap-5 relative z-10 w-full max-w-[1100px] max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory max-lg:pt-2 max-lg:pb-2 max-sm:px-[calc(50%-125px)] sm:max-lg:px-[calc(50%-100px)] max-lg:[scrollbar-width:none]"
+            >
               {STEPS.map((step, index) => (
-                <div key={step.id} className="relative flex flex-col items-center w-[180px] md:w-[200px] xl:w-[220px] shrink-0">
+                <div key={step.id} className="relative flex flex-col items-center w-[200px] xl:w-[220px] shrink-0 max-lg:snap-center max-sm:[zoom:1.25]">
                   
                   {/* Connectors (Top) */}
 
                   {/* Step Number & Connector Line */}
-                  <div className="flex flex-col items-center mb-1.5 z-20 relative">
+                  <div className="flex flex-col items-center mb-1.5 z-20 relative max-lg:hidden">
                     <div className="w-7 h-7 rounded-full bg-white border border-[#75ae9c] flex items-center justify-center shadow-sm z-10">
                       <span className="text-[10px] font-black text-[#0a302a]">{step.id}</span>
                     </div>
@@ -372,7 +422,7 @@ export default function ShopifyStoreArchitecture() {
                   </div>
 
                   {/* Step Icon */}
-                  <div className="w-[72px] h-[72px] rounded-full bg-white flex items-center justify-center shadow-[0_8px_20px_rgb(0,0,0,0.06)] mb-4 z-20 relative">
+                  <div className="w-[72px] h-[72px] rounded-full bg-white flex items-center justify-center shadow-[0_8px_20px_rgb(0,0,0,0.06)] mb-4 z-20 relative max-lg:hidden">
                     <div className="scale-[0.9]">{step.icon}</div>
                   </div>
 
@@ -404,7 +454,7 @@ export default function ShopifyStoreArchitecture() {
         </div>
 
         {/* Results Banner */}
-        <div className="mt-16 w-full bg-white border border-slate-100 rounded-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 md:p-8 flex flex-col xl:flex-row items-center gap-8 xl:gap-12 relative z-20">
+        <div className="mt-6 sm:mt-16 w-full bg-white border border-slate-100 rounded-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 md:p-8 flex flex-col xl:flex-row items-center gap-8 xl:gap-12 relative z-20">
           
           {/* Left Text */}
           <div className="flex-1 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6 w-full">
