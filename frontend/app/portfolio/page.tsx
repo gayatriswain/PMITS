@@ -6,13 +6,13 @@ import Container from "../components/shared/Container";
 import PortfolioHero, { type HeroProject } from "../components/portfolio/PortfolioHero";
 import PortfolioShowcase, { type PortfolioCardItem } from "../components/portfolio/PortfolioShowcase";
 import TrustedBar from "../components/shared/TrustedBar";
-import CtaSection from "../components/shared/CtaSection";
+import FAQSection from "../components/shared/FAQSection";
 import { CmsSlot } from "@/components/cms/CmsSections";
 import JsonLd from "@/components/cms/JsonLd";
 
 /**
  * Portfolio listing: concave 3D hero (its screens are the projects marked Featured in Admin -> Portfolio),
- * client logos, the projects grid and the consultation CTA. Texts are edited in Admin -> Pages -> Portfolio.
+ * client logos, the projects grid and the FAQ. Texts are edited in Admin -> Pages -> Portfolio.
  */
 type Project = {
   _id: string;
@@ -83,8 +83,8 @@ export default async function PortfolioPage() {
       {/* 3. Projects grid */}
       <CmsSlot path="/portfolio" k="showcase"><PortfolioShowcase cmsProjects={cmsCards} /></CmsSlot>
 
-      {/* 4. Consultation CTA */}
-      <CmsSlot path="/portfolio" k="cta-section"><CtaSection /></CmsSlot>
+      {/* 4. Frequently asked questions (this page's own FAQ, edited in Admin -> Pages -> Portfolio) */}
+      <CmsSlot path="/portfolio" k="faq-section"><FAQSection /></CmsSlot>
     </main>
   );
 }

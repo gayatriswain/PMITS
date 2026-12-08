@@ -178,18 +178,30 @@ export default function Header({ cms }: { cms?: HeaderCms } = {}) {
                     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closeMega(0);
                   }}
                 >
-                  <button
-                    type="button"
-                    className={`flex items-center gap-1 font-sans text-sm font-medium transition-colors hover:text-teal-700 ${
-                      servicesOpen ? "text-teal-700" : "text-zinc-700"
-                    }`}
-                    aria-expanded={servicesOpen}
-                    aria-haspopup="true"
-                    aria-controls="services-mega"
-                    onClick={() => (servicesOpen ? closeAll() : openMega())}
-                  >
-                    {link.label} <ChevronDownIcon className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <Link
+                      href={link.href || "/services"}
+                      onClick={() => closeAll()}
+                      className={`font-sans text-sm font-medium transition-colors hover:text-teal-700 ${
+                        servicesOpen || pathname === "/services" ? "text-teal-700" : "text-zinc-700"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className={`cursor-pointer p-0.5 transition-colors hover:text-teal-700 ${
+                        servicesOpen ? "text-teal-700" : "text-zinc-700"
+                      }`}
+                      aria-label={`Toggle ${link.label} menu`}
+                      aria-expanded={servicesOpen}
+                      aria-haspopup="true"
+                      aria-controls="services-mega"
+                      onClick={() => (servicesOpen ? closeAll() : openMega())}
+                    >
+                      <ChevronDownIcon className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
 
                   {/* panel is as wide as its content and centred under the nav row (the top padding bridges the hover gap) */}
                   <AnimatePresence>
@@ -250,14 +262,24 @@ export default function Header({ cms }: { cms?: HeaderCms } = {}) {
             {navLinks.map((link) =>
               link.dropdown ? (
                 <div key={link.label}>
-                  <button
-                    className="flex w-full items-center justify-between rounded-lg px-2 py-2.5 text-left font-sans text-sm font-medium text-zinc-700"
-                    onClick={() => setMobileServicesOpen((v) => !v)}
-                    aria-expanded={mobileServicesOpen}
-                  >
-                    {link.label}
-                    <ChevronDownIcon className={`transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  <div className="flex w-full items-center justify-between rounded-lg px-2 py-2.5">
+                    <Link
+                      href={link.href || "/services"}
+                      className="flex-1 text-left font-sans text-sm font-medium text-zinc-700 hover:text-teal-700"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${link.label} submenu`}
+                      className="cursor-pointer rounded-md p-1 text-zinc-700 hover:bg-slate-100"
+                      onClick={() => setMobileServicesOpen((v) => !v)}
+                      aria-expanded={mobileServicesOpen}
+                    >
+                      <ChevronDownIcon className={`transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
                   <AnimatePresence initial={false}>
                     {mobileServicesOpen && (
                       <motion.div

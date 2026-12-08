@@ -219,7 +219,7 @@ export default function SocialMediaMarketingContentGrid() {
   const columnSpeeds = isMobile ? MOBILE_COLUMN_SPEEDS : DESKTOP_COLUMN_SPEEDS;
 
   return (
-    <section className="relative w-full bg-white py-16 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white pt-8 pb-16 lg:pt-10 lg:pb-24 overflow-hidden">
       <Container>
         {/* Header */}
         <motion.div

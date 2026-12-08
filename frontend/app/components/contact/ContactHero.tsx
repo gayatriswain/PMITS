@@ -151,7 +151,7 @@ export default function ContactHero({
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE }}
-            className="max-w-2xl"
+            className="max-w-2xl lg:pr-8 xl:pr-12"
           >
             {/* Eyebrow badge */}
             <span
@@ -179,7 +179,7 @@ export default function ContactHero({
               {/* Hand-drawn teal brush underline + subtle top-right sparkle strokes */}
               <svg
                 viewBox="0 0 210 18"
-                className="pointer-events-none -mt-1 ml-[38%] w-[205px] sm:w-[270px] xl:w-[310px]"
+                className="pointer-events-none -mt-1 ml-[38%] w-[56%] max-w-[305px]"
                 fill="none"
                 aria-hidden
               >

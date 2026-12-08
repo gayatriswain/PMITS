@@ -231,7 +231,7 @@ export default function CustomCrmChallenge() {
   const $t = useCmsText();
   const painPoints = useCmsData("CustomCrmChallenge__painPoints", painPoints__cms);
   return (
-    <section className="relative w-full bg-white py-16 sm:py-20 font-sans">
+    <section className="relative w-full bg-white py-10 sm:py-12 font-sans">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* ======================= LEFT: COPY ======================= */}

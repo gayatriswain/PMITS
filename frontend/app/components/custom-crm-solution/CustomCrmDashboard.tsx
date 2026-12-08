@@ -11,7 +11,7 @@ import { html } from "@/components/cms/rich";
  * scaled to fit the blank screen of the hero's frame image, so it stays sharp at every size.
  */
 const W = 760;
-const H = 440;
+const H = 448;
 
 const NAVY = "#0b1f3f";
 const TEAL = "#0f8a83";
@@ -127,7 +127,7 @@ export default function CustomCrmDashboard() {
   return (
     <div ref={ref} className="h-full w-full overflow-hidden">
       <div
-        className="flex origin-top-left select-none overflow-hidden rounded-[10px] bg-[#f4f7fb] text-left"
+        className="flex origin-top-left select-none overflow-hidden rounded-[14px] bg-[#f4f7fb] text-left"
         style={{ width: W, height: H, transform: `scale(${scale})`, visibility: scale ? "visible" : "hidden", color: NAVY }}
       >
         {/* sidebar */}

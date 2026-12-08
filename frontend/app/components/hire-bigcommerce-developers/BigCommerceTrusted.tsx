@@ -3,8 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Globe } from "lucide-react";
+import DottedMap from "dotted-map/without-countries";
 import Container from "../shared/Container";
 import CountUp from "../shared/CountUp";
+import WORLD_DOT_MAP from "../shared/worldDotMap";
 import { ArrowRight, Eyebrow, Icon, QUOTE_HREF, ease, fadeUp, heading, type IconName } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
@@ -26,26 +29,46 @@ const stats__cms: { icon: IconName; value: React.ReactNode; label: [string, stri
   { icon: "shieldCheck", value: <CountUp to={99.99} decimals={2} suffix="%" />, label: ["Platform Uptime", "You Can Rely On"] },
 ];
 
-/** Dotted "continent" blob used as the world-map decoration. */
-function DotMap({ className = "", seed = 1 }: { className?: string; seed?: number }) {
-  const dots: [number, number][] = [];
-  let s = seed * 9301;
-  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-  for (let y = 0; y < 26; y++) {
-    for (let x = 0; x < 40; x++) {
-      const nx = x / 40, ny = y / 26;
-      const blob1 = (nx - 0.28) ** 2 / 0.06 + (ny - 0.35) ** 2 / 0.08 < 1;
-      const blob2 = (nx - 0.38) ** 2 / 0.02 + (ny - 0.78) ** 2 / 0.05 < 1;
-      const blob3 = (nx - 0.72) ** 2 / 0.07 + (ny - 0.4) ** 2 / 0.09 < 1;
-      if ((blob1 || blob2 || blob3) && rnd() > 0.12) dots.push([x, y]);
-    }
-  }
+/** Precomputed dense world map split cleanly into Left (Americas) and Right (Eurasia/Oceania) wings. */
+const worldMap = new DottedMap({ map: JSON.parse(WORLD_DOT_MAP) });
+const allPts = worldMap.getPoints();
+
+function buildWingSvgUri(pts: typeof allPts, viewBox: string) {
+  const circles = pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="0.32" fill="#9bd3e2"/>`).join("");
+  return `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg">${circles}</svg>`,
+  )}`;
+}
+
+const LEFT_WING_URI = buildWingSvgUri(allPts.filter((p) => p.x <= 48), "0 0 49 66");
+const RIGHT_WING_URI = buildWingSvgUri(allPts.filter((p) => p.x >= 50), "50 0 74 66");
+
+function RealWorldDotMap() {
   return (
-    <svg viewBox="0 0 400 260" className={`pointer-events-none ${className}`} aria-hidden>
-      {dots.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x * 10 + 5} cy={y * 10 + 5} r="2.2" fill="#7cc4e8" opacity="0.55" />
-      ))}
-    </svg>
+    <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
+      {/* Left wing (Americas) with soft inner feather fade */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={LEFT_WING_URI}
+        alt=""
+        className="absolute left-0 lg:left-[2%] top-1/2 -translate-y-1/2 h-[205px] lg:h-[225px] w-auto max-w-none select-none opacity-85"
+        style={{
+          maskImage: "linear-gradient(to right, #000 0%, #000 72%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to right, #000 0%, #000 72%, transparent 100%)",
+        }}
+      />
+      {/* Right wing (Eurasia & Oceania) with soft inner feather fade */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={RIGHT_WING_URI}
+        alt=""
+        className="absolute right-0 lg:right-[2%] top-1/2 -translate-y-1/2 h-[205px] lg:h-[225px] w-auto max-w-none select-none opacity-85"
+        style={{
+          maskImage: "linear-gradient(to left, #000 0%, #000 74%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to left, #000 0%, #000 74%, transparent 100%)",
+        }}
+      />
+    </div>
   );
 }
 
@@ -84,7 +107,7 @@ export default function BigCommerceTrusted() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease }}
-          className="relative mx-auto mt-10 max-w-[1100px] overflow-hidden rounded-2xl border border-white bg-white px-4 py-7 shadow-[0_24px_50px_-34px_rgba(11,26,74,0.45)]"
+          className="relative z-20 mx-auto mt-10 max-w-[1100px] overflow-hidden rounded-2xl border border-white bg-white px-4 py-7 shadow-[0_24px_50px_-34px_rgba(11,26,74,0.45)]"
         >
           <div className="flex w-max items-center md:w-full">
             {/* marquee on small screens, static evenly spaced row from md up */}
@@ -98,11 +121,10 @@ export default function BigCommerceTrusted() {
           </div>
         </motion.div>
 
-        {/* stats */}
-        <div className="relative mx-auto mt-10 max-w-[1100px]">
-          <DotMap className="absolute -left-10 top-0 hidden w-[260px] lg:block" seed={2} />
-          <DotMap className="absolute -right-10 top-0 hidden w-[260px] scale-x-[-1] lg:block" seed={5} />
-          <ul className="relative mx-auto grid max-w-[720px] grid-cols-2 gap-y-8 md:grid-cols-4">
+        {/* stats with real dotted world map wings */}
+        <div className="relative mx-auto mt-10 max-w-[1360px] overflow-hidden py-8">
+          <RealWorldDotMap />
+          <ul className="relative z-10 mx-auto grid max-w-[740px] grid-cols-2 gap-y-8 md:grid-cols-4">
             {stats.map((s, i) => (
               <motion.li
                 key={s.label[0]}
@@ -111,13 +133,19 @@ export default function BigCommerceTrusted() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
-                className={`group flex flex-col items-center px-3 text-center ${i > 0 ? "md:border-l md:border-slate-200" : ""}`}
+                className="group relative flex flex-col items-center px-3 text-center"
               >
+                {i > 0 && (
+                  <span
+                    aria-hidden
+                    className="hidden md:block absolute left-0 top-5 bottom-3 w-px bg-slate-200/90"
+                  />
+                )}
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border border-slate-100 bg-white text-[#0d8f9a] shadow-[0_10px_24px_-14px_rgba(13,143,154,0.6)] transition-transform duration-300 group-hover:-translate-y-1">
-                  <Icon name={s.icon} className="h-7 w-7" />
+                  {s.icon === "network" ? <Globe className="h-7 w-7" strokeWidth={1.65} /> : <Icon name={s.icon} className="h-7 w-7" />}
                 </span>
-                <p className={`${heading.className} mt-3 text-2xl font-bold text-[#0b1a4a]`}>{s.value}</p>
-                <p className="text-small text-slate-600">
+                <p className={`${heading.className} mt-3 text-[25px] sm:text-[26px] font-bold text-[#0b1a4a] leading-tight`}>{s.value}</p>
+                <p className="mt-1 text-[13px] leading-snug text-slate-600">
                   {s.label[0]}
                   <br />
                   {s.label[1]}
@@ -125,8 +153,8 @@ export default function BigCommerceTrusted() {
               </motion.li>
             ))}
           </ul>
-          <div className="mt-8 flex justify-center">
-            <Link href={QUOTE_HREF} className="group inline-flex items-center gap-3 text-[15px] font-semibold text-[#0d8f9a]">
+          <div className="relative z-10 mt-9 flex justify-center">
+            <Link href={QUOTE_HREF} className="group inline-flex items-center gap-3 text-[14px] sm:text-[15px] font-semibold text-[#0d8f9a]">
               {$t("BigCommerceTrusted__t7", "See all customer stories")}<span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0d8f9a] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
