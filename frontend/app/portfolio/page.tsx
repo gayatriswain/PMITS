@@ -6,12 +6,13 @@ import Container from "../components/shared/Container";
 import PortfolioHero, { type HeroProject } from "../components/portfolio/PortfolioHero";
 import PortfolioShowcase, { type PortfolioCardItem } from "../components/portfolio/PortfolioShowcase";
 import TrustedBar from "../components/shared/TrustedBar";
+import { CURATED_PORTFOLIO } from "../components/portfolio/portfolioData";
 import FAQSection from "../components/shared/FAQSection";
 import { CmsSlot } from "@/components/cms/CmsSections";
 import JsonLd from "@/components/cms/JsonLd";
 
 /**
- * Portfolio listing: concave 3D hero (its screens are the projects marked Featured in Admin -> Portfolio),
+ * Portfolio listing: concave 3D hero (project cards: the ones marked Featured in Admin -> Portfolio),
  * client logos, the projects grid and the FAQ. Texts are edited in Admin -> Pages -> Portfolio.
  */
 type Project = {
@@ -62,10 +63,12 @@ export default async function PortfolioPage() {
     };
   });
 
-  // the hero's 3D wall: projects marked Featured (in their admin order)
-  const heroProjects: HeroProject[] = projects
-    .filter((p) => p.featured)
-    .map((p) => ({ slug: p.slug, name: p.name, image: cmsImage(p.featuredImage)?.src, accent: p.accent || undefined }));
+  // the hero's 3D wall: projects marked Featured (in their admin order), or all of them when none is;
+  // the built-in projects stand in only when the CMS cannot be reached
+  const featured = projects.filter((p) => p.featured);
+  const heroProjects: HeroProject[] = res
+    ? (featured.length ? featured : projects).map((p) => ({ slug: p.slug, name: p.name, category: p.category, image: cmsImage(p.featuredImage)?.src, accent: p.accent || undefined }))
+    : CURATED_PORTFOLIO.map((p) => ({ slug: p.slug!, name: p.name, category: p.category, image: p.image }));
 
   return (
     <main className="min-h-screen bg-white font-sans">
@@ -81,7 +84,7 @@ export default async function PortfolioPage() {
       </section>
 
       {/* 3. Projects grid */}
-      <CmsSlot path="/portfolio" k="showcase"><PortfolioShowcase cmsProjects={cmsCards} /></CmsSlot>
+      <CmsSlot path="/portfolio" k="showcase"><PortfolioShowcase cmsProjects={res ? cmsCards : undefined} /></CmsSlot>
 
       {/* 4. Frequently asked questions (this page's own FAQ, edited in Admin -> Pages -> Portfolio) */}
       <CmsSlot path="/portfolio" k="faq-section"><FAQSection /></CmsSlot>

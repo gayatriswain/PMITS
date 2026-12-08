@@ -19,6 +19,7 @@ const IconField = dynamic(() => import("./IconField").then((m) => m.IconField), 
   ssr: false,
   loading: () => <div className="h-11 animate-pulse rounded-xl border border-slate-200 bg-slate-50" />,
 });
+const HtmlContentEditor = dynamic(() => import("./HtmlContentEditor").then((m) => m.HtmlContentEditor), { ssr: false });
 const InlineRichText = dynamic(() => import("./InlineRichText").then((m) => m.InlineRichText), {
   ssr: false,
   loading: () => <div className="h-[76px] animate-pulse rounded-lg border border-slate-200 bg-slate-50" />,
@@ -26,7 +27,7 @@ const InlineRichText = dynamic(() => import("./InlineRichText").then((m) => m.In
 
 export type FieldType =
   | "text" | "textarea" | "richtext" | "richinline" | "image" | "link" | "number" | "boolean" | "select" | "list"
-  | "tags" | "date" | "datetime" | "relation" | "seo" | "email" | "url" | "password" | "textlist" | "slug" | "json" | "href" | "group" | "icon";
+  | "tags" | "date" | "datetime" | "relation" | "seo" | "email" | "url" | "password" | "textlist" | "slug" | "json" | "href" | "group" | "icon" | "html";
 
 export type FieldDef = {
   name: string;
@@ -344,6 +345,9 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
     case "json":
       control = <textarea id={id} rows={6} className={`${inputCls} font-mono text-xs`} value={str} onChange={(e) => onChange(e.target.value)} spellCheck={false} />;
       break;
+    case "html":
+      control = <HtmlContentEditor value={str} onChange={onChange} placeholder={field.placeholder} />;
+      break;
     case "richtext":
       control = <RichTextEditor value={str} onChange={onChange} placeholder={field.placeholder} />;
       break;
@@ -448,7 +452,7 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
         />
       );
   }
-  const wide = ["richtext", "richinline", "list", "seo", "textarea", "image", "json", "textlist", "relation", "link", "group"].includes(field.type);
+  const wide = ["html", "richtext", "richinline", "list", "seo", "textarea", "image", "json", "textlist", "relation", "link", "group"].includes(field.type);
   return (
     <div data-fpath={path} className={wide && !field.half ? "sm:col-span-2" : ""}>
       {!hideLabel && (

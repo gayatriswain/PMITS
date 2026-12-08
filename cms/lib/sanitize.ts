@@ -28,6 +28,44 @@ export function sanitizeRichText(html: string | undefined | null): string {
 }
 
 /**
+ * The Portfolio "Content" field: the admin may paste their own HTML, so layout tags, tables, inline
+ * styles and video embeds are kept too. Scripts, event handlers and javascript: URLs are still removed.
+ */
+export function sanitizeContentHtml(html: string | undefined | null): string {
+  if (!html) return "";
+  return sanitizeHtml(html, {
+    allowedTags: [
+      "h1", "h2", "h3", "h4", "h5", "h6", "p", "br", "hr", "strong", "b", "em", "i", "u", "s", "small", "sup", "sub", "mark",
+      "a", "ul", "ol", "li", "dl", "dt", "dd", "blockquote", "code", "pre", "span", "div", "section", "article", "header", "footer",
+      "img", "figure", "figcaption", "video", "source", "iframe",
+      "table", "caption", "colgroup", "col", "thead", "tbody", "tfoot", "tr", "th", "td",
+    ],
+    allowedAttributes: {
+      "*": ["class", "style", "id"],
+      a: ["href", "title", "target", "rel"],
+      img: ["src", "alt", "title", "width", "height", "loading"],
+      video: ["src", "poster", "controls", "autoplay", "muted", "loop", "playsinline", "preload", "width", "height"],
+      source: ["src", "type"],
+      iframe: ["src", "title", "width", "height", "allow", "allowfullscreen", "frameborder", "loading"],
+      th: ["colspan", "rowspan"],
+      td: ["colspan", "rowspan"],
+    },
+    allowedIframeHostnames: ["www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "player.vimeo.com", "www.google.com"],
+    exclusiveFilter: (frame) => frame.tag === "iframe" && !frame.attribs.src, // an embed from any other site
+    allowedSchemes: ["http", "https", "mailto", "tel"],
+    allowedSchemesByTag: { img: ["http", "https"] },
+    allowProtocolRelative: false,
+    transformTags: {
+      a: (tagName, attribs) => ({
+        tagName,
+        attribs: attribs.target === "_blank" ? { ...attribs, rel: "noopener noreferrer" } : attribs,
+      }),
+      img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy" } }),
+    },
+  });
+}
+
+/**
  * Paragraph-level formatting for website section text (InlineRichText in the admin): bold, italic,
  * underline, strike, links and line breaks only. Anything else is dropped (its text is kept).
  */

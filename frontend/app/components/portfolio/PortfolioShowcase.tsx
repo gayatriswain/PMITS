@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Layers,
   LayoutGrid,
   Monitor,
@@ -31,6 +33,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type SortOption = "featured" | "newest" | "name";
 
+const PER_PAGE = 6;
+
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "All Projects": cmsIcon("PortfolioShowcase__i1", LayoutGrid),
   "Web Design": cmsIcon("PortfolioShowcase__i2", Monitor),
@@ -46,17 +50,15 @@ const SORT_LABELS__cms: Record<SortOption, string> = {
 };
 
 export default function PortfolioShowcase({
-  cmsProjects = [],
+  cmsProjects,
 }: {
   cmsProjects?: PortfolioCardItem[];
 }) {
   const $t = useCmsText();
   const SORT_LABELS = useCmsData("PortfolioShowcase__SORT_LABELS", SORT_LABELS__cms);
-  const items = useMemo(() => {
-    if (!cmsProjects.length) return CURATED_PORTFOLIO;
-    // the year comes from the project in the admin (none is made up when it is empty)
-    return cmsProjects;
-  }, [cmsProjects]);
+  // the list is exactly what Admin -> Portfolio has published (even when that is nothing);
+  // the built-in projects are only a stand-in for when the CMS cannot be reached
+  const items = useMemo(() => cmsProjects ?? CURATED_PORTFOLIO, [cmsProjects]);
 
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Projects");
@@ -131,6 +133,18 @@ export default function PortfolioShowcase({
     }
     return list;
   }, [items, query, selectedCategory, selectedTech, selectedYear, sortBy]);
+
+  // 6 projects per page; any new search, filter or sort starts again at page 1
+  const filterKey = [query, selectedCategory, selectedTech, selectedYear, sortBy].join("|");
+  const [pager, setPager] = useState({ key: "", page: 1 });
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const page = pager.key === filterKey ? Math.min(pager.page, totalPages) : 1;
+  const pageItems = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const goTo = (next: number) => {
+    setPager({ key: filterKey, page: next });
+    gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const hasActiveFilters =
     query.trim().length > 0 ||
@@ -320,8 +334,8 @@ export default function PortfolioShowcase({
 
         {/* 2-Column Showcase Cards Grid matching reference image */}
         {filtered.length > 0 ? (
-          <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-9 md:grid-cols-2">
-            {filtered.map((p, idx) => {
+          <div ref={gridRef} className="mt-7 grid scroll-mt-32 grid-cols-1 gap-x-7 gap-y-9 md:grid-cols-2">
+            {pageItems.map((p, idx) => {
               const href = p.slug ? `/portfolio/${p.slug}` : "/contact";
               return (
                 <motion.article
@@ -398,8 +412,9 @@ export default function PortfolioShowcase({
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-14 text-center">
             <p className="text-base font-semibold text-slate-700">
-              {html($t("PortfolioShowcase__t14", "No projects matched “"))}{query}&rdquo;
+              {items.length ? <>{html($t("PortfolioShowcase__t14", "No projects matched “"))}{query}&rdquo;</> : html($t("PortfolioShowcase__t17", "New projects are coming soon."))}
             </p>
+            {items.length > 0 && (<>
             <p className="mt-1.5 text-sm text-slate-500">
               {html($t("PortfolioShowcase__t15", "Try another keyword, technology, or reset your active filters."))}</p>
             <button
@@ -409,7 +424,43 @@ export default function PortfolioShowcase({
               style={{ backgroundColor: TEAL }}
             >
               {html($t("PortfolioShowcase__t16", "Reset Search & Filters"))}</button>
+            </>)}
           </div>
+        )}
+
+        {totalPages > 1 && (
+          <nav aria-label="Projects pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => goTo(page - 1)}
+              disabled={page === 1}
+              aria-label="Previous page"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#0d7d71] hover:text-[#0d7d71] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => goTo(n)}
+                aria-current={n === page ? "page" : undefined}
+                className={`flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold transition cursor-pointer ${n === page ? "border-transparent text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0d7d71] hover:text-[#0d7d71]"}`}
+                style={n === page ? { backgroundColor: TEAL } : undefined}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => goTo(page + 1)}
+              disabled={page === totalPages}
+              aria-label="Next page"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#0d7d71] hover:text-[#0d7d71] disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </nav>
         )}
       </Container>
     </section>

@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BarChart3, Bell, Box, ChevronRight, CreditCard, LayoutTemplate, Megaphone, Play, Puzzle, Search, type LucideIcon } from "lucide-react";
+import { BarChart3, Bell, Box, ChevronRight, CreditCard, LayoutTemplate, Megaphone, Phone, Puzzle, Search, type LucideIcon } from "lucide-react";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
@@ -81,7 +81,7 @@ export default function HireShopifyExpect() {
                 <CmsIcon k="HireShopifyExpect__i9" icon={ChevronRight} className="h-5 w-5" />
               </Link>
               <Link href={$t("HireShopifyExpect__t7", "/contact")} className="group flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition-transform group-hover:scale-105"><CmsIcon k="HireShopifyExpect__i10" icon={Play} className="h-4 w-4 fill-current" style={{ color: INK }} /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition-transform group-hover:scale-105"><CmsIcon k="HireShopifyExpect__i10" icon={Phone} className="h-4 w-4 fill-current" style={{ color: INK }} /></span>
                 <span className="border-b-2 border-[#139b8c]/60 pb-0.5 text-[15px] font-medium" style={{ color: INK }}>{html($t("HireShopifyExpect__t8", "Talk to Our Shopify Experts"))}</span>
               </Link>
             </div>

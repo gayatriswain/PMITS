@@ -243,7 +243,7 @@ const PortfolioSchema = new Schema(
     slug: { ...slugField },
     client: { type: String, trim: true, maxlength: 200 },
     category: { type: String, trim: true, maxlength: 120, index: true },
-    description: { type: String, maxlength: 20000 },
+    description: { type: String, maxlength: 500000 },
     challenge: { type: String, maxlength: 10000 },
     solution: { type: String, maxlength: 10000 },
     results: { type: String, maxlength: 10000 },

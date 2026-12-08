@@ -169,7 +169,7 @@ export const portfolioSchema = z.object({
   slug,
   client: opt(200),
   category: opt(120),
-  description: z.string().max(20000).optional(),
+  description: z.string().max(500000, "Content is too long (500,000 characters at most)").optional(),
   challenge: z.string().max(10000).optional(),
   solution: z.string().max(10000).optional(),
   results: z.string().max(10000).optional(),

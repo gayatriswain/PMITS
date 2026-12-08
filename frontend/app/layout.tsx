@@ -91,7 +91,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${jakarta.variable} ${inter.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      {/* browser extensions (ColorZilla etc.) add attributes to <body> before React loads */}
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Header
           cms={{
             header: headerItems,

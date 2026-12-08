@@ -12,7 +12,7 @@ import {
   testimonialSchema,
 } from "@/lib/validation/schemas";
 import type { Permission } from "@/lib/permissions";
-import { readingTimeMinutes, sanitizeRichText } from "@/lib/sanitize";
+import { readingTimeMinutes, sanitizeContentHtml, sanitizeRichText } from "@/lib/sanitize";
 import { tags } from "@/lib/revalidate";
 import { beforeCategoryDelete, withDefaultCategory } from "@/lib/services/blogCategories";
 import { HttpError } from "@/lib/api";
@@ -122,7 +122,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     perms: content,
     statusField: "status",
     publicStatuses: ["published"],
-    prepare: (d) => ({ ...d, description: sanitizeRichText(d.description as string) }),
+    prepare: (d) => ({ ...d, description: sanitizeContentHtml(d.description as string) }),
     revalidate: (d) => [tags.collection("portfolio"), tags.item("portfolio", String(d.slug)), tags.sitemap],
     publicPath: (d) => `/portfolio/${d.slug}`,
   },

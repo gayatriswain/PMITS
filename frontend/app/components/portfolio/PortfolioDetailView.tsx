@@ -14,50 +14,41 @@ import {
   X,
 } from "lucide-react";
 import Container from "../shared/Container";
-import type { PortfolioDetailItem } from "./portfolioData";
+import type { PortfolioCardItem } from "./portfolioData";
+import type { ContentImage, ContentSection } from "@/lib/portfolio-content";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2333";
 const TEAL = "#0d7d71";
 
+export type PortfolioViewItem = PortfolioCardItem & {
+  slug: string;
+  projectUrl?: string;
+  deliverables?: string;
+  metrics?: { value: string; label: string; sublabel: string; highlight?: boolean }[];
+  table?: { name: string; detail: string; result: string }[];
+  testimonial?: { quote: string; author: string; role: string };
+};
+
+/**
+ * A project's own page. The story and its pictures are the "Content" field; the facts, number cards,
+ * outcomes table, testimonial and stack are their own fields in Admin -> Portfolio (empty = not shown).
+ */
 export default function PortfolioDetailView({
   project,
   related,
-  cmsHtml,
+  sections,
 }: {
-  project: PortfolioDetailItem;
-  related: PortfolioDetailItem[];
-  cmsHtml?: string;
+  project: PortfolioViewItem;
+  related: PortfolioViewItem[];
+  sections: ContentSection[];
 }) {
-  const gallery = project.gallery.length
-    ? project.gallery
-    : project.image
-      ? [project.image]
-      : ["/project4.webp"];
-
-  const heroSrc = gallery[0];
-  const spreadLeft = gallery[1] || gallery[0];
-  const spreadRight = gallery[2] || gallery[0];
-  const mob1 = gallery[3] || gallery[0];
-  const mob2 = gallery[4] || gallery[1] || gallery[0];
-  const mob3 = gallery[5] || gallery[2] || gallery[0];
-
-  // Parts of the page switched off in the admin (or left empty) are not shown, nor are their images.
-  const show = project.show ?? {};
-  const on = {
-    overview: show.overview !== false,
-    solution: show.solution !== false,
-    mobile: show.mobile !== false,
-    outcomes: show.outcomes !== false,
-    testimonial: show.testimonial !== false && !!project.testimonial?.quote,
-    metrics: show.metrics !== false && project.metrics.length > 0,
-  };
-  const frameSrcs = [heroSrc, spreadLeft, spreadRight, mob1, mob2, mob3];
-  const visibleFrames = [...(on.overview ? [0] : []), ...(on.solution ? [1, 2] : []), ...(on.mobile ? [3, 4, 5] : [])];
-  const frames = visibleFrames.length ? visibleFrames : [0];
-  const railImages = frames.map((i) => frameSrcs[i]);
-  /** position of an image (0 hero, 1-2 solution, 3-5 mobile) in the rail / gallery */
-  const pos = (frameIdx: number) => Math.max(0, frames.indexOf(frameIdx));
+  const { metrics = [], table = [], testimonial } = project;
+  const images = sections.flatMap((sec) => sec.blocks.flatMap((b) => (b.kind === "images" ? b.items : [])));
+  // a project without any picture in its content still shows its featured image
+  const fallback: ContentImage | null = !images.length && project.image ? { src: project.image, unoptimized: !!project.unoptimized, alt: project.name, caption: "" } : null;
+  const rail = fallback ? [fallback] : images;
+  const frameOf = (img: ContentImage) => rail.indexOf(img);
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
@@ -105,13 +96,13 @@ export default function PortfolioDetailView({
     if (!galleryOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setGalleryOpen(false);
-      if (e.key === "ArrowRight") setModalIdx((i) => (i + 1) % railImages.length);
+      if (e.key === "ArrowRight") setModalIdx((i) => (i + 1) % rail.length);
       if (e.key === "ArrowLeft")
-        setModalIdx((i) => (i - 1 + railImages.length) % railImages.length);
+        setModalIdx((i) => (i - 1 + rail.length) % rail.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [galleryOpen, railImages.length]);
+  }, [galleryOpen, rail.length]);
 
   const scrollToFrame = (idx: number) => {
     setActiveIdx(idx);
@@ -121,6 +112,67 @@ export default function PortfolioDetailView({
       block: "center",
     });
   };
+
+  const openGallery = (idx: number) => {
+    setModalIdx(idx);
+    setGalleryOpen(true);
+  };
+
+  /** one picture, or a pair, or three phone screens */
+  const figures = (items: ContentImage[]) => {
+    const cols = items.length;
+    return (
+      <div className={cols === 1 ? "mt-7" : cols === 2 ? "mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2" : "mt-7 grid grid-cols-3 gap-3 sm:gap-5"}>
+        {items.map((img) => {
+          const i = frameOf(img);
+          return (
+            <figure key={i} ref={(el) => { frameRefs.current[i] = el; }} className="group">
+              <div
+                onClick={() => openGallery(i)}
+                className={`relative cursor-zoom-in overflow-hidden rounded-2xl bg-slate-100 ${
+                  cols === 1
+                    ? "aspect-[16/9.5] w-full border border-slate-200/80 shadow-[0_22px_54px_-24px_rgba(15,35,51,0.3)]"
+                    : cols === 2
+                      ? "aspect-[4/3] border border-slate-100 shadow-xs"
+                      : "aspect-[9/14] border border-slate-200/80 shadow-sm"
+                }`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt || project.name}
+                  fill
+                  priority={i === 0}
+                  unoptimized={img.unoptimized}
+                  sizes={cols === 1 ? "(min-width: 1024px) 820px, 100vw" : cols === 2 ? "(min-width: 640px) 420px, 100vw" : "(min-width: 640px) 250px, 32vw"}
+                  className={`object-cover ${cols === 2 ? "transition-transform duration-500 group-hover:scale-105" : ""}`}
+                />
+              </div>
+              {cols === 1 ? (
+                <figcaption className="mt-2.5 flex items-center justify-between gap-3 text-xs text-slate-400">
+                  <span>{img.caption}</span>
+                  <span className="shrink-0 font-medium text-slate-500">{i + 1} / {rail.length}</span>
+                </figcaption>
+              ) : (
+                img.caption && (
+                  <figcaption className={cols === 2 ? "mt-2.5 text-xs leading-relaxed text-slate-500" : "mt-2 text-center text-[11px] font-medium text-slate-500"}>
+                    {img.caption}
+                  </figcaption>
+                )
+              )}
+            </figure>
+          );
+        })}
+      </div>
+    );
+  };
+
+  let sectionNumber = 0;
+  const facts = [
+    { label: "Client", value: project.client || project.name, color: "font-semibold text-[#0f2333]" },
+    { label: "Year", value: project.year, color: "font-semibold text-[#0f2333]" },
+    { label: "Category", value: project.category, color: "font-semibold text-[#0d7d71]" },
+    { label: "Scope", value: project.deliverables, color: "font-medium text-slate-600" },
+  ].filter((f) => f.value);
 
   return (
     <div className="bg-white font-sans">
@@ -165,7 +217,7 @@ export default function PortfolioDetailView({
               {/* Top bar: 1 / 6 + View As Gallery */}
               <div className="mb-4 flex items-center justify-between gap-2 pl-5">
                 <span className="text-[11px] font-semibold text-slate-600 tabular-nums">
-                  {activeIdx + 1} / {railImages.length}
+                  {activeIdx + 1} / {rail.length}
                 </span>
                 <button
                   type="button"
@@ -181,7 +233,7 @@ export default function PortfolioDetailView({
               </div>
 
               <div className="flex flex-col gap-3">
-                {railImages.map((src, i) => {
+                {rail.map(({ src, unoptimized }, i) => {
                   const active = i === activeIdx;
                   return (
                     <button
@@ -211,7 +263,7 @@ export default function PortfolioDetailView({
                           src={src}
                           alt={`${project.name} screen ${i + 1}`}
                           fill
-                          unoptimized={project.unoptimized}
+                          unoptimized={unoptimized}
                           sizes="150px"
                           className="object-cover"
                         />
@@ -242,262 +294,89 @@ export default function PortfolioDetailView({
                 {project.name}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-slate-600">
-                {project.summary}
-              </p>
+              {project.summary && (
+                <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-slate-600">
+                  {project.summary}
+                </p>
+              )}
             </div>
 
-            {/* Section 01: Overview & Challenge */}
-            {on.overview && (
-            <section className="mt-8 border-t border-slate-100 pt-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                01 / Overview &amp; Challenge
-              </p>
-              <h2
-                className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-[26px]"
-                style={{ color: NAVY }}
-              >
-                {project.headline}
-              </h2>
+            {fallback && figures([fallback])}
 
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-600">
-                {project.overviewParagraphs.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-              {/* the project's long description from the admin (sanitized on save) */}
-              {cmsHtml && (
-                <div
-                  className="cms-prose mt-4 max-w-none text-[15px] leading-relaxed text-slate-600"
-                  dangerouslySetInnerHTML={{ __html: cmsHtml }}
-                />
-              )}
-
-              {/* Visual #1: Primary Hero Showcase */}
-              <figure
-                ref={(el) => {
-                  frameRefs.current[pos(0)] = el;
-                }}
-                className="mt-7"
-              >
-                <div
-                  onClick={() => {
-                    setModalIdx(0);
-                    setGalleryOpen(true);
-                  }}
-                  className="relative aspect-[16/9.5] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-[0_22px_54px_-24px_rgba(15,35,51,0.3)]"
-                >
-                  <Image
-                    src={heroSrc}
-                    alt={project.name}
-                    fill
-                    priority
-                    unoptimized={project.unoptimized}
-                    sizes="(min-width: 1024px) 820px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-2.5 flex items-center justify-between gap-3 text-xs text-slate-400">
-                  <span>{project.heroCaption}</span>
-                  <span className="shrink-0 font-medium text-slate-500">
-                    1 / {railImages.length}
-                  </span>
-                </figcaption>
-              </figure>
-            </section>
-            )}
-
-            {/* Section 02: Strategy & Visual Execution (2-col spread) */}
-            {on.solution && (
-            <section className="mt-12 border-t border-slate-100 pt-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                02 / Design &amp; Architecture
-              </p>
-              <h2
-                className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-[26px]"
-                style={{ color: NAVY }}
-              >
-                {project.solutionHeadline}
-              </h2>
-
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-600">
-                {project.solutionParagraphs.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-
-              <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {[
-                  { src: spreadLeft, cap: project.spreadCaptions[0], frameIdx: 1 },
-                  { src: spreadRight, cap: project.spreadCaptions[1], frameIdx: 2 },
-                ].map((card) => (
-                  <figure
-                    key={card.frameIdx}
-                    ref={(el) => {
-                      frameRefs.current[pos(card.frameIdx)] = el;
-                    }}
-                    className="group"
-                  >
-                    <div
-                      onClick={() => {
-                        setModalIdx(pos(card.frameIdx));
-                        setGalleryOpen(true);
-                      }}
-                      className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-2xl border border-slate-100 bg-slate-100 shadow-xs"
-                    >
-                      <Image
-                        src={card.src}
-                        alt={card.cap}
-                        fill
-                        unoptimized={project.unoptimized}
-                        sizes="(min-width: 640px) 420px, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+            {/* the content from the admin, section by section (sanitized on save) */}
+            {sections.map((sec, i) => {
+              const number = sec.title ? String(++sectionNumber).padStart(2, "0") : "";
+              return (
+                <section key={i} className={sec.title ? `border-t border-slate-100 ${i === 0 ? "mt-8 pt-7" : "mt-12 pt-8"}` : "mt-8"}>
+                  {sec.title && (
+                    <>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                        {number}
+                        {sec.label && ` / ${sec.label}`}
+                      </p>
+                      <h2
+                        className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-[26px]"
+                        style={{ color: NAVY }}
+                        dangerouslySetInnerHTML={{ __html: sec.title }}
                       />
-                    </div>
-                    <figcaption className="mt-2.5 text-xs leading-relaxed text-slate-500">
-                      {card.cap}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
+                    </>
+                  )}
+                  {sec.blocks.map((block, j) =>
+                    block.kind === "images" ? (
+                      <div key={j}>{figures(block.items)}</div>
+                    ) : (
+                      <div key={j} className="cms-prose cms-case mt-4 break-words" dangerouslySetInnerHTML={{ __html: block.html }} />
+                    ),
+                  )}
+                </section>
+              );
+            })}
 
-            )}
-
-            {/* Section 03: Responsive / Mobile Screens Trio */}
-            {on.mobile && (
-            <section className="mt-12 border-t border-slate-100 pt-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                03 / Mobile Experience
-              </p>
-              <h2
-                className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-[26px]"
-                style={{ color: NAVY }}
-              >
-                {project.mobileHeadline}
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-                {project.mobileDescription}
-              </p>
-
-              <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-5">
-                {[
-                  { src: mob1, label: project.mobileCaptions[0], frameIdx: 3 },
-                  { src: mob2, label: project.mobileCaptions[1], frameIdx: 4 },
-                  { src: mob3, label: project.mobileCaptions[2], frameIdx: 5 },
-                ].map((scr) => (
-                  <figure
-                    key={scr.frameIdx}
-                    ref={(el) => {
-                      frameRefs.current[pos(scr.frameIdx)] = el;
-                    }}
-                  >
-                    <div
-                      onClick={() => {
-                        setModalIdx(pos(scr.frameIdx));
-                        setGalleryOpen(true);
-                      }}
-                      className="relative aspect-[9/14] cursor-zoom-in overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm"
-                    >
-                      <Image
-                        src={scr.src}
-                        alt={scr.label}
-                        fill
-                        unoptimized={project.unoptimized}
-                        sizes="(min-width: 640px) 250px, 32vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <figcaption className="mt-2 text-center text-[11px] font-medium text-slate-500">
-                      {scr.label}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-
-            )}
-
-            {/* Section 04: Performance Breakdown Table + Client Testimonial */}
-            {(on.outcomes || on.testimonial || project.technologies.length > 0) && (
-            <section className="mt-12 border-t border-slate-100 pt-8">
-              {on.outcomes && (
-              <>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                04 / Outcomes &amp; Architecture
-              </p>
-              <h2
-                className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-[26px]"
-                style={{ color: NAVY }}
-              >
-                {project.outcomesHeadline}
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-                {project.outcomesDescription}
-              </p>
-
-              {/* Clean Deliverable Metrics Table */}
+            {/* Outcomes table */}
+            {table.length > 0 && (
               <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
                 <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-5 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   <span>Deliverable &amp; Focus Area</span>
                   <span>Measured Impact</span>
                 </div>
                 <div className="divide-y divide-slate-100">
-                  {project.deliverablesTable.map((row) => (
-                    <div
-                      key={row.name}
-                      className="flex items-center justify-between gap-4 px-5 py-3.5"
-                    >
+                  {table.map((row, i) => (
+                    <div key={i} className="flex items-center justify-between gap-4 px-5 py-3.5">
                       <div>
-                        <p className="text-sm font-semibold text-[#0f2333]">
-                          {row.name}
-                        </p>
+                        <p className="text-sm font-semibold text-[#0f2333]">{row.name}</p>
                         <p className="text-xs text-slate-500">{row.detail}</p>
                       </div>
-                      <span className="shrink-0 text-sm font-bold text-[#0d7d71]">
-                        {row.result}
-                      </span>
+                      <span className="shrink-0 text-sm font-bold text-[#0d7d71]">{row.result}</span>
                     </div>
                   ))}
                 </div>
               </div>
+            )}
 
-              </>
-              )}
-
-              {/* Client Quote Testimonial */}
-              {on.testimonial && (
+            {/* Client testimonial */}
+            {testimonial && (
               <blockquote className="mt-8 rounded-r-2xl border-l-4 border-[#0d9488] bg-slate-50/70 px-6 py-5">
-                <p className="text-[15.5px] italic leading-relaxed text-slate-700">
-                  &ldquo;{project.testimonial.quote}&rdquo;
-                </p>
-                <footer className="mt-3 flex items-center gap-2 text-xs">
-                  <span className="font-bold text-[#0f2333]">
-                    {project.testimonial.author}
-                  </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="text-slate-500">{project.testimonial.role}</span>
-                </footer>
+                <p className="text-[15.5px] italic leading-relaxed text-slate-700">&ldquo;{testimonial.quote}&rdquo;</p>
+                {(testimonial.author || testimonial.role) && (
+                  <footer className="mt-3 flex items-center gap-2 text-xs">
+                    <span className="font-bold text-[#0f2333]">{testimonial.author}</span>
+                    {testimonial.author && testimonial.role && <span className="text-slate-300">•</span>}
+                    <span className="text-slate-500">{testimonial.role}</span>
+                  </footer>
+                )}
               </blockquote>
-              )}
+            )}
 
-              {/* Tech Stack Chips */}
-              {project.technologies.length > 0 && (
-                <div className="mt-8 flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Stack:
+            {/* Tech Stack Chips */}
+            {project.technologies.length > 0 && (
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">Stack:</span>
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700">
+                    {tech}
                   </span>
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </section>
+                ))}
+              </div>
             )}
           </article>
 
@@ -507,38 +386,12 @@ export default function PortfolioDetailView({
               {/* Structured Project Specs */}
               <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_4px_20px_-14px_rgba(15,35,51,0.12)]">
                 <dl className="divide-y divide-slate-100 text-xs">
-                  <div className="flex items-start justify-between gap-3 py-2.5 first:pt-0">
-                    <dt className="font-semibold uppercase tracking-wider text-slate-400">
-                      Client
-                    </dt>
-                    <dd className="text-right font-semibold text-[#0f2333]">
-                      {project.client || project.name}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-3 py-2.5">
-                    <dt className="font-semibold uppercase tracking-wider text-slate-400">
-                      Year
-                    </dt>
-                    <dd className="text-right font-semibold text-[#0f2333]">
-                      {project.year || "2025"}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-3 py-2.5">
-                    <dt className="font-semibold uppercase tracking-wider text-slate-400">
-                      Category
-                    </dt>
-                    <dd className="text-right font-semibold text-[#0d7d71]">
-                      {project.category}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-3 py-2.5 last:pb-0">
-                    <dt className="font-semibold uppercase tracking-wider text-slate-400">
-                      Scope
-                    </dt>
-                    <dd className="text-right font-medium text-slate-600">
-                      {project.deliverables}
-                    </dd>
-                  </div>
+                  {facts.map((f) => (
+                    <div key={f.label} className="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                      <dt className="font-semibold uppercase tracking-wider text-slate-400">{f.label}</dt>
+                      <dd className={`text-right ${f.color}`}>{f.value}</dd>
+                    </div>
+                  ))}
                 </dl>
 
                 {project.projectUrl && (
@@ -555,14 +408,14 @@ export default function PortfolioDetailView({
               </div>
 
               {/* 4 Stacked Key Impact Cards (card 2 highlighted mint just like reference) */}
-              {on.metrics && (
+              {metrics.length > 0 && (
               <div className="space-y-2.5">
                 <p className="px-1 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">
                   Key Impact
                 </p>
-                {project.metrics.slice(0, 4).map((m) => (
+                {metrics.slice(0, 4).map((m, i) => (
                   <div
-                    key={m.label}
+                    key={i}
                     className={`rounded-2xl border px-5 py-4 transition ${
                       m.highlight
                         ? "border-emerald-200/90 bg-emerald-50/90"
@@ -664,7 +517,7 @@ export default function PortfolioDetailView({
                       {rel.name}
                     </h3>
                     <span className="text-xs text-slate-400">
-                      {rel.year || "2025"}
+                      {rel.year}
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs text-slate-400">{rel.category}</p>
@@ -676,7 +529,7 @@ export default function PortfolioDetailView({
       </Container>
 
       {/* Full-Screen Gallery Lightbox Modal ("View As Gallery") */}
-      {galleryOpen && (
+      {galleryOpen && rail[modalIdx] && (
         <div
           role="dialog"
           aria-modal="true"
@@ -690,7 +543,7 @@ export default function PortfolioDetailView({
           >
             <div className="flex items-center gap-3">
               <span className="rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold tabular-nums">
-                {modalIdx + 1} / {railImages.length}
+                {modalIdx + 1} / {rail.length}
               </span>
               <span className="text-sm font-semibold text-white/90">
                 {project.name}
@@ -713,7 +566,7 @@ export default function PortfolioDetailView({
             <button
               type="button"
               onClick={() =>
-                setModalIdx((i) => (i - 1 + railImages.length) % railImages.length)
+                setModalIdx((i) => (i - 1 + rail.length) % rail.length)
               }
               aria-label="Previous gallery image"
               className="absolute left-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:left-3 cursor-pointer"
@@ -723,10 +576,10 @@ export default function PortfolioDetailView({
 
             <div className="relative h-full max-h-[68vh] w-full overflow-hidden rounded-2xl bg-slate-900">
               <Image
-                src={railImages[modalIdx]}
+                src={rail[modalIdx].src}
                 alt={`${project.name} gallery ${modalIdx + 1}`}
                 fill
-                unoptimized={project.unoptimized}
+                unoptimized={rail[modalIdx].unoptimized}
                 sizes="90vw"
                 className="object-contain"
               />
@@ -734,7 +587,7 @@ export default function PortfolioDetailView({
 
             <button
               type="button"
-              onClick={() => setModalIdx((i) => (i + 1) % railImages.length)}
+              onClick={() => setModalIdx((i) => (i + 1) % rail.length)}
               aria-label="Next gallery image"
               className="absolute right-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:right-3 cursor-pointer"
             >
@@ -746,7 +599,7 @@ export default function PortfolioDetailView({
             className="mx-auto flex max-w-4xl items-center justify-center gap-2.5 overflow-x-auto py-1"
             onClick={(e) => e.stopPropagation()}
           >
-            {railImages.map((src, i) => (
+            {rail.map(({ src, unoptimized }, i) => (
               <button
                 key={`modal-thumb-${i}`}
                 type="button"
@@ -761,7 +614,7 @@ export default function PortfolioDetailView({
                   src={src}
                   alt={`Thumbnail ${i + 1}`}
                   fill
-                  unoptimized={project.unoptimized}
+                  unoptimized={unoptimized}
                   sizes="90px"
                   className="object-cover"
                 />

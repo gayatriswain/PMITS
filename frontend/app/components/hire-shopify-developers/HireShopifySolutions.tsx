@@ -11,7 +11,7 @@ import {
   LayoutTemplate,
   Mail,
   MonitorSmartphone,
-  Play,
+  Phone,
   ShoppingCart,
   Store,
   WandSparkles,
@@ -253,7 +253,7 @@ export default function HireShopifySolutions() {
               <Link href={$t("HireShopifySolutions__t22", "#contact")} className="group inline-flex items-center gap-3 text-[13px] font-semibold" style={{ color: INK }}>
                 <span className="relative grid h-10 w-10 place-items-center rounded-full bg-[#111] text-white transition-transform duration-300 group-hover:scale-110">
                   {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#111]/30" />}
-                  <CmsIcon k="HireShopifySolutions__i2" icon={Play} className="relative ml-0.5 h-3.5 w-3.5 fill-current" />
+                  <CmsIcon k="HireShopifySolutions__i2" icon={Phone} className="relative h-4 w-4 fill-current" />
                 </span>
                 <span className="border-b border-slate-400 pb-0.5 transition-colors group-hover:border-[#1f7a3f] group-hover:text-[#1f7a3f]">{html($t("HireShopifySolutions__t23", "Talk to Our Shopify Experts"))}</span>
               </Link>

@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
+import { Phone } from "lucide-react";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
@@ -129,13 +130,27 @@ function Buttons({ className = "" }: { className?: string }) {
             animate={{ scale: [1, 1.35], opacity: [0.7, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
           />
-          <svg viewBox="0 0 24 24" className="w-4 h-4 ml-0.5" fill={NAVY}>
-            <path d="M8 5.500v13l11-6.500Z" />
-          </svg>
+          <Phone className="h-[18px] w-[18px]" style={{ color: NAVY }} fill="currentColor" />
         </span>
         <span className="text-[15px] font-semibold" style={{ color: NAVY }}>
           {html($t("HireShopifyHero__t7", "Talk to Our Experts"))}</span>
       </Link>
+    </div>
+  );
+}
+
+function Features({ className = "" }: { className?: string }) {
+  const features = useCmsData("HireShopifyHero__features", features__cms);
+  return (
+    <div className={`grid grid-cols-2 gap-3 ${className}`}>
+      {features.map((f) => (
+        <div key={f.label} className="flex flex-col items-start gap-2.5 rounded-2xl border border-emerald-900/[0.07] bg-white/80 p-3 shadow-[0_10px_24px_-18px_rgba(20,100,60,0.55)] sm:flex-row sm:items-center sm:gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e4f3e8] text-[#1f7a3f]">
+            <Icon>{f.icon}</Icon>
+          </span>
+          <span className="whitespace-pre-line text-[12px] font-medium leading-snug text-slate-700">{f.label}</span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -145,11 +160,11 @@ function TrustRow({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center divide-x divide-slate-200 ${className}`}>
       {trust.map((t, i) => (
-        <div key={t.a} className={`flex items-center gap-2.5 ${i ? "pl-6" : ""} ${i < trust.length - 1 ? "pr-6" : ""}`}>
-          <span className="text-[#1f6b45] [&_svg]:w-[26px] [&_svg]:h-[26px]">
+        <div key={t.a} className={`flex items-center gap-2 sm:gap-2.5 ${i ? "pl-3 sm:pl-6" : ""} ${i < trust.length - 1 ? "pr-3 sm:pr-6" : ""}`}>
+          <span className="text-[#1f6b45] [&_svg]:h-[22px] [&_svg]:w-[22px] sm:[&_svg]:h-[26px] sm:[&_svg]:w-[26px]">
             <Icon>{t.icon}</Icon>
           </span>
-          <span className="text-[13px] leading-tight font-medium text-slate-600">
+          <span className="text-[12px] sm:text-[13px] leading-tight font-medium text-slate-600">
             {t.a}
             <br />
             {t.b}
@@ -162,7 +177,6 @@ function TrustRow({ className = "" }: { className?: string }) {
 
 export default function HireShopifyHero() {
   const $t = useCmsText();
-  const features = useCmsData("HireShopifyHero__features", features__cms);
   const { ref, scale } = useFitScale(1240);
 
   return (
@@ -171,12 +185,12 @@ export default function HireShopifyHero() {
       <div className="absolute right-[-120px] top-[-160px] w-[760px] h-[760px] rounded-full bg-[radial-gradient(circle,rgba(190,230,200,0.55)_0%,rgba(225,245,232,0.3)_50%,transparent_72%)] pointer-events-none" />
 
       <Container className="relative z-10 max-w-[1320px]">
-        {/* ======================= DESKTOP: fixed 1240 x 815 canvas, scaled ======================= */}
+        {/* ======================= DESKTOP: fixed 1240 x 775 canvas, scaled ======================= */}
         <div className="hidden lg:block">
-          <div ref={ref} className="relative w-full" style={{ aspectRatio: "1240 / 815" }}>
-            <div style={{ width: 1240, height: 815, transform: `scale(${scale})`, transformOrigin: "top left", visibility: scale ? "visible" : "hidden" }} className="relative">
+          <div ref={ref} className="relative w-full" style={{ aspectRatio: "1240 / 775" }}>
+            <div style={{ width: 1240, height: 775, transform: `scale(${scale})`, transformOrigin: "top left", visibility: scale ? "visible" : "hidden" }} className="relative">
               {/* ---------- artwork ---------- */}
-              <div className="absolute" style={{ left: 630, top: 110, width: 510 }}>
+              <div className="absolute" style={{ left: 630, top: 90, width: 510 }}>
                 <Image src={$t("HireShopifyHero__t8", "/shopify developer.webp")} alt={$t("HireShopifyHero__t9", "Shopify developer building an online store")} width={800} height={824} priority sizes="510px" className="w-full h-auto select-none drop-shadow-[0_30px_40px_rgba(15,60,40,0.14)]" />
               </div>
 
@@ -202,7 +216,7 @@ export default function HireShopifyHero() {
               </svg>
 
               {/* handwritten: More than just a store + growth arrow */}
-              <svg className="absolute pointer-events-none" style={{ left: 1050, top: 612 }} width="120" height="100" viewBox="0 0 120 100" fill="none">
+              <svg className="absolute pointer-events-none" style={{ left: 1050, top: 570 }} width="120" height="100" viewBox="0 0 120 100" fill="none">
                 <motion.path
                   d="M6 92 L38 62 L56 74 L108 22"
                   stroke="#2f9e4f"
@@ -216,66 +230,52 @@ export default function HireShopifyHero() {
                 <motion.path d="M84 20 L110 20 L106 46" stroke="#2f9e4f" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4 }} />
               </svg>
               <motion.div
-                className={`${caveat.className} absolute text-[24px] leading-[1.05] font-semibold -rotate-[14deg]`}
-                style={{ left: 1118, top: 668, color: DEEP }}
+                className={`${caveat.className} absolute whitespace-nowrap text-[24px] leading-[1.05] font-semibold -rotate-[14deg]`}
+                style={{ left: 1076, top: 650, color: DEEP }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.7, delay: 2 }}
               >{rich($t("HireShopifyHero__t13m", "More<br>than just a store."))}</motion.div>
 
               {/* ---------- copy ---------- */}
-              <motion.div className="absolute left-[35px] top-[66px] w-[470px]" variants={stagger} initial="hidden" animate="show">
+              <motion.div className="absolute left-[35px] top-[46px] w-[500px]" variants={stagger} initial="hidden" animate="show">
                 <motion.div variants={fadeUp} className="flex items-center gap-3 text-[11.5px] font-medium tracking-[0.2em] uppercase text-slate-500">
                   <span className="w-12 h-px bg-slate-300" />
                   {html($t("HireShopifyHero__t15", "Ecommerce Experts, Real Results"))}<span className="w-12 h-px bg-slate-300" />
                 </motion.div>
 
-                <motion.div variants={fadeUp} className="mt-5">
+                <motion.div variants={fadeUp} className="mt-4">
                   <Heading className="text-[70px] leading-[1.04]" />
                 </motion.div>
 
-                <motion.p variants={fadeUp} className="text-body mt-7 text-slate-600 w-[430px]">
+                <motion.p variants={fadeUp} className="mt-5 w-[480px] text-[15.5px] leading-[1.7] text-slate-600">
                   {copy}
                 </motion.p>
 
-                <motion.div variants={fadeUp} className="mt-9 grid grid-cols-4 gap-x-2 w-[480px]">
-                  {features.map((f, i) => (
-                    <div key={f.label} className="flex flex-col items-start">
-                      <motion.span
-                        className="w-[52px] h-[52px] rounded-2xl bg-[#e4f3e8] text-[#1f7a3f] flex items-center justify-center shadow-[0_10px_20px_-12px_rgba(20,100,60,0.5)] [&_svg]:w-6 [&_svg]:h-6"
-                        animate={{ y: [0, -4, 0] }}
-                        transition={{ duration: 3.6 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
-                      >
-                        <Icon>{f.icon}</Icon>
-                      </motion.span>
-                      <span className="mt-3 text-[11.5px] leading-snug text-slate-600 whitespace-pre-line">{f.label}</span>
-                    </div>
-                  ))}
+                <motion.div variants={fadeUp} className="mt-6">
+                  <Features />
                 </motion.div>
 
-                <motion.div variants={fadeUp} className="mt-9">
+                <motion.div variants={fadeUp} className="mt-7">
                   <Buttons />
                 </motion.div>
 
-                <motion.div variants={fadeUp} className="mt-8">
+                <motion.div variants={fadeUp} className="mt-6">
                   <TrustRow />
+                </motion.div>
+
+                {/* signature: kept in the flow under the trust row */}
+                <motion.div variants={fadeUp} className="mt-7 w-fit">
+                  <div className={`${caveat.className} -rotate-[5deg] text-[34px] font-semibold leading-[1.05]`} style={{ color: DEEP }}>
+                    {html($t("HireShopifyHero__t16", "Your Shopify Store"))}<br />
+                    <span className="ml-8">{html($t("HireShopifyHero__t17", "Our Expertise."))}</span>
+                  </div>
+                  <svg className="pointer-events-none ml-9 -mt-1 block" width="230" height="26" viewBox="0 0 230 26" fill="none">
+                    <motion.path d="M4 20 C 60 18, 150 10, 224 3" stroke="#2f9e4f" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 1.4 }} />
+                  </svg>
                 </motion.div>
               </motion.div>
 
-              {/* signature */}
-              <motion.div
-                className={`${caveat.className} absolute left-[36px] top-[696px] text-[40px] leading-[1.05] font-semibold -rotate-[8deg]`}
-                style={{ color: DEEP }}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 1.6 }}
-              >
-                {html($t("HireShopifyHero__t16", "Your Shopify Store"))}<br />
-                <span className="ml-8">{html($t("HireShopifyHero__t17", "Our Expertise."))}</span>
-              </motion.div>
-              <svg className="absolute pointer-events-none" style={{ left: 74, top: 778 }} width="230" height="26" viewBox="0 0 230 26" fill="none">
-                <motion.path d="M4 20 C 60 18, 150 10, 224 3" stroke="#2f9e4f" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: 2.2 }} />
-              </svg>
             </div>
           </div>
         </div>
@@ -288,19 +288,10 @@ export default function HireShopifyHero() {
           <Heading className="mt-4 text-5xl sm:text-6xl leading-[1.05]" />
           <p className="text-body mt-5 text-slate-600 max-w-lg">{copy}</p>
 
-          <div className="mt-6 grid grid-cols-2 gap-4 max-w-md">
-            {features.map((f) => (
-              <div key={f.label} className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-xl bg-[#e4f3e8] text-[#1f7a3f] flex items-center justify-center shrink-0">
-                  <Icon>{f.icon}</Icon>
-                </span>
-                <span className="text-[11.5px] leading-snug text-slate-600 whitespace-pre-line">{f.label}</span>
-              </div>
-            ))}
-          </div>
+          <Features className="mt-6 max-w-lg" />
 
           <Buttons className="mt-7 flex-wrap" />
-          <TrustRow className="mt-6 flex-wrap gap-y-3" />
+          <TrustRow className="mt-6" />
 
           <div className="mt-10 max-w-[480px] mx-auto">
             <Image src={$t("HireShopifyHero__t19", "/shopify developer.webp")} alt={$t("HireShopifyHero__t20", "Shopify developer building an online store")} width={800} height={824} priority className="w-full h-auto" />
