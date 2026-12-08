@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { DRAWN_SCREENS, wallProjects, type HeroProject } from "./heroProjects";
 
 /* ─── Elliptical Concave U-Curve Geometry Constants ─── */
 const CURVE_RX = 5.0;
@@ -747,11 +748,13 @@ function updateCurvedPanelGeometry(
 
 function CurvedPanel({
   slotIndex,
+  total,
   phaseRef,
   textures,
   onSelect,
 }: {
   slotIndex: number;
+  total: number;
   phaseRef: React.MutableRefObject<number>;
   textures: THREE.CanvasTexture[];
   onSelect: () => void;
@@ -767,7 +770,7 @@ function CurvedPanel({
   }, [geo]);
 
   useFrame(() => {
-    const N = SLIDE_DEFS.length;
+    const N = total;
     const rawRel = ((slotIndex - phaseRef.current) % N + N) % N;
     const rel = rawRel > N / 2 ? rawRel - N : rawRel; // [-N/2, +N/2] around center
 
@@ -820,15 +823,74 @@ function CurvedPanel({
   );
 }
 
+/** A featured project without a drawn screen: its image filling the card, with its name on a chip. */
+function imageSlide(p: HeroProject, img: HTMLImageElement | undefined, id: string): ProjectSlideDef {
+  const accent = p.accent || "#0d9488";
+  return {
+    id,
+    accent,
+    bgTint: "#f2f7f6",
+    title: p.name,
+    renderArt: (ctx, W, H) => {
+      const x = 26, y = 26, w = W - 52, h = H - 52;
+      if (img && img.naturalWidth) {
+        const r = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * r, dh = img.naturalHeight * r;
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      }
+      // name chip
+      ctx.font = "700 30px Inter, system-ui, sans-serif";
+      const tw = Math.min(ctx.measureText(p.name).width, w - 140);
+      drawRoundRect(ctx, x + 24, y + 24, tw + 76, 54, 27);
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 52, y + 51, 9, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.fillStyle = "#0f2340";
+      ctx.textBaseline = "middle";
+      ctx.fillText(p.name, x + 72, y + 52, w - 140);
+    },
+  };
+}
+
+/** Cards of the wall: the featured projects (drawn screen when the design has one), else the designed set. */
+function useSlides(projects: HeroProject[] | undefined) {
+  const wall = useMemo(() => wallProjects(projects, SLIDE_DEFS.length), [projects]);
+  const [imgs, setImgs] = useState<Record<string, HTMLImageElement>>({});
+  useEffect(() => {
+    for (const p of wall) {
+      if (DRAWN_SCREENS[p.slug] || !p.image || imgs[p.image]) continue;
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.onload = () => setImgs((m) => ({ ...m, [p.image!]: im }));
+      im.src = p.image;
+    }
+  }, [wall, imgs]);
+  return useMemo(() => {
+    if (!wall.length) return { defs: SLIDE_DEFS, slugs: SLIDE_DEFS.map(() => "") };
+    const defs = wall.map((p, i) => {
+      const drawn = DRAWN_SCREENS[p.slug] && SLIDE_DEFS.find((d) => d.id === DRAWN_SCREENS[p.slug].slide);
+      if (drawn) return { ...drawn, id: `${p.slug}-${i}`, title: p.name, accent: p.accent || drawn.accent };
+      return imageSlide(p, p.image ? imgs[p.image] : undefined, `${p.slug}-${i}`);
+    });
+    return { defs, slugs: wall.map((p) => p.slug) };
+  }, [wall, imgs]);
+}
+
 function ShowcaseScene({
   paused,
   still,
+  projects,
 }: {
   paused: boolean;
   still: boolean;
+  projects?: HeroProject[];
 }) {
   const phaseRef = useRef(3.0); // Centers Praxis Tracker (index 3) between GVS .. Dashboard
-  const textures = useMemo(() => SLIDE_DEFS.map((d) => createSlideTexture(d)), []);
+  const { defs, slugs } = useSlides(projects);
+  const textures = useMemo(() => defs.map((d) => createSlideTexture(d)), [defs]);
 
   useEffect(() => {
     return () => {
@@ -852,21 +914,22 @@ function ShowcaseScene({
     }
   });
 
-  const scrollToGrid = () => {
-    document
-      .getElementById("portfolio-grid")
-      ?.scrollIntoView({ behavior: "smooth" });
+  // a featured project's card opens its case study; the designed set scrolls to the grid
+  const select = (idx: number) => {
+    if (slugs[idx]) window.location.assign(`/portfolio/${slugs[idx]}`);
+    else document.getElementById("portfolio-grid")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <group>
-      {SLIDE_DEFS.map((slide, idx) => (
+      {defs.map((slide, idx) => (
         <CurvedPanel
           key={slide.id}
           slotIndex={idx}
+          total={defs.length}
           phaseRef={phaseRef}
           textures={textures}
-          onSelect={scrollToGrid}
+          onSelect={() => select(idx)}
         />
       ))}
     </group>
@@ -876,9 +939,11 @@ function ShowcaseScene({
 export default function PortfolioStage3D({
   still,
   onReady,
+  projects,
 }: {
   still: boolean;
   onReady: () => void;
+  projects?: HeroProject[];
 }) {
   const [paused, setPaused] = useState(false);
 
@@ -904,7 +969,7 @@ export default function PortfolioStage3D({
         }}
         frameloop={still ? "demand" : "always"}
       >
-        <ShowcaseScene paused={paused} still={still} />
+        <ShowcaseScene paused={paused} still={still} projects={projects} />
       </Canvas>
     </div>
   );

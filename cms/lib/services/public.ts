@@ -70,7 +70,8 @@ export async function publicCollection(name: CollectionName, url: URL) {
       const filter: Record<string, unknown> = { status: "published" };
       const cat = url.searchParams.get("category");
       if (cat && /^[A-Za-z0-9 &-]{1,80}$/.test(cat)) filter.category = cat;
-      return { items: await Portfolio.find(filter, "-description -challenge -solution -results").sort({ order: 1 }).limit(limit).lean() };
+      if (url.searchParams.get("featured") === "1") filter.featured = true;
+      return { items: await Portfolio.find(filter, "-description -challenge -solution -results -caseStudy").sort({ order: 1, createdAt: -1 }).limit(limit).lean() };
     }
     case "careers":
       return { items: await Career.find({ status: "open", $or: [{ deadline: null }, { deadline: { $exists: false } }, { deadline: { $gte: new Date() } }] }).sort({ order: 1, createdAt: -1 }).lean() };

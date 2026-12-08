@@ -403,11 +403,7 @@ export default function GoogleAdsFunnel() {
               {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#0b8a92]/25" />}
               <span className="relative h-9 w-9"><TargetIcon /></span>
             </span>
-            <p className="leading-snug">
-              <span className="block text-[17px] font-extrabold" style={{ color: NAVY }}>{$t("GoogleAdsFunnel__t11", "One Goal.")}</span>
-              <span className="block text-[13.5px] font-medium" style={{ color: NAVY }}>{$t("GoogleAdsFunnel__t12", "Sustainable Business")}</span>
-              <span className="block text-[13.5px] font-bold" style={{ color: TEAL }}>{$t("GoogleAdsFunnel__t13", "Growth For You.")}</span>
-            </p>
+            <p className="leading-snug">{rich($t("GoogleAdsFunnel__t11m", "<span class=\"block text-[17px] font-extrabold text-[#0e1b30]\">One Goal.</span><span class=\"block text-[13.5px] font-medium text-[#0e1b30]\">Sustainable Business</span><span class=\"block text-[13.5px] font-bold text-[#0b8a92]\">Growth For You.</span>"))}</p>
           </div>
 
           <ul className="grid flex-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">

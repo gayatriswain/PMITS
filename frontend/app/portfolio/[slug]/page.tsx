@@ -28,8 +28,91 @@ type CmsProject = {
   featuredImage?: string;
   gallery?: string[];
   projectUrl?: string;
+  year?: string;
+  summary?: string;
+  impact?: string;
+  caseStudy?: {
+    deliverables?: string;
+    headline?: string;
+    subheadline?: string;
+    overviewParagraphs?: string[];
+    heroCaption?: string;
+    solutionHeadline?: string;
+    solutionParagraphs?: string[];
+    spreadCaptions?: string[];
+    mobileHeadline?: string;
+    mobileDescription?: string;
+    mobileCaptions?: string[];
+    outcomesHeadline?: string;
+    outcomesDescription?: string;
+    metrics?: { value?: string; label?: string; sublabel?: string; highlight?: boolean }[];
+    deliverablesTable?: { name?: string; detail?: string; result?: string }[];
+    testimonial?: { quote?: string; author?: string; role?: string };
+    show?: Partial<Record<"overview" | "solution" | "mobile" | "outcomes" | "testimonial" | "metrics", boolean>>;
+  };
   seo?: SeoData;
 };
+
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const lines = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
+/** The project's case study from the CMS; a project that also exists in the code fills only what the CMS leaves empty. */
+function fromCms(cms: CmsProject): PortfolioDetailItem {
+  const cs = cms.caseStudy ?? {};
+  const code = findCuratedProject(cms.slug);
+  const hero = cmsImage(cms.featuredImage);
+  const gallery = (cms.gallery ?? []).map((g) => cmsImage(g)?.src).filter((s): s is string => Boolean(s));
+  const pick = (cmsValue: string, codeValue?: string) => cmsValue || codeValue || "";
+  const pickList = (cmsValue: string[], codeValue?: string[]) => (cmsValue.length ? cmsValue : codeValue ?? []);
+  // older CMS fields (before the case-study page) still count
+  const paras = (v: unknown) => str(v).split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const overview = pickList(lines(cs.overviewParagraphs).length ? lines(cs.overviewParagraphs) : paras(cms.challenge), code?.overviewParagraphs);
+  const solution = pickList(lines(cs.solutionParagraphs).length ? lines(cs.solutionParagraphs) : paras(cms.solution), code?.solutionParagraphs);
+  const metrics = (cs.metrics ?? []).filter((m) => str(m.value) || str(m.label)).map((m) => ({ value: str(m.value), label: str(m.label), sublabel: str(m.sublabel), highlight: Boolean(m.highlight) }));
+  const table = (cs.deliverablesTable ?? []).filter((r) => str(r.name)).map((r) => ({ name: str(r.name), detail: str(r.detail), result: str(r.result) }));
+  const testimonial = { quote: str(cs.testimonial?.quote), author: str(cs.testimonial?.author), role: str(cs.testimonial?.role) };
+  const d: PortfolioDetailItem = {
+    id: cms._id,
+    slug: cms.slug,
+    name: cms.name,
+    client: cms.client || cms.name,
+    year: str(cms.year) || code?.year,
+    category: cms.category || code?.category || "Digital Solution",
+    summary: str(cms.summary) || code?.summary || str(cms.description).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+    impact: str(cms.impact) || code?.impact,
+    image: hero?.src || gallery[0] || code?.image,
+    unoptimized: hero?.unoptimized,
+    technologies: cms.technologies?.length ? cms.technologies : code?.technologies ?? [],
+    gallery: gallery.length ? gallery : code?.gallery ?? (hero?.src ? [hero.src] : []),
+    projectUrl: cms.projectUrl && /^https?:\/\//.test(cms.projectUrl) ? cms.projectUrl : code?.projectUrl,
+    deliverables: pick(str(cs.deliverables), code?.deliverables),
+    headline: pick(str(cs.headline), code?.headline) || cms.name,
+    subheadline: pick(str(cs.subheadline), code?.subheadline),
+    overviewParagraphs: overview,
+    heroCaption: pick(str(cs.heroCaption), code?.heroCaption),
+    solutionHeadline: pick(str(cs.solutionHeadline), code?.solutionHeadline),
+    solutionParagraphs: solution,
+    spreadCaptions: [lines(cs.spreadCaptions)[0] || code?.spreadCaptions[0] || "", lines(cs.spreadCaptions)[1] || code?.spreadCaptions[1] || ""],
+    mobileHeadline: pick(str(cs.mobileHeadline), code?.mobileHeadline),
+    mobileDescription: pick(str(cs.mobileDescription), code?.mobileDescription),
+    mobileCaptions: [0, 1, 2].map((i) => lines(cs.mobileCaptions)[i] || code?.mobileCaptions[i] || "") as [string, string, string],
+    outcomesHeadline: pick(str(cs.outcomesHeadline), code?.outcomesHeadline),
+    outcomesDescription: pick(str(cs.outcomesDescription) || str(cms.results), code?.outcomesDescription),
+    metrics: metrics.length ? metrics : code?.metrics ?? [],
+    deliverablesTable: table.length ? table : code?.deliverablesTable ?? [],
+    testimonial: testimonial.quote ? testimonial : code?.testimonial ?? testimonial,
+  };
+  // a part shows when it is switched on in the admin AND has something to show
+  const sw = cs.show ?? {};
+  d.show = {
+    overview: sw.overview !== false && (d.overviewParagraphs.length > 0 || !!str(cms.description)),
+    solution: sw.solution !== false && (!!d.solutionHeadline || d.solutionParagraphs.length > 0),
+    mobile: sw.mobile !== false && (!!d.mobileHeadline || !!d.mobileDescription),
+    outcomes: sw.outcomes !== false && (!!d.outcomesHeadline || !!d.outcomesDescription || d.deliverablesTable.length > 0),
+    testimonial: sw.testimonial !== false && !!d.testimonial.quote,
+    metrics: sw.metrics !== false && d.metrics.length > 0,
+  };
+  return d;
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,52 +130,8 @@ async function loadProject(slug: string): Promise<{
 
   const cms = await getItem<CmsProject>("portfolio", slug);
   if (cms) {
-    const heroImg = cmsImage(cms.featuredImage);
-    const galleryImgs = (cms.gallery ?? [])
-      .map((g) => cmsImage(g)?.src)
-      .filter((s): s is string => Boolean(s));
-    const mergedGallery = Array.from(
-      new Set([
-        ...(heroImg?.src ? [heroImg.src] : []),
-        ...galleryImgs,
-        "/project1.webp",
-        "/project5.webp",
-        "/app-dev1.webp",
-      ])
-    ).slice(0, 6);
-
-    const plainSummary =
-      cms.description?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() ||
-      `Full-cycle engineering and UI/UX delivery crafted for ${cms.client || cms.name}.`;
-
-    const curatedBase = findCuratedProject(slug) ?? CURATED_PORTFOLIO[0];
-
-    const detail: PortfolioDetailItem = {
-      ...curatedBase,
-      id: cms._id,
-      slug: cms.slug,
-      name: cms.name,
-      client: cms.client || cms.name,
-      category: cms.category || "Digital Solution",
-      summary: plainSummary,
-      image: heroImg?.src || mergedGallery[0],
-      unoptimized: heroImg?.unoptimized,
-      technologies: cms.technologies?.length ? cms.technologies : curatedBase.technologies,
-      gallery: mergedGallery,
-      projectUrl: cms.projectUrl && /^https?:\/\//.test(cms.projectUrl) ? cms.projectUrl : undefined,
-      headline: cms.challenge?.trim()
-        ? `Solving ${cms.name}'s core digital challenges.`
-        : curatedBase.headline,
-      overviewParagraphs: cms.challenge?.trim()
-        ? cms.challenge.trim().split(/\n+/)
-        : curatedBase.overviewParagraphs,
-      solutionParagraphs: cms.solution?.trim()
-        ? cms.solution.trim().split(/\n+/)
-        : curatedBase.solutionParagraphs,
-      outcomesDescription: cms.results?.trim() || curatedBase.outcomesDescription,
-    };
-
-    return { detail, cmsHtml: cms.description, seo: cms.seo };
+    const html = str(cms.description);
+    return { detail: fromCms(cms), cmsHtml: html && html !== "<p></p>" ? html : undefined, seo: cms.seo };
   }
 
   const curated = findCuratedProject(slug);

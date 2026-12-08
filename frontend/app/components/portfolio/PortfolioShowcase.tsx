@@ -18,6 +18,9 @@ import {
 } from "lucide-react";
 import Container from "../shared/Container";
 import { CURATED_PORTFOLIO, type PortfolioCardItem } from "./portfolioData";
+import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 export type { PortfolioCardItem };
 
@@ -29,14 +32,14 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 type SortOption = "featured" | "newest" | "name";
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  "All Projects": LayoutGrid,
-  "Web Design": Monitor,
-  "Mobile App": Smartphone,
-  "UI/UX Design": PenTool,
-  "SaaS Product": Layers,
+  "All Projects": cmsIcon("PortfolioShowcase__i1", LayoutGrid),
+  "Web Design": cmsIcon("PortfolioShowcase__i2", Monitor),
+  "Mobile App": cmsIcon("PortfolioShowcase__i3", Smartphone),
+  "UI/UX Design": cmsIcon("PortfolioShowcase__i4", PenTool),
+  "SaaS Product": cmsIcon("PortfolioShowcase__i5", Layers),
 };
 
-const SORT_LABELS: Record<SortOption, string> = {
+const SORT_LABELS__cms: Record<SortOption, string> = {
   featured: "Featured",
   newest: "Newest",
   name: "Name (A–Z)",
@@ -47,12 +50,12 @@ export default function PortfolioShowcase({
 }: {
   cmsProjects?: PortfolioCardItem[];
 }) {
+  const $t = useCmsText();
+  const SORT_LABELS = useCmsData("PortfolioShowcase__SORT_LABELS", SORT_LABELS__cms);
   const items = useMemo(() => {
     if (!cmsProjects.length) return CURATED_PORTFOLIO;
-    return cmsProjects.map((p, idx) => ({
-      ...p,
-      year: p.year || (idx % 2 === 0 ? "2025" : "2024"),
-    }));
+    // the year comes from the project in the admin (none is made up when it is empty)
+    return cmsProjects;
   }, [cmsProjects]);
 
   const [query, setQuery] = useState("");
@@ -70,7 +73,7 @@ export default function PortfolioShowcase({
       counts.set(cat, (counts.get(cat) ?? 0) + 1);
     }
     return [
-      { name: "All Projects", count: items.length },
+      { name: $t("PortfolioShowcase__t1", "All Projects"), count: items.length },
       ...Array.from(counts.entries()).map(([name, count]) => ({ name, count })),
     ];
   }, [items]);
@@ -80,7 +83,7 @@ export default function PortfolioShowcase({
     for (const p of items) {
       for (const t of p.technologies) set.add(t);
     }
-    return ["All", ...Array.from(set).slice(0, 10)];
+    return [$t("PortfolioShowcase__t2", "All"), ...Array.from(set).slice(0, 10)];
   }, [items]);
 
   const allYears = useMemo(() => {
@@ -88,7 +91,7 @@ export default function PortfolioShowcase({
     for (const p of items) {
       if (p.year) set.add(p.year);
     }
-    return ["All", ...Array.from(set).sort((a, b) => b.localeCompare(a))];
+    return [$t("PortfolioShowcase__t3", "All"), ...Array.from(set).sort((a, b) => b.localeCompare(a))];
   }, [items]);
 
   const filtered = useMemo(() => {
@@ -100,7 +103,7 @@ export default function PortfolioShowcase({
       if (selectedTech !== "All" && !p.technologies.includes(selectedTech)) {
         return false;
       }
-      if (selectedYear !== "All" && (p.year || "2024") !== selectedYear) {
+      if (selectedYear !== "All" && p.year !== selectedYear) {
         return false;
       }
       if (!q) return true;
@@ -120,7 +123,7 @@ export default function PortfolioShowcase({
 
     if (sortBy === "newest") {
       return [...list].sort((a, b) =>
-        (b.year || "2024").localeCompare(a.year || "2024")
+        (b.year || "").localeCompare(a.year || "")
       );
     }
     if (sortBy === "name") {
@@ -155,27 +158,22 @@ export default function PortfolioShowcase({
             <span aria-hidden style={{ color: ACCENT_GREEN }}>
               {"//"}
             </span>
-            Our Work
-          </p>
+            {html($t("PortfolioShowcase__t4", "Our Work"))}</p>
           <h2
             className="mt-2.5 text-3xl font-bold leading-[1.14] tracking-tight sm:text-4xl lg:text-[42px]"
             style={{ color: NAVY }}
-          >
-            Projects That Reflect Our
-            <br />
-            Design Excellence
-          </h2>
+          >{rich($t("PortfolioShowcase__t5m", "Projects That Reflect Our<br>Design Excellence"))}</h2>
         </div>
 
         {/* Search Input Bar */}
         <div className="mt-7">
           <div className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-[0_2px_18px_-12px_rgba(15,35,64,0.16)] transition focus-within:border-[#0d9488] focus-within:ring-2 focus-within:ring-[#0d9488]/15">
-            <Search className="h-4 w-4 shrink-0 text-slate-400" />
+            <CmsIcon k="PortfolioShowcase__i6" icon={Search} className="h-4 w-4 shrink-0 text-slate-400" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects, technologies, or keywords..."
+              placeholder={$t("PortfolioShowcase__t7", "Search projects, technologies, or keywords...")}
               aria-label="Search portfolio projects"
               className="w-full bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
             />
@@ -186,7 +184,7 @@ export default function PortfolioShowcase({
                 aria-label="Clear search"
                 className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
               >
-                <X className="h-3.5 w-3.5" />
+                <CmsIcon k="PortfolioShowcase__i7" icon={X} className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
@@ -230,9 +228,8 @@ export default function PortfolioShowcase({
                     : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                More Filters
-              </button>
+                <CmsIcon k="PortfolioShowcase__i8" icon={SlidersHorizontal} className="h-3.5 w-3.5" />
+                {html($t("PortfolioShowcase__t8", "More Filters"))}</button>
 
               <div className="relative">
                 <button
@@ -240,8 +237,8 @@ export default function PortfolioShowcase({
                   onClick={() => setSortMenuOpen((o) => !o)}
                   className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
                 >
-                  <span>Sort: {SORT_LABELS[sortBy]}</span>
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                  <span>{html($t("PortfolioShowcase__t9", "Sort: "))}{SORT_LABELS[sortBy]}</span>
+                  <CmsIcon k="PortfolioShowcase__i9" icon={ChevronDown} className="h-3.5 w-3.5 text-slate-400" />
                 </button>
 
                 {sortMenuOpen && (
@@ -274,8 +271,7 @@ export default function PortfolioShowcase({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-1.5 pt-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Tech:
-                </span>
+                  {html($t("PortfolioShowcase__t10", "Tech:"))}</span>
                 {allTechs.map((tech) => (
                   <button
                     key={tech}
@@ -294,8 +290,7 @@ export default function PortfolioShowcase({
 
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Year:
-                </span>
+                  {html($t("PortfolioShowcase__t11", "Year:"))}</span>
                 {allYears.map((yr) => (
                   <button
                     key={yr}
@@ -316,8 +311,7 @@ export default function PortfolioShowcase({
                     onClick={resetAll}
                     className="ml-2 text-[11px] font-semibold text-[#0d7d71] underline underline-offset-2 cursor-pointer"
                   >
-                    Reset all
-                  </button>
+                    {html($t("PortfolioShowcase__t12", "Reset all"))}</button>
                 )}
               </div>
             </div>
@@ -364,8 +358,7 @@ export default function PortfolioShowcase({
                         className="translate-y-2 rounded-full bg-white px-5 py-2 text-xs font-bold shadow-lg transition-transform duration-300 group-hover:translate-y-0"
                         style={{ color: NAVY }}
                       >
-                        View Project
-                      </span>
+                        {html($t("PortfolioShowcase__t13", "View Project"))}</span>
                     </div>
                   </Link>
 
@@ -385,12 +378,14 @@ export default function PortfolioShowcase({
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <p
-                        className="text-xs font-semibold"
-                        style={{ color: NAVY }}
-                      >
-                        {p.year || "2025"}
-                      </p>
+                      {p.year && (
+                        <p
+                          className="text-xs font-semibold"
+                          style={{ color: NAVY }}
+                        >
+                          {p.year}
+                        </p>
+                      )}
                       <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                         {p.category}
                       </p>
@@ -403,19 +398,17 @@ export default function PortfolioShowcase({
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-14 text-center">
             <p className="text-base font-semibold text-slate-700">
-              No projects matched &ldquo;{query}&rdquo;
+              {html($t("PortfolioShowcase__t14", "No projects matched “"))}{query}&rdquo;
             </p>
             <p className="mt-1.5 text-sm text-slate-500">
-              Try another keyword, technology, or reset your active filters.
-            </p>
+              {html($t("PortfolioShowcase__t15", "Try another keyword, technology, or reset your active filters."))}</p>
             <button
               type="button"
               onClick={resetAll}
               className="mt-5 inline-flex items-center rounded-full px-5 py-2.5 text-xs font-semibold text-white transition hover:brightness-110 cursor-pointer"
               style={{ backgroundColor: TEAL }}
             >
-              Reset Search &amp; Filters
-            </button>
+              {html($t("PortfolioShowcase__t16", "Reset Search & Filters"))}</button>
           </div>
         )}
       </Container>

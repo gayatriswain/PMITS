@@ -22,7 +22,7 @@ const FRONT = path.resolve(process.cwd(), "../frontend");
 const ROOT = path.join(FRONT, "app/components");
 const SKIP_DIRS = new Set(["_unused", "layout"]);
 // sections edited through explicit fields (their forms are written by hand), or not sections at all
-const SKIP_FILES = new Set(["Container.tsx", "icons.tsx", "drawIcons.tsx", "FAQSection.tsx", "CtaSection.tsx", "TrustedBar.tsx", "ConsultationForm.tsx"]);
+const SKIP_FILES = new Set(["Container.tsx", "icons.tsx", "drawIcons.tsx", "FAQSection.tsx", "CtaSection.tsx", "TrustedBar.tsx", "ConsultationForm.tsx", "SpeedReport.tsx"]);
 const IMPORT = "@/components/cms/CmsIcon";
 const lucide = createRequire(path.join(FRONT, "package.json"))("lucide-react") as Record<string, unknown>;
 const isIcon = (name: string) => {

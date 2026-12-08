@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { animate, motion } from "framer-motion";
 import { useFitScale } from "../shared/useFitScale";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { html } from "@/components/cms/rich";
 
 /**
  * A live CRM dashboard built in HTML (not a picture). It is drawn on a fixed 760×440 canvas and
@@ -132,7 +133,7 @@ export default function CustomCrmDashboard() {
         {/* sidebar */}
         <aside className="flex w-[126px] shrink-0 flex-col px-2 py-3" style={{ background: `linear-gradient(180deg, ${NAVY}, #071530)` }}>
           <div className="mb-3 flex items-center gap-1.5 px-1.5 text-[12.5px] font-extrabold tracking-wide text-white">
-            {$t("CustomCrmDashboard__t1", "PROMANAGE")}
+            {html($t("CustomCrmDashboard__t1", "PROMANAGE"))}
           </div>
           <ul className="flex flex-col gap-[3px]">
             {menu.map((item, i) => (
@@ -151,10 +152,10 @@ export default function CustomCrmDashboard() {
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-2.5">
           {/* top bar */}
           <div className="flex h-[28px] shrink-0 items-center gap-2.5">
-            <p className="text-[15px] font-extrabold">{$t("CustomCrmDashboard__t2", "Dashboard")}</p>
+            <p className="text-[15px] font-extrabold">{html($t("CustomCrmDashboard__t2", "Dashboard"))}</p>
             <div className="ml-auto flex h-[25px] w-[190px] items-center gap-1.5 rounded-md bg-white px-2 text-[10px] text-slate-400 ring-1 ring-slate-200">
               <Icon d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20 20l-4-4" size={11} />
-              <span className="truncate">{$t("CustomCrmDashboard__t3", "Search anything...")}</span>
+              <span className="truncate">{html($t("CustomCrmDashboard__t3", "Search anything..."))}</span>
             </div>
             <span className="relative text-slate-500">
               <Icon d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4" size={15} />
@@ -164,7 +165,7 @@ export default function CustomCrmDashboard() {
               <Icon d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" size={14} />
             </span>
             <span className="flex h-[25px] w-[25px] items-center justify-center rounded-full text-[9px] font-bold text-white ring-2 ring-white" style={{ background: "linear-gradient(135deg, #14b8a6, #2f6fdb)" }}>
-              {$t("CustomCrmDashboard__t4", "AK")}
+              {html($t("CustomCrmDashboard__t4", "AK"))}
             </span>
           </div>
 
@@ -183,7 +184,7 @@ export default function CustomCrmDashboard() {
 
           {/* sales pipeline */}
           <div className={`${card} h-[146px] shrink-0 px-2.5 py-2`}>
-            <p className={cardTitle}>{$t("CustomCrmDashboard__t5", "Sales Pipeline")}</p>
+            <p className={cardTitle}>{html($t("CustomCrmDashboard__t5", "Sales Pipeline"))}</p>
             <div className="relative mt-2 grid grid-flow-col auto-cols-fr gap-1.5">
               <span className="absolute left-[8%] right-[8%] top-[41px] h-[2px] bg-slate-200" />
               <motion.span
@@ -220,7 +221,7 @@ export default function CustomCrmDashboard() {
           {/* bottom row */}
           <div className="grid min-h-0 flex-1 grid-cols-[1.25fr_1.25fr_1.3fr] gap-2">
             <div className={`${card} flex min-w-0 flex-col px-2.5 py-2`}>
-              <p className={cardTitle}>{$t("CustomCrmDashboard__t6", "Lead Source")}</p>
+              <p className={cardTitle}>{html($t("CustomCrmDashboard__t6", "Lead Source"))}</p>
               <div className="flex flex-1 items-center gap-1.5">
                 <svg viewBox="0 0 42 42" className="h-[62px] w-[62px] shrink-0 -rotate-90" aria-hidden>
                   <circle cx="21" cy="21" r="15.915" fill="none" stroke="#eef2f7" strokeWidth="8" />
@@ -258,9 +259,9 @@ export default function CustomCrmDashboard() {
 
             <div className={`${card} flex min-w-0 flex-col px-2.5 py-2`}>
               <div className="flex items-center justify-between">
-                <p className={cardTitle}>{$t("CustomCrmDashboard__t7", "Recent Activities")}</p>
+                <p className={cardTitle}>{html($t("CustomCrmDashboard__t7", "Recent Activities"))}</p>
                 <span className="text-[9px] font-bold" style={{ color: TEAL }}>
-                  {$t("CustomCrmDashboard__t8", "View All")}
+                  {html($t("CustomCrmDashboard__t8", "View All"))}
                 </span>
               </div>
               <ul className="mt-1 flex flex-1 flex-col justify-around">
@@ -286,13 +287,13 @@ export default function CustomCrmDashboard() {
 
             <div className={`${card} flex min-w-0 flex-col px-2.5 py-2`}>
               <div className="flex items-start justify-between gap-1">
-                <p className={cardTitle}>{$t("CustomCrmDashboard__t9", "Revenue Overview")}</p>
+                <p className={cardTitle}>{html($t("CustomCrmDashboard__t9", "Revenue Overview"))}</p>
                 <div className="text-right leading-tight">
                   <p className="text-[12px] font-extrabold tabular-nums">
                     <CountText value={$t("CustomCrmDashboard__t10", "₹14.85 Cr")} />
                   </p>
-                  <p className="text-[8px] text-slate-500">{$t("CustomCrmDashboard__t11", "Total Revenue")}</p>
-                  <p className="text-[8px] font-bold text-emerald-600">{$t("CustomCrmDashboard__t12", "↑ 22% vs last month")}</p>
+                  <p className="text-[8px] text-slate-500">{html($t("CustomCrmDashboard__t11", "Total Revenue"))}</p>
+                  <p className="text-[8px] font-bold text-emerald-600">{html($t("CustomCrmDashboard__t12", "↑ 22% vs last month"))}</p>
                 </div>
               </div>
               <div className="mt-1 flex min-h-0 flex-1 items-end gap-[5px]">

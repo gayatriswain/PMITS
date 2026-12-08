@@ -30,6 +30,7 @@ import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 /** "Reduce motion", applied only after hydration so server and client markup match. */
 const subscribeNever = () => () => {};
@@ -47,7 +48,7 @@ const DEFAULT_INDEX = 2; // AI & Automation centered on initial load (matches he
 const SCROLL_SEQUENCE = [2, 3, 4, 5, 6] as const;
 
 /** Icon names the CMS may use for the ring cards. */
-const ICONS: Record<string, LucideIcon> = { Code2, PenTool, Sparkles, ShoppingCart, Megaphone, LayoutDashboard, Search };
+const ICONS: Record<string, LucideIcon> = { Code2: cmsIcon("HomeHero__i1", Code2), PenTool: cmsIcon("HomeHero__i2", PenTool), Sparkles: cmsIcon("HomeHero__i3", Sparkles), ShoppingCart: cmsIcon("HomeHero__i4", ShoppingCart), Megaphone: cmsIcon("HomeHero__i5", Megaphone), LayoutDashboard: cmsIcon("HomeHero__i6", LayoutDashboard), Search: cmsIcon("HomeHero__i7", Search) };
 
 const ringServices__cms = [
   { icon: "Code2", title: "Web & App<br>Development", href: "/web-software/website-development" },
@@ -68,7 +69,7 @@ type HeroSlideCopy = {
 };
 
 /** Dynamic upper copy synced cleanly to each active service on the podium. */
-const SLIDE_COPY: Record<number, HeroSlideCopy> = {
+const SLIDE_COPY__cms: Record<number, HeroSlideCopy> = {
   0: {
     badge: "FULL-STACK WEB & MOBILE ENGINEERING",
     line1: "Custom Websites & Mobile Apps",
@@ -317,6 +318,7 @@ function ServiceRing({
   onSelect: (slotIndex: number) => void;
   onHoverChange: (hovered: boolean) => void;
 }) {
+  const $t = useCmsText();
   const { ref, scale } = useFitScale(STAGE.w);
   const reduce = useSafeReducedMotion();
   const totalSlots = belt.length;
@@ -375,7 +377,7 @@ function ServiceRing({
           style={{ zIndex: 5, maskImage: TOP_BOWL_FADE, WebkitMaskImage: TOP_BOWL_FADE }}
         >
           <Image
-            src="/Futuristic Glass Showcase Podium.png"
+            src={$t("HomeHero__t12", "/Futuristic Glass Showcase Podium.png")}
             alt=""
             width={2161}
             height={728}
@@ -461,6 +463,7 @@ const GoogleG = () => (
 );
 
 export default function HomeHero() {
+  const SLIDE_COPY = useCmsData("HomeHero__SLIDE_COPY", SLIDE_COPY__cms);
   const $t = useCmsText();
   const services = useCmsData("HomeHero__ringServices", ringServices__cms);
   const stats = useCmsData("HomeHero__stats", stats__cms);
@@ -517,7 +520,7 @@ export default function HomeHero() {
         {/* Background studio image (/Hero-bg.webp) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <Image
-            src="/Hero-bg.webp"
+            src={$t("HomeHero__t13", "/Hero-bg.webp")}
             alt=""
             fill
             priority
@@ -562,7 +565,7 @@ export default function HomeHero() {
                       className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white/85 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] shadow-sm backdrop-blur-sm"
                       style={{ color: NAVY }}
                     >
-                      <BadgeCheck className="h-4 w-4 text-[#0b6b5e]" />
+                      <CmsIcon k="HomeHero__i8" icon={BadgeCheck} className="h-4 w-4 text-[#0b6b5e]" />
                       {isDefaultSlide ? html($t("HomeHero__t1", currentSlide.badge)) : currentSlide.badge}
                     </span>
                     <span className="hidden h-px w-16 bg-gradient-to-l from-transparent to-slate-300/80 sm:block" />
@@ -633,7 +636,7 @@ export default function HomeHero() {
                 style={{ backgroundColor: GREEN }}
               >
                 {html($t("HomeHero__t5", "Get a Free Consultation"))}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <CmsIcon k="HomeHero__i9" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href={$t("HomeHero__t6", "/portfolio")}

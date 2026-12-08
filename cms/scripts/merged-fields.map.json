@@ -7540,5 +7540,149 @@
     "rich": false
    }
   ]
+ },
+ {
+  "file": "google-ads/GoogleAdsFunnel.tsx",
+  "key": "GoogleAdsFunnel__t11m",
+  "template": "<span class=\"block text-[17px] font-extrabold text-[#0e1b30]\">\u0000GoogleAdsFunnel__t11\u0000</span><span class=\"block text-[13.5px] font-medium text-[#0e1b30]\">\u0000GoogleAdsFunnel__t12\u0000</span><span class=\"block text-[13.5px] font-bold text-[#0b8a92]\">\u0000GoogleAdsFunnel__t13\u0000</span>",
+  "pieces": [
+   {
+    "key": "GoogleAdsFunnel__t11",
+    "def": "One Goal.",
+    "rich": false
+   },
+   {
+    "key": "GoogleAdsFunnel__t12",
+    "def": "Sustainable Business",
+    "rich": false
+   },
+   {
+    "key": "GoogleAdsFunnel__t13",
+    "def": "Growth For You.",
+    "rich": false
+   }
+  ]
+ },
+ {
+  "file": "hire-aspnet-developers/HireAspNetContact.tsx",
+  "key": "HireAspNetContact__t20mm",
+  "template": "<span class=\"block\">\u0000HireAspNetContact__t20m\u0000</span><span class=\"block\">\u0000HireAspNetContact__t22m\u0000</span><span class=\"block\">\u0000HireAspNetContact__t24m\u0000</span>",
+  "pieces": [
+   {
+    "key": "HireAspNetContact__t20m",
+    "def": "Your <span class=\"text-[#38c6cf]\">Vision.</span>",
+    "rich": true
+   },
+   {
+    "key": "HireAspNetContact__t22m",
+    "def": "Our <span class=\"text-[#38c6cf]\">Technology.</span>",
+    "rich": true
+   },
+   {
+    "key": "HireAspNetContact__t24m",
+    "def": "Real <span class=\"text-[#38c6cf]\">Impact.</span>",
+    "rich": true
+   }
+  ]
+ },
+ {
+  "file": "our-services/ServiceVisual.tsx",
+  "key": "ServiceVisual__t8m",
+  "template": "\u0000ServiceVisual__t8\u0000<br><span class=\"text-[#0d9488]\">\u0000ServiceVisual__t9\u0000</span>",
+  "pieces": [
+   {
+    "key": "ServiceVisual__t8",
+    "def": "Build, Scale &",
+    "rich": false
+   },
+   {
+    "key": "ServiceVisual__t9",
+    "def": "Grow Online",
+    "rich": false
+   }
+  ]
+ },
+ {
+  "file": "our-services/ServiceVisual.tsx",
+  "key": "ServiceVisual__t13m",
+  "template": "\u0000ServiceVisual__t13\u0000<br>\u0000ServiceVisual__t14\u0000<br><span class=\"text-[#0d9488]\">\u0000ServiceVisual__t15\u0000</span>",
+  "pieces": [
+   {
+    "key": "ServiceVisual__t13",
+    "def": "Design",
+    "rich": false
+   },
+   {
+    "key": "ServiceVisual__t14",
+    "def": "Experiences",
+    "rich": false
+   },
+   {
+    "key": "ServiceVisual__t15",
+    "def": "People Love",
+    "rich": false
+   }
+  ]
+ },
+ {
+  "file": "portfolio/PortfolioHero.tsx",
+  "key": "PortfolioHero__t7m",
+  "template": "\u0000PortfolioHero__t7\u0000<br>\u0000PortfolioHero__t8\u0000<br>\u0000PortfolioHero__t9\u0000",
+  "pieces": [
+   {
+    "key": "PortfolioHero__t7",
+    "def": "Genuine",
+    "rich": false
+   },
+   {
+    "key": "PortfolioHero__t8",
+    "def": "Verification",
+    "rich": false
+   },
+   {
+    "key": "PortfolioHero__t9",
+    "def": "Services",
+    "rich": false
+   }
+  ]
+ },
+ {
+  "file": "portfolio/PortfolioHero.tsx",
+  "key": "PortfolioHero__t32m",
+  "template": "\u0000PortfolioHero__t32\u0000<br>\u0000PortfolioHero__t33\u0000<em class=\"italic font-extrabold text-[#0d9488]\">\u0000PortfolioHero__t34\u0000</em>",
+  "pieces": [
+   {
+    "key": "PortfolioHero__t32",
+    "def": "Digital Experiences That",
+    "rich": false
+   },
+   {
+    "key": "PortfolioHero__t33",
+    "def": "Create ",
+    "rich": false
+   },
+   {
+    "key": "PortfolioHero__t34",
+    "def": "Real Impact",
+    "rich": false
+   }
+  ]
+ },
+ {
+  "file": "portfolio/PortfolioShowcase.tsx",
+  "key": "PortfolioShowcase__t5m",
+  "template": "\u0000PortfolioShowcase__t5\u0000<br>\u0000PortfolioShowcase__t6\u0000",
+  "pieces": [
+   {
+    "key": "PortfolioShowcase__t5",
+    "def": "Projects That Reflect Our",
+    "rich": false
+   },
+   {
+    "key": "PortfolioShowcase__t6",
+    "def": "Design Excellence",
+    "rich": false
+   }
+  ]
  }
 ]

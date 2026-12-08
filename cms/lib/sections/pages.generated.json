@@ -1029,6 +1029,35 @@
     ]
   },
   {
+    "path": "/portfolio",
+    "file": "app/portfolio/page.tsx",
+    "title": "Our Portfolio | ProManage",
+    "description": "A showcase of web, app, UI/UX and digital solutions built to solve real business challenges.",
+    "reorderable": false,
+    "sections": [
+      {
+        "key": "hero",
+        "component": "PortfolioHero",
+        "label": "Portfolio Hero"
+      },
+      {
+        "key": "trusted-bar",
+        "component": "TrustedBar",
+        "label": "Trusted Bar"
+      },
+      {
+        "key": "showcase",
+        "component": "PortfolioShowcase",
+        "label": "Portfolio Showcase"
+      },
+      {
+        "key": "cta-section",
+        "component": "CtaSection",
+        "label": "Cta Section"
+      }
+    ]
+  },
+  {
     "path": "/seo",
     "file": "app/seo/page.tsx",
     "title": "SEO Services | ProManage",

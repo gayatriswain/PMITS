@@ -462,7 +462,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   <div className="flex items-center gap-3">
                     <img src={$t("GoogleAdsCaseStudy__t38", "https://i.pravatar.cc/150?img=11")} alt={$t("GoogleAdsCaseStudy__t39", "Rohit Bansal")} className="w-10 h-10 rounded-full object-cover shadow-sm" />
                     <div>
-                      <h5 className="text-sm font-bold text-[#132a43]">{$t("GoogleAdsCaseStudy__t40", "Rohit Bansal")}</h5>
+                      <h5 className="text-sm font-bold text-[#132a43]">{html($t("GoogleAdsCaseStudy__t40", "Rohit Bansal"))}</h5>
                       <p className="text-caption text-slate-500">{rich($t("GoogleAdsCaseStudy__t41", "Founder"))}</p>
                     </div>
                   </div>

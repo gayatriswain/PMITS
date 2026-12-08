@@ -258,11 +258,7 @@ export default function HireAspNetContact() {
             />
           </div>
           <div className="relative grid gap-8 px-7 pb-6 pt-10 sm:px-12 lg:grid-cols-[auto_1fr] lg:gap-10 lg:pt-12">
-            <h2 className="text-h3 font-heading font-extrabold uppercase leading-[1.08] text-white">
-              <span className="block">{rich($t("HireAspNetContact__t20m", "Your <span class=\"text-[#38c6cf]\">Vision.</span>"))}</span>
-              <span className="block">{rich($t("HireAspNetContact__t22m", "Our <span class=\"text-[#38c6cf]\">Technology.</span>"))}</span>
-              <span className="block">{rich($t("HireAspNetContact__t24m", "Real <span class=\"text-[#38c6cf]\">Impact.</span>"))}</span>
-            </h2>
+            <h2 className="text-h3 font-heading font-extrabold uppercase leading-[1.08] text-white">{rich($t("HireAspNetContact__t20mm", "<span class=\"block\">Your <span class=\"text-[#38c6cf]\">Vision.</span></span><span class=\"block\">Our <span class=\"text-[#38c6cf]\">Technology.</span></span><span class=\"block\">Real <span class=\"text-[#38c6cf]\">Impact.</span></span>"))}</h2>
             <div className="max-w-[330px] lg:border-l lg:border-white/20 lg:pl-10">
               <p className="text-small text-white/80">
                 {rich($t("HireAspNetContact__t26", "Partner with ProManage IT Solutions and experience the power of ASP.NET done right."))}

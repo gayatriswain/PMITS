@@ -201,6 +201,38 @@ const TestimonialSchema = new Schema(
 );
 export const Testimonial = model("Testimonial", TestimonialSchema);
 
+/** The project's case-study page (portfolio detail design): texts, numbers and which parts to show. */
+const CaseStudySchema = new Schema(
+  {
+    deliverables: { type: String, trim: true, maxlength: 300 },
+    headline: { type: String, trim: true, maxlength: 300 },
+    subheadline: { type: String, trim: true, maxlength: 600 },
+    overviewParagraphs: [{ type: String, maxlength: 3000 }],
+    heroCaption: { type: String, trim: true, maxlength: 200 },
+    solutionHeadline: { type: String, trim: true, maxlength: 300 },
+    solutionParagraphs: [{ type: String, maxlength: 3000 }],
+    spreadCaptions: [{ type: String, maxlength: 200 }],
+    mobileHeadline: { type: String, trim: true, maxlength: 300 },
+    mobileDescription: { type: String, maxlength: 2000 },
+    mobileCaptions: [{ type: String, maxlength: 200 }],
+    outcomesHeadline: { type: String, trim: true, maxlength: 300 },
+    outcomesDescription: { type: String, maxlength: 3000 },
+    metrics: [{ _id: false, value: String, label: String, sublabel: String, highlight: Boolean }],
+    deliverablesTable: [{ _id: false, name: String, detail: String, result: String }],
+    testimonial: { quote: { type: String, maxlength: 2000 }, author: { type: String, maxlength: 200 }, role: { type: String, maxlength: 200 } },
+    /** parts of the page that can be switched off per project (empty parts hide by themselves) */
+    show: {
+      overview: { type: Boolean, default: true },
+      solution: { type: Boolean, default: true },
+      mobile: { type: Boolean, default: true },
+      outcomes: { type: Boolean, default: true },
+      testimonial: { type: Boolean, default: true },
+      metrics: { type: Boolean, default: true },
+    },
+  },
+  { _id: false },
+);
+
 const PortfolioSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 200 },
@@ -215,6 +247,13 @@ const PortfolioSchema = new Schema(
     featuredImage: String,
     gallery: [{ type: String }],
     projectUrl: { type: String, trim: true, maxlength: 500 },
+    /** card on the Portfolio page */
+    year: { type: String, trim: true, maxlength: 10 },
+    summary: { type: String, trim: true, maxlength: 600 },
+    impact: { type: String, trim: true, maxlength: 200 },
+    /** colour of the project's card in the Portfolio hero's 3D wall */
+    accent: { type: String, trim: true, maxlength: 20 },
+    caseStudy: { type: CaseStudySchema, default: {} },
     seo: { type: SeoSchema, default: {} },
     order: { type: Number, default: 0 },
     featured: { type: Boolean, default: false },

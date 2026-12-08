@@ -133,6 +133,33 @@ export const testimonialSchema = z.object({
   status: publish,
 });
 
+const caseText = (max: number) => z.string().trim().max(max).optional();
+const caseList = (each: number, max: number) => z.array(z.string().trim().max(each)).max(max).default([]).transform((a) => a.filter(Boolean));
+const caseStudySchema = z
+  .object({
+    deliverables: caseText(300),
+    headline: caseText(300),
+    subheadline: caseText(600),
+    overviewParagraphs: caseList(3000, 12),
+    heroCaption: caseText(200),
+    solutionHeadline: caseText(300),
+    solutionParagraphs: caseList(3000, 12),
+    spreadCaptions: caseList(200, 2),
+    mobileHeadline: caseText(300),
+    mobileDescription: caseText(2000),
+    mobileCaptions: caseList(200, 3),
+    outcomesHeadline: caseText(300),
+    outcomesDescription: caseText(3000),
+    metrics: z.array(z.object({ value: caseText(40), label: caseText(120), sublabel: caseText(160), highlight: z.boolean().optional() })).max(4).default([]),
+    deliverablesTable: z.array(z.object({ name: caseText(160), detail: caseText(300), result: caseText(40) })).max(12).default([]),
+    testimonial: z.object({ quote: caseText(2000), author: caseText(200), role: caseText(200) }).prefault({}),
+    show: z
+      .object({ overview: z.boolean(), solution: z.boolean(), mobile: z.boolean(), outcomes: z.boolean(), testimonial: z.boolean(), metrics: z.boolean() })
+      .partial()
+      .prefault({}),
+  })
+  .prefault({});
+
 export const portfolioSchema = z.object({
   name: trimmed(200).min(1, "Project name is required"),
   slug,
@@ -146,6 +173,11 @@ export const portfolioSchema = z.object({
   featuredImage: url.optional(),
   gallery: z.array(url).max(40).default([]),
   projectUrl: url.optional(),
+  year: z.string().trim().max(10).regex(/^(\d{4})?$/, "Use a 4-digit year, e.g. 2025").optional(),
+  summary: opt(600),
+  impact: opt(200),
+  accent: z.string().trim().regex(/^(#[0-9a-fA-F]{3,8})?$/, "Use a colour like #0d7f6c").optional(),
+  caseStudy: caseStudySchema,
   seo: seoSchema,
   order: z.coerce.number().int().min(0).max(10000).default(0),
   featured: z.boolean().default(false),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +15,12 @@ import {
 import { ArrowUpRight, Layers } from "lucide-react";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
+import { DRAWN_SCREENS, tintOf, wallProjects, type HeroProject } from "./heroProjects";
+import { useCmsText } from "@/components/cms/SectionContent";
+import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+
+export type { HeroProject };
 
 const NAVY = "#0f2340";
 const TEAL = "#0d7d71";
@@ -38,36 +44,29 @@ type ScreenEntry = {
 /* -------------------------------------------------------------------------- */
 
 function GvsScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-white p-3 text-left">
       <div className="flex items-center justify-between border-b border-slate-100 pb-2">
         <div className="flex items-center gap-1.5">
-          <span className="grid h-4 w-4 place-items-center rounded-full bg-[#0d7d71] text-[8px] font-black text-white">G</span>
-          <span className="text-[10px] font-extrabold tracking-tight text-[#0f2340]">GVS</span>
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-[#0d7d71] text-[8px] font-black text-white">{html($t("PortfolioHero__t1", "G"))}</span>
+          <span className="text-[10px] font-extrabold tracking-tight text-[#0f2340]">{html($t("PortfolioHero__t2", "GVS"))}</span>
         </div>
         <div className="flex items-center gap-1.5 text-[6px] font-medium text-slate-400">
-          <span>Home</span>
-          <span>About</span>
-          <span>Services</span>
-          <span className="rounded-full bg-[#0d7d71] px-2 py-0.5 font-semibold text-white">Get Started</span>
+          <span>{html($t("PortfolioHero__t3", "Home"))}</span>
+          <span>{html($t("PortfolioHero__t4", "About"))}</span>
+          <span>{html($t("PortfolioHero__t5", "Services"))}</span>
+          <span className="rounded-full bg-[#0d7d71] px-2 py-0.5 font-semibold text-white">{html($t("PortfolioHero__t6", "Get Started"))}</span>
         </div>
       </div>
 
       <div className="mt-2 grid flex-1 grid-cols-[1.08fr_0.92fr] items-center gap-2">
         <div>
-          <p className="text-[11.5px] font-extrabold leading-[1.12] text-[#0f2340]">
-            Genuine
-            <br />
-            Verification
-            <br />
-            Services
-          </p>
+          <p className="text-[11.5px] font-extrabold leading-[1.12] text-[#0f2340]">{rich($t("PortfolioHero__t7m", "Genuine<br>Verification<br>Services"))}</p>
           <p className="mt-1.5 text-[6.5px] leading-[1.35] text-slate-500">
-            Verification and background screening solutions for individuals and businesses.
-          </p>
+            {html($t("PortfolioHero__t10", "Verification and background screening solutions for individuals and businesses."))}</p>
           <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#0d7d71] px-2.5 py-1 text-[6px] font-semibold text-white">
-            Get Started →
-          </span>
+            {html($t("PortfolioHero__t11", "Get Started →"))}</span>
         </div>
 
         <div className="relative h-full overflow-hidden rounded-lg bg-gradient-to-br from-[#fef3c7] via-[#e0f2fe] to-[#bae6fd]">
@@ -95,11 +94,12 @@ function GvsScreen() {
 }
 
 function DiasporaHeartScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col items-center bg-gradient-to-b from-[#fff5f7] via-[#ffecef] to-[#ffe1e8] p-3">
       <div className="flex items-center gap-1.5">
         <span className="grid h-4 w-4 place-items-center rounded-full bg-rose-500 text-[8px] text-white">♥</span>
-        <span className="text-[10px] font-bold tracking-tight text-[#0f2340]">DiasporaHeart</span>
+        <span className="text-[10px] font-bold tracking-tight text-[#0f2340]">{html($t("PortfolioHero__t12", "DiasporaHeart"))}</span>
       </div>
 
       <div className="relative mt-2 flex flex-1 w-full items-center justify-center">
@@ -113,7 +113,7 @@ function DiasporaHeartScreen() {
             <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-rose-400 to-amber-300 text-base text-white shadow">
               ☺
             </span>
-            <span className="mt-1 text-[6.5px] font-bold text-[#0f2340]">Amara, 27</span>
+            <span className="mt-1 text-[6.5px] font-bold text-[#0f2340]">{html($t("PortfolioHero__t13", "Amara, 27"))}</span>
           </div>
           <div className="flex items-center justify-center gap-2 bg-white py-1">
             <span className="grid h-4 w-4 place-items-center rounded-full bg-slate-100 text-[8px] text-slate-400">×</span>
@@ -126,11 +126,12 @@ function DiasporaHeartScreen() {
 }
 
 function LifeStrongCrmScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-[#f7fcfa] p-2.5 text-left">
       <div className="flex items-center gap-1.5 border-b border-emerald-100 pb-1.5">
         <span className="grid h-4 w-4 place-items-center rounded bg-[#0d9488] text-[9px] font-black text-white">+</span>
-        <span className="text-[9.5px] font-bold text-[#0f2340]">LifeStrong CRM</span>
+        <span className="text-[9.5px] font-bold text-[#0f2340]">{html($t("PortfolioHero__t14", "LifeStrong CRM"))}</span>
       </div>
       <div className="mt-2 grid flex-1 grid-cols-[0.34fr_1fr] gap-2">
         <div className="space-y-1.5 rounded-lg bg-[#0d6e62] p-1.5">
@@ -161,11 +162,12 @@ function LifeStrongCrmScreen() {
 }
 
 function PraxisTrackerScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-white p-2.5 text-left">
       <div className="flex items-center gap-1.5 border-b border-slate-100 pb-1.5">
-        <span className="grid h-4 w-4 place-items-center rounded bg-[#0d7d71] text-[9px] font-black text-white">P</span>
-        <span className="text-[9.5px] font-bold text-[#0f2340]">Praxis Tracker</span>
+        <span className="grid h-4 w-4 place-items-center rounded bg-[#0d7d71] text-[9px] font-black text-white">{html($t("PortfolioHero__t15", "P"))}</span>
+        <span className="text-[9.5px] font-bold text-[#0f2340]">{html($t("PortfolioHero__t16", "Praxis Tracker"))}</span>
       </div>
       <div className="mt-2 grid flex-1 grid-cols-[0.32fr_1fr] gap-2">
         <div className="space-y-1.5 rounded-lg bg-[#162b40] p-1.5">
@@ -192,11 +194,12 @@ function PraxisTrackerScreen() {
 }
 
 function MedidocXScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-[#f8faff] p-2.5 text-left">
       <div className="flex items-center gap-1.5 border-b border-indigo-100 pb-1.5">
         <span className="grid h-4 w-4 place-items-center rounded-full bg-indigo-600 text-[9px] font-black text-white">+</span>
-        <span className="text-[9.5px] font-bold text-[#0f2340]">MedidocX</span>
+        <span className="text-[9.5px] font-bold text-[#0f2340]">{html($t("PortfolioHero__t17", "MedidocX"))}</span>
       </div>
       <div className="mt-2 grid flex-1 grid-cols-[0.28fr_0.8fr_0.55fr] gap-1.5">
         <div className="space-y-1.5 rounded-lg bg-indigo-600 p-1.5">
@@ -224,13 +227,14 @@ function MedidocXScreen() {
 }
 
 function SilverWaterScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-white p-2.5 text-left">
       <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
         <span className="text-[7px] text-slate-400">☰</span>
         <div className="flex items-center gap-1">
           <span className="grid h-3.5 w-3.5 place-items-center rounded-full bg-[#0f2340] text-[7px] text-white">💧</span>
-          <span className="text-[9.5px] font-bold tracking-tight text-[#0f2340]">Silver Water</span>
+          <span className="text-[9.5px] font-bold tracking-tight text-[#0f2340]">{html($t("PortfolioHero__t18", "Silver Water"))}</span>
         </div>
         <span className="text-[7px] text-slate-400">🛒</span>
       </div>
@@ -246,6 +250,7 @@ function SilverWaterScreen() {
 }
 
 function AnalyticsDashboardScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full overflow-hidden rounded-[14px] bg-[#f8fafc] text-left">
       <div className="flex w-[22%] flex-col gap-2 bg-[#162b40] p-2.5">
@@ -257,8 +262,8 @@ function AnalyticsDashboardScreen() {
 
       <div className="flex flex-1 flex-col gap-2 p-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-[10.5px] font-extrabold text-[#0f2340]">Dashboard</span>
-          <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[6.5px] font-bold text-[#0d9488]">+28.4%</span>
+          <span className="text-[10.5px] font-extrabold text-[#0f2340]">{html($t("PortfolioHero__t19", "Dashboard"))}</span>
+          <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[6.5px] font-bold text-[#0d9488]">{html($t("PortfolioHero__t20", "+28.4%"))}</span>
         </div>
 
         <div className="grid flex-1 grid-cols-[1.45fr_0.85fr] gap-2">
@@ -317,18 +322,19 @@ function AnalyticsDashboardScreen() {
 }
 
 function EduClimbScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-[#f5fbf9] p-2.5 text-left">
       <div className="flex items-center justify-between border-b border-emerald-100 pb-1.5">
         <div className="flex items-center gap-1.5">
-          <span className="grid h-4 w-4 place-items-center rounded bg-emerald-600 text-[8px] font-black text-white">E</span>
-          <span className="text-[9.5px] font-bold text-[#0f2340]">EduClimb LMS</span>
+          <span className="grid h-4 w-4 place-items-center rounded bg-emerald-600 text-[8px] font-black text-white">{html($t("PortfolioHero__t21", "E"))}</span>
+          <span className="text-[9.5px] font-bold text-[#0f2340]">{html($t("PortfolioHero__t22", "EduClimb LMS"))}</span>
         </div>
-        <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[6px] font-bold text-emerald-800">Active</span>
+        <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[6px] font-bold text-emerald-800">{html($t("PortfolioHero__t23", "Active"))}</span>
       </div>
       <div className="mt-2 grid flex-1 grid-cols-2 gap-2">
         <div className="flex flex-col justify-between rounded-lg bg-white p-2 shadow-2xs ring-1 ring-emerald-100">
-          <span className="text-[7px] font-bold text-[#0f2340]">Course Progress</span>
+          <span className="text-[7px] font-bold text-[#0f2340]">{html($t("PortfolioHero__t24", "Course Progress"))}</span>
           <div className="space-y-1.5">
             <div className="h-2 rounded-full bg-emerald-100">
               <div className="h-full w-4/5 rounded-full bg-[#0d9488]" />
@@ -340,7 +346,7 @@ function EduClimbScreen() {
         </div>
         <div className="flex flex-col items-center justify-center rounded-lg bg-gradient-to-br from-[#0d7d71] to-[#0f2340] p-2 text-white">
           <span className="text-[14px] font-extrabold leading-none">98%</span>
-          <span className="mt-1 text-[6px] uppercase tracking-wider text-emerald-200">Completion</span>
+          <span className="mt-1 text-[6px] uppercase tracking-wider text-emerald-200">{html($t("PortfolioHero__t25", "Completion"))}</span>
         </div>
       </div>
     </div>
@@ -348,16 +354,17 @@ function EduClimbScreen() {
 }
 
 function VeloreCommerceScreen() {
+  const $t = useCmsText();
   return (
     <div className="flex h-full w-full flex-col bg-[#fdfbf7] p-2.5 text-left">
       <div className="flex items-center justify-between border-b border-amber-100 pb-1.5">
-        <span className="text-[9.5px] font-extrabold tracking-wide text-[#0f2340]">VELORE</span>
-        <span className="rounded-full bg-[#0f2340] px-2 py-0.5 text-[6px] font-semibold text-white">Shop New</span>
+        <span className="text-[9.5px] font-extrabold tracking-wide text-[#0f2340]">{html($t("PortfolioHero__t26", "VELORE"))}</span>
+        <span className="rounded-full bg-[#0f2340] px-2 py-0.5 text-[6px] font-semibold text-white">{html($t("PortfolioHero__t27", "Shop New"))}</span>
       </div>
       <div className="mt-2 grid flex-1 grid-cols-[1fr_0.9fr] gap-2">
         <div className="flex flex-col justify-center">
-          <p className="text-[10px] font-extrabold leading-tight text-[#0f2340]">Crafted Home Collection</p>
-          <p className="mt-1 text-[6px] text-slate-500">Bespoke storefront built for global luxury conversion.</p>
+          <p className="text-[10px] font-extrabold leading-tight text-[#0f2340]">{html($t("PortfolioHero__t28", "Crafted Home Collection"))}</p>
+          <p className="mt-1 text-[6px] text-slate-500">{html($t("PortfolioHero__t29", "Bespoke storefront built for global luxury conversion."))}</p>
         </div>
         <div className="rounded-lg bg-gradient-to-br from-amber-100 via-orange-50 to-amber-200" />
       </div>
@@ -380,6 +387,31 @@ const SCREEN_LIST: ScreenEntry[] = [
 /* -------------------------------------------------------------------------- */
 /*  Continuous 3D Concave Amphitheater Math (exact keystone curve & motion)   */
 /* -------------------------------------------------------------------------- */
+
+/** A featured project without a drawn screen: its image, with its name on a chip. */
+function ImageScreen({ src, title, accent }: { src: string; title: string; accent?: string }) {
+  return (
+    <div className="relative h-full w-full bg-slate-100">
+      <Image src={src} alt={title} fill sizes="320px" unoptimized={/^https?:\/\//.test(src)} className="object-cover" />
+      <span className="absolute left-2 top-2 inline-flex max-w-[85%] items-center gap-1.5 truncate rounded-full bg-white/95 px-2 py-1 text-[9px] font-bold text-[#0f2340] shadow-sm">
+        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: accent || "#0d9488" }} />
+        {title}
+      </span>
+    </div>
+  );
+}
+
+/** Screens of the hero: the featured projects (drawn screen when the design has one), else the designed set. */
+function heroScreens(projects: HeroProject[] | undefined): ScreenEntry[] {
+  const wall = wallProjects(projects, SCREEN_LIST.length);
+  if (!wall.length) return SCREEN_LIST;
+  return wall.map((p, i) => {
+    const drawn = DRAWN_SCREENS[p.slug] && SCREEN_LIST.find((s) => s.id === DRAWN_SCREENS[p.slug].screen);
+    const base = { id: `${p.slug}-${i}`, title: p.name, href: `/portfolio/${p.slug}` };
+    if (drawn) return { ...drawn, ...base, tint: p.accent ? tintOf(p.accent) : drawn.tint };
+    return { ...base, tint: tintOf(p.accent, 0.2), render: () => <ImageScreen src={p.image!} title={p.name} accent={p.accent} /> };
+  });
+}
 
 const STAGE = { w: 1440, h: 360 };
 const CARD_BASE = { w: 224, h: 188 };
@@ -495,7 +527,7 @@ function ConcaveScreenCard({
   );
 }
 
-function ConcaveShowcaseStage() {
+function ConcaveShowcaseStage({ screens, projects }: { screens: ScreenEntry[]; projects?: HeroProject[] }) {
   const { ref, scale } = useFitScale(STAGE.w);
   const reduce = useReducedMotion();
   const [paused, setPaused] = useState(false);
@@ -523,7 +555,7 @@ function ConcaveShowcaseStage() {
         className="absolute inset-0 z-10 transition-opacity duration-500"
         style={{ opacity: stage3DReady ? 1 : 0 }}
       >
-        <PortfolioStage3D still={!!reduce} onReady={() => setStage3DReady(true)} />
+        <PortfolioStage3D still={!!reduce} onReady={() => setStage3DReady(true)} projects={projects} />
       </div>
 
       {/* Instant SSR fallback before WebGL mounts */}
@@ -539,22 +571,26 @@ function ConcaveShowcaseStage() {
           perspectiveOrigin: "50% 50%",
         }}
       >
-        {SCREEN_LIST.map((item, idx) => (
-          <ConcaveScreenCard key={item.id} item={item} index={idx} total={SCREEN_LIST.length} phase={phase} />
+        {screens.map((item, idx) => (
+          <ConcaveScreenCard key={item.id} item={item} index={idx} total={screens.length} phase={phase} />
         ))}
       </div>
     </div>
   );
 }
 
-export default function PortfolioHero() {
+export default function PortfolioHero({ projects }: { projects?: HeroProject[] }) {
+  const $t = useCmsText();
+  const screens = useMemo(() => heroScreens(projects), [projects]);
+  // phones show 4 different projects
+  const phoneScreens = useMemo(() => screens.filter((s, i) => screens.findIndex((x) => x.href === s.href && x.title === s.title) === i).slice(0, 4), [screens]);
   const reduce = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-white pt-10 pb-0 sm:pt-12 lg:pt-12">
-      {/* Official Portfolio Hero Studio Background (/Portfolio-hero.webp) */}
+      {/* Official Portfolio Hero Studio Background (public/PORTFOLIO/Portfolio-hero.webp) */}
       <Image
-        src="/Portfolio-hero.webp"
+        src={$t("PortfolioHero__t30", "/PORTFOLIO/Portfolio-hero.webp")}
         alt=""
         fill
         priority
@@ -578,45 +614,37 @@ export default function PortfolioHero() {
             className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/30 bg-white/90 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] shadow-xs"
             style={{ color: NAVY }}
           >
-            <Layers className="h-3.5 w-3.5" style={{ color: TEAL_TEXT }} />
-            OUR PORTFOLIO
-          </span>
+            <CmsIcon k="PortfolioHero__i1" icon={Layers} className="h-3.5 w-3.5" style={{ color: TEAL_TEXT }} />
+            {html($t("PortfolioHero__t31", "OUR PORTFOLIO"))}</span>
 
           <h1
             className="mt-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] lg:text-[56px]"
             style={{ color: NAVY }}
-          >
-            Digital Experiences That
-            <br />
-            Create <em className="italic font-extrabold" style={{ color: TEAL_TEXT }}>Real Impact</em>
-          </h1>
+          >{rich($t("PortfolioHero__t32m", "Digital Experiences That<br>Create <em class=\"italic font-extrabold text-[#0d9488]\">Real Impact</em>"))}</h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-slate-600 sm:text-base">
-            A showcase of web, app, UI/UX and digital solutions built to solve real business challenges.
-          </p>
+            {html($t("PortfolioHero__t35", "A showcase of web, app, UI/UX and digital solutions built to solve real business challenges."))}</p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <Link
-              href="#portfolio-grid"
+              href={$t("PortfolioHero__t36", "#portfolio-grid")}
               className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_26px_-14px_rgba(13,125,113,0.9)] transition hover:-translate-y-0.5 hover:brightness-110"
               style={{ backgroundColor: TEAL }}
             >
-              Explore Projects
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {$t("PortfolioHero__t37", "Explore Projects")}<CmsIcon k="PortfolioHero__i2" icon={ArrowUpRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
-              href="#portfolio-grid"
+              href={$t("PortfolioHero__t38", "#portfolio-grid")}
               className="inline-flex items-center justify-center rounded-full border border-[#0f2340]/75 bg-white px-6 py-3 text-sm font-semibold transition hover:bg-slate-50"
               style={{ color: NAVY }}
             >
-              View Our Work
-            </Link>
+              {$t("PortfolioHero__t39", "View Our Work")}</Link>
           </div>
         </motion.div>
 
         {/* Mobile phones: Clean responsive showcase cards */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:hidden">
-          {SCREEN_LIST.slice(0, 4).map((item) => (
+          {phoneScreens.map((item) => (
             <Link
               key={item.id}
               href={item.href}
@@ -635,7 +663,7 @@ export default function PortfolioHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, delay: 0.15, ease: EASE }}
       >
-        <ConcaveShowcaseStage />
+        <ConcaveShowcaseStage screens={screens} projects={projects} />
       </motion.div>
     </section>
   );

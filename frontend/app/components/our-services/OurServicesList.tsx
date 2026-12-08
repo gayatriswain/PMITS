@@ -10,6 +10,7 @@ import { WavePattern } from "./ServiceVisual";
 import { groupsFromCms, SERVICE_GROUPS, type CmsNavItem, type ServiceItem } from "../layout/ServicesMegaMenu";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2340";
 const TEAL = "#0d9488";
@@ -17,7 +18,7 @@ const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const LAPTOP = "/service/web-development-laptop.webp";
 
 /** Icon of each main service on the left, in menu order. */
-const GROUP_ICONS: LucideIcon[] = [Code2, PenTool, TrendingUp, Users];
+const GROUP_ICONS: LucideIcon[] = [cmsIcon("OurServicesList__i1", Code2), cmsIcon("OurServicesList__i2", PenTool), cmsIcon("OurServicesList__i3", TrendingUp), cmsIcon("OurServicesList__i4", Users)];
 
 /** Short line under each main service on the left, in the mega menu's order. */
 const groupSummaries__cms = [
@@ -63,7 +64,8 @@ const services__cms = [
 type CardContent = (typeof services__cms)[number];
 
 function ServiceCard({ service, content, quoteHref, quoteText, moreText }: { service: ServiceItem; content?: CardContent; quoteHref: string; quoteText: string; moreText: string }) {
-  const c = content ?? { href: service.href, title: service.label, highlight: "", description: service.desc, features: [], image: "/service/web-development-laptop.webp" };
+  const $t = useCmsText();
+  const c = content ?? { href: service.href, title: service.label, highlight: "", description: service.desc, features: [], image: $t("OurServicesList__t6", "/service/web-development-laptop.webp") };
   return (
     <motion.article
       className="relative overflow-hidden rounded-3xl bg-white p-6 shadow-[0_24px_50px_-34px_rgba(15,35,64,0.45)] ring-1 ring-slate-200/80 sm:p-7"
@@ -109,7 +111,7 @@ function ServiceCard({ service, content, quoteHref, quoteText, moreText }: { ser
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: 0.15 + k * 0.05, ease: EASE }}
                 >
-                  <CheckCircle2 className="mt-px h-4 w-4 shrink-0 text-[#0d9488]" strokeWidth={2} />
+                  <CmsIcon k="OurServicesList__i5" icon={CheckCircle2} className="mt-px h-4 w-4 shrink-0 text-[#0d9488]" strokeWidth={2} />
                   {f}
                 </motion.li>
               ))}
@@ -123,7 +125,7 @@ function ServiceCard({ service, content, quoteHref, quoteText, moreText }: { ser
               style={{ backgroundColor: TEAL }}
             >
               {html(quoteText)}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <CmsIcon k="OurServicesList__i6" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href={service.href}
@@ -131,7 +133,7 @@ function ServiceCard({ service, content, quoteHref, quoteText, moreText }: { ser
               style={{ color: NAVY }}
             >
               {html(moreText)}
-              <ArrowUpRight className="h-4 w-4" />
+              <CmsIcon k="OurServicesList__i7" icon={ArrowUpRight} className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -200,7 +202,7 @@ export default function OurServicesList({ navItems }: { navItems?: CmsNavItem[] 
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold shadow-sm ring-1 ring-slate-200" style={{ color: NAVY }}>
             <span className="flex h-5 w-5 items-center justify-center rounded-full text-white" style={{ backgroundColor: NAVY }}>
-              <ArrowUpRight className="h-3 w-3" />
+              <CmsIcon k="OurServicesList__i8" icon={ArrowUpRight} className="h-3 w-3" />
             </span>
             {html($t("OurServicesList__t1", "Our Services"))}
           </span>

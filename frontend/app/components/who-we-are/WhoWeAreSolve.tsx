@@ -7,7 +7,7 @@ import { motion, useInView, useReducedMotion, type Variants } from "framer-motio
 import { Allura, Barlow_Condensed } from "next/font/google";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
-import { rich } from "@/components/cms/rich";
+import { html, rich } from "@/components/cms/rich";
 
 const condensed = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 const script = Allura({ subsets: ["latin"], weight: "400", display: "swap" });
@@ -184,7 +184,7 @@ function Copy({ size, reduce }: { size: (n: number) => string; reduce: boolean }
         ))}
         <motion.span variants={fadeUp} className="relative inline-block whitespace-nowrap">
           <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(95deg,#076d75 5%,#0b9ea3 45%,#1180bf 82%,#1760d6)", fontFamily: condensed.style.fontFamily }}>
-            {$t("WhoWeAreSolve__t13", "We Grow")}
+            {html($t("WhoWeAreSolve__t13", "We Grow"))}
           </span>
           {/* the W's last stroke keeps climbing into an arrow */}
           <svg className="pointer-events-none absolute overflow-visible" style={{ right: "-0.59em", top: "-0.115em", width: "0.656em", height: "0.82em" }} viewBox="0 0 80 100" fill="none" aria-hidden>
@@ -224,7 +224,7 @@ function Copy({ size, reduce }: { size: (n: number) => string; reduce: boolean }
           }}
         >
           <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-          <span className="relative whitespace-nowrap">{$t("WhoWeAreSolve__t17", "Start a Conversation")}</span>
+          <span className="relative whitespace-nowrap">{html($t("WhoWeAreSolve__t17", "Start a Conversation"))}</span>
           <span className="relative flex shrink-0 items-center justify-center rounded-full bg-white text-[#0a4f73] transition-transform group-hover:translate-x-1" style={{ width: size(42), height: size(42) }}>
             <span style={{ width: size(22), height: size(22) }}><ArrowIcon /></span>
           </span>
@@ -236,7 +236,7 @@ function Copy({ size, reduce }: { size: (n: number) => string; reduce: boolean }
               <path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.72l-12-7.500A1 1 0 0 0 7 4.500Z" />
             </svg>
           </span>
-          <span className="whitespace-nowrap font-semibold" style={{ color: INK, fontSize: size(20) }}>{$t("WhoWeAreSolve__t19", "See How We Work")}</span>
+          <span className="whitespace-nowrap font-semibold" style={{ color: INK, fontSize: size(20) }}>{html($t("WhoWeAreSolve__t19", "See How We Work"))}</span>
         </Link>
       </motion.div>
     </motion.div>

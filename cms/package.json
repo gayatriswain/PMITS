@@ -20,7 +20,8 @@
     "registry": "tsx scripts/generate-registry.ts && tsx scripts/generate-content-fields.ts",
     "content:codemod": "tsx scripts/content-codemod.ts",
     "content:merge-fields": "tsx scripts/merge-text-fields.ts",
-    "content:migrate-merged": "tsx scripts/migrate-merged-fields.ts"
+    "content:migrate-merged": "tsx scripts/migrate-merged-fields.ts",
+    "portfolio:import": "tsx scripts/import-portfolio.ts"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.0",

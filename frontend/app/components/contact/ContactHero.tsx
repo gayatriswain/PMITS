@@ -24,6 +24,7 @@ import { submitEnquiry, goToThankYou } from "@/lib/forms";
 import Honeypot from "@/components/cms/Honeypot";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f233e";
 const TEAL = "#0d7d71";
@@ -157,7 +158,7 @@ export default function ContactHero({
               className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#e6f7f2]/95 px-3.5 py-1.5 text-xs font-semibold shadow-2xs"
               style={{ color: TEAL }}
             >
-              <Zap className="h-3.5 w-3.5 fill-current" />
+              <CmsIcon k="ContactHero__i1" icon={Zap} className="h-3.5 w-3.5 fill-current" />
               {html($t("ContactHero__t5", "Turn Your Ideas Into Real Products"))}
             </span>
 
@@ -217,7 +218,7 @@ export default function ContactHero({
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
               <div className="flex flex-col items-start">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0d9488]/20 bg-[#eaf8f4] text-[#0d7d71]">
-                  <Zap className="h-4 w-4" />
+                  <CmsIcon k="ContactHero__i2" icon={Zap} className="h-4 w-4" />
                 </span>
                 <p className="mt-3 text-sm font-bold" style={{ color: NAVY }}>
                   Quick Response
@@ -227,7 +228,7 @@ export default function ContactHero({
 
               <div className="flex flex-col items-start">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0d9488]/20 bg-[#eaf8f4] text-[#0d7d71]">
-                  <Users className="h-4 w-4" />
+                  <CmsIcon k="ContactHero__i3" icon={Users} className="h-4 w-4" />
                 </span>
                 <p className="mt-3 text-sm font-bold" style={{ color: NAVY }}>
                   Expert Guidance
@@ -239,7 +240,7 @@ export default function ContactHero({
 
               <div className="flex flex-col items-start">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0d9488]/20 bg-[#eaf8f4] text-[#0d7d71]">
-                  <ShieldCheck className="h-4 w-4" />
+                  <CmsIcon k="ContactHero__i4" icon={ShieldCheck} className="h-4 w-4" />
                 </span>
                 <p className="mt-3 text-sm font-bold" style={{ color: NAVY }}>
                   Confidential &amp; Secure
@@ -310,7 +311,7 @@ export default function ContactHero({
           >
             {/* Floating top-left KPI badge ("100+ Projects Delivered") */}
             <div className="pointer-events-none absolute -left-16 top-6 z-20 hidden -rotate-3 flex-col rounded-2xl border border-slate-100 bg-white/95 px-4 py-3.5 shadow-[0_18px_40px_-14px_rgba(15,35,62,0.2)] backdrop-blur-xs lg:-left-20 lg:flex xl:-left-24">
-              <BarChart3 className="h-4 w-4 text-[#0d7d71]" />
+              <CmsIcon k="ContactHero__i5" icon={BarChart3} className="h-4 w-4 text-[#0d7d71]" />
               <span className="mt-1.5 text-xl font-extrabold leading-none text-[#0f233e]">
                 100+
               </span>
@@ -321,7 +322,7 @@ export default function ContactHero({
 
             {/* Floating bottom-left Review badge ("4.9/5 Client Satisfaction") */}
             <div className="pointer-events-none absolute -bottom-3 -left-14 z-20 hidden -rotate-6 items-center gap-3 rounded-2xl border border-slate-100 bg-white/95 px-5 py-3.5 shadow-[0_20px_48px_-14px_rgba(15,35,62,0.22)] backdrop-blur-xs lg:-left-18 lg:flex xl:-left-24">
-              <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
+              <CmsIcon k="ContactHero__i6" icon={Star} className="h-5 w-5 fill-amber-400 text-amber-400" />
               <div>
                 <p className="text-lg font-extrabold leading-none text-[#0f233e]">
                   4.9/5
@@ -369,7 +370,7 @@ export default function ContactHero({
                   {/* Row 1: Name & Email */}
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <label className={inputWrap}>
-                      <User className="h-4 w-4 shrink-0 text-slate-400" />
+                      <CmsIcon k="ContactHero__i7" icon={User} className="h-4 w-4 shrink-0 text-slate-400" />
                       <input
                         type="text"
                         name="name"
@@ -385,7 +386,7 @@ export default function ContactHero({
                     </label>
 
                     <label className={inputWrap}>
-                      <Mail className="h-4 w-4 shrink-0 text-slate-400" />
+                      <CmsIcon k="ContactHero__i8" icon={Mail} className="h-4 w-4 shrink-0 text-slate-400" />
                       <input
                         type="email"
                         name="email"
@@ -404,7 +405,7 @@ export default function ContactHero({
                   {/* Row 2: Phone (+country code) & Company */}
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div className={inputWrap}>
-                      <Phone className="h-4 w-4 shrink-0 text-slate-400" />
+                      <CmsIcon k="ContactHero__i9" icon={Phone} className="h-4 w-4 shrink-0 text-slate-400" />
                       <select
                         aria-label="Country code"
                         value={form.dialCode}
@@ -433,7 +434,7 @@ export default function ContactHero({
                     </div>
 
                     <label className={inputWrap}>
-                      <Building2 className="h-4 w-4 shrink-0 text-slate-400" />
+                      <CmsIcon k="ContactHero__i10" icon={Building2} className="h-4 w-4 shrink-0 text-slate-400" />
                       <input
                         type="text"
                         name="company"
@@ -450,7 +451,7 @@ export default function ContactHero({
 
                   {/* Row 3: Project Type dropdown */}
                   <label className={`${inputWrap} relative`}>
-                    <Layers className="h-4 w-4 shrink-0 text-slate-400" />
+                    <CmsIcon k="ContactHero__i11" icon={Layers} className="h-4 w-4 shrink-0 text-slate-400" />
                     <select
                       name="service"
                       required
@@ -470,12 +471,12 @@ export default function ContactHero({
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-3.5 h-4 w-4 text-slate-400" />
+                    <CmsIcon k="ContactHero__i12" icon={ChevronDown} className="pointer-events-none absolute right-3.5 h-4 w-4 text-slate-400" />
                   </label>
 
                   {/* Row 4: Message textarea */}
                   <label className={`${inputWrap} items-start py-3`}>
-                    <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                    <CmsIcon k="ContactHero__i13" icon={MessageSquare} className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                     <textarea
                       name="message"
                       rows={4}
@@ -504,11 +505,11 @@ export default function ContactHero({
                     style={{ backgroundColor: TEAL }}
                   >
                     {sending ? "Sending Message..." : "Send Message"}
-                    <ArrowRight className="h-4 w-4" />
+                    <CmsIcon k="ContactHero__i14" icon={ArrowRight} className="h-4 w-4" />
                   </button>
 
                   <p className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-slate-500">
-                    <Lock className="h-3 w-3 text-slate-400" />
+                    <CmsIcon k="ContactHero__i15" icon={Lock} className="h-3 w-3 text-slate-400" />
                     {rich(
                       $t(
                         "ContactHero__t12",

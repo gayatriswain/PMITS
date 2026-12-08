@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Container from "../shared/Container";
 import type { PortfolioDetailItem } from "./portfolioData";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const NAVY = "#0f2333";
 const TEAL = "#0d7d71";
@@ -41,7 +42,22 @@ export default function PortfolioDetailView({
   const mob2 = gallery[4] || gallery[1] || gallery[0];
   const mob3 = gallery[5] || gallery[2] || gallery[0];
 
-  const railImages = [heroSrc, spreadLeft, spreadRight, mob1, mob2, mob3];
+  // Parts of the page switched off in the admin (or left empty) are not shown, nor are their images.
+  const show = project.show ?? {};
+  const on = {
+    overview: show.overview !== false,
+    solution: show.solution !== false,
+    mobile: show.mobile !== false,
+    outcomes: show.outcomes !== false,
+    testimonial: show.testimonial !== false && !!project.testimonial?.quote,
+    metrics: show.metrics !== false && project.metrics.length > 0,
+  };
+  const frameSrcs = [heroSrc, spreadLeft, spreadRight, mob1, mob2, mob3];
+  const visibleFrames = [...(on.overview ? [0] : []), ...(on.solution ? [1, 2] : []), ...(on.mobile ? [3, 4, 5] : [])];
+  const frames = visibleFrames.length ? visibleFrames : [0];
+  const railImages = frames.map((i) => frameSrcs[i]);
+  /** position of an image (0 hero, 1-2 solution, 3-5 mobile) in the rail / gallery */
+  const pos = (frameIdx: number) => Math.max(0, frames.indexOf(frameIdx));
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
@@ -133,7 +149,7 @@ export default function PortfolioDetailView({
               href="/portfolio"
               className="inline-flex items-center gap-1.5 font-semibold text-[#0d7d71] transition hover:opacity-80"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <CmsIcon k="PortfolioDetailView__i1" icon={ArrowLeft} className="h-3.5 w-3.5" />
               All Projects
             </Link>
           </nav>
@@ -159,7 +175,7 @@ export default function PortfolioDetailView({
                   }}
                   className="inline-flex items-center gap-1 rounded-md bg-[#0d1117] px-2.5 py-1.5 text-[10px] font-semibold text-white shadow-xs transition hover:bg-slate-800 cursor-pointer"
                 >
-                  <Play className="h-2.5 w-2.5 fill-current" />
+                  <CmsIcon k="PortfolioDetailView__i2" icon={Play} className="h-2.5 w-2.5 fill-current" />
                   View As Gallery
                 </button>
               </div>
@@ -232,6 +248,7 @@ export default function PortfolioDetailView({
             </div>
 
             {/* Section 01: Overview & Challenge */}
+            {on.overview && (
             <section className="mt-8 border-t border-slate-100 pt-7">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
                 01 / Overview &amp; Challenge
@@ -243,23 +260,23 @@ export default function PortfolioDetailView({
                 {project.headline}
               </h2>
 
-              {cmsHtml ? (
+              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-600">
+                {project.overviewParagraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+              {/* the project's long description from the admin (sanitized on save) */}
+              {cmsHtml && (
                 <div
                   className="cms-prose mt-4 max-w-none text-[15px] leading-relaxed text-slate-600"
                   dangerouslySetInnerHTML={{ __html: cmsHtml }}
                 />
-              ) : (
-                <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-600">
-                  {project.overviewParagraphs.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                </div>
               )}
 
               {/* Visual #1: Primary Hero Showcase */}
               <figure
                 ref={(el) => {
-                  frameRefs.current[0] = el;
+                  frameRefs.current[pos(0)] = el;
                 }}
                 className="mt-7"
               >
@@ -288,8 +305,10 @@ export default function PortfolioDetailView({
                 </figcaption>
               </figure>
             </section>
+            )}
 
             {/* Section 02: Strategy & Visual Execution (2-col spread) */}
+            {on.solution && (
             <section className="mt-12 border-t border-slate-100 pt-8">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
                 02 / Design &amp; Architecture
@@ -315,13 +334,13 @@ export default function PortfolioDetailView({
                   <figure
                     key={card.frameIdx}
                     ref={(el) => {
-                      frameRefs.current[card.frameIdx] = el;
+                      frameRefs.current[pos(card.frameIdx)] = el;
                     }}
                     className="group"
                   >
                     <div
                       onClick={() => {
-                        setModalIdx(card.frameIdx);
+                        setModalIdx(pos(card.frameIdx));
                         setGalleryOpen(true);
                       }}
                       className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-2xl border border-slate-100 bg-slate-100 shadow-xs"
@@ -343,7 +362,10 @@ export default function PortfolioDetailView({
               </div>
             </section>
 
+            )}
+
             {/* Section 03: Responsive / Mobile Screens Trio */}
+            {on.mobile && (
             <section className="mt-12 border-t border-slate-100 pt-8">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
                 03 / Mobile Experience
@@ -367,12 +389,12 @@ export default function PortfolioDetailView({
                   <figure
                     key={scr.frameIdx}
                     ref={(el) => {
-                      frameRefs.current[scr.frameIdx] = el;
+                      frameRefs.current[pos(scr.frameIdx)] = el;
                     }}
                   >
                     <div
                       onClick={() => {
-                        setModalIdx(scr.frameIdx);
+                        setModalIdx(pos(scr.frameIdx));
                         setGalleryOpen(true);
                       }}
                       className="relative aspect-[9/14] cursor-zoom-in overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm"
@@ -394,8 +416,13 @@ export default function PortfolioDetailView({
               </div>
             </section>
 
+            )}
+
             {/* Section 04: Performance Breakdown Table + Client Testimonial */}
+            {(on.outcomes || on.testimonial || project.technologies.length > 0) && (
             <section className="mt-12 border-t border-slate-100 pt-8">
+              {on.outcomes && (
+              <>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
                 04 / Outcomes &amp; Architecture
               </p>
@@ -435,7 +462,11 @@ export default function PortfolioDetailView({
                 </div>
               </div>
 
+              </>
+              )}
+
               {/* Client Quote Testimonial */}
+              {on.testimonial && (
               <blockquote className="mt-8 rounded-r-2xl border-l-4 border-[#0d9488] bg-slate-50/70 px-6 py-5">
                 <p className="text-[15.5px] italic leading-relaxed text-slate-700">
                   &ldquo;{project.testimonial.quote}&rdquo;
@@ -448,6 +479,7 @@ export default function PortfolioDetailView({
                   <span className="text-slate-500">{project.testimonial.role}</span>
                 </footer>
               </blockquote>
+              )}
 
               {/* Tech Stack Chips */}
               {project.technologies.length > 0 && (
@@ -466,6 +498,7 @@ export default function PortfolioDetailView({
                 </div>
               )}
             </section>
+            )}
           </article>
 
           {/* Right Sticky Sidebar: Metadata, 4 Impact KPIs & Conversion Card */}
@@ -516,12 +549,13 @@ export default function PortfolioDetailView({
                     className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0d7d71]/30 bg-emerald-50/70 px-4 py-2 text-xs font-bold text-[#0d7d71] transition hover:bg-emerald-100"
                   >
                     Visit Live Project
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <CmsIcon k="PortfolioDetailView__i3" icon={ExternalLink} className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
 
               {/* 4 Stacked Key Impact Cards (card 2 highlighted mint just like reference) */}
+              {on.metrics && (
               <div className="space-y-2.5">
                 <p className="px-1 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">
                   Key Impact
@@ -553,6 +587,7 @@ export default function PortfolioDetailView({
                   </div>
                 ))}
               </div>
+              )}
 
               {/* Dark Navy Conversion Box matching bottom-right reference card */}
               <div className="rounded-2xl bg-[#0d1624] p-6 text-white shadow-[0_18px_36px_-18px_rgba(13,22,36,0.65)]">
@@ -571,7 +606,7 @@ export default function PortfolioDetailView({
                   style={{ backgroundColor: TEAL }}
                 >
                   Request a Free Quote
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <CmsIcon k="PortfolioDetailView__i4" icon={ArrowUpRight} className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
@@ -598,7 +633,7 @@ export default function PortfolioDetailView({
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d7d71] transition hover:opacity-80"
               >
                 View All Projects
-                <ArrowRight className="h-3.5 w-3.5" />
+                <CmsIcon k="PortfolioDetailView__i5" icon={ArrowRight} className="h-3.5 w-3.5" />
               </Link>
             </div>
 
@@ -667,7 +702,7 @@ export default function PortfolioDetailView({
               aria-label="Close gallery"
               className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 cursor-pointer"
             >
-              <X className="h-5 w-5" />
+              <CmsIcon k="PortfolioDetailView__i6" icon={X} className="h-5 w-5" />
             </button>
           </div>
 
@@ -683,7 +718,7 @@ export default function PortfolioDetailView({
               aria-label="Previous gallery image"
               className="absolute left-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:left-3 cursor-pointer"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <CmsIcon k="PortfolioDetailView__i7" icon={ChevronLeft} className="h-5 w-5" />
             </button>
 
             <div className="relative h-full max-h-[68vh] w-full overflow-hidden rounded-2xl bg-slate-900">
@@ -703,7 +738,7 @@ export default function PortfolioDetailView({
               aria-label="Next gallery image"
               className="absolute right-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:right-3 cursor-pointer"
             >
-              <ChevronRight className="h-5 w-5" />
+              <CmsIcon k="PortfolioDetailView__i8" icon={ChevronRight} className="h-5 w-5" />
             </button>
           </div>
 

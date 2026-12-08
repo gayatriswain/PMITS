@@ -31,7 +31,7 @@ function walk(dir: string, out: string[] = []) {
   for (const name of readdirSync(dir)) {
     const p = path.join(dir, name);
     if (statSync(p).isDirectory()) {
-      if (name === "api" || name === "components" || name === "lib" || name === "portfolio" || name.startsWith("_") || name.startsWith("(") || name.startsWith("[")) continue;
+      if (name === "api" || name === "components" || name === "lib" || name.startsWith("_") || name.startsWith("(") || name.startsWith("[")) continue;
       walk(p, out);
     } else if (name === "page.tsx") out.push(p);
   }

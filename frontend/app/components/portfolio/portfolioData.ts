@@ -49,6 +49,8 @@ export type PortfolioDetailItem = PortfolioCardItem & {
     role: string;
   };
   projectUrl?: string;
+  /** parts of the case-study page to show (all when not given); set from the CMS */
+  show?: Partial<Record<"overview" | "solution" | "mobile" | "outcomes" | "testimonial" | "metrics", boolean>>;
 };
 
 const DEFAULT_METRICS: CaseStudyMetric[] = [
