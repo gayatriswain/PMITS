@@ -1,1 +1,1570 @@
-[]
+[
+  {
+    "_id": {
+      "$oid": "6b1272a441346dad8d8a21bf"
+    },
+    "name": "Pulse Creative Studio",
+    "slug": "pulse-creative-studio",
+    "client": "Pulse Hardware Lab",
+    "category": "Web Design",
+    "year": "2024",
+    "summary": "Interactive 3D product showcase and high-converting studio storefront engineered for custom mechanical peripherals.",
+    "impact": "+145% product launch conversions",
+    "technologies": [
+      "Next.js",
+      "Three.js",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "featuredImage": "/project4.webp",
+    "gallery": [
+      "/project4.webp",
+      "/project1.webp",
+      "/project5.webp",
+      "/project3.webp",
+      "/app-dev1.webp",
+      "/app-dev2.webp"
+    ],
+    "projectUrl": null,
+    "accent": null,
+    "featured": false,
+    "order": 0,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "Brand Strategy, UI/UX, Interactive WebGL, Full-Stack Dev",
+      "headline": "Pulse Creative Studio reimagined for tactile hardware storytelling.",
+      "subheadline": "Combining precision industrial photography, real-time configurators, and friction-free direct checkout.",
+      "overviewParagraphs": [
+        "Pulse Hardware Lab needed a flagship digital storefront that matched the tactile craft of their custom mechanical keyboards and rotary studio controllers.",
+        "Our research revealed that enthusiasts wanted to explore switch feel, aluminum chassis finishes, and keycap acoustics before committing to bespoke pre-orders.",
+        "We partnered closely with their industrial design team to create a clean editorial narrative paired with sub-second interactive product views and localized currency checkout."
+      ],
+      "heroCaption": "Flagship launch showcase highlighting rotary encoder hardware & pre-order CTAs.",
+      "solutionHeadline": "Tactile storytelling, clear specs, and fast customization.",
+      "solutionParagraphs": [
+        "We built a modular editorial layout with sticky specification panels, instant finish comparisons, and high-resolution macro media optimized for WebP delivery.",
+        "Behind the sleek surface, streamlined cart drawer logic boosted bundle attachment rates and eliminated drop-offs during limited hardware drops."
+      ],
+      "spreadCaptions": [
+        "Detailed tactile material & switch breakdown cards.",
+        "Editorial launch calendar & drop waitlist workflows."
+      ],
+      "mobileHeadline": "Engineered for one-handed mobile discovery.",
+      "mobileDescription": "Over 68% of drop traffic arrives from mobile social links. Every configurator control and spec sheet adapts effortlessly for thumb-friendly exploration.",
+      "mobileCaptions": [
+        "Mobile Hero Overview",
+        "Switch Spec Selector",
+        "Instant Checkout Drawer"
+      ],
+      "outcomesHeadline": "Clean engineering backed by measurable commercial lift.",
+      "outcomesDescription": "Structured metadata, edge image optimization, and guided bundle steps drove immediate day-one revenue gains.",
+      "metrics": [
+        {
+          "value": "3.4x",
+          "label": "Pre-Order Conversion Lift",
+          "sublabel": "First 60 days post-launch",
+          "highlight": false
+        },
+        {
+          "value": "#01",
+          "label": "Product Drop Speed Score",
+          "sublabel": "Handles 25k concurrent users",
+          "highlight": true
+        },
+        {
+          "value": "+68%",
+          "label": "Bundle Attachment Rate",
+          "sublabel": "Driven by inline accessories",
+          "highlight": false
+        },
+        {
+          "value": "99.8%",
+          "label": "Lighthouse Performance",
+          "sublabel": "Across mobile & desktop",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "ProManage captured the precision feel of our industrial hardware online. Our flagship keyboard batch sold out three times faster than previous drops, with zero checkout friction.",
+        "author": "Arjun Malhotra",
+        "role": "Co-Founder, Pulse Hardware Lab"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:28.999Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:28.999Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c0"
+    },
+    "name": "Bloom Cosmetics",
+    "slug": "bloom-cosmetics",
+    "client": "Bloom Skincare",
+    "category": "Web Design",
+    "year": "2025",
+    "summary": "Editorial clean-beauty eCommerce experience with custom shade finder, bundles, and ultra-fast mobile checkout.",
+    "impact": "+165% online store revenue",
+    "technologies": [
+      "Shopify Plus",
+      "React",
+      "Liquid",
+      "Klaviyo"
+    ],
+    "featuredImage": "/project2.webp",
+    "gallery": [
+      "/project2.webp",
+      "/case-luxera.webp",
+      "/verdant-branding-showcase.webp",
+      "/shopify2.webp",
+      "/project6.webp",
+      "/project1.webp"
+    ],
+    "projectUrl": null,
+    "accent": null,
+    "featured": false,
+    "order": 1,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "eCommerce Strategy, UI/UX, Shopify Plus, CRO",
+      "headline": "A sunlit digital flagship celebrating clean botanical skincare.",
+      "subheadline": "Personalized regimen recommendations and effortless subscription replenishment built on Shopify Plus.",
+      "overviewParagraphs": [
+        "Bloom Skincare wanted to replace an overloaded template theme with a serene, magazine-grade shopping journey that builds instant clinical trust.",
+        "Shoppers often struggled to pick the right serums for their skin type, leading to hesitation and high exit rates on collection pages.",
+        "We architected a guided 3-step routine builder and clean ingredient breakdown panels integrated directly into every product card."
+      ],
+      "heroCaption": "Clean editorial PDP showcasing active ingredients & subscription savings.",
+      "solutionHeadline": "Guided routine discovery paired with instant replenishment.",
+      "solutionParagraphs": [
+        "We crafted serene off-white surfaces, macro botanical imagery, and frictionless auto-refill toggles right above the fold.",
+        "Combined with automated post-purchase Klaviyo flows, repeat customer retention climbed within the first quarter."
+      ],
+      "spreadCaptions": [
+        "Interactive skin-type quiz & bundle builder.",
+        "Editorial ingredient transparency glossary."
+      ],
+      "mobileHeadline": "Mobile shopping crafted like a beauty lookbook.",
+      "mobileDescription": "Swipeable regimen carousels and sticky Add-to-Bag controls keep mobile shoppers engaged from discovery to one-tap Apple Pay checkout.",
+      "mobileCaptions": [
+        "Mobile Lookbook View",
+        "Regimen Bundle Builder",
+        "One-Tap Recharge Cart"
+      ],
+      "outcomesHeadline": "Sustainable growth across organic and repeat cohorts.",
+      "outcomesDescription": "Clean technical SEO structure and fast storefront hydration propelled category rankings and average order value.",
+      "metrics": [
+        {
+          "value": "+165%",
+          "label": "Online Store Revenue",
+          "sublabel": "YoY growth after redesign",
+          "highlight": false
+        },
+        {
+          "value": "4.9★",
+          "label": "Verified Customer UX",
+          "sublabel": "Post-checkout feedback",
+          "highlight": true
+        },
+        {
+          "value": "+44%",
+          "label": "Subscription Opt-Ins",
+          "sublabel": "Via inline PDP toggle",
+          "highlight": false
+        },
+        {
+          "value": "0.9s",
+          "label": "Largest Contentful Paint",
+          "sublabel": "Edge-cached media assets",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Our conversion rate jumped immediately after launch, and customers constantly compliment how calm and intuitive it feels to build their daily routine.",
+        "author": "Meera Kapoor",
+        "role": "Head of Digital, Bloom Skincare"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.015Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.015Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c1"
+    },
+    "name": "NovaTech Website",
+    "slug": "novatech-website",
+    "client": "NovaTech Systems",
+    "category": "Web Design",
+    "year": "2025",
+    "summary": "Enterprise B2B SaaS marketing site with interactive ROI calculators, CMS integration, and sub-second page speeds.",
+    "impact": "3.2x qualified demo bookings",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Tailwind CSS"
+    ],
+    "featuredImage": "/project1.webp",
+    "gallery": [
+      "/project1.webp",
+      "/saas-dashboard-showcase.webp",
+      "/project5.webp",
+      "/case-educlimb.webp",
+      "/app-dev2.webp",
+      "/app-dev3.webp"
+    ],
+    "projectUrl": null,
+    "accent": null,
+    "featured": false,
+    "order": 2,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "B2B UX Architecture, Interactive Demos, Next.js CMS",
+      "headline": "Transforming complex enterprise cloud infrastructure into clear buyer value.",
+      "subheadline": "Interactive ROI calculators, role-based solution hubs, and lightning-fast static generation.",
+      "overviewParagraphs": [
+        "NovaTech Systems needed their enterprise web presence to speak equally clearly to CTOs evaluating security compliance and VP Operations focused on turnaround metrics.",
+        "Their legacy WordPress build suffered from slow loads and rigid landing templates that stalled campaign launches.",
+        "We engineered a modular Next.js platform backed by a headless CMS so marketing teams publish campaign pages in minutes without developer bottlenecks."
+      ],
+      "heroCaption": "Enterprise platform hero highlighting security certifications & live demo CTA.",
+      "solutionHeadline": "Clear architecture, live interactive calculators, and instant publishing.",
+      "solutionParagraphs": [
+        "Interactive slider calculators quantify time savings in real time and pre-fill discovery context directly into the consultation request form.",
+        "Structured JSON-LD schema and semantic heading hierarchies strengthened organic enterprise search visibility across core product terms."
+      ],
+      "spreadCaptions": [
+        "Interactive enterprise ROI & cost estimator.",
+        "Role-specific capability comparison matrix."
+      ],
+      "mobileHeadline": "Executive readability across phones & tablets.",
+      "mobileDescription": "Dense comparison matrices gracefully transform into crisp tabbed comparisons on mobile devices.",
+      "mobileCaptions": [
+        "Executive Summary Mobile",
+        "ROI Slider Controls",
+        "Consultation Scheduling"
+      ],
+      "outcomesHeadline": "Accelerated inbound pipeline and faster marketing agility.",
+      "outcomesDescription": "Improved page speed and sharper ICP messaging delivered immediate uplifts in demo completions.",
+      "metrics": [
+        {
+          "value": "3.2x",
+          "label": "Qualified Demo Requests",
+          "sublabel": "First 90 days in market",
+          "highlight": false
+        },
+        {
+          "value": "99/100",
+          "label": "Technical SEO Score",
+          "sublabel": "Structured schema & CWV",
+          "highlight": true
+        },
+        {
+          "value": "5x",
+          "label": "Faster Page Publishing",
+          "sublabel": "Headless block workflows",
+          "highlight": false
+        },
+        {
+          "value": "-41%",
+          "label": "Paid Acquisition CAC",
+          "sublabel": "Higher landing relevance",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "ProManage translated deep technical capabilities into a clean story our enterprise buyers actually enjoy reading. Demo volume tripled inside a single quarter.",
+        "author": "Vikram Sethi",
+        "role": "VP Growth, NovaTech Systems"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.016Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.016Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c2"
+    },
+    "name": "Arclight Interior",
+    "slug": "arclight-interior",
+    "client": "Arclight Architecture",
+    "category": "Web Design",
+    "year": "2024",
+    "summary": "Minimalist architectural portfolio highlighting spatial case studies, booking flows, and responsive galleries.",
+    "impact": "48% higher consultation inquiries",
+    "technologies": [
+      "React",
+      "GSAP",
+      "Node.js",
+      "Headless CMS"
+    ],
+    "featuredImage": "/project6.webp",
+    "gallery": [
+      "/project6.webp",
+      "/project2.webp",
+      "/case-urban.webp",
+      "/case-luxera.webp",
+      "/project4.webp",
+      "/project1.webp"
+    ],
+    "projectUrl": null,
+    "accent": null,
+    "featured": false,
+    "order": 3,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "Spatial Portfolio UX, Editorial Typography, Consultation Flow",
+      "headline": "Warm minimalism that lets spatial craft take center stage.",
+      "subheadline": "High-resolution lookbooks, blueprint comparisons, and private consultation booking.",
+      "overviewParagraphs": [
+        "Arclight Architecture creates serene residential and boutique hospitality spaces, yet their older site cramped large-format photography inside small boxed grids.",
+        "We crafted an airy visual rhythm balancing generous negative space, crisp project metadata, and seamless full-bleed floorplan inspection."
+      ],
+      "heroCaption": "Full-bleed spatial gallery showcasing natural timber & daylight studies.",
+      "solutionHeadline": "Gallery-first layouts paired with private inquiry capture.",
+      "solutionParagraphs": [
+        "Custom progressive image loading keeps crisp architectural photography snappy on every connection while preserving subtle color fidelity.",
+        "Contextual consultation drawers let prospective homeowners attach project location and timeline directly from any case study."
+      ],
+      "spreadCaptions": [
+        "Interactive floorplan & material palette boards.",
+        "Project timeline & studio methodology index."
+      ],
+      "mobileHeadline": "Effortless swipe lookbooks on site visits.",
+      "mobileDescription": "Architects and clients browse project galleries together seamlessly on phones and iPads during consultations.",
+      "mobileCaptions": [
+        "Project Gallery Feed",
+        "Blueprint Spec Sheet",
+        "Private Consultation Form"
+      ],
+      "outcomesHeadline": "Elevated brand prestige and higher-value retainers.",
+      "outcomesDescription": "Average project inquiry budget rose significantly within months of the portfolio launch.",
+      "metrics": [
+        {
+          "value": "+48%",
+          "label": "Consultation Inquiries",
+          "sublabel": "Qualified residential leads",
+          "highlight": false
+        },
+        {
+          "value": "2.4x",
+          "label": "Time on Case Studies",
+          "sublabel": "High gallery engagement",
+          "highlight": true
+        },
+        {
+          "value": "98%",
+          "label": "Mobile Image Fidelity",
+          "sublabel": "Retina AVIF/WebP pipeline",
+          "highlight": false
+        },
+        {
+          "value": "< 1.1s",
+          "label": "Route Navigation Time",
+          "sublabel": "Instant client transitions",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Clients routinely mention our online case studies during their very first call. The restraint and polish reflect how we design physical spaces.",
+        "author": "Nadia Deshmukh",
+        "role": "Principal Architect, Arclight"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.017Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.017Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c3"
+    },
+    "name": "DiasporaHeart Social Platform",
+    "slug": "diasporaheart-social-platform",
+    "client": "DiasporaHeart Inc.",
+    "category": "Mobile App",
+    "year": "2025",
+    "summary": "Cross-platform mobile community app featuring verified profiles, smart matching, and real-time encrypted messaging.",
+    "impact": "4.9★ rating & 50k+ users",
+    "technologies": [
+      "React Native",
+      "Firebase",
+      "Node.js",
+      "WebSockets"
+    ],
+    "featuredImage": "/sneaker-mobile-showcase.webp",
+    "gallery": [
+      "/sneaker-mobile-showcase.webp",
+      "/app-dev1.webp",
+      "/app-dev2.webp",
+      "/app-dev3.webp",
+      "/project3.webp",
+      "/app-dev4.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#f43f5e",
+    "featured": true,
+    "order": 4,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "iOS & Android Apps, Real-Time Chat, Trust & Verification",
+      "headline": "Authentic global connections engineered for safety and speed.",
+      "subheadline": "Cross-platform iOS and Android experience with verified onboarding and real-time voice prompts.",
+      "overviewParagraphs": [
+        "DiasporaHeart set out to connect global professionals meaningfully through shared cultural values while solving trust and verification fatigue.",
+        "Our product team engineered seamless KYC verification, expressive icebreaker cards, and low-latency chat powered by scalable WebSockets."
+      ],
+      "heroCaption": "Verified profile cards & live matching feed built with React Native.",
+      "solutionHeadline": "Playful warmth backed by enterprise safety controls.",
+      "solutionParagraphs": [
+        "Optimistic UI updates make swiping, audio prompts, and live chat instantaneous even across variable cellular networks.",
+        "Automated moderation hooks and clear safety toggles built community confidence from day one."
+      ],
+      "spreadCaptions": [
+        "Expressive voice-prompt & cultural affinity cards.",
+        "Real-time WebSocket chat & read receipts."
+      ],
+      "mobileHeadline": "Native 60fps gestures on iOS and Android.",
+      "mobileDescription": "Custom spring animations and haptic feedback make daily browsing rewarding and natural.",
+      "mobileCaptions": [
+        "Discovery Stack",
+        "Verified Badge Flow",
+        "Live Conversation UI"
+      ],
+      "outcomesHeadline": "Rapid organic word-of-mouth adoption.",
+      "outcomesDescription": "High onboarding completion and five-star app store reviews fueled steady city-by-city launches.",
+      "metrics": [
+        {
+          "value": "4.9★",
+          "label": "App Store Rating",
+          "sublabel": "Across 3,200+ reviews",
+          "highlight": false
+        },
+        {
+          "value": "50k+",
+          "label": "Active Community Members",
+          "sublabel": "Across 14 global metros",
+          "highlight": true
+        },
+        {
+          "value": "84%",
+          "label": "Profile Verification Rate",
+          "sublabel": "Seamless selfie check",
+          "highlight": false
+        },
+        {
+          "value": "< 45ms",
+          "label": "Message Delivery Latency",
+          "sublabel": "Global socket cluster",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "ProManage took our mobile vision from wireframes to a 4.9-star production release ahead of schedule.",
+        "author": "Daniel Okafor",
+        "role": "Founder, DiasporaHeart"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.018Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.018Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c4"
+    },
+    "name": "Horizon Mobile Banking",
+    "slug": "horizon-mobile-banking",
+    "client": "Horizon FinTech",
+    "category": "Mobile App",
+    "year": "2025",
+    "summary": "Streamlined mobile banking and expense automation companion built with biometric sign-in and live alerts.",
+    "impact": "92% daily active retention",
+    "technologies": [
+      "Flutter",
+      "TypeScript",
+      "REST APIs",
+      "AWS"
+    ],
+    "featuredImage": "/project3.webp",
+    "gallery": [
+      "/project3.webp",
+      "/app-dev2.webp",
+      "/app-dev1.webp",
+      "/project5.webp",
+      "/sneaker-mobile-showcase.webp",
+      "/project1.webp"
+    ],
+    "projectUrl": null,
+    "accent": null,
+    "featured": false,
+    "order": 5,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "Mobile Product Design, Flutter Engineering, Security UX",
+      "headline": "Personal cash-flow clarity without spreadsheet overwhelm.",
+      "subheadline": "Automated expense categorization, virtual cards, and biometric approvals in seconds.",
+      "overviewParagraphs": [
+        "Horizon FinTech wanted a mobile banking interface that turns real-time card spending into proactive savings nudges instead of confusing statements.",
+        "We crafted bold typography contrast, instant biometric locks, and zero-clutter category summaries."
+      ],
+      "heroCaption": "Real-time cashflow rings & virtual card management.",
+      "solutionHeadline": "Instant card controls and automated budget intelligence.",
+      "solutionParagraphs": [
+        "Smart merchant tagging and single-tap virtual card provisioning let founders and freelancers separate expenses effortlessly."
+      ],
+      "spreadCaptions": [
+        "Smart category analytics & anomaly notifications.",
+        "Single-tap international wire approvals."
+      ],
+      "mobileHeadline": "Built natively around biometric speed.",
+      "mobileDescription": "FaceID approval flows and swipeable budget rings put financial clarity one glance away.",
+      "mobileCaptions": [
+        "Account Balance Hub",
+        "Virtual Card Controls",
+        "Monthly Spend Digest"
+      ],
+      "outcomesHeadline": "Industry-leading retention & support ticket reduction.",
+      "outcomesDescription": "Clear self-serve disputes and card freeze controls cut support contacts dramatically.",
+      "metrics": [
+        {
+          "value": "92%",
+          "label": "Weekly Active Retention",
+          "sublabel": "Among onboarded accounts",
+          "highlight": false
+        },
+        {
+          "value": "-54%",
+          "label": "Support Ticket Volume",
+          "sublabel": "Via self-serve controls",
+          "highlight": true
+        },
+        {
+          "value": "1.4s",
+          "label": "App Cold Start Time",
+          "sublabel": "Compiled Flutter engine",
+          "highlight": false
+        },
+        {
+          "value": "100%",
+          "label": "PCI Security Audit Pass",
+          "sublabel": "Encrypted token vault",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Our users genuinely enjoy opening their banking app now. Onboarding completion jumped immediately on release.",
+        "author": "Rohan Mehta",
+        "role": "Product Lead, Horizon FinTech"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.019Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.019Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c5"
+    },
+    "name": "Velore Mobility App",
+    "slug": "velore-mobility-app",
+    "client": "Velore Transit",
+    "category": "Mobile App",
+    "year": "2024",
+    "summary": "EV scooter and fleet diagnostics companion app featuring live battery telemetry, route history, and unlocking.",
+    "impact": "4.8★ App Store rating",
+    "technologies": [
+      "React Native",
+      "GraphQL",
+      "BLE IoT",
+      "Stripe"
+    ],
+    "featuredImage": "/app-dev1.webp",
+    "gallery": [
+      "/app-dev1.webp",
+      "/case-velore-main.webp",
+      "/app-dev3.webp",
+      "/project3.webp",
+      "/app-dev4.webp",
+      "/project5.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#d97706",
+    "featured": true,
+    "order": 6,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "IoT Mobile App, Live Telemetry UX, Fleet Companion",
+      "headline": "Connected urban mobility controlled cleanly from any pocket.",
+      "subheadline": "Sub-second Bluetooth vehicle pairing, battery health analytics, and route telemetry.",
+      "overviewParagraphs": [
+        "Velore Transit needed a reliable rider companion capable of instant Bluetooth Low Energy vehicle pairing even inside underground garages.",
+        "We paired rugged telemetry gauges with calm dark-mode legibility for night commuting."
+      ],
+      "heroCaption": "Connected EV dashboard showing live charge & telemetry diagnostics.",
+      "solutionHeadline": "Resilient BLE pairing & live range intelligence.",
+      "solutionParagraphs": [
+        "Background state recovery seamlessly restores rider locks and uploads diagnostics once connectivity resumes."
+      ],
+      "spreadCaptions": [
+        "Real-time route efficiency & regenerative metrics.",
+        "Instant NFC & BLE vehicle unlock screen."
+      ],
+      "mobileHeadline": "Legible at a glance in sunlight or rain.",
+      "mobileDescription": "High-contrast typographic readouts prioritize remaining range and trip status cleanly.",
+      "mobileCaptions": [
+        "Live Charge Gauge",
+        "Trip Telemetry Map",
+        "Subscription Pass Wallet"
+      ],
+      "outcomesHeadline": "Higher rider utilization across city fleets.",
+      "outcomesDescription": "Reliable unlock times raised average weekly trips per active rider.",
+      "metrics": [
+        {
+          "value": "4.8★",
+          "label": "Store Rating",
+          "sublabel": "iOS & Android combined",
+          "highlight": false
+        },
+        {
+          "value": "< 0.8s",
+          "label": "Vehicle BLE Unlock",
+          "sublabel": "Direct handshake protocol",
+          "highlight": true
+        },
+        {
+          "value": "+39%",
+          "label": "Weekly Trips / Rider",
+          "sublabel": "Post-UX overhaul",
+          "highlight": false
+        },
+        {
+          "value": "99.9%",
+          "label": "Crash-Free Sessions",
+          "sublabel": "Continuous telemetry QA",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Pairing speed and dark-mode legibility completely elevated how riders feel interacting with our fleet.",
+        "author": "Elena Vance",
+        "role": "Head of Connected Mobility, Velore"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.020Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.020Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c6"
+    },
+    "name": "Vertex Analytics Suite",
+    "slug": "vertex-analytics-suite",
+    "client": "Vertex Cloud",
+    "category": "UI/UX Design",
+    "year": "2024",
+    "summary": "Comprehensive design system and executive telemetry dashboard crafted for high-density data workflows.",
+    "impact": "64% faster operator onboarding",
+    "technologies": [
+      "Figma",
+      "Design System",
+      "React",
+      "D3.js"
+    ],
+    "featuredImage": "/project5.webp",
+    "gallery": [
+      "/project5.webp",
+      "/saas-dashboard-showcase.webp",
+      "/uiux-architecture.webp",
+      "/project1.webp",
+      "/case-urban.webp",
+      "/case-educlimb.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#0d7f6c",
+    "featured": true,
+    "order": 7,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "Design System, Data Visualization UX, Frontend Architecture",
+      "headline": "Turning multi-million row logs into decisive visual clarity.",
+      "subheadline": "Tokenized React component library and customizable executive analytics canvas.",
+      "overviewParagraphs": [
+        "Vertex Cloud operators previously toggled between six fragmented legacy views to diagnose latency spikes and revenue anomalies.",
+        "We consolidated all signals into one calm, keyboard-first workspace backed by a documented Figma and React token system."
+      ],
+      "heroCaption": "Executive analytics overview with synchronized spline & donut metrics.",
+      "solutionHeadline": "Hierarchy, progressive disclosure, and crisp chart contrast.",
+      "solutionParagraphs": [
+        "Contextual drill-down drawers expose granular traces without losing the top-level KPI view."
+      ],
+      "spreadCaptions": [
+        "Tokenized Figma & React component library.",
+        "Interactive anomaly drill-down workspace."
+      ],
+      "mobileHeadline": "Executive snapshots tailored for on-call leads.",
+      "mobileDescription": "Critical anomaly summaries and SLA pulse bars adapt cleanly to phone screens.",
+      "mobileCaptions": [
+        "Executive Pulse Card",
+        "Incident Triage Feed",
+        "Filter Preset Drawer"
+      ],
+      "outcomesHeadline": "Dramatically faster incident triage & UI consistency.",
+      "outcomesDescription": "Shared tokens eliminated frontend UI drift across four engineering squads.",
+      "metrics": [
+        {
+          "value": "-64%",
+          "label": "Operator Onboarding Time",
+          "sublabel": "Measured across enterprise teams",
+          "highlight": false
+        },
+        {
+          "value": "42",
+          "label": "Reusable UI Primitives",
+          "sublabel": "Figma & React synced",
+          "highlight": true
+        },
+        {
+          "value": "2.8x",
+          "label": "Faster Anomaly Triage",
+          "sublabel": "Unified drilldown flows",
+          "highlight": false
+        },
+        {
+          "value": "WCAG AA",
+          "label": "Contrast & A11y Pass",
+          "sublabel": "Keyboard navigable",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "ProManage brought visual calm to our densest operational screens without sacrificing a single data point our engineers depend on.",
+        "author": "Kabir Sharma",
+        "role": "Director of Product Design, Vertex Cloud"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.020Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.020Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c7"
+    },
+    "name": "Genuine Verification Services",
+    "slug": "genuine-verification-services",
+    "client": "GVS Global Screening",
+    "category": "UI/UX Design",
+    "year": "2025",
+    "summary": "End-to-end UX overhaul and verification portal redesign simplifying complex compliance and screening flows.",
+    "impact": "3x faster screening turnaround",
+    "technologies": [
+      "Figma",
+      "UI/UX Audit",
+      "Next.js",
+      "PostgreSQL"
+    ],
+    "featuredImage": "/case-educlimb.webp",
+    "gallery": [
+      "/case-educlimb.webp",
+      "/project1.webp",
+      "/uiux-architecture.webp",
+      "/saas-dashboard-showcase.webp",
+      "/case-urban.webp",
+      "/project5.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#0d7f6c",
+    "featured": true,
+    "order": 8,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "UX Audit, Corporate Web Platform, Automated Workflows",
+      "headline": "Frictionless enterprise background screening built for trust.",
+      "subheadline": "Clarifying multi-country compliance requests into an intuitive guided client portal.",
+      "overviewParagraphs": [
+        "GVS serves HR teams across regulated industries that demand audit precision without bureaucratic form fatigue.",
+        "We redesigned both their public corporate identity and authenticated candidate verification pipeline."
+      ],
+      "heroCaption": "Corporate platform & candidate screening experience for GVS.",
+      "solutionHeadline": "Structured confidence paired with transparent live status.",
+      "solutionParagraphs": [
+        "Clean step indicators and automated document validation lowered incomplete submissions dramatically."
+      ],
+      "spreadCaptions": [
+        "Guided multi-step compliance workflow.",
+        "Candidate verification status & document uploader."
+      ],
+      "mobileHeadline": "Effortless document uploads from any candidate phone.",
+      "mobileDescription": "Guided mobile camera verification helps candidates finish identity checks in under two minutes.",
+      "mobileCaptions": [
+        "Candidate Mobile Flow",
+        "Document Verification",
+        "Instant Status Timeline"
+      ],
+      "outcomesHeadline": "Higher completion rates & faster HR turnaround.",
+      "outcomesDescription": "Drop-off rates fell sharply while organic B2B inquiries rose consistently.",
+      "metrics": [
+        {
+          "value": "3.0x",
+          "label": "Faster Screening Turnaround",
+          "sublabel": "Automated document triage",
+          "highlight": false
+        },
+        {
+          "value": "94%",
+          "label": "Candidate Completion Rate",
+          "sublabel": "Clean guided mobile flow",
+          "highlight": true
+        },
+        {
+          "value": "+58%",
+          "label": "Enterprise RFPs",
+          "sublabel": "Post-rebrand launch",
+          "highlight": false
+        },
+        {
+          "value": "99.9%",
+          "label": "Audit Trail Accuracy",
+          "sublabel": "Timestamped workflows",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Both enterprise buyers and job candidates immediately noticed how much smoother our verification process became.",
+        "author": "Priya Nair",
+        "role": "Operations Head, GVS Screening"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.021Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.021Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c8"
+    },
+    "name": "LifeStrong Custom CRM",
+    "slug": "lifestrong-custom-crm",
+    "client": "LifeStrong Enterprise",
+    "category": "SaaS Product",
+    "year": "2025",
+    "summary": "B2B healthcare operations and sales CRM tailored around automated lead nurturing, scheduling, and analytics.",
+    "impact": "42% boost in pipeline efficiency",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Custom CRM",
+      "Node.js"
+    ],
+    "featuredImage": "/saas-dashboard-showcase.webp",
+    "gallery": [
+      "/saas-dashboard-showcase.webp",
+      "/custom-crm-hero-frame.webp",
+      "/project5.webp",
+      "/case-pawsome.webp",
+      "/case-urban.webp",
+      "/project1.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#0d7f6c",
+    "featured": true,
+    "order": 9,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "Custom CRM Engineering, Role-Based Pipelines, Analytics",
+      "headline": "A bespoke healthcare CRM tailored around clinical & sales velocity.",
+      "subheadline": "Automated lead routing, patient scheduling calendars, and real-time clinic reporting.",
+      "overviewParagraphs": [
+        "Off-the-shelf CRMs forced LifeStrong coordinators to maintain manual spreadsheets alongside bloated enterprise licenses.",
+        "We engineered a purpose-built CRM combining drag-and-drop sales stages with HIPAA-conscious patient scheduling."
+      ],
+      "heroCaption": "Unified patient scheduling calendar & sales pipeline CRM.",
+      "solutionHeadline": "Built directly around exact coordinator workflows.",
+      "solutionParagraphs": [
+        "Automated SMS reminders, calendar conflict checks, and single-click follow-up templates reclaimed hours per rep daily."
+      ],
+      "spreadCaptions": [
+        "Automated coordinator intake & assignment queue.",
+        "Multi-clinic conversion & attendance reporting."
+      ],
+      "mobileHeadline": "Field coordinators stay synced anywhere.",
+      "mobileDescription": "Quick appointment updates and lead status actions run seamlessly on tablets and phones.",
+      "mobileCaptions": [
+        "Daily Schedule Feed",
+        "Lead Quick Actions",
+        "Branch KPI Digest"
+      ],
+      "outcomesHeadline": "Measurable productivity & zero spreadsheet workarounds.",
+      "outcomesDescription": "Adoption hit 100% across regional branches within the first two weeks.",
+      "metrics": [
+        {
+          "value": "+42%",
+          "label": "Pipeline Efficiency",
+          "sublabel": "Fewer manual touchpoints",
+          "highlight": false
+        },
+        {
+          "value": "100%",
+          "label": "Team Adoption Rate",
+          "sublabel": "Replaced 4 legacy tools",
+          "highlight": true
+        },
+        {
+          "value": "12 hrs",
+          "label": "Saved Weekly / Rep",
+          "sublabel": "Automated follow-up flows",
+          "highlight": false
+        },
+        {
+          "value": "-36%",
+          "label": "No-Show Appointments",
+          "sublabel": "Smart SMS confirmations",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Having a CRM designed for how our coordinators actually work paid for itself in the very first month.",
+        "author": "Dr. Sanjay Kulkarni",
+        "role": "Director, LifeStrong Enterprise"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.022Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.022Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21c9"
+    },
+    "name": "Praxis Tracker SaaS",
+    "slug": "praxis-tracker-saas",
+    "client": "Praxis Operations",
+    "category": "SaaS Product",
+    "year": "2024",
+    "summary": "Agile sprint planning and timeline tracking workspace with real-time Gantt boards and automated reporting.",
+    "impact": "68% less status overhead",
+    "technologies": [
+      "Next.js",
+      "GraphQL",
+      "AWS",
+      "Redis"
+    ],
+    "featuredImage": "/case-urban.webp",
+    "gallery": [
+      "/case-urban.webp",
+      "/project5.webp",
+      "/saas-dashboard-showcase.webp",
+      "/case-educlimb.webp",
+      "/project1.webp",
+      "/project4.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#0f766e",
+    "featured": true,
+    "order": 10,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "SaaS Product Architecture, Real-Time Timeline Engine, Billing",
+      "headline": "Real-time delivery timelines teams actually love updating.",
+      "subheadline": "Collaborative Gantt boards, instant dependency cascading, and automated executive digests.",
+      "overviewParagraphs": [
+        "Operations teams needed clear cross-functional visibility without spending half of Monday writing status slides.",
+        "We engineered fast timeline interactions backed by GraphQL subscriptions so schedule updates propagate instantly across every collaborator tab."
+      ],
+      "heroCaption": "Interactive sprint Gantt board & milestone health view.",
+      "solutionHeadline": "Instant keyboard speed meets clear executive rollups.",
+      "solutionParagraphs": [
+        "Auto-generated weekly digests summarize blockers and milestone shifts straight into Slack and email."
+      ],
+      "spreadCaptions": [
+        "Dependency cascading & resource load bars.",
+        "Automated weekly stakeholder snapshot."
+      ],
+      "mobileHeadline": "Approve blockers on the move.",
+      "mobileDescription": "Compact milestone cards let leads review shifts and sign off directly from mobile notifications.",
+      "mobileCaptions": [
+        "Sprint Status View",
+        "Milestone Sign-Off",
+        "Blocker Notification Feed"
+      ],
+      "outcomesHeadline": "Faster project cadence & higher on-time delivery.",
+      "outcomesDescription": "Teams reduced weekly status meetings substantially while catching critical-path delays early.",
+      "metrics": [
+        {
+          "value": "-68%",
+          "label": "Status Meeting Overhead",
+          "sublabel": "Automated live digests",
+          "highlight": false
+        },
+        {
+          "value": "< 30ms",
+          "label": "Drag-and-Drop Response",
+          "sublabel": "Optimistic GraphQL cache",
+          "highlight": true
+        },
+        {
+          "value": "+31%",
+          "label": "On-Time Milestones",
+          "sublabel": "Early blocker detection",
+          "highlight": false
+        },
+        {
+          "value": "99.95%",
+          "label": "Platform Uptime SLA",
+          "sublabel": "Multi-AZ AWS cluster",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Praxis Tracker gave our delivery leads a clean live source of truth we never achieved with heavy enterprise suites.",
+        "author": "Hannah Brooks",
+        "role": "COO, Praxis Operations"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.023Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.023Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272a541346dad8d8a21ca"
+    },
+    "name": "MedidocX Patient Portal",
+    "slug": "medidocx-patient-portal",
+    "client": "MedidocX Health",
+    "category": "SaaS Product",
+    "year": "2025",
+    "summary": "HIPAA-ready telehealth SaaS platform connecting doctors and patients with live diagnostics and virtual visits.",
+    "impact": "120k+ consultations completed",
+    "technologies": [
+      "React",
+      "CakePHP",
+      "AWS Cloud",
+      "WebRTC"
+    ],
+    "featuredImage": "/case-pawsome.webp",
+    "gallery": [
+      "/case-pawsome.webp",
+      "/saas-dashboard-showcase.webp",
+      "/case-educlimb.webp",
+      "/project5.webp",
+      "/app-dev2.webp",
+      "/case-urban.webp"
+    ],
+    "projectUrl": null,
+    "accent": "#4f46e5",
+    "featured": true,
+    "order": 11,
+    "status": "published",
+    "caseStudy": {
+      "deliverables": "HealthTech Portal, Telehealth Video, Lab Diagnostics UX",
+      "headline": "Human-centered telehealth designed for calm diagnostic clarity.",
+      "subheadline": "Integrated lab history, prescription renewals, and browser-native HD video visits.",
+      "overviewParagraphs": [
+        "MedidocX set out to simplify digital clinical visits for patients of every age without forcing cumbersome plug-in installs.",
+        "We unified clinician intake notes, visual body-region symptom mapping, and encrypted WebRTC video inside one responsive workspace."
+      ],
+      "heroCaption": "Clinician diagnostics console paired with patient visit timeline.",
+      "solutionHeadline": "Clear diagnostic records & zero-install video care.",
+      "solutionParagraphs": [
+        "Large legible controls, guided pre-call device checks, and instant e-prescription summaries raised patient satisfaction scores."
+      ],
+      "spreadCaptions": [
+        "Visual symptom & lab biomarker comparison.",
+        "Zero-install encrypted WebRTC consult room."
+      ],
+      "mobileHeadline": "One-tap doctor visits from any browser.",
+      "mobileDescription": "Zero app-download links let patients join encrypted video rooms directly from SMS appointment reminders.",
+      "mobileCaptions": [
+        "One-Tap SMS Join",
+        "Digital Prescription Card",
+        "Follow-Up Booking"
+      ],
+      "outcomesHeadline": "Scaled reliably past 120k+ virtual appointments.",
+      "outcomesDescription": "Lowered clinic drop-offs while speeding up post-visit documentation cycles.",
+      "metrics": [
+        {
+          "value": "120k+",
+          "label": "Virtual Visits Completed",
+          "sublabel": "Across partner clinics",
+          "highlight": false
+        },
+        {
+          "value": "97%",
+          "label": "Patient CSAT Score",
+          "sublabel": "Seamless video check-in",
+          "highlight": true
+        },
+        {
+          "value": "40%",
+          "label": "Faster Charting Time",
+          "sublabel": "Structured clinical notes",
+          "highlight": false
+        },
+        {
+          "value": "HIPAA",
+          "label": "Security Ready Stack",
+          "sublabel": "End-to-end TLS & encryption",
+          "highlight": false
+        }
+      ],
+      "deliverablesTable": [
+        {
+          "name": "Core User Experience & IA",
+          "detail": "Complete information architecture & journey mapping",
+          "result": "100%"
+        },
+        {
+          "name": "Responsive Frontend System",
+          "detail": "Modular React & Next.js design token implementation",
+          "result": "+70%"
+        },
+        {
+          "name": "Performance & SEO Optimization",
+          "detail": "Server-side rendering, edge caching & schema markup",
+          "result": "99/100"
+        },
+        {
+          "name": "QA, Accessibility & Launch",
+          "detail": "Cross-device browser matrix & WCAG AA compliance",
+          "result": "Zero P1"
+        }
+      ],
+      "testimonial": {
+        "quote": "Patients connect effortlessly in one click, and our physicians have every lab marker organized clearly beside the video stream.",
+        "author": "Dr. Ananya Rao",
+        "role": "Chief Medical Officer, MedidocX"
+      },
+      "show": {
+        "overview": true,
+        "solution": true,
+        "mobile": true,
+        "outcomes": true,
+        "testimonial": true,
+        "metrics": true
+      }
+    },
+    "seo": {
+      "robotsIndex": true,
+      "robotsFollow": true
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:58:29.023Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T07:58:29.023Z"
+    }
+  }
+]

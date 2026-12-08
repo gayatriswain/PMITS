@@ -28,7 +28,7 @@
     "status": "published",
     "title": "Home",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.782Z"
+      "$date": "2026-12-08T09:22:38.886Z"
     },
     "updatedBy": {
       "$oid": "6b05226e204e595d465f79f5"
@@ -63,7 +63,7 @@
     "status": "published",
     "title": "Blog & Insights",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.798Z"
+      "$date": "2026-12-08T09:22:38.895Z"
     }
   },
   {
@@ -95,7 +95,7 @@
     "status": "published",
     "title": "Careers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.803Z"
+      "$date": "2026-12-08T09:22:38.901Z"
     }
   },
   {
@@ -127,7 +127,7 @@
     "status": "published",
     "title": "Animation & Graphic Design Services",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.818Z"
+      "$date": "2026-12-08T09:22:38.929Z"
     },
     "updatedBy": {
       "$oid": "6b05226e204e595d465f79f5"
@@ -162,7 +162,7 @@
     "status": "published",
     "title": "Custom Agentic AI Solution",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.827Z"
+      "$date": "2026-12-08T09:22:38.936Z"
     }
   },
   {
@@ -194,7 +194,7 @@
     "status": "published",
     "title": "Custom AR/VR Solutions",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.837Z"
+      "$date": "2026-12-08T09:22:38.943Z"
     }
   },
   {
@@ -226,7 +226,7 @@
     "status": "published",
     "title": "UI/UX Design Services",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.852Z"
+      "$date": "2026-12-08T09:22:38.951Z"
     }
   },
   {
@@ -258,7 +258,7 @@
     "status": "published",
     "title": "Hire ASP.NET Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.862Z"
+      "$date": "2026-12-08T09:22:38.957Z"
     }
   },
   {
@@ -290,7 +290,7 @@
     "status": "published",
     "title": "Hire BigCommerce Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.874Z"
+      "$date": "2026-12-08T09:22:38.966Z"
     }
   },
   {
@@ -322,7 +322,7 @@
     "status": "published",
     "title": "Hire CakePHP Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.885Z"
+      "$date": "2026-12-08T09:22:38.973Z"
     }
   },
   {
@@ -354,7 +354,7 @@
     "status": "published",
     "title": "Hire Core PHP Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.898Z"
+      "$date": "2026-12-08T09:22:38.982Z"
     }
   },
   {
@@ -386,7 +386,7 @@
     "status": "published",
     "title": "Hire Magento Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.910Z"
+      "$date": "2026-12-08T09:22:38.990Z"
     }
   },
   {
@@ -418,7 +418,7 @@
     "status": "published",
     "title": "Hire Shopify Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.920Z"
+      "$date": "2026-12-08T09:22:38.997Z"
     }
   },
   {
@@ -450,7 +450,7 @@
     "status": "published",
     "title": "Hire WooCommerce Developers",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.928Z"
+      "$date": "2026-12-08T09:22:39.002Z"
     }
   },
   {
@@ -482,7 +482,7 @@
     "status": "published",
     "title": "Hosting",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.938Z"
+      "$date": "2026-12-08T09:22:39.009Z"
     }
   },
   {
@@ -514,7 +514,7 @@
     "status": "published",
     "title": "Location",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.941Z"
+      "$date": "2026-12-08T09:22:39.011Z"
     }
   },
   {
@@ -546,7 +546,7 @@
     "status": "published",
     "title": "AI SEO Agent",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.954Z"
+      "$date": "2026-12-08T09:22:39.018Z"
     }
   },
   {
@@ -578,7 +578,7 @@
     "status": "published",
     "title": "E-Commerce SEO Services",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.968Z"
+      "$date": "2026-12-08T09:22:39.025Z"
     }
   },
   {
@@ -610,7 +610,7 @@
     "status": "published",
     "title": "Google Ads",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.979Z"
+      "$date": "2026-12-08T09:22:39.031Z"
     }
   },
   {
@@ -642,7 +642,7 @@
     "status": "published",
     "title": "Local SEO Services",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.993Z"
+      "$date": "2026-12-08T09:22:39.039Z"
     }
   },
   {
@@ -674,7 +674,7 @@
     "status": "published",
     "title": "Social Media Marketing",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.002Z"
+      "$date": "2026-12-08T09:22:39.044Z"
     }
   },
   {
@@ -706,7 +706,7 @@
     "status": "published",
     "title": "SEO Services",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.010Z"
+      "$date": "2026-12-08T09:22:39.054Z"
     },
     "updatedBy": {
       "$oid": "6b051700333b3d5405e45036"
@@ -741,7 +741,7 @@
     "status": "published",
     "title": "Client Testimonials",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.020Z"
+      "$date": "2026-12-08T09:22:39.065Z"
     }
   },
   {
@@ -773,7 +773,7 @@
     "status": "published",
     "title": "App Development",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.028Z"
+      "$date": "2026-12-08T09:22:39.071Z"
     }
   },
   {
@@ -805,7 +805,7 @@
     "status": "published",
     "title": "Custom CRM Solution",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.036Z"
+      "$date": "2026-12-08T09:22:39.076Z"
     },
     "updatedBy": {
       "$oid": "6b0537fca1408cf8617b715d"
@@ -840,7 +840,7 @@
     "status": "published",
     "title": "Custom Development Services",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.042Z"
+      "$date": "2026-12-08T09:22:39.082Z"
     }
   },
   {
@@ -872,7 +872,7 @@
     "status": "published",
     "title": "Shopify Web Design",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.050Z"
+      "$date": "2026-12-08T09:22:39.087Z"
     }
   },
   {
@@ -904,7 +904,7 @@
     "status": "published",
     "title": "Web Hosting",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.057Z"
+      "$date": "2026-12-08T09:22:39.093Z"
     }
   },
   {
@@ -936,7 +936,7 @@
     "status": "published",
     "title": "Website Development",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.065Z"
+      "$date": "2026-12-08T09:22:39.098Z"
     }
   },
   {
@@ -968,7 +968,7 @@
     "status": "published",
     "title": "Who We Are",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.074Z"
+      "$date": "2026-12-08T09:22:39.106Z"
     }
   },
   {
@@ -1000,7 +1000,7 @@
     "status": "published",
     "title": "Why Choose Us",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.082Z"
+      "$date": "2026-12-08T09:22:39.112Z"
     }
   },
   {
@@ -1032,7 +1032,7 @@
     "status": "published",
     "title": "Contact Us",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.812Z"
+      "$date": "2026-12-08T09:22:38.912Z"
     }
   },
   {
@@ -1064,7 +1064,7 @@
     "status": "published",
     "title": "Thank You",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.026Z"
+      "$date": "2026-12-08T09:22:39.069Z"
     }
   },
   {
@@ -1096,7 +1096,71 @@
     "status": "published",
     "title": "Global sections",
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.761Z"
+      "$date": "2026-12-08T09:22:38.820Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af014488758d"
+    },
+    "path": "/portfolio",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.073Z"
+    },
+    "description": "A showcase of web, app, UI/UX and digital solutions built to solve real business challenges.",
+    "group": "main",
+    "hasUnpublishedChanges": false,
+    "kind": "coded",
+    "publishedAt": {
+      "$date": "2026-12-04T07:57:55.073Z"
+    },
+    "seo": {
+      "title": "Our Portfolio | ProManage",
+      "description": "A showcase of web, app, UI/UX and digital solutions built to solve real business challenges.",
+      "robotsIndex": true,
+      "robotsFollow": true,
+      "twitterCard": "summary_large_image",
+      "faqSchema": false,
+      "breadcrumbs": []
+    },
+    "slug": "portfolio",
+    "status": "published",
+    "title": "Our Portfolio",
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.050Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "path": "/services",
+    "__v": 0,
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.119Z"
+    },
+    "description": "End-to-end digital solutions: web and app development, UI/UX design, digital marketing, eCommerce, AI and automation, and CRM solutions.",
+    "group": "main",
+    "hasUnpublishedChanges": false,
+    "kind": "coded",
+    "publishedAt": {
+      "$date": "2026-12-04T07:57:55.119Z"
+    },
+    "seo": {
+      "title": "Our Services | ProManage IT Solution",
+      "description": "End-to-end digital solutions: web and app development, UI/UX design, digital marketing, eCommerce, AI and automation, and CRM solutions.",
+      "robotsIndex": true,
+      "robotsFollow": true,
+      "twitterCard": "summary_large_image",
+      "faqSchema": false,
+      "breadcrumbs": []
+    },
+    "slug": "services",
+    "status": "published",
+    "title": "Our Services",
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.060Z"
     }
   }
 ]

@@ -18,7 +18,7 @@
     "label": "Core Expertise",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.787Z"
+      "$date": "2026-12-08T09:22:38.889Z"
     }
   },
   {
@@ -72,7 +72,7 @@
     "label": "Trusted Bar",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.788Z"
+      "$date": "2026-12-08T09:22:38.889Z"
     }
   },
   {
@@ -94,7 +94,7 @@
     "label": "Why Choose Us",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.789Z"
+      "$date": "2026-12-08T09:22:38.890Z"
     }
   },
   {
@@ -116,7 +116,7 @@
     "label": "Services Showcase",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.790Z"
+      "$date": "2026-12-08T09:22:38.891Z"
     }
   },
   {
@@ -138,7 +138,7 @@
     "label": "Client Stories",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.791Z"
+      "$date": "2026-12-08T09:22:38.892Z"
     }
   },
   {
@@ -160,7 +160,7 @@
     "label": "Our Work",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.792Z"
+      "$date": "2026-12-08T09:22:38.892Z"
     }
   },
   {
@@ -182,7 +182,7 @@
     "label": "About Bento",
     "order": 9,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.794Z"
+      "$date": "2026-12-08T09:22:38.893Z"
     }
   },
   {
@@ -246,7 +246,7 @@
     "label": "FAQ Section",
     "order": 10,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.795Z"
+      "$date": "2026-12-08T09:22:38.894Z"
     }
   },
   {
@@ -282,7 +282,7 @@
     "label": "Cta Section",
     "order": 11,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.797Z"
+      "$date": "2026-12-08T09:22:38.895Z"
     }
   },
   {
@@ -304,7 +304,7 @@
     "label": "Blog Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.800Z"
+      "$date": "2026-12-08T09:22:38.897Z"
     }
   },
   {
@@ -326,7 +326,7 @@
     "label": "Blog Insights",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.801Z"
+      "$date": "2026-12-08T09:22:38.898Z"
     }
   },
   {
@@ -348,7 +348,7 @@
     "label": "Blog Grid",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.802Z"
+      "$date": "2026-12-08T09:22:38.899Z"
     }
   },
   {
@@ -370,7 +370,7 @@
     "label": "Career Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.805Z"
+      "$date": "2026-12-08T09:22:38.906Z"
     }
   },
   {
@@ -392,7 +392,7 @@
     "label": "Career Why Love",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.805Z"
+      "$date": "2026-12-08T09:22:38.907Z"
     }
   },
   {
@@ -414,7 +414,7 @@
     "label": "Career Life",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.806Z"
+      "$date": "2026-12-08T09:22:38.908Z"
     }
   },
   {
@@ -436,7 +436,7 @@
     "label": "Career How We Work",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.808Z"
+      "$date": "2026-12-08T09:22:38.909Z"
     }
   },
   {
@@ -458,7 +458,7 @@
     "label": "Career Open Positions",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.809Z"
+      "$date": "2026-12-08T09:22:38.910Z"
     }
   },
   {
@@ -480,7 +480,7 @@
     "label": "Career Send Profile",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.811Z"
+      "$date": "2026-12-08T09:22:38.911Z"
     }
   },
   {
@@ -504,7 +504,7 @@
     "label": "Animation Graphic Design Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.820Z"
+      "$date": "2026-12-08T09:22:38.931Z"
     }
   },
   {
@@ -526,7 +526,7 @@
     "label": "Visual Communication Solutions",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.821Z"
+      "$date": "2026-12-08T09:22:38.932Z"
     }
   },
   {
@@ -548,7 +548,7 @@
     "label": "Creative Partnership Section",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.822Z"
+      "$date": "2026-12-08T09:22:38.933Z"
     }
   },
   {
@@ -570,7 +570,7 @@
     "label": "Animation Process",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.823Z"
+      "$date": "2026-12-08T09:22:38.934Z"
     }
   },
   {
@@ -592,7 +592,7 @@
     "label": "Animation Impact Showcase",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.824Z"
+      "$date": "2026-12-08T09:22:38.935Z"
     }
   },
   {
@@ -614,7 +614,7 @@
     "label": "Animation Our Work",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.826Z"
+      "$date": "2026-12-08T09:22:38.936Z"
     }
   },
   {
@@ -636,7 +636,7 @@
     "label": "Agentic Ai Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.830Z"
+      "$date": "2026-12-08T09:22:38.938Z"
     }
   },
   {
@@ -658,7 +658,7 @@
     "label": "Agentic Ai Workflow",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.832Z"
+      "$date": "2026-12-08T09:22:38.939Z"
     }
   },
   {
@@ -680,7 +680,7 @@
     "label": "Agentic Ai Live Action",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.833Z"
+      "$date": "2026-12-08T09:22:38.940Z"
     }
   },
   {
@@ -702,7 +702,7 @@
     "label": "Agentic Ai Features",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.834Z"
+      "$date": "2026-12-08T09:22:38.941Z"
     }
   },
   {
@@ -724,7 +724,7 @@
     "label": "Agentic Ai Platform",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.835Z"
+      "$date": "2026-12-08T09:22:38.942Z"
     }
   },
   {
@@ -746,7 +746,7 @@
     "label": "Agentic Ai CTA",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.836Z"
+      "$date": "2026-12-08T09:22:38.942Z"
     }
   },
   {
@@ -768,7 +768,7 @@
     "label": "Ar Vr Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.839Z"
+      "$date": "2026-12-08T09:22:38.945Z"
     }
   },
   {
@@ -790,7 +790,7 @@
     "label": "Ar Vr Solutions",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.841Z"
+      "$date": "2026-12-08T09:22:38.946Z"
     }
   },
   {
@@ -812,7 +812,7 @@
     "label": "Ar Vr CTA",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.842Z"
+      "$date": "2026-12-08T09:22:38.947Z"
     }
   },
   {
@@ -834,7 +834,7 @@
     "label": "Ar Vr Approach",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.844Z"
+      "$date": "2026-12-08T09:22:38.947Z"
     }
   },
   {
@@ -856,7 +856,7 @@
     "label": "Ar Vr Showcase",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.846Z"
+      "$date": "2026-12-08T09:22:38.948Z"
     }
   },
   {
@@ -878,7 +878,7 @@
     "label": "Ar Vr Why",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.847Z"
+      "$date": "2026-12-08T09:22:38.949Z"
     }
   },
   {
@@ -900,7 +900,7 @@
     "label": "Ui Ux Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.854Z"
+      "$date": "2026-12-08T09:22:38.953Z"
     }
   },
   {
@@ -922,7 +922,7 @@
     "label": "Ui Ux Approach",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.855Z"
+      "$date": "2026-12-08T09:22:38.954Z"
     }
   },
   {
@@ -944,7 +944,7 @@
     "label": "Ui Ux What We Do",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.856Z"
+      "$date": "2026-12-08T09:22:38.954Z"
     }
   },
   {
@@ -966,7 +966,7 @@
     "label": "Ui Ux Why Us",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.857Z"
+      "$date": "2026-12-08T09:22:38.955Z"
     }
   },
   {
@@ -988,7 +988,7 @@
     "label": "Ui Ux Client Stories",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.858Z"
+      "$date": "2026-12-08T09:22:38.956Z"
     }
   },
   {
@@ -1010,7 +1010,7 @@
     "label": "Ui Ux Contact CTA",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.860Z"
+      "$date": "2026-12-08T09:22:38.957Z"
     }
   },
   {
@@ -1032,7 +1032,7 @@
     "label": "Hire Asp Net Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.865Z"
+      "$date": "2026-12-08T09:22:38.959Z"
     }
   },
   {
@@ -1054,7 +1054,7 @@
     "label": "Hire Asp Net Build",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.866Z"
+      "$date": "2026-12-08T09:22:38.960Z"
     }
   },
   {
@@ -1076,7 +1076,7 @@
     "label": "Hire Asp Net Expertise",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.867Z"
+      "$date": "2026-12-08T09:22:38.961Z"
     }
   },
   {
@@ -1098,7 +1098,7 @@
     "label": "Big Commerce Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.877Z"
+      "$date": "2026-12-08T09:22:38.967Z"
     }
   },
   {
@@ -1120,7 +1120,7 @@
     "label": "Big Commerce Trusted",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.878Z"
+      "$date": "2026-12-08T09:22:38.968Z"
     }
   },
   {
@@ -1142,7 +1142,7 @@
     "label": "Big Commerce Features",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.880Z"
+      "$date": "2026-12-08T09:22:38.969Z"
     }
   },
   {
@@ -1164,7 +1164,7 @@
     "label": "Big Commerce All In One",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.881Z"
+      "$date": "2026-12-08T09:22:38.969Z"
     }
   },
   {
@@ -1186,7 +1186,7 @@
     "label": "Big Commerce Benefits",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.882Z"
+      "$date": "2026-12-08T09:22:38.970Z"
     }
   },
   {
@@ -1208,7 +1208,7 @@
     "label": "Big Commerce Growth",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.883Z"
+      "$date": "2026-12-08T09:22:38.971Z"
     }
   },
   {
@@ -1230,7 +1230,7 @@
     "label": "Big Commerce Impact",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.884Z"
+      "$date": "2026-12-08T09:22:38.971Z"
     }
   },
   {
@@ -1252,7 +1252,7 @@
     "label": "Big Commerce Contact",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.884Z"
+      "$date": "2026-12-08T09:22:38.972Z"
     }
   },
   {
@@ -1274,7 +1274,7 @@
     "label": "Hire Cake Php Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.887Z"
+      "$date": "2026-12-08T09:22:38.975Z"
     }
   },
   {
@@ -1296,7 +1296,7 @@
     "label": "Hire Cake Php Expertise",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.888Z"
+      "$date": "2026-12-08T09:22:38.975Z"
     }
   },
   {
@@ -1318,7 +1318,7 @@
     "label": "Hire Cake Php Hire Options",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.888Z"
+      "$date": "2026-12-08T09:22:38.976Z"
     }
   },
   {
@@ -1340,7 +1340,7 @@
     "label": "Hire Cake Php Process",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.889Z"
+      "$date": "2026-12-08T09:22:38.977Z"
     }
   },
   {
@@ -1362,7 +1362,7 @@
     "label": "Hire Cake Php Results",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.890Z"
+      "$date": "2026-12-08T09:22:38.977Z"
     }
   },
   {
@@ -1384,7 +1384,7 @@
     "label": "Hire Cake Php Work",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.891Z"
+      "$date": "2026-12-08T09:22:38.978Z"
     }
   },
   {
@@ -1406,7 +1406,7 @@
     "label": "Hire Cake Php Why",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.893Z"
+      "$date": "2026-12-08T09:22:38.979Z"
     }
   },
   {
@@ -1428,7 +1428,7 @@
     "label": "Hire Cake Php Engagement",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.894Z"
+      "$date": "2026-12-08T09:22:38.979Z"
     }
   },
   {
@@ -1450,7 +1450,7 @@
     "label": "Hire Cake Php Final Step",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.896Z"
+      "$date": "2026-12-08T09:22:38.980Z"
     }
   },
   {
@@ -1472,7 +1472,7 @@
     "label": "Hire Cake Php Start Project",
     "order": 9,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.897Z"
+      "$date": "2026-12-08T09:22:38.981Z"
     }
   },
   {
@@ -1494,7 +1494,7 @@
     "label": "Hire Core Php Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.901Z"
+      "$date": "2026-12-08T09:22:38.984Z"
     }
   },
   {
@@ -1516,7 +1516,7 @@
     "label": "Hire Core Php Approach",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.902Z"
+      "$date": "2026-12-08T09:22:38.984Z"
     }
   },
   {
@@ -1538,7 +1538,7 @@
     "label": "Hire Core Php Why It Matters",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.902Z"
+      "$date": "2026-12-08T09:22:38.985Z"
     }
   },
   {
@@ -1560,7 +1560,7 @@
     "label": "Hire Core Php Solutions",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.903Z"
+      "$date": "2026-12-08T09:22:38.986Z"
     }
   },
   {
@@ -1582,7 +1582,7 @@
     "label": "Hire Core Php Why Choose Us",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.904Z"
+      "$date": "2026-12-08T09:22:38.986Z"
     }
   },
   {
@@ -1604,7 +1604,7 @@
     "label": "Hire Core Php What You Can Build",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.906Z"
+      "$date": "2026-12-08T09:22:38.988Z"
     }
   },
   {
@@ -1626,7 +1626,7 @@
     "label": "Hire Core Php Why Hire From Us",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.907Z"
+      "$date": "2026-12-08T09:22:38.988Z"
     }
   },
   {
@@ -1648,7 +1648,7 @@
     "label": "Hire Core Php Signature",
     "order": 9,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.909Z"
+      "$date": "2026-12-08T09:22:38.989Z"
     }
   },
   {
@@ -1670,7 +1670,7 @@
     "label": "Magento Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.913Z"
+      "$date": "2026-12-08T09:22:38.992Z"
     }
   },
   {
@@ -1692,7 +1692,7 @@
     "label": "Magento Services",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.914Z"
+      "$date": "2026-12-08T09:22:38.992Z"
     }
   },
   {
@@ -1714,7 +1714,7 @@
     "label": "Magento Industry",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.915Z"
+      "$date": "2026-12-08T09:22:38.993Z"
     }
   },
   {
@@ -1736,7 +1736,7 @@
     "label": "Magento Expertise",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.916Z"
+      "$date": "2026-12-08T09:22:38.994Z"
     }
   },
   {
@@ -1758,7 +1758,7 @@
     "label": "Magento Why Us",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.916Z"
+      "$date": "2026-12-08T09:22:38.994Z"
     }
   },
   {
@@ -1780,7 +1780,7 @@
     "label": "Magento Process",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.917Z"
+      "$date": "2026-12-08T09:22:38.995Z"
     }
   },
   {
@@ -1802,7 +1802,7 @@
     "label": "Magento Engage",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.918Z"
+      "$date": "2026-12-08T09:22:38.995Z"
     }
   },
   {
@@ -1824,7 +1824,7 @@
     "label": "Magento Outcome",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.919Z"
+      "$date": "2026-12-08T09:22:38.996Z"
     }
   },
   {
@@ -1846,7 +1846,7 @@
     "label": "Magento Proposal",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.919Z"
+      "$date": "2026-12-08T09:22:38.997Z"
     }
   },
   {
@@ -1868,7 +1868,7 @@
     "label": "Hire Shopify Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.922Z"
+      "$date": "2026-12-08T09:22:38.999Z"
     }
   },
   {
@@ -1890,7 +1890,7 @@
     "label": "Shopify Expertise",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.923Z"
+      "$date": "2026-12-08T09:22:38.999Z"
     }
   },
   {
@@ -1912,7 +1912,7 @@
     "label": "Hire Shopify Solutions",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.925Z"
+      "$date": "2026-12-08T09:22:39.001Z"
     }
   },
   {
@@ -1934,7 +1934,7 @@
     "label": "Hire Shopify Contact",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.927Z"
+      "$date": "2026-12-08T09:22:39.001Z"
     }
   },
   {
@@ -1956,7 +1956,7 @@
     "label": "Woo Hire Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.931Z"
+      "$date": "2026-12-08T09:22:39.003Z"
     }
   },
   {
@@ -1978,7 +1978,7 @@
     "label": "Woo Intro",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.932Z"
+      "$date": "2026-12-08T09:22:39.004Z"
     }
   },
   {
@@ -2000,7 +2000,7 @@
     "label": "Woo Why",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.933Z"
+      "$date": "2026-12-08T09:22:39.005Z"
     }
   },
   {
@@ -2022,7 +2022,7 @@
     "label": "Woo Powered",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.933Z"
+      "$date": "2026-12-08T09:22:39.005Z"
     }
   },
   {
@@ -2044,7 +2044,7 @@
     "label": "Woo Why Hire",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.934Z"
+      "$date": "2026-12-08T09:22:39.006Z"
     }
   },
   {
@@ -2066,7 +2066,7 @@
     "label": "Woo Commitment",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.935Z"
+      "$date": "2026-12-08T09:22:39.006Z"
     }
   },
   {
@@ -2088,7 +2088,7 @@
     "label": "Woo Expertise",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.936Z"
+      "$date": "2026-12-08T09:22:39.007Z"
     }
   },
   {
@@ -2110,7 +2110,7 @@
     "label": "Woo Success",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.936Z"
+      "$date": "2026-12-08T09:22:39.008Z"
     }
   },
   {
@@ -2132,7 +2132,7 @@
     "label": "Woo Proposal",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.937Z"
+      "$date": "2026-12-08T09:22:39.009Z"
     }
   },
   {
@@ -2184,9 +2184,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Trusted Bar",
-    "order": 1,
+    "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.946Z"
+      "$date": "2026-12-08T09:22:39.014Z"
     },
     "draftOrder": 2
   },
@@ -2209,7 +2209,7 @@
     "label": "Industries We Empower",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.948Z"
+      "$date": "2026-12-08T09:22:39.014Z"
     },
     "draftOrder": 3
   },
@@ -2232,7 +2232,7 @@
     "label": "Recent Success Stories",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.948Z"
+      "$date": "2026-12-08T09:22:39.015Z"
     },
     "draftOrder": 4
   },
@@ -2255,7 +2255,7 @@
     "label": "Why Choose Us",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.950Z"
+      "$date": "2026-12-08T09:22:39.015Z"
     },
     "draftOrder": 5
   },
@@ -2278,7 +2278,7 @@
     "label": "Client Stories",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.950Z"
+      "$date": "2026-12-08T09:22:39.016Z"
     },
     "draftOrder": 6
   },
@@ -2343,7 +2343,7 @@
     "label": "FAQ Section",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.951Z"
+      "$date": "2026-12-08T09:22:39.017Z"
     },
     "draftOrder": 7
   },
@@ -2380,7 +2380,7 @@
     "label": "Cta Section",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.952Z"
+      "$date": "2026-12-08T09:22:39.017Z"
     },
     "draftOrder": 8
   },
@@ -2403,7 +2403,7 @@
     "label": "Ai Seo Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.956Z"
+      "$date": "2026-12-08T09:22:39.019Z"
     }
   },
   {
@@ -2425,7 +2425,7 @@
     "label": "Ai Seo Rank Everywhere",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.957Z"
+      "$date": "2026-12-08T09:22:39.020Z"
     }
   },
   {
@@ -2447,7 +2447,7 @@
     "label": "Ai Seo Team",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.959Z"
+      "$date": "2026-12-08T09:22:39.021Z"
     }
   },
   {
@@ -2469,7 +2469,7 @@
     "label": "Ai Seo Experts",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.960Z"
+      "$date": "2026-12-08T09:22:39.021Z"
     }
   },
   {
@@ -2491,7 +2491,7 @@
     "label": "Ai Seo Difference",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.961Z"
+      "$date": "2026-12-08T09:22:39.022Z"
     }
   },
   {
@@ -2513,7 +2513,7 @@
     "label": "Ai Seo Never Stops",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.963Z"
+      "$date": "2026-12-08T09:22:39.023Z"
     }
   },
   {
@@ -2535,7 +2535,7 @@
     "label": "Ai Seo Proof",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.965Z"
+      "$date": "2026-12-08T09:22:39.023Z"
     }
   },
   {
@@ -2557,7 +2557,7 @@
     "label": "Ai Seo Strategy",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.966Z"
+      "$date": "2026-12-08T09:22:39.024Z"
     }
   },
   {
@@ -2579,7 +2579,7 @@
     "label": "Ecommerce Seo Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.971Z"
+      "$date": "2026-12-08T09:22:39.027Z"
     }
   },
   {
@@ -2601,7 +2601,7 @@
     "label": "Ecommerce Seo Layers",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.972Z"
+      "$date": "2026-12-08T09:22:39.027Z"
     }
   },
   {
@@ -2623,7 +2623,7 @@
     "label": "Ecommerce Seo Ecosystem",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.973Z"
+      "$date": "2026-12-08T09:22:39.028Z"
     }
   },
   {
@@ -2645,7 +2645,7 @@
     "label": "Ecommerce Seo Results",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.974Z"
+      "$date": "2026-12-08T09:22:39.029Z"
     }
   },
   {
@@ -2667,7 +2667,7 @@
     "label": "Ecommerce Seo Process Section",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.975Z"
+      "$date": "2026-12-08T09:22:39.029Z"
     }
   },
   {
@@ -2689,7 +2689,7 @@
     "label": "Growth Partner Section",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.977Z"
+      "$date": "2026-12-08T09:22:39.030Z"
     }
   },
   {
@@ -2711,7 +2711,7 @@
     "label": "Lead Form Section",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.978Z"
+      "$date": "2026-12-08T09:22:39.030Z"
     }
   },
   {
@@ -2733,7 +2733,7 @@
     "label": "Google Ads Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.982Z"
+      "$date": "2026-12-08T09:22:39.032Z"
     }
   },
   {
@@ -2755,7 +2755,7 @@
     "label": "Google Ads Ecosystem",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.983Z"
+      "$date": "2026-12-08T09:22:39.033Z"
     }
   },
   {
@@ -2777,7 +2777,7 @@
     "label": "Google Ads Intent",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.984Z"
+      "$date": "2026-12-08T09:22:39.034Z"
     }
   },
   {
@@ -2799,7 +2799,7 @@
     "label": "Google Ads Funnel",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.985Z"
+      "$date": "2026-12-08T09:22:39.034Z"
     }
   },
   {
@@ -2821,7 +2821,7 @@
     "label": "Google Ads Case Study",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.987Z"
+      "$date": "2026-12-08T09:22:39.035Z"
     }
   },
   {
@@ -2843,7 +2843,7 @@
     "label": "Google Ads Cta",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.988Z"
+      "$date": "2026-12-08T09:22:39.036Z"
     }
   },
   {
@@ -2865,7 +2865,7 @@
     "label": "Google Ads Bottom Banner",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.989Z"
+      "$date": "2026-12-08T09:22:39.037Z"
     }
   },
   {
@@ -2887,7 +2887,7 @@
     "label": "Client Stories",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.990Z"
+      "$date": "2026-12-08T09:22:39.037Z"
     }
   },
   {
@@ -2951,7 +2951,7 @@
     "label": "FAQ Section",
     "order": 9,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.992Z"
+      "$date": "2026-12-08T09:22:39.038Z"
     }
   },
   {
@@ -2973,7 +2973,7 @@
     "label": "Local Seo Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.997Z"
+      "$date": "2026-12-08T09:22:39.040Z"
     }
   },
   {
@@ -2995,7 +2995,7 @@
     "label": "Local Seo Journey",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.998Z"
+      "$date": "2026-12-08T09:22:39.041Z"
     }
   },
   {
@@ -3017,7 +3017,7 @@
     "label": "Local Seo Dominate",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.999Z"
+      "$date": "2026-12-08T09:22:39.042Z"
     }
   },
   {
@@ -3039,7 +3039,7 @@
     "label": "Local Seo Everywhere",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26Z"
+      "$date": "2026-12-08T09:22:39.042Z"
     }
   },
   {
@@ -3061,7 +3061,7 @@
     "label": "Local Seo Optimize",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26Z"
+      "$date": "2026-12-08T09:22:39.043Z"
     }
   },
   {
@@ -3083,7 +3083,7 @@
     "label": "Local Seo Results",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.001Z"
+      "$date": "2026-12-08T09:22:39.043Z"
     }
   },
   {
@@ -3105,7 +3105,7 @@
     "label": "Local Seo Contact",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.002Z"
+      "$date": "2026-12-08T09:22:39.044Z"
     }
   },
   {
@@ -3127,7 +3127,7 @@
     "label": "Social Media Marketing Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.004Z"
+      "$date": "2026-12-08T09:22:39.046Z"
     }
   },
   {
@@ -3149,7 +3149,7 @@
     "label": "Social Media Marketing Content Grid",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.005Z"
+      "$date": "2026-12-08T09:22:39.046Z"
     }
   },
   {
@@ -3171,7 +3171,7 @@
     "label": "Social Media Marketing Brand Compare",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.006Z"
+      "$date": "2026-12-08T09:22:39.047Z"
     }
   },
   {
@@ -3193,7 +3193,7 @@
     "label": "Social Media Marketing Content Types",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.006Z"
+      "$date": "2026-12-08T09:22:39.047Z"
     }
   },
   {
@@ -3215,7 +3215,7 @@
     "label": "Social Media Marketing Benefits",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.007Z"
+      "$date": "2026-12-08T09:22:39.048Z"
     }
   },
   {
@@ -3237,7 +3237,7 @@
     "label": "Social Media Marketing Case Study",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.008Z"
+      "$date": "2026-12-08T09:22:39.049Z"
     }
   },
   {
@@ -3259,7 +3259,7 @@
     "label": "Social Media Marketing Final CTA",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.009Z"
+      "$date": "2026-12-08T09:22:39.049Z"
     }
   },
   {
@@ -3281,7 +3281,7 @@
     "label": "Seo Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.012Z"
+      "$date": "2026-12-08T09:22:39.055Z"
     }
   },
   {
@@ -3303,7 +3303,7 @@
     "label": "Seo Opportunity",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.014Z"
+      "$date": "2026-12-08T09:22:39.055Z"
     }
   },
   {
@@ -3325,7 +3325,7 @@
     "label": "Seo Transformation",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.015Z"
+      "$date": "2026-12-08T09:22:39.056Z"
     }
   },
   {
@@ -3347,7 +3347,7 @@
     "label": "Seo Process",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.015Z"
+      "$date": "2026-12-08T09:22:39.057Z"
     }
   },
   {
@@ -3369,7 +3369,7 @@
     "label": "Seo Ecosystem",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.017Z"
+      "$date": "2026-12-08T09:22:39.057Z"
     }
   },
   {
@@ -3391,7 +3391,7 @@
     "label": "Seo Growth Framework",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.017Z"
+      "$date": "2026-12-08T09:22:39.058Z"
     }
   },
   {
@@ -3413,7 +3413,7 @@
     "label": "Website Dev Comparison",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.018Z"
+      "$date": "2026-12-08T09:22:39.059Z"
     }
   },
   {
@@ -3477,7 +3477,7 @@
     "label": "FAQ Section",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.019Z"
+      "$date": "2026-12-08T09:22:39.059Z"
     }
   },
   {
@@ -3499,7 +3499,7 @@
     "label": "Testimonials Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.021Z"
+      "$date": "2026-12-08T09:22:39.067Z"
     }
   },
   {
@@ -3521,7 +3521,7 @@
     "label": "Testimonials Awards",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.022Z"
+      "$date": "2026-12-08T09:22:39.067Z"
     }
   },
   {
@@ -3543,7 +3543,7 @@
     "label": "Client Stories",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.023Z"
+      "$date": "2026-12-08T09:22:39.068Z"
     }
   },
   {
@@ -3565,7 +3565,7 @@
     "label": "Testimonials Platforms",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.023Z"
+      "$date": "2026-12-08T09:22:39.068Z"
     }
   },
   {
@@ -3587,7 +3587,7 @@
     "label": "Testimonials Strategy",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.024Z"
+      "$date": "2026-12-08T09:22:39.069Z"
     }
   },
   {
@@ -3609,7 +3609,7 @@
     "label": "App Dev Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.030Z"
+      "$date": "2026-12-08T09:22:39.072Z"
     }
   },
   {
@@ -3631,7 +3631,7 @@
     "label": "App Dev Showcase",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.031Z"
+      "$date": "2026-12-08T09:22:39.072Z"
     }
   },
   {
@@ -3653,7 +3653,7 @@
     "label": "App Dev Services",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.032Z"
+      "$date": "2026-12-08T09:22:39.073Z"
     }
   },
   {
@@ -3675,7 +3675,7 @@
     "label": "App Dev Process",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.033Z"
+      "$date": "2026-12-08T09:22:39.074Z"
     }
   },
   {
@@ -3697,7 +3697,7 @@
     "label": "Website Dev Comparison",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.034Z"
+      "$date": "2026-12-08T09:22:39.074Z"
     }
   },
   {
@@ -3719,7 +3719,7 @@
     "label": "Website Dev Strategy Cta",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.034Z"
+      "$date": "2026-12-08T09:22:39.075Z"
     }
   },
   {
@@ -3783,7 +3783,7 @@
     "label": "FAQ Section",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.035Z"
+      "$date": "2026-12-08T09:22:39.076Z"
     }
   },
   {
@@ -3805,7 +3805,7 @@
     "label": "Custom Crm Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.037Z"
+      "$date": "2026-12-08T09:22:39.078Z"
     }
   },
   {
@@ -3827,7 +3827,7 @@
     "label": "Custom Crm Challenge",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.038Z"
+      "$date": "2026-12-08T09:22:39.078Z"
     }
   },
   {
@@ -3849,7 +3849,7 @@
     "label": "Custom Crm Features",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.038Z"
+      "$date": "2026-12-08T09:22:39.079Z"
     }
   },
   {
@@ -3871,7 +3871,7 @@
     "label": "Custom Crm Smart Tools",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.039Z"
+      "$date": "2026-12-08T09:22:39.080Z"
     }
   },
   {
@@ -3893,7 +3893,7 @@
     "label": "Custom Crm Industries",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.040Z"
+      "$date": "2026-12-08T09:22:39.080Z"
     }
   },
   {
@@ -3915,7 +3915,7 @@
     "label": "Custom Crm Built Around",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.040Z"
+      "$date": "2026-12-08T09:22:39.081Z"
     }
   },
   {
@@ -3937,7 +3937,7 @@
     "label": "Custom Crm Start Journey",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.041Z"
+      "$date": "2026-12-08T09:22:39.081Z"
     }
   },
   {
@@ -3959,7 +3959,7 @@
     "label": "Custom Dev Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.044Z"
+      "$date": "2026-12-08T09:22:39.083Z"
     }
   },
   {
@@ -3981,7 +3981,7 @@
     "label": "Custom Dev Features",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.045Z"
+      "$date": "2026-12-08T09:22:39.084Z"
     }
   },
   {
@@ -4003,7 +4003,7 @@
     "label": "Custom Dev What We Build",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.046Z"
+      "$date": "2026-12-08T09:22:39.084Z"
     }
   },
   {
@@ -4025,7 +4025,7 @@
     "label": "Custom Dev Growth Partner",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.047Z"
+      "$date": "2026-12-08T09:22:39.085Z"
     }
   },
   {
@@ -4047,7 +4047,7 @@
     "label": "Custom Dev Our Work",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.048Z"
+      "$date": "2026-12-08T09:22:39.085Z"
     }
   },
   {
@@ -4069,7 +4069,7 @@
     "label": "Custom Dev Start Project",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.049Z"
+      "$date": "2026-12-08T09:22:39.086Z"
     }
   },
   {
@@ -4091,7 +4091,7 @@
     "label": "Shopify Web Design Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.051Z"
+      "$date": "2026-12-08T09:22:39.088Z"
     }
   },
   {
@@ -4113,7 +4113,7 @@
     "label": "Shopify Web Design Journey",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.052Z"
+      "$date": "2026-12-08T09:22:39.089Z"
     }
   },
   {
@@ -4135,7 +4135,7 @@
     "label": "Shopify Product Design",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.053Z"
+      "$date": "2026-12-08T09:22:39.089Z"
     }
   },
   {
@@ -4157,7 +4157,7 @@
     "label": "Shopify Store Architecture",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.053Z"
+      "$date": "2026-12-08T09:22:39.090Z"
     }
   },
   {
@@ -4179,7 +4179,7 @@
     "label": "Shopify Mobile Experience",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.054Z"
+      "$date": "2026-12-08T09:22:39.091Z"
     }
   },
   {
@@ -4201,7 +4201,7 @@
     "label": "Shopify What We Offer",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.054Z"
+      "$date": "2026-12-08T09:22:39.091Z"
     }
   },
   {
@@ -4223,7 +4223,7 @@
     "label": "Shopify CTA Banner",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.055Z"
+      "$date": "2026-12-08T09:22:39.092Z"
     }
   },
   {
@@ -4245,7 +4245,7 @@
     "label": "Shopify Results And Form",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.056Z"
+      "$date": "2026-12-08T09:22:39.092Z"
     }
   },
   {
@@ -4267,7 +4267,7 @@
     "label": "Web Hosting Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.059Z"
+      "$date": "2026-12-08T09:22:39.094Z"
     }
   },
   {
@@ -4289,7 +4289,7 @@
     "label": "Web Hosting Features",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.060Z"
+      "$date": "2026-12-08T09:22:39.095Z"
     }
   },
   {
@@ -4311,7 +4311,7 @@
     "label": "Web Hosting Speed",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.061Z"
+      "$date": "2026-12-08T09:22:39.095Z"
     }
   },
   {
@@ -4333,7 +4333,7 @@
     "label": "Web Hosting Security",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.062Z"
+      "$date": "2026-12-08T09:22:39.096Z"
     }
   },
   {
@@ -4355,7 +4355,7 @@
     "label": "Website Dev Hero Visual",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.067Z"
+      "$date": "2026-12-08T09:22:39.100Z"
     },
     "draftOrder": 1
   },
@@ -4410,7 +4410,7 @@
     "label": "Trusted Bar",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.068Z"
+      "$date": "2026-12-08T09:22:39.100Z"
     },
     "draftOrder": 2
   },
@@ -4433,7 +4433,7 @@
     "label": "Website Dev Transformations",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.069Z"
+      "$date": "2026-12-08T09:22:39.101Z"
     },
     "draftOrder": 3
   },
@@ -4454,9 +4454,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Approach",
-    "order": 5,
+    "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.070Z"
+      "$date": "2026-12-08T09:22:39.102Z"
     },
     "draftOrder": 4
   },
@@ -4477,9 +4477,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Growth Journey",
-    "order": 6,
+    "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.071Z"
+      "$date": "2026-12-08T09:22:39.103Z"
     },
     "draftOrder": 5
   },
@@ -4500,9 +4500,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Comparison",
-    "order": 7,
+    "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.072Z"
+      "$date": "2026-12-08T09:22:39.104Z"
     },
     "draftOrder": 6
   },
@@ -4523,9 +4523,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Growth Plan",
-    "order": 8,
+    "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.072Z"
+      "$date": "2026-12-08T09:22:39.104Z"
     },
     "draftOrder": 7
   },
@@ -4546,9 +4546,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Website Dev Strategy Cta",
-    "order": 9,
+    "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.073Z"
+      "$date": "2026-12-08T09:22:39.105Z"
     },
     "draftOrder": 8
   },
@@ -4611,9 +4611,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "FAQ Section",
-    "order": 10,
+    "order": 9,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.073Z"
+      "$date": "2026-12-08T09:22:39.105Z"
     },
     "draftOrder": 9
   },
@@ -4636,7 +4636,7 @@
     "label": "Who We Are Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.077Z"
+      "$date": "2026-12-08T09:22:39.108Z"
     }
   },
   {
@@ -4658,7 +4658,7 @@
     "label": "Who We Are Solve",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.077Z"
+      "$date": "2026-12-08T09:22:39.108Z"
     }
   },
   {
@@ -4680,7 +4680,7 @@
     "label": "Who We Are Approach",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.078Z"
+      "$date": "2026-12-08T09:22:39.109Z"
     }
   },
   {
@@ -4702,7 +4702,7 @@
     "label": "Who We Are Mission",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.079Z"
+      "$date": "2026-12-08T09:22:39.109Z"
     }
   },
   {
@@ -4724,7 +4724,7 @@
     "label": "Who We Are Vision",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.080Z"
+      "$date": "2026-12-08T09:22:39.110Z"
     }
   },
   {
@@ -4746,7 +4746,7 @@
     "label": "Who We Are Values",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.081Z"
+      "$date": "2026-12-08T09:22:39.111Z"
     }
   },
   {
@@ -4768,7 +4768,7 @@
     "label": "Woo Proposal",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.081Z"
+      "$date": "2026-12-08T09:22:39.111Z"
     }
   },
   {
@@ -4790,7 +4790,7 @@
     "label": "Why Choose Us Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.083Z"
+      "$date": "2026-12-08T09:22:39.113Z"
     }
   },
   {
@@ -4812,7 +4812,7 @@
     "label": "Why Choose Us Benefits",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.084Z"
+      "$date": "2026-12-08T09:22:39.114Z"
     }
   },
   {
@@ -4834,7 +4834,7 @@
     "label": "How We Work Process",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.085Z"
+      "$date": "2026-12-08T09:22:39.114Z"
     }
   },
   {
@@ -4856,7 +4856,7 @@
     "label": "Why Choose Us Approach",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.085Z"
+      "$date": "2026-12-08T09:22:39.115Z"
     }
   },
   {
@@ -4878,7 +4878,7 @@
     "label": "Why Choose Us Value",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.086Z"
+      "$date": "2026-12-08T09:22:39.115Z"
     }
   },
   {
@@ -4900,7 +4900,7 @@
     "label": "Why Choose Us Future Ready",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.086Z"
+      "$date": "2026-12-08T09:22:39.116Z"
     }
   },
   {
@@ -4922,7 +4922,7 @@
     "label": "Why Choose Us Proposal Form",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.087Z"
+      "$date": "2026-12-08T09:22:39.116Z"
     }
   },
   {
@@ -4944,7 +4944,7 @@
     "label": "Home Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.784Z"
+      "$date": "2026-12-08T09:22:38.888Z"
     }
   },
   {
@@ -4966,7 +4966,7 @@
     "label": "Hosting Content",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.940Z"
+      "$date": "2026-12-08T09:22:39.011Z"
     },
     "draftOrder": 0
   },
@@ -4989,7 +4989,7 @@
     "label": "Location Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.944Z"
+      "$date": "2026-12-08T09:22:39.012Z"
     },
     "draftOrder": 0
   },
@@ -5010,9 +5010,9 @@
     "enabled": true,
     "hasUnpublishedChanges": false,
     "label": "Location Services",
-    "order": 2,
+    "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.945Z"
+      "$date": "2026-12-08T09:22:39.013Z"
     },
     "draftOrder": 1
   },
@@ -5035,7 +5035,7 @@
     "label": "Website Dev Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.067Z"
+      "$date": "2026-12-08T09:22:39.099Z"
     },
     "draftOrder": 0
   },
@@ -5058,7 +5058,7 @@
     "label": "Contact Hero",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.815Z"
+      "$date": "2026-12-08T09:22:38.915Z"
     }
   },
   {
@@ -5080,7 +5080,7 @@
     "label": "Why Choose Us",
     "order": 1,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.816Z"
+      "$date": "2026-12-04T07:57:54.907Z"
     }
   },
   {
@@ -5144,7 +5144,7 @@
     "label": "FAQ Section",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.817Z"
+      "$date": "2026-12-04T07:57:54.908Z"
     }
   },
   {
@@ -5166,7 +5166,7 @@
     "label": "Hire Asp Net Why Us",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.868Z"
+      "$date": "2026-12-08T09:22:38.962Z"
     }
   },
   {
@@ -5188,7 +5188,7 @@
     "label": "Hire Asp Net Process",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.869Z"
+      "$date": "2026-12-08T09:22:38.962Z"
     }
   },
   {
@@ -5210,7 +5210,7 @@
     "label": "Hire Asp Net Cta",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.870Z"
+      "$date": "2026-12-08T09:22:38.963Z"
     }
   },
   {
@@ -5232,7 +5232,7 @@
     "label": "Hire Asp Net Stories",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.871Z"
+      "$date": "2026-12-08T09:22:38.964Z"
     }
   },
   {
@@ -5254,7 +5254,7 @@
     "label": "Hire Asp Net Innovation",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.872Z"
+      "$date": "2026-12-08T09:22:38.964Z"
     }
   },
   {
@@ -5276,7 +5276,7 @@
     "label": "Hire Asp Net Contact",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.873Z"
+      "$date": "2026-12-08T09:22:38.965Z"
     }
   },
   {
@@ -5298,7 +5298,7 @@
     "label": "Hire Core Php Case Study",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.905Z"
+      "$date": "2026-12-08T09:22:38.987Z"
     }
   },
   {
@@ -5320,7 +5320,7 @@
     "label": "Hire Core Php Next Step",
     "order": 8,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.908Z"
+      "$date": "2026-12-08T09:22:38.989Z"
     }
   },
   {
@@ -5342,7 +5342,7 @@
     "label": "Hire Shopify Expect",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.924Z"
+      "$date": "2026-12-08T09:22:39Z"
     }
   },
   {
@@ -5364,7 +5364,7 @@
     "label": "Google Ads Performance",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.986Z"
+      "$date": "2026-12-08T09:22:39.035Z"
     }
   },
   {
@@ -5386,7 +5386,7 @@
     "label": "Web Hosting Scale",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.063Z"
+      "$date": "2026-12-08T09:22:39.096Z"
     }
   },
   {
@@ -5408,7 +5408,7 @@
     "label": "Web Hosting Results",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.064Z"
+      "$date": "2026-12-08T09:22:39.097Z"
     }
   },
   {
@@ -5430,7 +5430,7 @@
     "label": "Web Hosting Responsibility",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.065Z"
+      "$date": "2026-12-08T09:22:39.097Z"
     }
   },
   {
@@ -5452,7 +5452,7 @@
     "label": "Ar Vr Results",
     "order": 6,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.849Z"
+      "$date": "2026-12-08T09:22:38.950Z"
     }
   },
   {
@@ -5474,7 +5474,7 @@
     "label": "Ar Vr Contact",
     "order": 7,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.850Z"
+      "$date": "2026-12-08T09:22:38.950Z"
     }
   },
   {
@@ -5550,7 +5550,29 @@
     "label": "Client logos (Trusted by…)",
     "order": 0,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.770Z"
+      "$date": "2026-12-08T09:22:38.841Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b06d5955c6508c4a47b8ed0"
+    },
+    "key": "projects-carousel",
+    "page": {
+      "$oid": "6b06d5955c6508c4a47b8ece"
+    },
+    "__v": 0,
+    "component": "ProjectsCarousel",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-11-25T12:33:25.063Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Featured projects slider",
+    "order": 1,
+    "updatedAt": {
+      "$date": "2026-11-26T08:28:25.772Z"
     }
   },
   {
@@ -5572,7 +5594,7 @@
     "label": "Client stories slider",
     "order": 2,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.773Z"
+      "$date": "2026-12-08T09:22:38.878Z"
     }
   },
   {
@@ -5594,7 +5616,7 @@
     "label": "Why choose us",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.777Z"
+      "$date": "2026-12-08T09:22:38.883Z"
     }
   },
   {
@@ -5630,7 +5652,7 @@
     "label": "Call to action banner",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.779Z"
+      "$date": "2026-12-08T09:22:38.884Z"
     }
   },
   {
@@ -5652,7 +5674,7 @@
     "label": "Us vs others comparison",
     "order": 5,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.781Z"
+      "$date": "2026-12-08T09:22:38.885Z"
     }
   },
   {
@@ -6112,7 +6134,7 @@
     "label": "Before / after showcase",
     "order": 3,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:25.774Z"
+      "$date": "2026-12-08T09:22:38.880Z"
     }
   },
   {
@@ -6572,7 +6594,419 @@
     "label": "Before After Showcase",
     "order": 4,
     "updatedAt": {
-      "$date": "2026-11-26T08:28:26.069Z"
+      "$date": "2026-12-08T09:22:39.101Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af014488758e"
+    },
+    "key": "hero",
+    "page": {
+      "$oid": "6b1272839781af014488758d"
+    },
+    "__v": 0,
+    "component": "PortfolioHero",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.105Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Portfolio Hero",
+    "order": 0,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.051Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af014488758f"
+    },
+    "key": "trusted-bar",
+    "page": {
+      "$oid": "6b1272839781af014488758d"
+    },
+    "__v": 0,
+    "component": "TrustedBar",
+    "content": {
+      "label": "Trusted by 250+ Businesses Across 15+ Industries",
+      "logos": [
+        {
+          "name": "Max Healthcare",
+          "image": "/clients/max-healthcare.svg"
+        },
+        {
+          "name": "Danube Properties",
+          "image": "/clients/danube-properties.svg"
+        },
+        {
+          "name": "The Better India",
+          "image": "/clients/the-better-india.svg"
+        },
+        {
+          "name": "HomeLane",
+          "image": "/clients/homelane.svg"
+        },
+        {
+          "name": "Tynor",
+          "image": "/clients/tynor.svg"
+        },
+        {
+          "name": "Policybazaar",
+          "image": "/clients/policybazaar.svg"
+        },
+        {
+          "name": "Bikanervala",
+          "image": "/clients/bikanervala.svg"
+        }
+      ]
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.107Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Trusted Bar",
+    "order": 1,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.052Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887590"
+    },
+    "key": "showcase",
+    "page": {
+      "$oid": "6b1272839781af014488758d"
+    },
+    "__v": 0,
+    "component": "PortfolioShowcase",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.109Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Portfolio Showcase",
+    "order": 2,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.052Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887593"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "hero",
+    "__v": 0,
+    "component": "OurServicesHero",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.121Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Our Services Hero",
+    "order": 0,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.061Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887594"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "trusted-bar",
+    "__v": 0,
+    "component": "TrustedBar",
+    "content": {
+      "label": "Trusted by 250+ Businesses Across 15+ Industries",
+      "logos": [
+        {
+          "name": "Max Healthcare",
+          "image": "/clients/max-healthcare.svg"
+        },
+        {
+          "name": "Danube Properties",
+          "image": "/clients/danube-properties.svg"
+        },
+        {
+          "name": "The Better India",
+          "image": "/clients/the-better-india.svg"
+        },
+        {
+          "name": "HomeLane",
+          "image": "/clients/homelane.svg"
+        },
+        {
+          "name": "Tynor",
+          "image": "/clients/tynor.svg"
+        },
+        {
+          "name": "Policybazaar",
+          "image": "/clients/policybazaar.svg"
+        },
+        {
+          "name": "Bikanervala",
+          "image": "/clients/bikanervala.svg"
+        }
+      ]
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.122Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Trusted Bar",
+    "order": 1,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.062Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887595"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "core-expertise",
+    "__v": 0,
+    "component": "CoreExpertise",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.122Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Core Expertise",
+    "order": 2,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.062Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887596"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "services-list",
+    "__v": 0,
+    "component": "OurServicesList",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.123Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Our Services List",
+    "order": 3,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.063Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887597"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "our-work",
+    "__v": 0,
+    "component": "OurWork",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.125Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Our Work",
+    "order": 4,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.064Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887598"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "why-choose-us",
+    "__v": 0,
+    "component": "WhyChooseUs",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.126Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Why Choose Us",
+    "order": 5,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.064Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b1272839781af0144887599"
+    },
+    "page": {
+      "$oid": "6b1272839781af0144887592"
+    },
+    "key": "faq-section",
+    "__v": 0,
+    "component": "FAQSection",
+    "content": {
+      "eyebrow": "Frequently Asked Questions",
+      "heading": "FAQ It Up! Your curiosity meets our expertise—let's clear things up!",
+      "intro": "We've gathered all the important info right here. Explore our FAQs and find the answers you need.",
+      "items": [
+        {
+          "question": "What services do you offer?",
+          "answer": "We offer website design and development, SEO, and full-funnel digital marketing strategies tailored to help your business grow online."
+        },
+        {
+          "question": "How long does it take to design a website?",
+          "answer": "Most website projects take 3 to 6 weeks from kickoff to launch, depending on scope, content readiness, and the number of revisions."
+        },
+        {
+          "question": "Do you work with small businesses or just big brands?",
+          "answer": "We work with businesses of every size, from solo founders and startups to established brands looking to scale."
+        },
+        {
+          "question": "Can I customize the packages you offer?",
+          "answer": "Absolutely. Every package can be tailored to your goals, budget, and timeline, so you only pay for what you actually need."
+        },
+        {
+          "question": "How do you measure the success of a marketing campaign?",
+          "answer": "We track metrics like traffic, conversion rate, lead quality, and ROI, then share clear monthly reports so you always know what's working."
+        },
+        {
+          "question": "What if I don't like the designs or strategies?",
+          "answer": "We build in revision rounds at every stage, and we won't move forward until you're genuinely happy with the direction."
+        },
+        {
+          "question": "How do I get started?",
+          "answer": "Book a free consultation call, tell us about your goals, and we'll put together a tailored plan within a few days."
+        },
+        {
+          "question": "Do you provide support after launching my website or campaign?",
+          "answer": "Yes, we offer ongoing support and maintenance plans to keep your site secure, updated, and performing well long after launch."
+        },
+        {
+          "question": "What makes your agency different from the rest?",
+          "answer": "We combine design, development, and SEO under one roof, so your website and marketing strategy are built to work together from day one."
+        }
+      ]
+    },
+    "createdAt": {
+      "$date": "2026-12-04T07:57:55.127Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "FAQ Section",
+    "order": 6,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.065Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17cc5e02989924521722eb"
+    },
+    "page": {
+      "$oid": "6b0563c513af4a4d99f62040"
+    },
+    "key": "office-map",
+    "__v": 0,
+    "component": "ContactMapSection",
+    "content": {},
+    "createdAt": {
+      "$date": "2026-12-08T09:22:38.916Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "Contact Map Section",
+    "order": 1,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:38.916Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17cc5f02989924521722ec"
+    },
+    "page": {
+      "$oid": "6b1272839781af014488758d"
+    },
+    "key": "faq-section",
+    "__v": 0,
+    "component": "FAQSection",
+    "content": {
+      "eyebrow": "Frequently Asked Questions",
+      "heading": "FAQ It Up! Your curiosity meets our expertise—let's clear things up!",
+      "intro": "We've gathered all the important info right here. Explore our FAQs and find the answers you need.",
+      "items": [
+        {
+          "question": "What services do you offer?",
+          "answer": "We offer website design and development, SEO, and full-funnel digital marketing strategies tailored to help your business grow online."
+        },
+        {
+          "question": "How long does it take to design a website?",
+          "answer": "Most website projects take 3 to 6 weeks from kickoff to launch, depending on scope, content readiness, and the number of revisions."
+        },
+        {
+          "question": "Do you work with small businesses or just big brands?",
+          "answer": "We work with businesses of every size, from solo founders and startups to established brands looking to scale."
+        },
+        {
+          "question": "Can I customize the packages you offer?",
+          "answer": "Absolutely. Every package can be tailored to your goals, budget, and timeline, so you only pay for what you actually need."
+        },
+        {
+          "question": "How do you measure the success of a marketing campaign?",
+          "answer": "We track metrics like traffic, conversion rate, lead quality, and ROI, then share clear monthly reports so you always know what's working."
+        },
+        {
+          "question": "What if I don't like the designs or strategies?",
+          "answer": "We build in revision rounds at every stage, and we won't move forward until you're genuinely happy with the direction."
+        },
+        {
+          "question": "How do I get started?",
+          "answer": "Book a free consultation call, tell us about your goals, and we'll put together a tailored plan within a few days."
+        },
+        {
+          "question": "Do you provide support after launching my website or campaign?",
+          "answer": "Yes, we offer ongoing support and maintenance plans to keep your site secure, updated, and performing well long after launch."
+        },
+        {
+          "question": "What makes your agency different from the rest?",
+          "answer": "We combine design, development, and SEO under one roof, so your website and marketing strategy are built to work together from day one."
+        }
+      ]
+    },
+    "createdAt": {
+      "$date": "2026-12-08T09:22:39.053Z"
+    },
+    "enabled": true,
+    "hasUnpublishedChanges": false,
+    "label": "FAQ Section",
+    "order": 3,
+    "updatedAt": {
+      "$date": "2026-12-08T09:22:39.053Z"
     }
   }
 ]
