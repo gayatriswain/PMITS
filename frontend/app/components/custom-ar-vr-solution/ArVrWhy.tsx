@@ -85,7 +85,7 @@ const POINTS__cms = [
 
 // The points sit on a gentle arc. ROW is each row's height; the sideways push follows a
 // parabola (0 at the ends, ARC at the middle) and the SVG line is drawn through the same points.
-const ROW = 96;
+const ROW = 126;
 const ARC = 44;
 const DOT_X = 14;
 
@@ -139,7 +139,7 @@ export default function ArVrWhy() {
   return (
     <section
       id="why-promanage"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f5ff] via-white to-[#f4f5ff] pb-14 pt-14 sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f5ff] via-white to-[#f4f5ff] pb-10 pt-10 sm:pt-14 lg:pb-14"
     >
       <Container className="relative">
         <div className="grid items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
@@ -202,7 +202,7 @@ export default function ArVrWhy() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.7, delay: 0.1 * i, ease: EASE }}
                 style={{ ["--push" as string]: `${DOT_X + 30 + pushFor(i)}px` }}
-                className="flex items-center gap-5 py-3 lg:h-[96px] lg:pl-[var(--push)]"
+                className="flex items-center gap-5 py-5 lg:h-[126px] lg:py-3 lg:pl-[var(--push)]"
               >
                 <span className="grid h-[64px] w-[64px] shrink-0 place-items-center rounded-full bg-white text-[#5b43e8] shadow-[0_0_0_6px_rgba(255,255,255,0.7),0_14px_30px_-10px_rgba(91,67,232,0.5)]">
                   {p.icon}

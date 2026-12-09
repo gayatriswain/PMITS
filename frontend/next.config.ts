@@ -56,6 +56,11 @@ const nextConfig: NextConfig = {
       { source: "/hire-bigcommerce-developers", destination: "/hire-developer/hire-bigcommerce-developers", permanent: true },
     ];
   },
+  // CMS uploads are saved as site-relative paths (/uploads/x.webp); serve them from the CMS so no host is baked into content.
+  async rewrites() {
+    const cms = (process.env.CMS_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+    return [{ source: "/uploads/:path*", destination: `${cms}/uploads/:path*` }];
+  },
   images: {
     remotePatterns: [
       {

@@ -19,8 +19,8 @@ const CHANGE_ICONS: LucideIcon[] = [cmsIcon("WebHostingResults__i7", Server), cm
 const STAT_ICONS: LucideIcon[] = [cmsIcon("WebHostingResults__i11", Gauge), cmsIcon("WebHostingResults__i12", ShieldCheck), cmsIcon("WebHostingResults__i13", Headphones), cmsIcon("WebHostingResults__i14", Cloud)];
 
 /**
- * Before / after numbers per tab. Only tabs that have rows are shown, so Uptime and Reliability
- * appear once their real numbers are entered in the CMS.
+ * Before / after numbers per tab (edit them in the CMS). A tab without rows is hidden.
+ * The Uptime and Reliability numbers below are sample values: replace them with your real figures.
  */
 const tabs__cms = [
   {
@@ -31,8 +31,22 @@ const tabs__cms = [
       { metric: "Time to Interactive", before: "3.2s", beforeNote: "Slow", after: "1.1s", afterNote: "Super Fast" },
     ],
   },
-  { label: "Uptime", rows: [] as { metric: string; before: string; beforeNote: string; after: string; afterNote: string }[] },
-  { label: "Reliability", rows: [] as { metric: string; before: string; beforeNote: string; after: string; afterNote: string }[] },
+  {
+    label: "Uptime",
+    rows: [
+      { metric: "Monthly Uptime", before: "97.8%", beforeNote: "Frequent Downtime", after: "99.9%", afterNote: "Always Online" },
+      { metric: "Downtime per Month", before: "15h", beforeNote: "Too Long", after: "<45m", afterNote: "Minimal" },
+      { metric: "Recovery Time", before: "4h", beforeNote: "Slow", after: "15m", afterNote: "Super Fast" },
+    ],
+  },
+  {
+    label: "Reliability",
+    rows: [
+      { metric: "Server Error Rate", before: "4.2%", beforeNote: "High", after: "0.3%", afterNote: "Very Low" },
+      { metric: "Backup Restore Time", before: "6h", beforeNote: "Slow", after: "15m", afterNote: "Super Fast" },
+      { metric: "Support Response", before: "24h", beforeNote: "Slow", after: "1h", afterNote: "Fast" },
+    ],
+  },
 ];
 const changes__cms = [{ label: "Optimized Hosting" }, { label: "Caching Layer" }, { label: "Global CDN" }, { label: "Server Tuning" }];
 const stats__cms = [
@@ -55,18 +69,20 @@ export default function WebHostingResults() {
   const tabs = allTabs.map((t, i) => ({ ...t, icon: TAB_ICONS[i % TAB_ICONS.length] })).filter((t) => t.rows?.some((r) => r.before || r.after));
   const [active, setActive] = useState(0);
   const tab = tabs[Math.min(active, tabs.length - 1)];
+  // the Speed tab leads with its headline number (no label, as designed); the other tabs label every row
+  const showLabel = (row: number) => row > 0 || tabs.indexOf(tab) > 0;
 
   return (
-    <section className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-8 sm:py-12 lg:py-16">
       <Container>
-        <div className="mx-auto max-w-[1100px] rounded-[28px] border border-slate-100 bg-white px-4 py-6 sm:py-10 shadow-[0_24px_60px_-40px_rgba(15,35,51,0.35)] sm:px-8">
+        <div className="mx-auto max-w-[1100px] rounded-[28px] bg-white px-0 py-2 sm:py-8 sm:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#eef7f5] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: TEAL }}>
               <CmsIcon k="WebHostingResults__i15" icon={BarChart3} className="h-4 w-4" />
               {html($t("WebHostingResults__t1", "Real results"))}
             </span>
             <h2 className="text-h2 font-heading mt-4 font-bold tracking-[-0.02em]" style={{ color: NAVY }}>{rich($t("WebHostingResults__t2m", "Hosting You Can See <span class=\"text-[#0f766e]\">Working.</span>"))}</h2>
-            <p className="text-body mx-auto mt-3 max-w-[560px] text-slate-600">{rich($t("WebHostingResults__t4", "Real performance, real uptime, real websites — not just hosting promises."))}</p>
+            <p className="text-body mx-auto mt-3 max-w-[760px] text-slate-600">{rich($t("WebHostingResults__t4", "Real performance, real uptime, real websites — not just hosting promises."))}</p>
           </motion.div>
 
           {tabs.length > 1 && (
@@ -80,7 +96,7 @@ export default function WebHostingResults() {
                     aria-selected={on}
                     type="button"
                     onClick={() => setActive(i)}
-                    className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${on ? "text-white" : "text-slate-700 hover:bg-slate-50"}`}
+                    className={`flex items-center gap-2 rounded-full px-3.5 sm:px-6 py-2.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-wide transition-colors ${on ? "text-white" : "text-slate-700 hover:bg-slate-50"}`}
                     style={on ? { background: TEAL } : undefined}
                   >
                     <t.icon className="h-4 w-4" />
@@ -91,7 +107,7 @@ export default function WebHostingResults() {
             </div>
           )}
 
-          <div className="mt-8 grid gap-6 rounded-2xl border border-slate-100 p-4 sm:p-6 lg:grid-cols-[1.05fr_1fr]">
+          <div className="mt-6 sm:mt-8 grid gap-6 rounded-2xl sm:border sm:border-slate-100 p-0 sm:p-6 lg:grid-cols-[1.05fr_1fr]">
             {/* client website */}
             <div>
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_16px_40px_-28px_rgba(15,35,51,0.5)]">
@@ -139,20 +155,20 @@ export default function WebHostingResults() {
                 <span className="text-center" style={{ color: TEAL }}>{html($t("WebHostingResults__t16", "With ProManage"))}</span>
               </div>
               <AnimatePresence mode="wait">
-                <motion.div key={tab?.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }} className="mt-3 space-y-3">
+                <motion.div key={tab?.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }} className="mt-3 space-y-2.5">
                   {tab?.rows.map((r, i) => {
                     const Icon = ROW_ICONS[i % ROW_ICONS.length];
                     return (
-                      <div key={i}>
-                        {i > 0 && <p className="mb-1 text-center text-[11px] text-slate-500">{r.metric}</p>}
-                        <div className="grid grid-cols-[1fr_auto_1fr] items-center rounded-xl border border-slate-100 bg-white px-3 py-4 shadow-[0_8px_20px_-16px_rgba(15,35,51,0.4)]">
+                      <div key={i} className="rounded-xl border border-slate-100 bg-white px-3 pb-3 pt-2.5 shadow-[0_8px_20px_-16px_rgba(15,35,51,0.4)]">
+                        {showLabel(i) && <p className="mb-1.5 text-center text-[11px] text-slate-500">{r.metric}</p>}
+                        <div className={`grid grid-cols-[1fr_auto_1fr] items-center ${showLabel(i) ? "" : "pt-2"}`}>
                           <div className="text-center">
-                            <p className="text-h3 font-heading font-bold leading-none" style={{ color: NAVY }}>{r.before}</p>
+                            <p className="text-[30px] sm:text-[34px] font-heading font-bold leading-none" style={{ color: NAVY }}>{r.before}</p>
                             <p className="mt-1 text-[12px] text-rose-500">{r.beforeNote}</p>
                           </div>
                           <span className="grid h-10 w-10 place-items-center rounded-full bg-white shadow ring-1 ring-slate-100"><Icon className="h-5 w-5" style={{ color: TEAL }} /></span>
                           <div className="text-center">
-                            <p className="text-h3 font-heading font-bold leading-none" style={{ color: TEAL }}>{r.after}</p>
+                            <p className="text-[30px] sm:text-[34px] font-heading font-bold leading-none" style={{ color: TEAL }}>{r.after}</p>
                             <p className="mt-1 text-[12px]" style={{ color: TEAL }}>{r.afterNote}</p>
                           </div>
                         </div>

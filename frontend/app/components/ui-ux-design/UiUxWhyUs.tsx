@@ -77,7 +77,7 @@ export default function UiUxWhyUs() {
   const [hoveredIdx, setHoveredIdx] = useState<string | null>(null);
 
   return (
-    <section className="relative w-full py-12 sm:py-16 bg-[linear-gradient(180deg,#fafcff_0%,#ffffff_50%,#f8fafc_100%)] overflow-hidden font-sans">
+    <section className="relative w-full py-8 sm:py-12 bg-[linear-gradient(180deg,#fafcff_0%,#ffffff_50%,#f8fafc_100%)] overflow-hidden font-sans">
       {/* ---------------- BACKGROUND DECORATIONS ---------------- */}
       {/* Top Left Architectural Blueprint Sketch Texture with Dots */}
       <div className="absolute left-4 sm:left-10 top-20 pointer-events-none opacity-40 z-0">
@@ -126,19 +126,19 @@ export default function UiUxWhyUs() {
 
           {/* Heading */}
           <motion.h2
-            className="text-h2 mt-6 tracking-tight text-[#0c1e3d]"
+            className="text-h2 mt-4 tracking-tight text-[#0c1e3d]"
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <span className={`${dmSerif.className} block font-normal tracking-[-0.015em]`}>{rich($t("UiUxWhyUs__t2m", "Design with <span class=\"text-[#0d9488]\">purpose.</span>"))}</span>
-            <span className={`${dmSerif.className} block font-normal tracking-[-0.015em]`}>{rich($t("UiUxWhyUs__t4m", "Built for <span class=\"text-[#0d9488]\">impact.</span>"))}</span>
+            <span className={`${dmSerif.className} block font-bold tracking-[-0.015em]`}>{rich($t("UiUxWhyUs__t2m", "Design with <span class=\"text-[#0d9488]\">purpose.</span>"))}</span>
+            <span className={`${dmSerif.className} block font-bold tracking-[-0.015em]`}>{rich($t("UiUxWhyUs__t4m", "Built for <span class=\"text-[#0d9488]\">impact.</span>"))}</span>
           </motion.h2>
 
           {/* Subtitle */}
           <motion.p
-            className="text-body mt-5 mx-auto max-w-2xl text-slate-600 font-normal"
+            className="text-body mt-4 mx-auto max-w-2xl text-slate-600 font-normal"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -147,11 +147,11 @@ export default function UiUxWhyUs() {
         </div>
 
         {/* ---------------- MIDDLE SHOWCASE: 4 PILLARS & CENTER 3D FLOATING STACK ---------------- */}
-        <div className="relative mt-10 sm:mt-14 w-full">
+        <div className="relative mt-2 sm:mt-4 w-full max-w-[1120px] mx-auto">
           {/* Main 3-Column Layout: Left 2 Pillars | Center 3D Stack with Orbit | Right 2 Pillars */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)_250px] gap-10 lg:gap-4 items-center">
             {/* ---------------- LEFT PILLARS (01 & 02) ---------------- */}
-            <div className="lg:col-span-3 flex flex-col justify-around gap-12 sm:gap-14">
+            <div className="flex flex-col justify-around gap-12 lg:gap-24">
               {leftPillars.map((p, idx) => (
                 <motion.div
                   key={p.num}
@@ -165,7 +165,7 @@ export default function UiUxWhyUs() {
                 >
                   {/* Circular White Icon Badge */}
                   <motion.div
-                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center border shrink-0 transition-all ${
+                    className={`w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-full bg-white flex items-center justify-center border shrink-0 transition-all ${
                       hoveredIdx === p.num
                         ? "border-teal-300 shadow-[0_16px_32px_-8px_rgba(13,148,136,0.25)] ring-4 ring-teal-100/60"
                         : "border-slate-100 shadow-[0_10px_25px_-5px_rgba(15,35,80,0.1),0_4px_10px_-2px_rgba(15,35,80,0.05)]"
@@ -177,14 +177,14 @@ export default function UiUxWhyUs() {
 
                   {/* Text Description */}
                   <div className="text-left">
-                    <span className="text-[26px] sm:text-[30px] font-bold text-slate-300 select-none tracking-tight leading-none block">
+                    <span className="text-[24px] sm:text-[26px] font-semibold text-slate-300 select-none tracking-tight leading-none block">
                       {p.num}
                     </span>
-                    <h3 className="mt-1 text-[17px] sm:text-[18px] font-bold text-[#0c1e3d] group-hover:text-[#0d9488] transition-colors">
+                    <h3 className="mt-1 text-[16px] sm:text-[17px] font-bold text-[#0c1e3d] group-hover:text-[#0d9488] transition-colors">
                       {p.title}
                     </h3>
                     <div className="mt-1.5 w-6 h-[2px] rounded-full bg-[#0d9488]/50" />
-                    <p className="text-caption mt-2 text-slate-500 max-w-[210px]">
+                    <p className="text-caption mt-2 text-slate-500 max-w-[185px]">
                       {p.desc}
                     </p>
                   </div>
@@ -193,34 +193,57 @@ export default function UiUxWhyUs() {
             </div>
 
             {/* ---------------- CENTER: 3D ISOMETRIC STACK WITH CONNECTING ORBIT ---------------- */}
-            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] sm:min-h-[440px]">
-              {/* Background Circular Orbit Ring */}
-              <div className="absolute w-[360px] sm:w-[460px] h-[360px] sm:h-[460px] rounded-full border border-teal-200/40 bg-[radial-gradient(circle,rgba(240,253,250,0.6)_0%,rgba(240,249,255,0.2)_50%,transparent_72%)] pointer-events-none z-0" />
+            <div className="relative flex items-center justify-center min-h-[380px] sm:min-h-[500px]">
+              {/* Orbit rings + connector pointers */}
+              <svg
+                aria-hidden
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] pointer-events-none z-0 overflow-visible"
+                viewBox="0 0 480 480"
+                fill="none"
+              >
+                <defs>
+                  <radialGradient id="whyDisc" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                    <stop offset="70%" stopColor="#f0fdfa" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="#f0fdfa" stopOpacity="0" />
+                  </radialGradient>
+                  <linearGradient id="whyRing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.75" />
+                    <stop offset="55%" stopColor="#5eead4" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.55" />
+                  </linearGradient>
+                </defs>
+                {/* soft outer halo + inner disc */}
+                <circle cx="240" cy="240" r="262" fill="rgba(240,249,255,0.35)" stroke="rgba(13,148,136,0.10)" strokeWidth="1" />
+                <circle cx="240" cy="240" r="225" fill="url(#whyDisc)" />
+                {/* main teal ring */}
+                <circle cx="240" cy="240" r="225" stroke="url(#whyRing)" strokeWidth="1.4" />
 
-              {/* Connecting Spline Curves to Pillars */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" viewBox="0 0 600 400" fill="none">
-                {/* Curve to Top-Left Pillar 01 */}
-                <path d="M 230 150 C 160 140, 110 130, 40 120" stroke="rgba(13,148,136,0.35)" strokeWidth="1.5" strokeDasharray="3 3" />
-                <circle cx="110" cy="130" r="3.5" fill="#0d9488" />
-
-                {/* Curve to Bottom-Left Pillar 02 */}
-                <path d="M 210 270 C 150 280, 110 290, 40 300" stroke="rgba(13,148,136,0.35)" strokeWidth="1.5" strokeDasharray="3 3" />
-                <circle cx="110" cy="290" r="3.5" fill="#0d9488" />
-
-                {/* Curve to Top-Right Pillar 03 */}
-                <path d="M 370 150 C 440 140, 490 130, 560 120" stroke="rgba(13,148,136,0.35)" strokeWidth="1.5" strokeDasharray="3 3" />
-                <circle cx="490" cy="130" r="3.5" fill="#0d9488" />
-
-                {/* Curve to Bottom-Right Pillar 04 */}
-                <path d="M 390 270 C 450 280, 490 290, 560 300" stroke="rgba(13,148,136,0.35)" strokeWidth="1.5" strokeDasharray="3 3" />
-                <circle cx="490" cy="290" r="3.5" fill="#0d9488" />
+                {/* connectors: pillar -> dark dot -> ring pointer */}
+                <g className="hidden lg:block">
+                  {[
+                    { x: 50, y: 120, dx: -18, dy: 78, tx: -52 },
+                    { x: 38, y: 340, dx: -30, dy: 344, tx: -64 },
+                    { x: 430, y: 120, dx: 498, dy: 78, tx: 532 },
+                    { x: 442, y: 340, dx: 510, dy: 350, tx: 544 },
+                  ].map((c, i) => (
+                    <g key={i}>
+                      {/* ring pointer -> dark end dot, then a short dotted tail toward the pillar */}
+                      <line x1={c.x} y1={c.y} x2={c.dx} y2={c.dy} stroke="rgba(13,148,136,0.6)" strokeWidth="1.2" strokeDasharray="2.5 3.5" strokeLinecap="round" />
+                      <line x1={c.dx} y1={c.dy} x2={c.tx} y2={c.dy} stroke="rgba(13,148,136,0.45)" strokeWidth="1.2" strokeDasharray="2.5 3.5" strokeLinecap="round" />
+                      <circle cx={c.dx} cy={c.dy} r="3.2" fill="#0c1e3d" />
+                      <circle cx={c.x} cy={c.y} r="11" fill="rgba(20,184,166,0.14)" stroke="rgba(20,184,166,0.38)" strokeWidth="1" />
+                      <circle cx={c.x} cy={c.y} r="5" fill="#0d9488" />
+                    </g>
+                  ))}
+                </g>
               </svg>
 
               {/* 3D Isometric Stack Container */}
-              <div className="relative w-[300px] sm:w-[350px] h-[260px] sm:h-[300px] flex items-center justify-center [perspective:1200px] [transform-style:preserve-3d] z-10">
+              <div className="relative w-[300px] sm:w-[350px] h-[260px] sm:h-[300px] sm:scale-[1.22] flex items-center justify-center [perspective:1200px] [transform-style:preserve-3d] z-10">
                 {/* Base Blueprint Layer (Bottom Paper) */}
                 <motion.div
-                  className="absolute w-[240px] sm:w-[280px] h-[155px] sm:h-[180px] rounded-2xl border-2 border-dashed border-teal-300/50 bg-teal-50/40 backdrop-blur-[2px] p-3 shadow-sm"
+                  className="absolute w-[240px] sm:w-[280px] h-[155px] sm:h-[180px] rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur-[2px] p-3 shadow-[0_18px_30px_-12px_rgba(15,35,80,0.15)]"
                   style={{ transformStyle: "preserve-3d" }}
                   initial={{ opacity: 0, y: 70, rotateX: 56, rotateZ: -38 }}
                   whileInView={{ opacity: 1, y: 48, rotateX: 56, rotateZ: -38 }}
@@ -323,7 +346,7 @@ export default function UiUxWhyUs() {
                         <span className="block w-1/2 h-2 rounded bg-teal-100" />
                       </div>
                       {/* Right: Dark landscape widget */}
-                      <div className="rounded-xl bg-[#0c1e3d] p-1.5 flex flex-col justify-between shadow-sm">
+                      <div className="rounded-xl bg-[#0c1e3d] p-2 min-h-[54px] flex flex-col justify-between shadow-sm">
                         <div className="flex justify-between items-center">
                           <span className="w-3 h-3 rounded-full bg-[#0d9488]" />
                           <span className="w-4 h-1 rounded bg-slate-600" />
@@ -350,7 +373,7 @@ export default function UiUxWhyUs() {
             </div>
 
             {/* ---------------- RIGHT PILLARS (03 & 04) ---------------- */}
-            <div className="lg:col-span-3 flex flex-col justify-around gap-12 sm:gap-14">
+            <div className="flex flex-col justify-around gap-12 lg:gap-24">
               {rightPillars.map((p, idx) => (
                 <motion.div
                   key={p.num}
@@ -364,7 +387,7 @@ export default function UiUxWhyUs() {
                 >
                   {/* Circular White Icon Badge */}
                   <motion.div
-                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center border shrink-0 transition-all ${
+                    className={`w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-full bg-white flex items-center justify-center border shrink-0 transition-all ${
                       hoveredIdx === p.num
                         ? "border-teal-300 shadow-[0_16px_32px_-8px_rgba(13,148,136,0.25)] ring-4 ring-teal-100/60"
                         : "border-slate-100 shadow-[0_10px_25px_-5px_rgba(15,35,80,0.1),0_4px_10px_-2px_rgba(15,35,80,0.05)]"
@@ -376,14 +399,14 @@ export default function UiUxWhyUs() {
 
                   {/* Text Description */}
                   <div className="text-left">
-                    <span className="text-[26px] sm:text-[30px] font-bold text-slate-300 select-none tracking-tight leading-none block">
+                    <span className="text-[24px] sm:text-[26px] font-semibold text-slate-300 select-none tracking-tight leading-none block">
                       {p.num}
                     </span>
-                    <h3 className="mt-1 text-[17px] sm:text-[18px] font-bold text-[#0c1e3d] group-hover:text-[#0d9488] transition-colors">
+                    <h3 className="mt-1 text-[16px] sm:text-[17px] font-bold text-[#0c1e3d] group-hover:text-[#0d9488] transition-colors">
                       {p.title}
                     </h3>
                     <div className="mt-1.5 w-6 h-[2px] rounded-full bg-[#0d9488]/50" />
-                    <p className="text-caption mt-2 text-slate-500 max-w-[210px]">
+                    <p className="text-caption mt-2 text-slate-500 max-w-[185px]">
                       {p.desc}
                     </p>
                   </div>
@@ -394,7 +417,7 @@ export default function UiUxWhyUs() {
 
           {/* ---------------- BOTTOM FLOATING PILL CARD BANNER ---------------- */}
           <motion.div
-            className="mt-10 sm:mt-14 max-w-xl mx-auto rounded-full sm:rounded-[36px] bg-white border border-slate-100 shadow-[0_16px_40px_-12px_rgba(15,35,80,0.08)] py-4 px-6 sm:px-8 flex items-center justify-between gap-5 relative z-10"
+            className="-mt-4 sm:-mt-2 max-w-[470px] mx-auto rounded-[22px] bg-white border border-slate-100 shadow-[0_16px_40px_-12px_rgba(15,35,80,0.08)] py-4 px-6 sm:px-8 flex items-center justify-between gap-5 relative z-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

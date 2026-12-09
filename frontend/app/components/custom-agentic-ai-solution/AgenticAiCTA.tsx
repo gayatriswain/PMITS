@@ -6,7 +6,7 @@ import Honeypot from "@/components/cms/Honeypot";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
-import { logos } from "./AgenticAiPlatform";
+import TrustedBar from "../shared/TrustedBar";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -221,22 +221,8 @@ export default function AgenticAiCTA() {
         </div>
 
         {/* ---------------- TRUSTED BY ---------------- */}
-        <div className="mt-10 rounded-2xl bg-white/70 border border-slate-100 px-5 py-5 text-center">
-          <div className="text-[10px] font-semibold tracking-[0.2em] text-slate-500 uppercase">
-            {html($t("AgenticAiCTA__t17", "Trusted by innovative businesses worldwide"))}</div>
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-4 items-center lg:divide-x divide-slate-200">
-            {logos.map((l) => (
-              <div key={l.name} className="flex items-center justify-center gap-2 text-[#0b2a4a] opacity-90">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" fill="currentColor">
-                  <path d={l.mark} fillRule="evenodd" />
-                </svg>
-                <div className="text-left leading-none">
-                  <div className={`text-[14px] font-extrabold tracking-wide ${l.serif ? "font-serif" : ""}`}>{l.name}</div>
-                  <div className="mt-0.5 text-[6.5px] font-semibold tracking-[0.18em] text-slate-500">{l.sub}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-10">
+          <TrustedBar />
         </div>
 
         {/* ---------------- STATS ---------------- */}

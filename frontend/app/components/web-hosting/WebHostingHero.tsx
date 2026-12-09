@@ -14,7 +14,7 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 export default function WebHostingHero() {
   const $t = useCmsText();
   return (
-    <section className="relative bg-gradient-to-r from-white to-[#D7E3F0] pt-0 pb-6 sm:pb-16 overflow-hidden font-sans flex flex-col justify-start">
+    <section className="relative bg-gradient-to-r from-white to-[#D7E3F0] pt-0 pb-6 sm:pb-10 overflow-hidden font-sans flex flex-col justify-start">
       
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 z-0 pointer-events-none">

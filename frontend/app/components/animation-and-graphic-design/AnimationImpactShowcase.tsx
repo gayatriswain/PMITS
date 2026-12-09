@@ -215,7 +215,7 @@ export default function AnimationImpactShowcase() {
   };
 
   return (
-    <section id="contact-form" className="relative w-full bg-[#fcfdff] py-14 sm:py-20 overflow-hidden font-sans">
+    <section id="contact-form" className="relative w-full bg-[#fcfdff] py-8 sm:py-12 overflow-hidden font-sans">
       
       {/* Background Subtle Swirl & Glows */}
       <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] bg-cyan-100/30 rounded-full blur-[160px] pointer-events-none" />
@@ -229,7 +229,7 @@ export default function AnimationImpactShowcase() {
             LEFT CONTAINER (8 cols) -> [Top: Typography & 4 Pillars + 3D Fan Mockup | Bottom: "— A GLIMPSE OF WHAT WE CREATE" Carousel]
             RIGHT CONTAINER (4 cols) -> [Radiant Glowing Project Form]
             ========================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-start mb-14 lg:mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-start mb-8 lg:mb-10">
           
           {/* -------------------------------------------------------
               LEFT CONTAINER (8 cols): Typography, 4 Value Props, 3D Fan, AND "— A GLIMPSE OF WHAT WE CREATE" Carousel
@@ -871,41 +871,42 @@ export default function AnimationImpactShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           
           {/* Left: 4 Key Stats Pill Card (lg:col-span-6) */}
-          <div className="lg:col-span-6 bg-white rounded-2xl py-4 px-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)]">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center text-center">
-              
+          <div className="lg:col-span-6 bg-white rounded-2xl py-5 px-3 sm:px-4 border border-slate-100 shadow-[0_8px_30px_-12px_rgba(15,35,80,0.10)]">
+            {/* Cells top-align so every number sits on one baseline; borders stretch the full cell height so dividers are equal */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-5 items-stretch text-center">
+
               {/* Stat 1: 200+ */}
-              <div className="flex flex-col items-center">
-                <span className="text-2xl sm:text-[28px] font-playfair font-black text-slate-900 tracking-tight leading-none">
+              <div className="flex flex-col items-center justify-start px-2">
+                <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationImpactShowcase__t54", "200+"))}</span>
-                <span className="text-[10.5px] font-semibold text-slate-400 mt-1">
+                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t55", "Projects Delivered"))}</span>
               </div>
 
               {/* Stat 2: 50+ */}
-              <div className="flex flex-col items-center sm:border-l border-slate-100">
-                <span className="text-2xl sm:text-[28px] font-playfair font-black text-slate-900 tracking-tight leading-none">
+              <div className="flex flex-col items-center justify-start px-2 sm:border-l border-slate-200/80">
+                <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationImpactShowcase__t56", "50+"))}</span>
-                <span className="text-[10.5px] font-semibold text-slate-400 mt-1">
+                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t57", "Happy Clients"))}</span>
               </div>
 
               {/* Stat 3: 4.9/5 */}
-              <div className="flex flex-col items-center sm:border-l border-slate-100">
-                <span className="text-2xl sm:text-[28px] font-playfair font-black text-slate-900 tracking-tight leading-none">{rich($t("AnimationImpactShowcase__t58m", "4.9<span class=\"text-base text-slate-400 font-normal\">/5</span>"))}</span>
-                <span className="text-[10.5px] font-semibold text-slate-400 mt-0.5">
+              <div className="flex flex-col items-center justify-start px-2 sm:border-l border-slate-200/80">
+                <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">{rich($t("AnimationImpactShowcase__t58m", "4.9<span class=\"text-base text-slate-400 font-normal\">/5</span>"))}</span>
+                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t60", "Client Rating"))}</span>
-                <div className="text-amber-400 text-[10px] mt-0.5">
+                <div className="text-amber-400 text-[10px] mt-1 leading-none tracking-[0.15em]">
                   ★★★★★
                 </div>
               </div>
 
               {/* Stat 4: 98% */}
-              <div className="flex flex-col items-center sm:border-l border-slate-100">
-                <span className="text-2xl sm:text-[28px] font-playfair font-black text-slate-900 tracking-tight leading-none">
+              <div className="flex flex-col items-center justify-start px-2 sm:border-l border-slate-200/80">
+                <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">
                   98%
                 </span>
-                <span className="text-[10.5px] font-semibold text-slate-400 mt-1">
+                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t61", "Repeat Business"))}</span>
               </div>
 

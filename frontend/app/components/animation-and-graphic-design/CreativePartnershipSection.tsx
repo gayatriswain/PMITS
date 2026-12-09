@@ -135,7 +135,7 @@ function StarStatIcon() {
 export default function CreativePartnershipSection() {
   const $t = useCmsText();
   return (
-    <section className="relative w-full bg-white py-14 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white py-8 sm:py-12 lg:py-12 overflow-hidden">
       
       {/* Background subtle radial lighting */}
       <div className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-cyan-100/30 rounded-full blur-[150px] pointer-events-none" />
@@ -195,18 +195,6 @@ export default function CreativePartnershipSection() {
               {/* Subtitle */}
               <p className="text-body text-slate-500 font-normal max-w-lg mb-6">
                 {rich($t("CreativePartnershipSection__t8", "We don’t just create visuals — we craft experiences that make your brand look exceptional and stay memorable."))}</p>
-            </div>
-
-            {/* Mobile wave fallback (screen-touching on mobile) */}
-            <div className="lg:hidden relative w-screen -ml-4 sm:-ml-8 h-[260px] sm:h-[320px] my-6 overflow-hidden">
-              <Image
-                src={$t("CreativePartnershipSection__t9", "/animation-graphic-design2-seamless.webp")}
-                alt={$t("CreativePartnershipSection__t10", "Creative Motion Wave Artwork")}
-                fill
-                priority
-                className="object-contain object-left select-none pointer-events-none"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent pointer-events-none" />
             </div>
 
             {/* Desktop spacer matching wave height */}
@@ -351,12 +339,12 @@ export default function CreativePartnershipSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="bg-white rounded-3xl p-6 sm:p-7 lg:py-6 lg:px-8 border border-slate-200/80 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.06)] mt-14 sm:mt-18 relative z-20"
+          className="bg-white rounded-3xl p-6 sm:p-7 lg:py-6 lg:px-8 border border-slate-200/80 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.06)] mt-8 sm:mt-10 relative z-20"
         >
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-5 lg:gap-3 lg:divide-x divide-slate-100">
             
             {/* Callout: CREATING IMPACT, One Frame at a Time */}
-            <div className="w-full lg:w-auto lg:pr-6 text-center lg:text-left flex-shrink-0">
+            <div className="w-full lg:w-auto pb-5 lg:pb-0 border-b border-slate-100 lg:border-0 lg:pr-6 text-center lg:text-left flex-shrink-0">
               <span className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 block mb-0.5">
                 {html($t("CreativePartnershipSection__t23", "CREATING IMPACT,"))}</span>
               <span className="text-xl sm:text-[22px] font-extrabold italic text-transparent bg-clip-text bg-gradient-to-r from-[#0d9488] via-[#06b6d4] to-[#7c3aed] block leading-tight font-serif">
@@ -368,7 +356,7 @@ export default function CreativePartnershipSection() {
             </div>
 
             {/* Stat 1: 500+ Projects Delivered */}
-            <div className="w-full lg:w-auto pt-4 lg:pt-0 lg:px-6 flex flex-col items-center flex-1">
+            <div className="w-1/2 lg:w-auto lg:px-6 flex flex-col items-center lg:flex-1">
               <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center mb-2">
                 <UsersStatIcon />
               </div>
@@ -379,7 +367,7 @@ export default function CreativePartnershipSection() {
             </div>
 
             {/* Stat 2: 100+ Happy Clients */}
-            <div className="w-full lg:w-auto pt-4 lg:pt-0 lg:px-6 flex flex-col items-center flex-1">
+            <div className="w-1/2 lg:w-auto lg:px-6 flex flex-col items-center lg:flex-1">
               <div className="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center mb-2">
                 <SmileyStatIcon />
               </div>
@@ -390,7 +378,7 @@ export default function CreativePartnershipSection() {
             </div>
 
             {/* Stat 3: 10+ Industries Served */}
-            <div className="w-full lg:w-auto pt-4 lg:pt-0 lg:px-6 flex flex-col items-center flex-1">
+            <div className="w-1/2 lg:w-auto lg:px-6 flex flex-col items-center lg:flex-1">
               <div className="w-10 h-10 rounded-full bg-cyan-50 flex items-center justify-center mb-2">
                 <GlobeStatIcon />
               </div>
@@ -401,7 +389,7 @@ export default function CreativePartnershipSection() {
             </div>
 
             {/* Stat 4: 4.9/5 Client Rating */}
-            <div className="w-full lg:w-auto pt-4 lg:pt-0 lg:px-6 flex flex-col items-center flex-1">
+            <div className="w-1/2 lg:w-auto lg:px-6 flex flex-col items-center lg:flex-1">
               <div className="w-10 h-10 rounded-full bg-violet-50 flex items-center justify-center mb-2">
                 <StarStatIcon />
               </div>
@@ -415,7 +403,7 @@ export default function CreativePartnershipSection() {
             </div>
 
             {/* Mini-CTA: Let's Create Something Extraordinary Together. */}
-            <div className="w-full lg:w-auto pt-4 lg:pt-0 lg:pl-6 flex flex-col items-center lg:items-end justify-center flex-shrink-0">
+            <div className="w-full lg:w-auto pt-5 lg:pt-0 border-t border-slate-100 lg:border-0 lg:pl-6 flex flex-col items-center lg:items-end justify-center flex-shrink-0">
               <div className="text-center lg:text-right mb-2.5">
                 <p className="text-[11.5px] font-bold text-slate-800 leading-tight">
                   {rich($t("CreativePartnershipSection__t33", "Let's Create Something"))}</p>

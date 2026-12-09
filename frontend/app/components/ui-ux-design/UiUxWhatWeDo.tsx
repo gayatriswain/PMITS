@@ -162,7 +162,7 @@ export default function UiUxWhatWeDo() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
-    <section className="relative w-full py-12 sm:py-16 bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_50%,#f8fafc_100%)] overflow-hidden font-sans">
+    <section className="relative w-full py-8 sm:py-12 bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_50%,#f8fafc_100%)] overflow-hidden font-sans">
       {/* ---------------- BACKGROUND DECORATIONS ---------------- */}
       {/* Top Left Dotted Matrix */}
       <div className="absolute left-6 sm:left-14 top-24 pointer-events-none opacity-40 z-0">
@@ -207,9 +207,9 @@ export default function UiUxWhatWeDo() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <span className={`${dmSerif.className} block font-normal tracking-[-0.015em]`}>
+            <span className={`${dmSerif.className} block font-bold tracking-[-0.015em]`}>
               {html($t("UiUxWhatWeDo__t2", "Digital experiences"))}</span>
-            <span className={`${dmSerif.className} block font-normal tracking-[-0.015em]`}>{rich($t("UiUxWhatWeDo__t3m", "designed to <span class=\"text-[#0d9488]\">perform.</span>"))}</span>
+            <span className={`${dmSerif.className} block font-bold tracking-[-0.015em]`}>{rich($t("UiUxWhatWeDo__t3m", "designed to <span class=\"text-[#0d9488]\">perform.</span>"))}</span>
           </motion.h2>
 
           {/* Subtitle */}

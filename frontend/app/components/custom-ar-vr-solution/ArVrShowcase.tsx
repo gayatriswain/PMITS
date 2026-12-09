@@ -7,17 +7,9 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { Building2, ChartColumn, Box, Gamepad2, GraduationCap, Rocket, Rotate3d, ShieldCheck, Users, type LucideIcon } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, delay: 0.1 * i, ease: EASE },
-  }),
-};
 
 const I = {
   viewBox: "0 0 24 24",
@@ -28,71 +20,65 @@ const I = {
   strokeLinejoin: "round" as const,
 };
 
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  show: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, delay: 0.1 * i, ease: EASE },
+  }),
+};
+
 type Card = {
   title: string;
   text: string;
-  icon: React.ReactNode;
+  icon: LucideIcon;
+  /** Where the card's "Explore" link goes. */
+  href: string;
   /** Background artwork in /public. Cards without one use `fallback` (a gradient). */
   image?: string;
   fallback: string;
 };
 
-const CARDS: Card[] = [
+const CARDS__cms: Card[] = [
   {
     title: "Virtual Training",
     text: "Realistic simulations that enhance learning, improve performance and reduce training costs.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M2 9l10-5 10 5-10 5L2 9z" />
-        <path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5M22 9v6" />
-      </svg>
-    ),
+    icon: GraduationCap,
+    href: "#contact-form",
+    image: "",
     fallback: "from-[#2b2190] via-[#3a2db0] to-[#150f4d]",
   },
   {
     title: "Product Visualization",
     text: "Photorealistic 3D & VR experiences that help customers see, customize and decide with confidence.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2L12 2.5z" />
-        <path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5" />
-      </svg>
-    ),
+    icon: Box,
+    href: "#contact-form",
     image: "/arvr2.webp",
     fallback: "from-[#1d2a8f] to-[#0c1240]",
   },
   {
     title: "AR Experiences",
     text: "Augmented experiences that blend digital content with the real world to engage, inform and inspire.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M12 3l7 4v8l-7 4-7-4V7l7-4z" />
-        <path d="M12 11l7-4M12 11L5 7M12 11v8" />
-      </svg>
-    ),
+    icon: Rotate3d,
+    href: "#contact-form",
     image: "/arvr1.webp",
     fallback: "from-[#3b5bdb] to-[#1b1f6b]",
   },
   {
     title: "Architectural Visualization",
     text: "Walk through future spaces before they are built with realistic AR/VR walkthroughs and detailed visualization.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <rect x="4" y="3" width="10" height="18" rx="1" />
-        <path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2" />
-      </svg>
-    ),
+    icon: Building2,
+    href: "#contact-form",
+    image: "",
     fallback: "from-[#0f5b7a] via-[#123e74] to-[#0a1740]",
   },
   {
     title: "Interactive Experiences",
     text: "Engaging interactive solutions for events, games, marketing and immersive brand storytelling.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <rect x="2.5" y="7" width="19" height="11" rx="5.5" />
-        <path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M18 13.5h.01" />
-      </svg>
-    ),
+    icon: Gamepad2,
+    href: "#contact-form",
+    image: "",
     fallback: "from-[#6a2fc4] via-[#4c2398] to-[#25104f]",
   },
 ];
@@ -101,43 +87,22 @@ const FEATURES__cms = [
   {
     title: "Tailored Solutions",
     text: "Custom-built experiences aligned with your goals.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <circle cx="9" cy="8" r="3.2" />
-        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-        <circle cx="17" cy="9" r="2.4" />
-        <path d="M17 14.2c2.4 0 4 1.7 4 4.3" />
-      </svg>
-    ),
+    icon: Users,
   },
   {
     title: "Immersive Technology",
     text: "Leveraging the latest AR/VR tech for maximum impact.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M12 2.5l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10v-6l8-3z" />
-        <path d="M8.5 12l2.5 2.5 4.5-5" />
-      </svg>
-    ),
+    icon: ShieldCheck,
   },
   {
     title: "Scalable & Future-Ready",
     text: "Solutions that grow with your business.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M14 4c3.5 0 6 2.5 6 6-3 1-5 3-6 6l-4-4c3-1 5-3 6-6" />
-        <path d="M10 12l-4 1-2 3 4 1M12 14l-1 4-3 2-1-4" />
-      </svg>
-    ),
+    icon: Rocket,
   },
   {
     title: "Measurable Impact",
     text: "Real insights and analytics to drive better outcomes.",
-    icon: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M4 20V11M10 20V5M16 20v-7M22 20H2" />
-      </svg>
-    ),
+    icon: ChartColumn,
   },
 ];
 
@@ -147,7 +112,7 @@ const FEATURES__cms = [
  * bigger). Moving the carousel changes which card owns which slot; each card animates to its
  * slot, while the platform with the VR user stays fixed in the middle.
  * Slot values are fractions of the stage width: x = sideways, z = towards the viewer. */
-const N = CARDS.length;
+const N = CARDS__cms.length; // the ring is built for five cards
 const CARD_H = 0.30; // card height
 const PERSPECTIVE = 1.7;
 const GAP_PX = 10; // visible space between neighbouring cards
@@ -240,7 +205,7 @@ function CardFace({ c }: { c: Card }) {
       {/* content */}
       <div className="relative z-[2] flex h-full flex-col p-4 sm:p-5">
         <span className="mb-2.5 grid h-9 w-9 place-items-center rounded-lg border border-white/30 bg-white/15 text-white backdrop-blur">
-          <span className="[&>svg]:h-[18px] [&>svg]:w-[18px]">{c.icon}</span>
+          <c.icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
         </span>
         <h3
           className="text-[14px] font-extrabold uppercase leading-tight tracking-wide text-white"
@@ -253,7 +218,7 @@ function CardFace({ c }: { c: Card }) {
           {c.text}
         </p>
         <Link
-          href={$t("ArVrShowcase__t1", "#contact-form")}
+          href={c.href || "#contact-form"}
           className="group/link mt-2.5 inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-white"
         >
           {$t("ArVrShowcase__t2", "Explore")}<span aria-hidden className="transition-transform duration-300 group-hover/link:translate-x-1">
@@ -270,6 +235,7 @@ const ARROW =
 
 export default function ArVrShowcase() {
   const $t = useCmsText();
+  const CARDS = useCmsData("ArVrShowcase__CARDS", CARDS__cms);
   const FEATURES = useCmsData("ArVrShowcase__FEATURES", FEATURES__cms);
   const [wide, setWide] = useState(false);
   // cur = card in the centre (AR Experiences at first); prev = the one before, to spot wrap-arounds
@@ -303,10 +269,31 @@ export default function ArVrShowcase() {
   // Autoplay (off for reduced motion, and while hovered/focused)
   useEffect(() => {
     if (!wide || paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setActive((a) => (a + 1) % N), 4500);
     return () => clearInterval(t);
   }, [wide, paused]);
+
+  // Small screens: the swipeable row also advances by itself (pauses while the user touches it)
+  const rowRef = useRef<HTMLUListElement>(null);
+  const [rowHold, setRowHold] = useState(false);
+  useEffect(() => {
+    if (wide || rowHold) return;
+    const t = setInterval(() => {
+      const row = rowRef.current;
+      if (!row || row.children.length < 2) return;
+      const kids = Array.from(row.children) as HTMLElement[];
+      const mid = row.scrollLeft + row.clientWidth / 2;
+      const cur = kids.findIndex((k) => k.offsetLeft + k.offsetWidth > mid);
+      const next = kids[(Math.max(cur, 0) + 1) % kids.length];
+      row.scrollTo({ left: next.offsetLeft - (row.clientWidth - next.offsetWidth) / 2, behavior: "smooth" });
+    }, 4000);
+    return () => clearInterval(t);
+  }, [wide, rowHold]);
+  useEffect(() => {
+    if (!rowHold) return;
+    const t = setTimeout(() => setRowHold(false), 7000);
+    return () => clearTimeout(t);
+  }, [rowHold]);
 
   const slots = CARDS.map((_, i) => slotOf(i, active));
   // A card wrapping from one end to the other jumps instead of sliding across the others
@@ -320,7 +307,7 @@ export default function ArVrShowcase() {
   return (
     <section
       id="showcase"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f5ff] via-white to-[#f4f5ff] pb-14 pt-14 sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f5ff] via-white to-[#f4f5ff] pb-10 pt-10 sm:pt-14 lg:pb-14"
     >
       <Container className="relative">
         {/* Heading */}
@@ -459,7 +446,12 @@ export default function ArVrShowcase() {
           </motion.div>
         ) : (
           /* Small screens: plain swipeable row */
-          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4">
+          <ul
+            ref={rowRef}
+            onPointerDown={() => setRowHold(true)}
+            onTouchStart={() => setRowHold(true)}
+            className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4"
+          >
             {CARDS.map((c) => (
               <li key={c.title} className="relative h-[420px] w-[78%] max-w-[320px] shrink-0 snap-center">
                 <CardFace c={c} />
@@ -484,7 +476,7 @@ export default function ArVrShowcase() {
               }`}
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#7c5cf6] to-[#4f46e5] text-white shadow-[0_10px_22px_-8px_rgba(91,67,232,0.6)]">
-                {f.icon}
+                <f.icon className="h-5 w-5" strokeWidth={1.7} />
               </span>
               <div>
                 <h3 className="text-[13.5px] font-bold text-[#0f1535]">{f.title}</h3>

@@ -34,10 +34,13 @@ type Field = {
 
 const IMAGE_EXT = /\.(png|jpe?g|webp|svg|gif|avif)(\?.*)?$/i;
 const IMAGE_KEYS = /^(image|img|src|photo|avatar|logo|thumbnail|thumb|poster|picture|cover|bgImage|backgroundImage|icon(Src|Url)?|imageSrc|imageUrl)$/i;
+/** Keys that stay an image upload slot even when the coded default is intentionally empty. */
+const EMPTY_IMAGE_KEYS = /^(image|img|logo|photo|picture|thumbnail)$/i;
 const HREF_KEYS = /^(href|link|url|to|path|ctaHref|buttonHref|linkHref)$/i;
 const VIDEO_EXT = /\.(mp4|webm|mov)(\?.*)?$/i;
 const LOOKS_URL = /^(\/(?![\s])|#|https?:\/\/|mailto:|tel:)\S*$/;
-const LOOKS_MEDIA = /^(\/|https?:\/\/)\S+$/;
+// site path or URL; spaces are allowed ("/Futuristic Lavender Archway Atrium.webp" is a real file name in /public)
+const LOOKS_MEDIA = /^(\/|https?:\/\/)[^\r\n]+$/;
 
 const words = (s: string) =>
   s
@@ -129,6 +132,8 @@ function stringField(name: string, label: string, value: string, hint?: { attr?:
   const key = hint?.key ?? "";
   let type: Field["type"] = "text";
   if ((attr === "src" || attr === "poster" || IMAGE_KEYS.test(key) || IMAGE_EXT.test(value) || VIDEO_EXT.test(value)) && LOOKS_MEDIA.test(value)) type = "image";
+  // An intentionally empty default (e.g. `logo: ""`) under an image-like key is still an image slot in the admin.
+  else if (value === "" && EMPTY_IMAGE_KEYS.test(key)) type = "image";
   else if ((attr === "href" || HREF_KEYS.test(key)) && LOOKS_URL.test(value)) type = "href";
   else if (value.length > 90 || value.includes("\n")) type = "textarea";
   const f: Field = { name, label, type, max: type === "textarea" ? 5000 : 1000 };
@@ -174,7 +179,7 @@ function labelFor(call: Node, value: string): { label: string; hint: { attr?: st
 function schemaFor(name: string, label: string, v: unknown, key?: string): Field | null {
   if (v && typeof v === "object" && "__icon" in v) return { name, label: label === "Icon" || /icon/i.test(label) ? "Icon" : `Icon (${label})`, type: "icon" };
   if (typeof v === "string") {
-    const urlish = key && ((IMAGE_KEYS.test(key) && LOOKS_MEDIA.test(v)) || (HREF_KEYS.test(key) && LOOKS_URL.test(v)));
+    const urlish = key && ((IMAGE_KEYS.test(key) && LOOKS_MEDIA.test(v)) || (v === "" && EMPTY_IMAGE_KEYS.test(key)) || (HREF_KEYS.test(key) && LOOKS_URL.test(v)));
     if (!isContentString(v, key) && !urlish) return null;
     if (key && HREF_KEYS.test(key) && !LOOKS_URL.test(v) && /^[MmLlHhVvCcSsQqTtAaZz]/.test(v.trim())) return null; // SVG path data
     return stringField(name, label, v, { key });

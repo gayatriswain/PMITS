@@ -131,7 +131,7 @@ export default function WebHostingSpeed() {
   }, [isInView18]);
 
   return (
-    <section className="py-10 sm:py-24 bg-[#FAFCFF] overflow-hidden">
+    <section className="py-8 sm:py-14 lg:py-16 bg-[#FAFCFF] overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr_0.8fr] gap-6 sm:gap-8 lg:gap-12 mb-8 sm:mb-16">
           

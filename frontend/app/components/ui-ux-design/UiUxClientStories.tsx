@@ -183,7 +183,7 @@ export default function UiUxClientStories() {
   const story = clientStories[currentIdx];
 
   return (
-    <section className="relative w-full py-12 sm:py-16 bg-[linear-gradient(180deg,#fafcff_0%,#ffffff_50%,#f8fafc_100%)] overflow-hidden font-sans">
+    <section className="relative w-full py-8 sm:py-12 bg-[linear-gradient(180deg,#fafcff_0%,#ffffff_50%,#f8fafc_100%)] overflow-hidden font-sans">
       {/* ---------------- BACKGROUND ACCENTS ---------------- */}
       {/* Top Right Dotted Matrix */}
       <div className="absolute right-6 sm:right-14 top-20 pointer-events-none opacity-40 z-0">
@@ -237,7 +237,7 @@ export default function UiUxClientStories() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <span className={`${dmSerif.className} font-normal tracking-[-0.015em]`}>{rich($t("UiUxClientStories__t2m", "Good design is <span class=\"text-[#0d9488]\">felt.</span>"))}</span>
+            <span className={`${dmSerif.className} font-bold tracking-[-0.015em]`}>{rich($t("UiUxClientStories__t2m", "Good design is <span class=\"text-[#0d9488]\">felt.</span>"))}</span>
           </motion.h2>
 
           {/* Subtitle */}
@@ -252,14 +252,25 @@ export default function UiUxClientStories() {
 
         {/* ---------------- CAROUSEL SHOWCASE SECTION ---------------- */}
         <div className="relative mt-10 sm:mt-14">
-          <AnimatePresence mode="wait" custom={direction}>
+          {/* Eagerly fetch every other slide's images (same sizes => same optimized URL) so a swap never shows an empty frame */}
+          <div aria-hidden className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0">
+            {clientStories.filter((st) => st.id !== story.id).map((st) => (
+              <React.Fragment key={st.id}>
+                <Image src={st.laptop.heroImage} alt="" width={300} height={300} sizes="300px" loading="eager" />
+                <Image src={st.avatar} alt="" width={48} height={48} sizes="48px" loading="eager" />
+              </React.Fragment>
+            ))}
+          </div>
+          {/* Slides crossfade inside one grid cell so there is never an empty frame between them */}
+          <div className="grid">
+          <AnimatePresence mode="sync" initial={false} custom={direction}>
             <motion.div
               key={story.id}
               custom={direction}
-              initial={{ opacity: 0, x: direction > 0 ? 40 : -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction > 0 ? -40 : 40 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
+              initial={{ opacity: 0, x: direction > 0 ? 28 : -28 }}
+              animate={{ opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, x: direction > 0 ? -28 : 28, transition: { duration: 0.35, ease: "easeInOut" }, pointerEvents: "none" }}
+              style={{ gridArea: "1 / 1" }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               {/* ---------------- LEFT: TESTIMONIAL CARD & CONTROLS ---------------- */}
@@ -267,12 +278,12 @@ export default function UiUxClientStories() {
                 {/* Testimonial White Card */}
                 <div className="rounded-[32px] bg-white border border-slate-100 shadow-[0_20px_50px_-15px_rgba(15,35,80,0.08)] p-7 sm:p-10 relative">
                   {/* Big Teal Quotation Mark */}
-                  <div className={`${dmSerif.className} text-[72px] leading-none text-[#0d9488] select-none -mt-4`}>
+                  <div className={`${dmSerif.className} text-[110px] leading-[0.7] h-14 text-[#0d9488] select-none -mt-2`}>
                     “
                   </div>
 
                   {/* Quote Body */}
-                  <p className={`${dmSerif.className} mt-2 text-[21px] sm:text-[23px] text-[#0c1e3d] leading-[1.38] font-normal`}>
+                  <p className={`${dmSerif.className} mt-2 text-[21px] sm:text-[23px] text-[#0c1e3d] leading-[1.38] font-semibold`}>
                     {story.quote}
                   </p>
 
@@ -393,7 +404,7 @@ export default function UiUxClientStories() {
 
                         {/* Mockup Body Content */}
                         <div className="relative flex-1 p-4 sm:p-6 flex flex-col justify-center max-w-xs z-10">
-                          <h4 className={`text-h5 ${dmSerif.className} text-[#0c1e3d] font-normal`}>
+                          <h4 className={`text-h5 ${dmSerif.className} text-[#0c1e3d] font-bold`}>
                             {story.laptop.headline}
                           </h4>
                           <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">
@@ -422,7 +433,7 @@ export default function UiUxClientStories() {
 
                   {/* Floating Analytics Widget (Overlapping Laptop Bottom-Left) */}
                   <motion.div
-                    className="absolute -bottom-6 -left-4 sm:-left-8 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_20px_40px_-10px_rgba(15,35,80,0.18)] p-3.5 sm:p-4 z-20 w-[240px] sm:w-[280px]"
+                    className="hidden sm:block absolute -bottom-6 sm:-left-8 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_20px_40px_-10px_rgba(15,35,80,0.18)] p-3.5 sm:p-4 z-20 w-[280px]"
                     animate={{ y: [0, -6, 0] }}
                     transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                   >
@@ -445,7 +456,7 @@ export default function UiUxClientStories() {
 
                   {/* Floating Smartphone Mockup (Overlapping Laptop Right) */}
                   <motion.div
-                    className="absolute -top-6 -right-3 sm:-right-8 w-[140px] sm:w-[165px] rounded-[30px] p-2 bg-gradient-to-b from-white to-slate-200 shadow-[0_24px_50px_-15px_rgba(15,35,80,0.25)] border border-white z-20"
+                    className="hidden sm:block absolute -top-6 sm:-right-8 w-[165px] rounded-[30px] p-2 bg-gradient-to-b from-white to-slate-200 shadow-[0_24px_50px_-15px_rgba(15,35,80,0.25)] border border-white z-20"
                     animate={{ y: [0, -8, 0] }}
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
                   >
@@ -493,6 +504,7 @@ export default function UiUxClientStories() {
               </div>
             </motion.div>
           </AnimatePresence>
+          </div>
         </div>
 
         {/* ---------------- BOTTOM 3 BENEFIT CARDS ---------------- */}

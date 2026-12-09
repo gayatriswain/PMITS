@@ -57,7 +57,8 @@ async function storeLocal(buf: Buffer, ext: string, folder: string, privateFile 
   const abs = path.join(process.cwd(), "public", rel);
   await mkdir(path.dirname(abs), { recursive: true });
   await writeFile(abs, buf);
-  return { url: `${env.appUrl}/${rel}`, storageKey: rel, provider: "local" as const };
+  // Site-relative on purpose: the website maps /uploads/* to the CMS, so saved content never carries a host (localhost:4000) that would break once deployed.
+  return { url: `/${rel}`, storageKey: rel, provider: "local" as const };
 }
 
 export function privateFilePath(storageKey: string) {

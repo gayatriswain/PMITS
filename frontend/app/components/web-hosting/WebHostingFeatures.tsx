@@ -93,7 +93,7 @@ export default function WebHostingFeatures() {
   const radialFeatures = useCmsData("WebHostingFeatures__radialFeatures", radialFeatures__cms);
   const bottomFeatures = useCmsData("WebHostingFeatures__bottomFeatures", bottomFeatures__cms);
   return (
-    <section className="pt-8 pb-10 sm:pt-36 sm:pb-24 bg-white overflow-x-hidden relative">
+    <section className="pt-8 pb-8 sm:pt-6 sm:pb-16 bg-white overflow-x-hidden relative">
       <Container>
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-16 relative z-10">
@@ -118,10 +118,6 @@ export default function WebHostingFeatures() {
 
         {/* Center Illustration with Radial Features */}
         <div className="relative max-w-3xl mx-auto mt-16 mb-8 hidden md:block">
-          
-          {/* Background glowing rings */}
-          <div className="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-[100%] border border-[#14b8a6]/20 shadow-[0_0_80px_rgba(20,184,166,0.05)]"></div>
-          <div className="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] rounded-[100%] border border-[#14b8a6]/10"></div>
           
           {/* Center Image */}
           <motion.div 

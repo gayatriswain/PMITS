@@ -162,7 +162,7 @@ function PrintDigitalIcon() {
 export default function VisualCommunicationSolutions() {
   const $t = useCmsText();
   return (
-    <section className="relative w-full bg-[#fbfcfd] py-20 sm:py-28 overflow-hidden">
+    <section className="relative w-full bg-[#fbfcfd] py-8 sm:py-12 overflow-hidden">
       
       {/* Background ambient accents */}
       <div className="absolute top-10 left-10 w-96 h-96 bg-teal-100/20 rounded-full blur-[140px] pointer-events-none" />
@@ -174,7 +174,7 @@ export default function VisualCommunicationSolutions() {
       <Container className="relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           {/* Top Tag: WHAT WE DO */}
           <div className="inline-block mb-4">
             <span className="text-[11px] sm:text-[12px] font-black tracking-[0.25em] text-[#0d9488] uppercase block">
@@ -484,7 +484,7 @@ export default function VisualCommunicationSolutions() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="max-w-4xl mx-auto mt-14 sm:mt-18 bg-white rounded-3xl sm:rounded-full p-4 sm:p-4 px-6 sm:px-8 border border-slate-200/80 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-center justify-between gap-5 relative"
+          className="max-w-4xl mx-auto mt-8 sm:mt-10 bg-white rounded-3xl sm:rounded-full p-4 sm:p-4 px-6 sm:px-8 border border-slate-200/80 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-center justify-between gap-5 relative"
         >
           {/* Left: Paper Plane Circle Icon + Text */}
           <div className="flex items-center gap-4 text-center sm:text-left">

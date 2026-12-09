@@ -106,7 +106,7 @@ export default function UiUxApproach() {
   const current = hovered ?? active;
 
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#eef3f9_0%,#f7fafd_22%,#ffffff_60%,#f8fafc_100%)] py-12 sm:py-16">
+    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#eef3f9_0%,#f7fafd_22%,#ffffff_60%,#f8fafc_100%)] py-8 sm:py-12">
       {/* ---------------- BACKGROUND ---------------- */}
       <Container className="relative z-10 max-w-7xl">
         {/* ---------------- HEADER ---------------- */}
@@ -123,9 +123,9 @@ export default function UiUxApproach() {
             <motion.span className="h-px w-8 origin-left bg-teal-600/45 sm:w-12" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} />
           </motion.div>
 
-          <h2 className={`text-h2 ${serif.className} mt-6 font-medium tracking-[-0.02em] text-[#0c1e3d]`}>
+          <h2 className={`text-h2 ${serif.className} mt-6 font-bold tracking-[-0.02em] text-[#0c1e3d]`}>
             {[$t("UiUxApproach__t2", "From insight"), $t("UiUxApproach__t3", "to impact.")].map((line, li) => (
-              <span key={line} className={`block overflow-hidden pb-[0.12em] -mb-[0.12em] ${li === 1 ? "italic text-[#0d9488]" : ""}`}>
+              <span key={line} className={`block overflow-hidden pb-[0.12em] -mb-[0.12em] ${li === 1 ? "text-[#0d9488]" : ""}`}>
                 <motion.span
                   className="block"
                   initial={{ y: "110%" }}

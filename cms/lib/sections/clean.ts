@@ -7,6 +7,18 @@ import type { Field, SectionDef } from "./registry";
 const SAFE_HREF = /^(\/[^\s]*|#[^\s]*|https?:\/\/[^\s]+|mailto:[^\s]+|tel:[^\s]+)?$/i;
 const SAFE_IMG = /^(\/[^\s]*|https?:\/\/[^\s]+)?$/i;
 
+/** Own-host upload URLs (http://localhost:4000/uploads/x.webp) are stored site-relative (/uploads/x.webp) so content survives a change of domain. */
+export function relativizeUpload(url: string) {
+  const m = /^https?:\/\/[^/]+(\/uploads\/\S+)$/i.exec(url);
+  if (!m) return url;
+  try {
+    const host = new URL(url).host;
+    return host === new URL(env.appUrl).host || /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) ? m[1] : url;
+  } catch {
+    return url;
+  }
+}
+
 /** Hosts the website's image optimiser accepts (keep in sync with frontend/next.config.ts remotePatterns). */
 function imageHostAllowed(url: string) {
   if (!/^https?:\/\//i.test(url)) return true; // site-relative path
@@ -63,7 +75,7 @@ function cleanValue(field: Field, value: unknown, path: string): unknown {
       return s;
     }
     case "image": {
-      const s = String(value).trim().slice(0, 500);
+      const s = relativizeUpload(String(value).trim().slice(0, 500));
       if (!SAFE_IMG.test(s)) throw new HttpError(422, `Image for ${path} must be a /path or https:// URL`);
       if (!imageHostAllowed(s)) throw new HttpError(422, `Image for ${path}: pick or upload it in the Media library (images from other websites can't be used).`);
       return s;

@@ -5,7 +5,6 @@ import ArVrShowcase from "@/app/components/custom-ar-vr-solution/ArVrShowcase";
 import ArVrWhy from "@/app/components/custom-ar-vr-solution/ArVrWhy";
 import ArVrApproach from "@/app/components/custom-ar-vr-solution/ArVrApproach";
 import ArVrCTA from "@/app/components/custom-ar-vr-solution/ArVrCTA";
-import ArVrResults from "@/app/components/custom-ar-vr-solution/ArVrResults";
 import ArVrContact from "@/app/components/custom-ar-vr-solution/ArVrContact";
 import { getSettings } from "../../../lib/cms";
 import { cmsMetadata } from "../../../lib/seo";
@@ -38,7 +37,6 @@ export default async function CustomArVrSolutionPage() {
           ["approach", <ArVrApproach key="approach" />],
           ["showcase", <ArVrShowcase key="showcase" />],
           ["why", <ArVrWhy key="why" />],
-          ["results", <ArVrResults key="results" />],
           ["contact", <ArVrContact key="contact" details={contact} />],
         ]}
       />

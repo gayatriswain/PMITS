@@ -165,7 +165,7 @@ export default function UiUxContactCTA() {
   };
 
   return (
-    <section id="contact" className="relative w-full min-h-[920px] lg:min-h-[1100px] bg-[#050b18] overflow-hidden font-sans pt-12 pb-16 sm:pt-14 sm:pb-24 flex flex-col justify-between">
+    <section id="contact" className="relative w-full min-h-[920px] lg:min-h-[1100px] bg-[#050b18] overflow-hidden font-sans pt-8 pb-12 sm:pt-10 sm:pb-16 flex flex-col justify-between">
       {/* ---------------- BACKGROUND IMAGE (uiux.webp) ---------------- */}
       <div className="absolute inset-0 z-0 overflow-hidden [container-type:size]">
         <div style={coverBox}>
@@ -249,7 +249,7 @@ export default function UiUxContactCTA() {
 
             {/* Main Headline */}
             <motion.h2
-              className="text-h2 mt-5 font-normal tracking-tight text-white"
+              className="text-h2 mt-5 font-bold tracking-tight text-white"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -257,7 +257,7 @@ export default function UiUxContactCTA() {
             >
               <span className={`${dmSerif.className} block`}>{html($t("UiUxContactCTA__t4", "Have a project"))}</span>
               <span className={`${dmSerif.className} block`}>{html($t("UiUxContactCTA__t5", "in mind?"))}</span>
-              <span className={`${dmSerif.className} block italic text-[#2dd4bf]`}>
+              <span className={`${dmSerif.className} block text-[#2dd4bf]`}>
                 {html($t("UiUxContactCTA__t6", "It starts here."))}</span>
             </motion.h2>
 
@@ -328,7 +328,7 @@ export default function UiUxContactCTA() {
               <span className="inline-flex w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 items-center justify-center text-2xl shadow-[0_0_20px_rgba(52,211,153,0.3)]">
                 ✓
               </span>
-              <h3 className={`text-h5 ${dmSerif.className} mt-3 text-white font-normal`}>
+              <h3 className={`text-h5 ${dmSerif.className} mt-3 text-white font-bold`}>
                 {html($t("UiUxContactCTA__t13", "Thank you! We've received your project details."))}</h3>
               <p className="text-small mt-1 text-slate-300">
                 {rich($t("UiUxContactCTA__t14", "Our design experts will reach out within 24 hours to schedule your consultation."))}</p>

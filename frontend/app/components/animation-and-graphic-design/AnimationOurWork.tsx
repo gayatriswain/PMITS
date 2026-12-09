@@ -127,7 +127,7 @@ const workItems__cms: WorkItem[] = [
 
 // Card layout (vw units): wide centre card, narrower side cards, edge cards bleed off-screen
 const DESKTOP_LAYOUT = { center: 26, side: 16, gap: 0.6, centerH: "20vw", sideH: "19.5vw" };
-const MOBILE_LAYOUT = { center: 62, side: 36, gap: 2, centerH: "280px", sideH: "270px" };
+const MOBILE_LAYOUT = { center: 62, side: 36, gap: 2, centerH: "322px", sideH: "310px" };
 
 function getCardPose(offset: number, layout: typeof DESKTOP_LAYOUT) {
   const abs = Math.abs(offset);
@@ -148,42 +148,6 @@ const CARD_SKEW = -10;
 
 // Image takes the top 66% of every card; background and image share this slant pivot so their edges line up
 const IMAGE_RATIO = 66;
-
-/* =========================================================================
-   MONOCHROME BRAND LOGOS (Trusted-by strip)
-   ========================================================================= */
-
-function TrustedLogos() {
-  const $t = useCmsText();
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-slate-700">
-      <div className="flex items-center gap-1.5">
-        <div className="w-6 h-6 rounded bg-slate-700 text-white text-[11px] font-black flex items-center justify-center">{html($t("AnimationOurWork__t1", "B"))}</div>
-        <div className="leading-none">
-          <div className="text-[13px] font-black tracking-tight">{html($t("AnimationOurWork__t2", "BYJU'S"))}</div>
-          <div className="text-[7px] font-bold text-slate-500">{html($t("AnimationOurWork__t3", "The Learning App"))}</div>
-        </div>
-      </div>
-      <div className="flex items-center gap-1">
-        <svg className="w-5 h-3" viewBox="0 0 28 16" fill="none" stroke="currentColor" strokeWidth="2.4">
-          <circle cx="6" cy="8" r="5" />
-          <circle cx="22" cy="8" r="5" />
-          <path d="M11 6.5C13 5 15 5 17 6.5" strokeLinecap="round" />
-        </svg>
-        <span className="text-[14px] font-bold lowercase">lenskart</span>
-      </div>
-      <span className="text-[18px] font-black tracking-tighter">{html($t("AnimationOurWork__t4", "OYO"))}</span>
-      <div className="flex items-center gap-1">
-        <svg className="w-4 h-3.5" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M2 17L7 4L12 14L17 4L22 17" />
-        </svg>
-        <span className="text-[13px] font-extrabold">{html($t("AnimationOurWork__t5", "Myntra"))}</span>
-      </div>
-      <span className="text-[17px] font-black lowercase">boat</span>
-      <span className="text-[15px] font-black italic lowercase">zomato</span>
-    </div>
-  );
-}
 
 /* =========================================================================
    MAIN COMPONENT: AnimationOurWork
@@ -249,7 +213,7 @@ export default function AnimationOurWork() {
   };
 
   return (
-    <section className="relative w-full bg-[#fbfcfe] pt-16 sm:pt-20 pb-12 sm:pb-16 overflow-hidden font-sans">
+    <section className="relative w-full bg-[#fbfcfe] pt-8 sm:pt-12 pb-8 sm:pb-12 overflow-hidden font-sans">
       {/* Giant faint brush watermark */}
       <div className="absolute top-6 right-[4%] hidden md:block pointer-events-none select-none">
         <div className="font-caveat font-bold uppercase text-[110px] lg:text-[150px] leading-[0.85] text-slate-200/60 -rotate-6 tracking-wide">
@@ -342,7 +306,7 @@ export default function AnimationOurWork() {
         onMouseLeave={() => setIsPaused(false)}
       >
         {/* Stage: full-width; the card that lands in the centre grows wide and turns dark */}
-        <div className="relative w-full h-[300px] lg:h-[22vw] overflow-hidden">
+        <div className="relative w-full h-[345px] lg:h-[22vw] overflow-hidden">
           {filteredItems.map((item, index) => {
             const offset = getOffset(index);
             const pose = getCardPose(offset, layout);
@@ -429,7 +393,7 @@ export default function AnimationOurWork() {
                   </div>
 
                   {/* Text: dark on the white side cards, white on the dark centre card */}
-                  <div className={`relative pr-3 transition-[padding] duration-700 ${isActive ? "pt-3 pl-5" : "pt-3 pl-4"}`}>
+                  <div className={`relative pr-3 transition-[padding] duration-700 ${isActive ? "pt-2.5 pl-5" : "pt-3 pl-4"}`}>
                     <span
                       className={`text-[9.5px] font-black tracking-[0.16em] uppercase transition-colors duration-700 ${
                         isActive ? "text-[#2dd4bf]" : item.categoryColor
@@ -485,18 +449,11 @@ export default function AnimationOurWork() {
         </div>
       </div>
 
-      {/* ======================= BOTTOM BAR: Trusted By + CTA ======================= */}
-      <Container className="relative z-10 mt-10 sm:mt-12">
+      {/* ======================= BOTTOM BAR: CTA ======================= */}
+      <Container className="relative z-10 mt-6 sm:mt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Trusted by */}
-          <div className="lg:col-span-6">
-            <p className="text-[10.5px] font-black tracking-[0.2em] text-[#0d9488] uppercase mb-4">
-              {rich($t("AnimationOurWork__t18", "Trusted by forward-thinking brands"))}</p>
-            <TrustedLogos />
-          </div>
-
           {/* CTA */}
-          <div className="lg:col-span-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 lg:pl-8 lg:border-l border-slate-200">
+          <div className="lg:col-span-12 flex flex-col sm:flex-row items-start sm:items-center justify-center gap-5 sm:gap-8 max-w-4xl mx-auto w-full rounded-3xl sm:rounded-full border border-slate-200/80 bg-white px-6 py-4 shadow-[0_12px_40px_-10px_rgba(15,35,80,0.08)]">
             <div className="relative flex-shrink-0">
               <div className="absolute -inset-3 rounded-full border border-slate-200/80" />
               <div className="w-14 h-14 rounded-full bg-[#0f5e63] text-white flex items-center justify-center shadow-[0_10px_25px_-6px_rgba(13,148,136,0.55)]">

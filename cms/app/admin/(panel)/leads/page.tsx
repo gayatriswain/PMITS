@@ -8,5 +8,5 @@ export const metadata: Metadata = { title: "Leads" };
 export default async function Page() {
   const { user, allowed } = await requirePage("leads.read");
   if (!allowed) return <NoAccess />;
-  return <EnquiryList kind="leads" canExport={can(user.role, "leads.export")} />;
+  return <EnquiryList kind="leads" canExport={can(user.role, "leads.export")} canWrite={can(user.role, "leads.write")} canDelete={can(user.role, "leads.delete")} />;
 }

@@ -4,12 +4,24 @@ import React, { useState } from 'react';
 import { submitEnquiry } from '@/lib/forms';
 import Honeypot from '@/components/cms/Honeypot';
 import { motion } from 'framer-motion';
-import { useCmsText } from "@/components/cms/SectionContent";
+import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
 
+/** Brand logos under the form: upload an image per brand in the CMS (rows without an image are not shown). */
+const LOGOS__cms = [
+  { name: "LUXEVA HOME", image: "" },
+  { name: "URBAN BEAST", image: "" },
+  { name: "NOIR ATELIER", image: "" },
+  { name: "PURELEAF", image: "" },
+  { name: "Velora", image: "" },
+];
+
 export default function ShopifyResultsAndForm() {
   const $t = useCmsText();
+  const logoImages = useCmsData("ShopifyResultsAndForm__BRAND_LOGOS", LOGOS__cms).filter((l) => l.image);
+  // repeat a short list so one copy of the marquee is always wider than the visible strip (no gap while sliding)
+  const marqueeLogos = logoImages.length ? Array.from({ length: Math.ceil(8 / logoImages.length) * logoImages.length }, (_, i) => logoImages[i % logoImages.length]) : [];
   const [hp, setHp] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -125,7 +137,7 @@ export default function ShopifyResultsAndForm() {
           <div className="flex flex-col lg:flex-row gap-12 border-b border-slate-100 pb-12 mb-8">
             
             {/* Left Column: Graphics and USP */}
-            <div className="lg:w-[50%] flex flex-col">
+            <div className="lg:w-[50%] flex flex-col relative">
               <h3 className="text-h3 font-black text-[#0f2333] mb-4">{rich($t("ShopifyResultsAndForm__t15m", "Let's Build Your<br><span class=\"text-[#0d9488]\">Shopify Store.</span>"))}</h3>
               <p className="text-body text-slate-500 font-medium mb-8 max-w-[280px]">{rich($t("ShopifyResultsAndForm__t17m", "Tell us what you're selling.<br>We'll show you how we can turn it into your best-selling store."))}</p>
 
@@ -156,10 +168,10 @@ export default function ShopifyResultsAndForm() {
                 </div>
 
                 {/* Laptop Mockup Image Placeholder */}
-                <div className="flex-1 relative -mt-16 ml-4 hidden md:block">
-                  <img src={$t("ShopifyResultsAndForm__t25", "/shopify5.webp")} alt={$t("ShopifyResultsAndForm__t26", "Shopify Design")} className="w-full h-auto object-contain drop-shadow-2xl scale-110 origin-bottom-right" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <div className="hidden md:block absolute right-0 top-0 w-[62%] pointer-events-none">
+                  <img src={$t("ShopifyResultsAndForm__t25", "/shopify5.webp")} alt={$t("ShopifyResultsAndForm__t26", "Shopify Design")} className="block w-full h-auto object-contain drop-shadow-2xl -mt-[7%]" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   {/* Handwritten text */}
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rotate-[-2deg]">
+                  <div className="relative -mt-[9%] text-center whitespace-nowrap rotate-[-2deg]">
                     <span className="font-['Caveat',_cursive] italic text-[#0b3b35] text-[20px] font-bold">{html($t("ShopifyResultsAndForm__t27", "Smart Design. Real Results."))}</span>
                   </div>
                 </div>
@@ -169,7 +181,7 @@ export default function ShopifyResultsAndForm() {
 
             {/* Right Column: Form */}
             <div className="lg:w-[50%] lg:pl-10">
-              <form className="relative flex flex-col gap-4" onSubmit={handleSubmit}>
+              <form className="relative flex flex-col gap-4 rounded-3xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/80 p-5 shadow-[0_18px_45px_-22px_rgba(15,35,51,0.22)] md:p-6" onSubmit={handleSubmit}>
                 <Honeypot value={hp} onChange={setHp} />
                 {sent ? (
                   <div className="rounded-xl border border-emerald-100 bg-white px-6 py-10 text-center">
@@ -239,7 +251,7 @@ export default function ShopifyResultsAndForm() {
                   {html($t("ShopifyResultsAndForm__t40", "100% Confidential. No spam. Just expert advice."))}</div>
 
                 {/* Features below form */}
-                <div className="flex items-center justify-between mt-4 px-2">
+                <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-teal-100/70 bg-teal-50/50 px-4 py-3">
                   <div className="flex items-center gap-2">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     <div>
@@ -269,17 +281,28 @@ export default function ShopifyResultsAndForm() {
 
           {/* Bottom Logos Section */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 px-4">
-            <div className="flex items-center justify-between md:justify-start lg:justify-between gap-8 lg:gap-12 flex-wrap flex-1 opacity-70 grayscale hover:grayscale-0 transition-all duration-300 lg:pr-12">
-              {/* Logo 1 */}
-              <div className="font-serif text-[16px] font-bold tracking-widest text-[#0f2333]">{html($t("ShopifyResultsAndForm__t47", "LUXEVA "))}<span className="text-[10px] font-sans font-normal tracking-normal block text-center -mt-1">{html($t("ShopifyResultsAndForm__t48", "HOME"))}</span></div>
-              {/* Logo 2 */}
-              <div className="font-sans text-[14px] font-black tracking-tight flex items-center gap-1 text-[#0f2333]"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> {html($t("ShopifyResultsAndForm__t49", "URBAN BEAST"))}</div>
-              {/* Logo 3 */}
-              <div className="font-serif text-[16px] font-light tracking-[0.2em] text-[#0f2333]">{html($t("ShopifyResultsAndForm__t50", "NOIR "))}<span className="text-[9px] font-sans font-normal tracking-normal block text-center -mt-1">{html($t("ShopifyResultsAndForm__t51", "ATELIER"))}</span></div>
-              {/* Logo 4 */}
-              <div className="font-sans text-[14px] font-bold text-[#0f2333] flex flex-col items-center leading-none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg> <span className="mt-1">{html($t("ShopifyResultsAndForm__t52", "PURELEAF"))}</span></div>
-              {/* Logo 5 */}
-              <div className="font-serif text-[15px] tracking-widest text-[#0f2333] italic">{html($t("ShopifyResultsAndForm__t53", "Velora"))}</div>
+            {/* Brand logos: infinite marquee (the row is rendered twice; the track slides by exactly one copy) */}
+            <div
+              className="relative min-w-0 w-full flex-1 overflow-hidden opacity-80 grayscale transition-all duration-300 hover:grayscale-0"
+              style={{
+                maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
+                WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
+              }}
+            >
+              {logoImages.length > 0 && (
+                <div className="animate-ticker-x flex w-max items-center motion-reduce:animate-none" style={{ animationDuration: "28s" }}>
+                  {[0, 1].map((copy) => (
+                    <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1 || undefined}>
+                      {marqueeLogos.map((l, i) => (
+                        <div key={`${copy}-${i}`} className="shrink-0 px-8 lg:px-10">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={l.image} alt={copy === 0 ? l.name : ""} className="h-12 w-auto max-w-[190px] object-contain" />
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col items-end shrink-0 border-l border-slate-100 pl-6">

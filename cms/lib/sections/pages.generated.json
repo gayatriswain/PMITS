@@ -308,11 +308,6 @@
         "label": "Ar Vr Why"
       },
       {
-        "key": "results",
-        "component": "ArVrResults",
-        "label": "Ar Vr Results"
-      },
-      {
         "key": "contact",
         "component": "ArVrContact",
         "label": "Ar Vr Contact"

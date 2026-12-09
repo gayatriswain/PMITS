@@ -66,7 +66,7 @@ export default function WebHostingResponsibility() {
   const input = "w-full bg-transparent text-slate-700 outline-none placeholder:text-slate-500";
 
   return (
-    <section id="hosting-recommendation" className="bg-white pb-10 sm:pb-16 lg:pb-24">
+    <section id="hosting-recommendation" className="bg-white pb-8 sm:pb-12 lg:pb-16">
       <Container>
         <motion.div
           className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[28px] bg-[radial-gradient(ellipse_at_20%_30%,#0d4752_0%,#062b37_45%,#04212c_100%)] px-6 pb-6 pt-8 shadow-[0_30px_70px_-30px_rgba(4,33,44,0.8)] sm:px-10"
@@ -85,16 +85,16 @@ export default function WebHostingResponsibility() {
               <h2 className="text-h2 font-heading mt-5 font-bold leading-[1.08] text-white">{rich($t("WebHostingResponsibility__t3m", "<span class=\"block\">Your Website.</span><span class=\"block text-[#3fd3b8]\">Our Responsibility.</span>"))}</h2>
               <p className="text-body mt-4 max-w-[440px] text-white/80">{rich($t("WebHostingResponsibility__t5", "Leave the hosting to us. We'll keep your website fast, secure, available, and ready to grow."))}</p>
 
-              <div className="relative mx-auto mt-6 grid max-w-[460px] grid-cols-[56px_1fr_56px] items-center gap-3">
+              <div className="relative mx-auto mt-5 grid max-w-[400px] grid-cols-[56px_1fr_56px] items-center gap-3">
                 <div className="space-y-10">
-                  {ORBIT_ICONS.slice(0, 2).map((Icon, i) => (
-                    <span key={i} className="grid h-14 w-14 place-items-center rounded-full border border-white/20 bg-white/5"><Icon className="h-6 w-6 text-white/90" /></span>
+                  {[ORBIT_ICONS[0], ORBIT_ICONS[2]].map((Icon, i) => (
+                    <span key={i} className="relative grid h-14 w-14 place-items-center rounded-full border border-white/20 bg-white/5"><Icon className="h-6 w-6 text-white/90" /><i aria-hidden className="absolute left-full top-1/2 hidden h-0 w-5 border-t border-dotted border-[#3fd3b8]/60 sm:block" /></span>
                   ))}
                 </div>
                 <Image src={$t("WebHostingResponsibility__t6", "/web-hosting/responsibility-laptop.webp")} alt={$t("WebHostingResponsibility__t7", "Laptop protected by a security shield on a server platform")} width={401} height={326} className="edge-fade h-auto w-full mix-blend-screen" />
                 <div className="space-y-10">
-                  {ORBIT_ICONS.slice(2).map((Icon, i) => (
-                    <span key={i} className="grid h-14 w-14 place-items-center rounded-full border border-white/20 bg-white/5"><Icon className="h-6 w-6 text-white/90" /></span>
+                  {[ORBIT_ICONS[1], ORBIT_ICONS[3]].map((Icon, i) => (
+                    <span key={i} className="relative grid h-14 w-14 place-items-center rounded-full border border-white/20 bg-white/5"><Icon className="h-6 w-6 text-white/90" /><i aria-hidden className="absolute right-full top-1/2 hidden h-0 w-5 border-t border-dotted border-[#3fd3b8]/60 sm:block" /></span>
                   ))}
                 </div>
               </div>
@@ -112,7 +112,7 @@ export default function WebHostingResponsibility() {
             </div>
 
             {/* form */}
-            <div className="self-start rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+            <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8 lg:self-center">
               <h3 className="text-h5 font-heading font-bold" style={{ color: NAVY }}>{html($t("WebHostingResponsibility__t8", "Tell us about your website."))}</h3>
               <p className="text-caption mt-1 text-slate-500">{html($t("WebHostingResponsibility__t9", "We'll recommend the perfect hosting for you."))}</p>
               {sent ? (

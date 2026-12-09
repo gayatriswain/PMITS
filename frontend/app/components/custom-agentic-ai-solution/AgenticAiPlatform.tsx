@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
+import TrustedBar from "../shared/TrustedBar";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -86,15 +87,6 @@ const proof__cms = [
   { icon: I.layers, title: "Scalable Solutions", desc: "Built to grow with your business." },
   { icon: I.cogs, title: "Flexible & Custom", desc: "Tailored to your unique needs." },
   { icon: I.coin, title: "ROI-Focused", desc: "Solutions that drive real value." },
-];
-
-export const logos = [
-  { name: "REGAL", sub: "HOSPITALITY", mark: "M4 18l2-10 5 5 5-5 2 10Z", serif: true },
-  { name: "NEXORA", sub: "TECHNOLOGIES", mark: "M5 19V5l14 14V5" },
-  { name: "ZENITH", sub: "FINANCIAL", mark: "M12 3l8 4.500v9L12 21l-8-4.500v-9ZM8.500 10h7l-7 5h7" },
-  { name: "PIVOTAL", sub: "SOLUTIONS", mark: "M5 5h8a4 4 0 0 1 0 8H5ZM5 13v6" },
-  { name: "ALPHORA", sub: "INDUSTRIES", mark: "M12 4 4 20h4l4-9 4 9h4Z" },
-  { name: "SUMMIT", sub: "HEALTHCARE", mark: "M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7Z" },
 ];
 
 /* =========================================================================
@@ -363,22 +355,8 @@ export default function AgenticAiPlatform() {
         </motion.div>
 
         {/* Trusted by */}
-        <div className="mt-8 text-center">
-          <div className="text-[10.5px] font-extrabold tracking-[0.16em] text-[#0f4a6a] uppercase">
-            {html($t("AgenticAiPlatform__t20", "Trusted by forward-thinking businesses worldwide"))}</div>
-          <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 items-center lg:divide-x divide-slate-200">
-            {logos.map((l) => (
-              <div key={l.name} className="flex items-center justify-center gap-2 text-[#0b2a4a] opacity-90">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" fill="currentColor">
-                  <path d={l.mark} fillRule="evenodd" />
-                </svg>
-                <div className="text-left leading-none">
-                  <div className={`text-[14px] font-extrabold tracking-wide ${l.serif ? "font-serif" : ""}`}>{l.name}</div>
-                  <div className="mt-0.5 text-[6.5px] font-semibold tracking-[0.18em] text-slate-500">{l.sub}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-8">
+          <TrustedBar />
         </div>
 
         {/* Proof strip */}

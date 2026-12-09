@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CalendarDays, Clock, Mail, MapPin, MessagesSquare, Phone, Quote, Rocket, TrendingUp, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Mail, MapPin, MessagesSquare, Phone, Quote, Rocket, TrendingUp, User, type LucideIcon } from "lucide-react";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
@@ -23,9 +23,43 @@ const perks__cms = [
   { title: "Custom Solutions", text: "Tailored strategies for your unique goals." },
   { title: "End-to-End Support", text: "From concept to deployment and beyond." },
 ];
-/** Client logos and a client quote: left empty on purpose - fill them with real, approved clients in the CMS. */
-const logos__cms: { name: string; logo: string }[] = [];
-const quote__cms = { text: "", name: "", role: "", photo: "", metric: "", metricLabel: "" };
+/**
+ * Sample "social proof" content so the section shows its full layout. Replace it in the CMS
+ * (Admin -> Custom AR/VR -> Contact) with real, approved clients and a real client quote before launch.
+ * A logo left empty is shown as the client's name in text.
+ */
+const logos__cms: { name: string; logo: string }[] = [
+  { name: "Mahindra", logo: "" },
+  { name: "SIEMENS", logo: "" },
+  { name: "DAIKIN", logo: "" },
+  { name: "Godrej", logo: "" },
+  { name: "Carrier", logo: "" },
+  { name: "BOSCH", logo: "" },
+];
+const brands__cms = {
+  count: "50+ Brands",
+  label: "Growing with Immersive Solutions",
+  avatars: [{ photo: "" }, { photo: "" }, { photo: "" }],
+};
+const quote__cms = {
+  text: "The VR training solution transformed our onboarding process completely. Engagement is up and training completion time is down.",
+  name: "Rohit Mehta",
+  role: "Head of Learning & Development, Mahindra Group",
+  photo: "",
+  metric: "2.6x",
+  metricLabel: "Training Efficiency Improvement",
+};
+
+/** Round photo, or a soft placeholder when none is uploaded. */
+function Avatar({ src, alt, className = "h-10 w-10" }: { src?: string; alt: string; className?: string }) {
+  return src ? (
+    <Image src={src} alt={alt} width={48} height={48} className={`${className} rounded-full object-cover ring-2 ring-white`} />
+  ) : (
+    <span className={`${className} grid place-items-center rounded-full bg-gradient-to-br from-[#c9c2f8] to-[#8f7cf0] text-white ring-2 ring-white`}>
+      <User className="h-1/2 w-1/2" strokeWidth={1.8} />
+    </span>
+  );
+}
 
 /** "Ready to create real impact together?" - consultation call to action with contact details from Settings. */
 export default function ArVrContact({ details }: { details: ArVrContactDetails }) {
@@ -33,6 +67,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
   const perks = useCmsData("ArVrContact__perks", perks__cms);
   const logos = useCmsData("ArVrContact__logos", logos__cms).filter((l) => l.name || l.logo);
   const quote = useCmsData("ArVrContact__quote", quote__cms);
+  const brands = useCmsData("ArVrContact__brands", brands__cms);
   const reduce = !!useReducedMotion();
   const contacts = [
     details.address && { icon: cmsIcon("ArVrContact__i4", MapPin), label: $t("ArVrContact__t1", "Our Office"), value: details.address },
@@ -42,7 +77,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
   ].filter(Boolean) as { icon: LucideIcon; label: string; value: string; href?: string }[];
 
   return (
-    <section id="ar-vr-contact" className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_60%,#ffffff_0%,#f3f2f6_60%,#eeedf2_100%)] pb-12 pt-16 lg:pt-24">
+    <section id="ar-vr-contact" className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_60%,#ffffff_0%,#f3f2f6_60%,#eeedf2_100%)] pb-10 pt-12 lg:pt-16">
       <Container className="relative">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
           <p className="text-[13px] font-bold uppercase tracking-[0.2em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t5", "Let's build your next"))}</p>
@@ -69,26 +104,46 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
           })}
         </ul>
 
-        <div className="relative mx-auto mt-10 grid max-w-[1240px] items-center gap-6 lg:grid-cols-[1fr_360px_1fr]">
-          {/* client logos (only when filled in the CMS) */}
-          <div className="order-2 lg:order-1">
+        <div className="relative mx-auto mt-10 grid max-w-[1240px] items-center gap-6 pb-14 lg:gap-x-16 lg:grid-cols-[1fr_360px_1fr] lg:pb-12 lg:[perspective:1300px]">
+          {/* dotted connectors between the three cards (desktop) */}
+          <svg aria-hidden className="pointer-events-none absolute left-[calc(50%-180px-92px)] top-1/2 hidden h-12 w-[92px] -translate-y-1/2 overflow-visible lg:block" viewBox="0 0 92 48" fill="none">
+            <path d="M0 22 C40 22, 52 40, 92 36" stroke="#b9aef6" strokeWidth="1.2" strokeDasharray="2.5 3.5" strokeLinecap="round" />
+            <circle cx="0" cy="22" r="6" fill="rgba(124,92,246,0.18)" /><circle cx="0" cy="22" r="3" fill="#7c5cf6" />
+          </svg>
+          <svg aria-hidden className="pointer-events-none absolute right-[calc(50%-180px-92px)] top-1/2 hidden h-12 w-[92px] -translate-y-1/2 overflow-visible lg:block" viewBox="0 0 92 48" fill="none">
+            <path d="M0 36 C40 40, 52 22, 92 22" stroke="#b9aef6" strokeWidth="1.2" strokeDasharray="2.5 3.5" strokeLinecap="round" />
+            <circle cx="92" cy="22" r="6" fill="rgba(124,92,246,0.18)" /><circle cx="92" cy="22" r="3" fill="#7c5cf6" />
+          </svg>
+          {/* client logos */}
+          <div className="order-2 lg:order-1 lg:[transform-origin:100%_50%] lg:[transform:translateX(8px)_scale(0.94)_rotateY(25deg)_rotateZ(-2deg)]">
             {logos.length > 0 && (
-              <motion.div className="rounded-2xl border border-white bg-white/70 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.45)] backdrop-blur lg:-rotate-2" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
-                <p className="text-center text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t10", "Trusted by innovative leaders"))}</p>
-                <ul className="mt-5 grid grid-cols-3 items-center gap-5">
+              <motion.div className="relative rounded-2xl border border-white/70 bg-white/35 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.35)] backdrop-blur-md" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
+                <p className="text-center text-[11.5px] font-bold uppercase tracking-[0.16em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t10", "Trusted by innovative leaders"))}</p>
+                <ul className="mt-6 grid grid-cols-3 items-center gap-x-4 gap-y-7 pb-6">
                   {logos.map((l, i) => (
                     <li key={i} className="flex justify-center">
-                      {l.logo ? <Image src={l.logo} alt={l.name} width={120} height={40} className="h-8 w-auto object-contain opacity-80 grayscale" /> : <span className="text-[14px] font-bold text-slate-600">{l.name}</span>}
+                      {l.logo ? <Image src={l.logo} alt={l.name} width={120} height={40} unoptimized={/[.]svg([?#]|$)/i.test(l.logo)} className="h-8 w-auto max-w-[110px] object-contain opacity-80" /> : <span className="text-[15px] font-extrabold tracking-tight text-slate-600">{l.name}</span>}
                     </li>
                   ))}
                 </ul>
+                {brands.count && (
+                  <div className="absolute -bottom-9 left-5 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/60 py-2.5 pl-3 pr-5 shadow-[0_18px_36px_-18px_rgba(15,21,53,0.45)] backdrop-blur-md">
+                    <span className="flex -space-x-2">
+                      {brands.avatars.map((a, i) => <Avatar key={i} src={a.photo} alt="" className="h-8 w-8" />)}
+                    </span>
+                    <span className="leading-tight">
+                      <span className="block text-[13px] font-bold" style={{ color: NAVY }}>{brands.count}</span>
+                      <span className="block text-[11px] text-slate-500">{brands.label}</span>
+                    </span>
+                  </div>
+                )}
               </motion.div>
             )}
           </div>
 
           {/* consultation card */}
           <motion.div
-            className="order-1 rounded-2xl border border-white bg-white/80 px-7 py-8 text-center shadow-[0_0_0_6px_rgba(124,92,246,0.08),0_30px_60px_-30px_rgba(91,67,232,0.6)] backdrop-blur lg:order-2"
+            className="order-1 rounded-2xl border border-white/80 bg-white/55 px-7 py-8 text-center shadow-[0_0_0_6px_rgba(124,92,246,0.08),0_30px_60px_-30px_rgba(91,67,232,0.6)] backdrop-blur lg:order-2"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -106,27 +161,27 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
             </Link>
           </motion.div>
 
-          {/* client quote (only when filled in the CMS) */}
-          <div className="order-3">
+          {/* client quote */}
+          <div className="order-3 lg:[transform-origin:0%_50%] lg:[transform:translateX(-8px)_scale(0.94)_rotateY(-25deg)_rotateZ(2deg)]">
             {quote.text && (
-              <motion.figure className="relative rounded-2xl border border-white bg-white/70 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.45)] backdrop-blur lg:rotate-2" initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
+              <motion.figure className="relative rounded-2xl border border-white/70 bg-white/35 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.35)] backdrop-blur-md" initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
                 <CmsIcon k="ArVrContact__i9" icon={Quote} className="h-7 w-7 fill-current" style={{ color: PURPLE }} />
-                <blockquote className="text-small mt-3 leading-relaxed text-slate-700">{quote.text}</blockquote>
+                <blockquote className="mt-3 text-[14px] leading-relaxed text-slate-700">{quote.text}</blockquote>
                 {quote.name && (
-                  <figcaption className="mt-4 flex items-center gap-3">
-                    {quote.photo && <Image src={quote.photo} alt={quote.name} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />}
+                  <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-200/70 pt-4">
+                    <Avatar src={quote.photo} alt={quote.name} className="h-11 w-11" />
                     <span>
-                      <span className="block text-[13px] font-bold" style={{ color: NAVY }}>{quote.name}</span>
-                      {quote.role && <span className="block text-[11px] text-slate-500">{quote.role}</span>}
+                      <span className="block text-[13.5px] font-bold" style={{ color: NAVY }}>{quote.name}</span>
+                      {quote.role && <span className="block max-w-[200px] text-[11.5px] leading-snug text-slate-500">{quote.role}</span>}
                     </span>
                   </figcaption>
                 )}
                 {quote.metric && (
-                  <div className="absolute -bottom-10 right-4 flex items-center gap-3 rounded-xl border border-white bg-white px-4 py-3 shadow-lg">
-                    <CmsIcon k="ArVrContact__i10" icon={TrendingUp} className="h-6 w-6" style={{ color: PURPLE }} />
+                  <div className="absolute -bottom-9 right-4 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/60 px-4 py-3 shadow-[0_18px_36px_-18px_rgba(15,21,53,0.45)] backdrop-blur-md">
+                    <CmsIcon k="ArVrContact__i10" icon={TrendingUp} className="h-7 w-7" style={{ color: PURPLE }} />
                     <span>
-                      <span className="block text-h5 font-heading font-bold" style={{ color: PURPLE }}>{quote.metric}</span>
-                      <span className="block text-[11px] text-slate-600">{quote.metricLabel}</span>
+                      <span className="block text-[22px] font-heading font-extrabold leading-none" style={{ color: NAVY }}>{quote.metric}</span>
+                      <span className="mt-0.5 block max-w-[130px] text-[10.5px] leading-snug text-slate-500">{quote.metricLabel}</span>
                     </span>
                   </div>
                 )}

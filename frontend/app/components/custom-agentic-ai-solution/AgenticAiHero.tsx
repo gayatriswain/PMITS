@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
+import YouTubeModal from "../shared/YouTubeModal";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -486,6 +487,8 @@ function Heading() {
 
 function Buttons() {
   const $t = useCmsText();
+  // YouTube link of the "See How It Works" popup (editable in admin as the button's link).
+  const [video, setVideo] = useState<string | null>(null);
   return (
     <>
       <Link
@@ -494,16 +497,21 @@ function Buttons() {
       >
         {$t("AgenticAiHero__t45", "Build Your AI Agent")}<Icon d={D.arrow} className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
       </Link>
-      <Link
-        href={$t("AgenticAiHero__t46", "#how-it-works")}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 text-[#0b1f4a] font-semibold shadow-[0_10px_24px_-14px_rgba(15,35,80,0.35)] hover:border-[#0f8a83] transition-colors"
+      <a
+        href={$t("AgenticAiHero__v1", "https://www.youtube.com/watch?v=aqz-KE-bpKQ")}
+        onClick={(e) => {
+          e.preventDefault();
+          setVideo(e.currentTarget.href);
+        }}
+        className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 text-[#0b1f4a] font-semibold shadow-[0_10px_24px_-14px_rgba(15,35,80,0.35)] hover:border-[#0f8a83] transition-colors"
       >
         <span className="w-[18px] h-[18px] rounded-full border border-[#0b1f4a] flex items-center justify-center">
           <svg viewBox="0 0 24 24" className="w-2.5 h-2.5 ml-px" fill="currentColor">
             <path d={D.play} />
           </svg>
         </span>
-        {$t("AgenticAiHero__t47", "See How It Works")}</Link>
+        {$t("AgenticAiHero__t47", "See How It Works")}</a>
+      {video && <YouTubeModal url={video} onClose={() => setVideo(null)} />}
     </>
   );
 }

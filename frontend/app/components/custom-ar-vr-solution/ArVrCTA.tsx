@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
+import TrustedBar from "../shared/TrustedBar";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
@@ -118,46 +119,6 @@ const ORBIT = [
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
         <path d="M4 21V9.5L10 7v14H4zm8 0V3l8 3v15h-8z" opacity=".9" />
         <path d="M5.8 11.5h2.4v1.6H5.8zm0 3.2h2.4v1.6H5.8zm0 3.2h2.4v1.6H5.8zm8-9.6h1.6v1.6h-1.6zm3 0h1.6v1.6h-1.6zm-3 3.2h1.6v1.6h-1.6zm3 0h1.6v1.6h-1.6zm-3 3.2h1.6v1.6h-1.6zm3 0h1.6v1.6h-1.6z" fill="#fff" />
-      </svg>
-    ),
-  },
-];
-
-// Simple wordmarks for the "trusted by" row
-const BRANDS__cms = [
-  {
-    name: "AUTOMAX",
-    mark: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M12 3L3 21h4l5-10 5 10h4L12 3z" />
-      </svg>
-    ),
-  },
-  {
-    name: "BuildRight",
-    mark: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M5 4h8a4 4 0 010 8H5zM5 12h9a4 4 0 010 8H5z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Infratech",
-    mark: (
-      <svg {...I} className="h-5 w-5">
-        <circle cx="6" cy="6" r="2" />
-        <circle cx="18" cy="6" r="2" />
-        <circle cx="12" cy="18" r="2" />
-        <path d="M8 6h8M7 8l4 8M17 8l-4 8" />
-      </svg>
-    ),
-  },
-  { name: "NextGen", sub: "HEALTHCARE", mark: null },
-  {
-    name: "SmartSpace",
-    mark: (
-      <svg {...I} className="h-5 w-5">
-        <path d="M4 6a3 3 0 013-3h10a3 3 0 010 6H7a3 3 0 000 6h10a3 3 0 010 6H7a3 3 0 01-3-3" />
       </svg>
     ),
   },
@@ -290,11 +251,10 @@ function ConsultForm() {
 export default function ArVrCTA() {
   const $t = useCmsText();
   const FEATURES = useCmsData("ArVrCTA__FEATURES", FEATURES__cms);
-  const BRANDS = useCmsData("ArVrCTA__BRANDS", BRANDS__cms);
   return (
     <section
       id="contact-form"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f5ff] via-[#f7f7fd] to-white pb-14 pt-16 sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f5ff] via-[#f7f7fd] to-white pb-10 pt-12 sm:pt-16 lg:pb-14"
     >
       <Container className="relative">
         {/* Top: copy + archway artwork */}
@@ -445,22 +405,9 @@ export default function ArVrCTA() {
           <ConsultForm />
         </motion.div>
 
-        {/* Trusted by */}
-        <div className="mt-10 text-center">
-          <p className="text-caption text-slate-500">{rich($t("ArVrCTA__t19", "Trusted by forward-thinking brands across industries"))}</p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-slate-400">
-            {BRANDS.map((b) => (
-              <li key={b.name} className="flex items-center gap-2">
-                {b.mark}
-                <span className="flex flex-col items-start leading-none">
-                  <span className="text-[15px] font-bold tracking-tight">{b.name}</span>
-                  {"sub" in b && b.sub ? (
-                    <span className="mt-0.5 text-[8px] font-semibold tracking-[0.2em]">{b.sub}</span>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
+        {/* Trusted partners: shared strip (same component as the Portfolio page) */}
+        <div className="mt-8">
+          <TrustedBar />
         </div>
       </Container>
     </section>

@@ -71,14 +71,24 @@ function toBlocks(fields: FieldDef[]): Block[] {
   for (let i = 0; i < fields.length; i++) {
     const f = fields[i];
     const c = classify(f);
-    const next = fields[i + 1];
+    // A button's arrow icon sits between its link and its text in the code; look past icons so the
+    // link and text still end up side by side (the icons are listed right after the pair).
+    let n = i + 1;
+    while (fields[n] && classify(fields[n]).kind === "icon") n++;
+    const skipped = (c.kind === "link" || c.kind === "button") && n > i + 1 ? fields.slice(i + 1, n) : [];
+    const next = skipped.length ? fields[n] : fields[i + 1];
     const nc = next ? classify(next) : null;
+    const withIcons = () => {
+      for (const ic of skipped) out.push({ type: "single", kind: "icon", sub: classify(ic).sub, field: ic });
+    };
     if (c.kind === "link" && next && nc && (nc.kind === "button" || nc.kind === "text")) {
       out.push({ type: "button", href: f, text: next });
-      i++;
+      withIcons();
+      i = skipped.length ? n : i + 1;
     } else if (c.kind === "button" && next && nc?.kind === "link") {
       out.push({ type: "button", text: f, href: next });
-      i++;
+      withIcons();
+      i = skipped.length ? n : i + 1;
     } else if (c.kind === "image" && next && nc?.kind === "alt") {
       out.push({ type: "image", image: f, alt: next });
       i++;

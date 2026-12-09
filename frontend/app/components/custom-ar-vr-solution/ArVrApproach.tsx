@@ -7,6 +7,7 @@ import { animate, motion, useInView, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ChartColumn, Box, CodeXml, Rocket, ShieldCheck, Smile, Star, Users, Zap, ZoomIn, type LucideIcon } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -19,23 +20,13 @@ const fadeUp: Variants = {
   }),
 };
 
-const I = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.7,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-};
-
 // Artwork shown under each step. For now every step uses the same image; swap a step's
 // `image` for its own file in /public when it is ready.
-const STEP_IMAGE = "/Futuristic VR Sketchbook on Holographic Platform.webp";
 
 type Step = {
   title: string;
   text: string;
-  icon: React.ReactNode;
+  icon: LucideIcon;
   image: string;
   imageAlt: string;
 };
@@ -44,58 +35,36 @@ const STEPS__cms: Step[] = [
   {
     title: "Discover",
     text: "We dive deep into your goals, audience, and challenges to define the right experience.",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5" />
-      </svg>
-    ),
-    image: STEP_IMAGE,
+    icon: ZoomIn,
+    image: "/ar-vr-step-sketchbook.webp",
     imageAlt: "Sketchbook with VR concept drawings floating above a holographic platform",
   },
   {
     title: "Design",
     text: "We craft immersive concepts, interactions, and visual experiences that inspire.",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M12 3l2.2 5.2L19.5 9l-4 3.7 1 5.3L12 15.2 7.5 18l1-5.3-4-3.7 5.3-.8L12 3z" />
-      </svg>
-    ),
-    image: STEP_IMAGE,
+    icon: Star,
+    image: "/ar-vr-step-sketchbook.webp",
     imageAlt: "Design screens on a holographic platform",
   },
   {
     title: "Develop",
     text: "We build high-performance AR/VR solutions using the latest technologies.",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
-      </svg>
-    ),
-    image: STEP_IMAGE,
+    icon: CodeXml,
+    image: "/ar-vr-step-sketchbook.webp",
     imageAlt: "Code editor on a holographic platform",
   },
   {
     title: "Deploy",
     text: "We launch and integrate seamlessly across platforms for maximum impact.",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M14 4c3.5 0 6 2.5 6 6-3 1-5 3-6 6l-4-4c3-1 5-3 6-6" />
-        <path d="M10 12l-4 1-2 3 4 1M12 14l-1 4-3 2-1-4M15 8.5h.01" />
-      </svg>
-    ),
-    image: STEP_IMAGE,
+    icon: Rocket,
+    image: "/ar-vr-step-sketchbook.webp",
     imageAlt: "Cloud launch on a holographic platform",
   },
   {
     title: "Optimize",
     text: "We analyze, iterate, and optimize to ensure continuous engagement and growth.",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M4 20V11M10 20V5M16 20v-7M22 20H2" />
-      </svg>
-    ),
-    image: STEP_IMAGE,
+    icon: ChartColumn,
+    image: "/ar-vr-step-sketchbook.webp",
     imageAlt: "Performance dashboard on a holographic platform",
   },
 ];
@@ -105,57 +74,31 @@ const STATS__cms = [
     value: 50,
     suffix: "K+",
     label: "Training Hours Delivered",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <circle cx="9" cy="8" r="3.2" />
-        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-        <circle cx="17" cy="9" r="2.4" />
-        <path d="M17 14.2c2.4 0 4 1.7 4 4.3" />
-      </svg>
-    ),
+    icon: Users,
   },
   {
     value: 100,
     suffix: "+",
     label: "Projects Completed",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2L12 2.5z" />
-        <path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5" />
-      </svg>
-    ),
+    icon: Box,
   },
   {
     value: 1,
     suffix: "K+",
     label: "Happy Clients",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M8.5 14c.9 1.3 2 2 3.5 2s2.6-.7 3.5-2M9 9.5h0M15 9.5h0" />
-      </svg>
-    ),
+    icon: Smile,
   },
   {
     value: 10,
     suffix: "+",
     label: "Industries Served",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z" />
-      </svg>
-    ),
+    icon: Zap,
   },
   {
     value: 98,
     suffix: "%",
     label: "Client Satisfaction Rate",
-    icon: (
-      <svg {...I} className="h-6 w-6">
-        <path d="M12 2.5l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10v-6l8-3z" />
-        <path d="M8.5 12l2.5 2.5 4.5-5" />
-      </svg>
-    ),
+    icon: ShieldCheck,
   },
 ];
 
@@ -263,7 +206,7 @@ export default function ArVrApproach() {
   return (
     <section
       id="approach"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-white via-[#f5f5ff] to-[#f4f5ff] pb-14 pt-16 sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-white via-[#f5f5ff] to-[#f4f5ff] pb-10 pt-12 sm:pt-16 lg:pb-14"
     >
       {/* soft arc behind the heading */}
       <div
@@ -365,7 +308,7 @@ export default function ArVrApproach() {
                     className="relative grid h-[68px] w-[68px] place-items-center rounded-full bg-white/80 text-[#5b43e8] shadow-[0_0_0_7px_rgba(255,255,255,0.75),0_14px_34px_-8px_rgba(91,67,232,0.55)]"
                   >
                     <span className="grid h-[54px] w-[54px] place-items-center rounded-full border border-[#e3dffb] bg-gradient-to-b from-white to-[#f1eeff]">
-                      {s.icon}
+                      <s.icon className="h-6 w-6" strokeWidth={1.7} />
                     </span>
                   </motion.span>
                 </div>
@@ -381,6 +324,7 @@ export default function ArVrApproach() {
                     src={s.image}
                     alt={s.imageAlt}
                     fill
+                    unoptimized={/^https?:\/\//.test(s.image)}
                     sizes="(min-width: 1024px) 240px, 60vw"
                     className="select-none object-contain"
                   />
@@ -406,7 +350,7 @@ export default function ArVrApproach() {
               }`}
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#eeeafe] text-[#5b43e8]">
-                {st.icon}
+                <st.icon className="h-6 w-6" strokeWidth={1.7} />
               </span>
               <div>
                 <p className="text-xl font-black leading-none text-[#0f1535] sm:text-2xl">

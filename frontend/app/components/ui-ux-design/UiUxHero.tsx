@@ -191,6 +191,9 @@ export default function UiUxHero() {
     return () => clearTimeout(t);
   }, [activeStep, reduce]);
 
+  // entrance choreography (seconds): left card -> line draws to the centre tile -> right card -> line reaches it
+  const D = (n: number) => (reduce ? 0 : n);
+
   const float = (dur: number, amp: number, delay = 0) =>
     reduce
       ? {}
@@ -241,7 +244,7 @@ export default function UiUxHero() {
 
       <Container className="relative z-10">
         {/* ================= STAGE ================= */}
-        <div className="relative mx-auto w-full max-w-[1180px] lg:h-[580px] lg:px-0" onMouseMove={onMove} onMouseLeave={onLeave}>
+        <div className="relative mx-auto w-full max-w-[1180px] lg:h-[600px] lg:px-0" onMouseMove={onMove} onMouseLeave={onLeave}>
           {/* ---- Eyebrow + headline + copy + CTAs ---- */}
           <div className="relative z-20 mx-auto flex max-w-[640px] flex-col items-center text-center">
             <motion.div
@@ -272,19 +275,19 @@ export default function UiUxHero() {
             />
 
             <h1
-              className={`text-h1 ${serif.className} mt-4 font-medium tracking-[-0.02em] text-[#0c1e3d]`}
+              className={`${serif.className} mt-4 text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0c1e3d] sm:text-[48px] md:text-[52px] lg:text-[44px] xl:text-[56px]`}
               aria-label="Crafting Experiences. Creating Impact."
             >
               <RevealLine words={[$t("UiUxHero__t3", "Crafting"), $t("UiUxHero__t4", "Experiences.")]} />
               <RevealLine
                 words={[$t("UiUxHero__t5", "Creating"), $t("UiUxHero__t6", "Impact.")]}
                 startIndex={2}
-                className="italic [&_span>span]:bg-[linear-gradient(100deg,#0f766e_20%,#2dd4bf_45%,#0d9488_70%)] [&_span>span]:bg-[length:220%_100%] [&_span>span]:bg-clip-text [&_span>span]:text-transparent [&_span>span]:animate-[uiuxShine_6s_linear_infinite] [&_span>span]:pr-[0.06em]"
+                className="[&_span>span]:bg-[linear-gradient(100deg,#0f766e_20%,#2dd4bf_45%,#0d9488_70%)] [&_span>span]:bg-[length:220%_100%] [&_span>span]:bg-clip-text [&_span>span]:text-transparent [&_span>span]:animate-[uiuxShine_6s_linear_infinite] [&_span>span]:pr-[0.06em]"
               />
             </h1>
 
             <motion.p
-              className="text-body mt-4 max-w-[480px] text-slate-600"
+              className="text-body mt-4 max-w-[460px] text-slate-600"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.75 }}
@@ -333,18 +336,28 @@ export default function UiUxHero() {
                 <stop offset="100%" stopColor="#2dd4bf" stopOpacity="0.6" />
               </linearGradient>
             </defs>
+            {/* 1) left card -> centre tile */}
             <motion.path
-              d="M 215 372 C 300 480, 400 478, 500 425 S 700 392, 790 318"
+              d="M 215 372 C 300 480, 400 478, 500 440"
               stroke="url(#uiuxSpline)"
               strokeWidth="1.6"
               initial={{ pathLength: reduce ? 1 : 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 2.2, delay: 0.6, ease: "easeInOut" }}
+              transition={{ duration: D(1.0), delay: D(1.2), ease: "easeInOut" }}
             />
-            {/* energy flowing along the line */}
+            {/* 2) centre tile -> right card (starts once the right card is arriving) */}
+            <motion.path
+              d="M 500 440 C 600 402, 700 392, 790 318"
+              stroke="url(#uiuxSpline)"
+              strokeWidth="1.6"
+              initial={{ pathLength: reduce ? 1 : 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: D(0.9), delay: D(2.55), ease: "easeInOut" }}
+            />
+            {/* energy flowing along the finished line */}
             {!reduce && (
-              <path
-                d="M 215 372 C 300 480, 400 478, 500 425 S 700 392, 790 318"
+              <motion.path
+                d="M 215 372 C 300 480, 400 478, 500 440 C 600 402, 700 392, 790 318"
                 stroke="#5eead4"
                 strokeWidth="2.4"
                 strokeLinecap="round"
@@ -352,23 +365,33 @@ export default function UiUxHero() {
                 strokeDasharray="14 220"
                 className="animate-[uiuxFlow_4.5s_linear_infinite]"
                 style={{ filter: "drop-shadow(0 0 5px rgba(45,212,191,0.9))" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 3.5 }}
               />
             )}
           </svg>
 
           {/* connection nodes */}
           {[
-            { left: "21.5%", top: "64%" },
-            { left: "79%", top: "55%" },
+            { left: "21.5%", top: "64%", delay: 1.1 },
+            { left: "79%", top: "55%", delay: 3.3 },
           ].map((n, i) => (
-            <span key={i} className="pointer-events-none absolute z-[2] hidden lg:block" style={{ left: n.left, top: n.top }}>
+            <motion.span
+              key={i}
+              className="pointer-events-none absolute z-[2] hidden lg:block"
+              style={{ left: n.left, top: n.top }}
+              initial={{ opacity: reduce ? 1 : 0, scale: reduce ? 1 : 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 260, damping: 16, delay: D(n.delay) }}
+            >
               <span className="relative block h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-600">
                 {!reduce && (
                   <span className="absolute inset-0 animate-ping rounded-full bg-teal-500/60" style={{ animationDelay: `${i * 0.9}s` }} />
                 )}
                 <span className="absolute -inset-1.5 rounded-full border border-teal-500/40" />
               </span>
-            </span>
+            </motion.span>
           ))}
 
           {/* ---- Wireframe floor sheets ---- */}
@@ -400,11 +423,11 @@ export default function UiUxHero() {
           {/* ---- Side + centre objects ---- */}
           <div className="mt-10 flex flex-col items-center gap-10 max-sm:hidden sm:flex-row sm:items-end sm:justify-center sm:gap-8 lg:mt-0 lg:contents">
             {/* LEFT: design-system glass card */}
-            <div className="relative order-2 sm:order-1 lg:absolute lg:-left-[1%] lg:top-[58px] lg:z-10">
+            <div className="relative order-2 sm:order-1 lg:absolute lg:left-0 lg:top-[58px] lg:z-10 lg:origin-top-left lg:scale-[0.86] xl:-left-[1%] xl:scale-100">
               <motion.div
                 initial={{ opacity: 0, x: -40 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: D(0.9), delay: D(0.3), ease: [0.22, 1, 0.36, 1] }}
               >
                 <Parallax mx={mx} my={my} depth={-14}>
                   {/* floating tool badges */}
@@ -496,11 +519,11 @@ export default function UiUxHero() {
             </div>
 
             {/* CENTRE: glowing pen-tool tile */}
-            <div className="relative order-1 sm:order-2 lg:absolute lg:left-1/2 lg:top-[300px] lg:z-10 lg:-translate-x-1/2">
+            <div className="relative order-1 sm:order-2 lg:absolute lg:left-1/2 lg:top-[348px] lg:z-10 lg:-translate-x-1/2">
               <motion.div
                 initial={{ opacity: 0, scale: 0.6, y: 30 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: D(0.8), delay: D(1.75), ease: [0.22, 1, 0.36, 1] }}
               >
                 <Parallax mx={mx} my={my} depth={10}>
                   <GlassTile3D mx={mx} my={my} reduce={!!reduce} className="relative h-[220px] w-[260px] lg:h-[270px] lg:w-[320px]" />
@@ -509,11 +532,11 @@ export default function UiUxHero() {
             </div>
 
             {/* RIGHT: phone mockup */}
-            <div className="relative order-3 lg:absolute lg:right-[1%] lg:top-[112px] lg:z-10">
+            <div className="relative order-3 lg:absolute lg:right-0 lg:top-[112px] lg:z-10 lg:origin-top-right lg:scale-[0.86] xl:right-[1%] xl:scale-100">
               <motion.div
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: D(0.9), delay: D(2.3), ease: [0.22, 1, 0.36, 1] }}
               >
                 <Parallax mx={mx} my={my} depth={-20}>
                   <motion.div
@@ -534,7 +557,7 @@ export default function UiUxHero() {
                         </span>
                       </div>
 
-                      <h3 className={`text-h5 ${serif.className} mt-3 font-medium text-[#0c1e3d]`}>{rich($t("UiUxHero__t21m", "Design<br>that <span class=\"italic text-[#0d9488]\">connects.</span>"))}</h3>
+                      <h3 className={`text-h5 ${serif.className} mt-3 font-bold text-[#0c1e3d]`}>{rich($t("UiUxHero__t21m", "Design<br>that <span class=\"text-[#0d9488]\">connects.</span>"))}</h3>
 
                       <div className="relative mt-3 flex-1 overflow-hidden rounded-2xl bg-slate-100 shadow-inner">
                         <AnimatePresence mode="popLayout" initial={false}>

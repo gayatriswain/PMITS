@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
+import TrustedBar from "../shared/TrustedBar";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -125,102 +126,13 @@ function TargetBrandIcon() {
 }
 
 /* =========================================================================
-   MONOCHROME CHARCOAL BRAND LOGOS (Exact match to reference bottom bar)
-   ========================================================================= */
-
-function ByjusLogo() {
-  const $t = useCmsText();
-  return (
-    <div className="flex items-center gap-2 text-slate-700">
-      <div className="w-7 h-7 rounded-md bg-slate-700 flex items-center justify-center text-white font-black text-sm">
-        {html($t("AnimationGraphicDesignHero__t1", "B"))}</div>
-      <div className="flex flex-col text-left">
-        <span className="text-[17px] font-black tracking-tight leading-none text-slate-800">
-          {html($t("AnimationGraphicDesignHero__t2", "BYJU'S"))}</span>
-        <span className="text-[8px] font-bold text-slate-500 tracking-tight mt-0.5">
-          {html($t("AnimationGraphicDesignHero__t3", "The Learning App"))}</span>
-      </div>
-    </div>
-  );
-}
-
-function LenskartLogo() {
-  return (
-    <div className="flex items-center gap-1.5 text-slate-700">
-      <svg className="w-6 h-4 text-slate-700" viewBox="0 0 28 16" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <circle cx="6" cy="8" r="5" />
-        <circle cx="22" cy="8" r="5" />
-        <path d="M11 6.5C13 5 15 5 17 6.5" strokeLinecap="round" />
-      </svg>
-      <span className="text-[18px] font-bold tracking-tight lowercase text-slate-800 font-sans">
-        lenskart
-      </span>
-    </div>
-  );
-}
-
-function OyoLogo() {
-  const $t = useCmsText();
-  return (
-    <div className="flex items-center text-slate-800">
-      <span className="text-[25px] font-black tracking-tighter text-slate-800 font-sans">
-        {html($t("AnimationGraphicDesignHero__t4", "OYO"))}</span>
-    </div>
-  );
-}
-
-function MyntraLogo() {
-  const $t = useCmsText();
-  return (
-    <div className="flex items-center gap-1.5 text-slate-700">
-      <svg className="w-5 h-4 text-slate-700" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 17L7 4L12 14L17 4L22 17" />
-      </svg>
-      <span className="text-[17px] font-extrabold tracking-tight text-slate-800 font-sans">
-        {html($t("AnimationGraphicDesignHero__t5", "Myntra"))}</span>
-    </div>
-  );
-}
-
-function BoatLogo() {
-  return (
-    <div className="flex items-center text-slate-800">
-      <span className="text-[22px] font-black tracking-tight text-slate-800 lowercase font-sans">
-        bo<span className="relative inline-block">a<span className="absolute -top-1.5 left-0.5 w-1.5 h-1.5 bg-slate-800 rotate-45" /></span>t
-      </span>
-    </div>
-  );
-}
-
-function ZomatoLogo() {
-  return (
-    <div className="flex items-center text-slate-800">
-      <span className="text-[20px] font-black tracking-tight italic text-slate-800 font-sans lowercase">
-        zomato
-      </span>
-    </div>
-  );
-}
-
-function MapsLogo() {
-  const $t = useCmsText();
-  return (
-    <div className="flex items-center text-slate-800">
-      <span className="text-[18px] font-black tracking-tight text-slate-800">
-        maps<span className="text-[12px] font-semibold text-slate-500">{html($t("AnimationGraphicDesignHero__t6", ".com"))}</span>
-      </span>
-    </div>
-  );
-}
-
-/* =========================================================================
    MAIN HERO COMPONENT
    ========================================================================= */
 
 export default function AnimationGraphicDesignHero() {
   const $t = useCmsText();
   return (
-    <section className="relative w-full bg-white pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 overflow-hidden">
+    <section className="relative w-full bg-white pt-6 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 overflow-hidden">
       <Container className="relative z-10">
         
         {/* Top 2-Column Section: Left Text (5 cols) & Right 3D Visual (7 cols) for Bigger Size */}
@@ -244,7 +156,7 @@ export default function AnimationGraphicDesignHero() {
               {rich($t("AnimationGraphicDesignHero__t12", "We create powerful animations and stunning designs that communicate your message, captivate your audience and elevate your brand."))}</p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-5 mb-10 sm:mb-14">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-5 mb-8 sm:mb-10">
               {/* Primary Solid Teal Pill */}
               <Link
                 href={$t("AnimationGraphicDesignHero__t13", "#contact-form")}
@@ -401,28 +313,9 @@ export default function AnimationGraphicDesignHero() {
 
         </div>
 
-        {/* BOTTOM: "TRUSTED BY BRANDS THAT TRUST US" & DIVIDER ROW */}
-        <div className="mt-14 sm:mt-18 pt-8 text-center">
-          {/* Header uppercase label in teal */}
-          <p className="text-[11px] sm:text-[11.5px] font-black tracking-[0.24em] text-[#0d9488] uppercase mb-6 sm:mb-8">
-            {rich($t("AnimationGraphicDesignHero__t31", "TRUSTED BY BRANDS THAT TRUST US"))}</p>
-
-          {/* Logos Row with vertical dividers matching the reference */}
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-7 lg:gap-8 px-2 max-w-6xl mx-auto opacity-80 hover:opacity-100 transition-opacity">
-            <ByjusLogo />
-            <div className="hidden md:block h-6 w-[1px] bg-slate-200" />
-            <LenskartLogo />
-            <div className="hidden md:block h-6 w-[1px] bg-slate-200" />
-            <OyoLogo />
-            <div className="hidden md:block h-6 w-[1px] bg-slate-200" />
-            <MyntraLogo />
-            <div className="hidden md:block h-6 w-[1px] bg-slate-200" />
-            <BoatLogo />
-            <div className="hidden md:block h-6 w-[1px] bg-slate-200" />
-            <ZomatoLogo />
-            <div className="hidden md:block h-6 w-[1px] bg-slate-200" />
-            <MapsLogo />
-          </div>
+        {/* BOTTOM: shared "Trusted partners" strip (same component as the Portfolio page) */}
+        <div className="mt-8 sm:mt-10">
+          <TrustedBar />
         </div>
 
       </Container>

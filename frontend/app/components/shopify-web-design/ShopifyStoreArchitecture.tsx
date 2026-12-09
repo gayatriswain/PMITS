@@ -333,7 +333,7 @@ export default function ShopifyStoreArchitecture() {
               <span className="text-[10px] font-extrabold tracking-widest text-[#0b3b35] uppercase">{html($t("ShopifyStoreArchitecture__t56", "Store Architecture"))}</span>
             </div>
             
-            <h2 className="text-h2 font-black mb-4" style={{ color: NAVY }}>{rich($t("ShopifyStoreArchitecture__t57m", "A Better Store Starts With <span class=\"text-[#0d9488]\">Better Structure.</span>"))}</h2>
+            <h2 className="text-[28px] md:text-[36px] xl:text-[46px] leading-[1.15] font-black mb-4" style={{ color: NAVY }}>{rich($t("ShopifyStoreArchitecture__t57m", "A Better Store Starts With <span class=\"text-[#0d9488]\">Better Structure.</span>"))}</h2>
             
             <p className="text-small text-slate-600 font-medium mb-8 max-w-lg mx-auto xl:mx-0">
               {rich($t("ShopifyStoreArchitecture__t59", "We design the entire shopping journey with purpose and conversion in mind. Every step is crafted to guide customers from discovery to purchase—seamlessly."))}</p>

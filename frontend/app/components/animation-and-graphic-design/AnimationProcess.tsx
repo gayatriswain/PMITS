@@ -201,7 +201,7 @@ export default function AnimationProcess() {
   const $t = useCmsText();
   const processSteps = useCmsData("AnimationProcess__processSteps", processSteps__cms);
   return (
-    <section className="relative w-full bg-[#fbfcfd] py-16 sm:py-24 overflow-hidden">
+    <section className="relative w-full bg-[#fbfcfd] py-8 sm:py-12 overflow-hidden">
       
       {/* Background Ambient Glows */}
       <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] bg-teal-100/30 rounded-full blur-[160px] pointer-events-none" />
@@ -213,7 +213,7 @@ export default function AnimationProcess() {
         {/* =========================================================
             TOP ROW: Typography (Left) & 3D Infinity Ribbon Artwork (Right)
             ========================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 lg:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 lg:mb-12">
           
           {/* Top-Left: Header Content */}
           <div className="lg:col-span-7 xl:col-span-7 max-w-2xl">
@@ -263,7 +263,7 @@ export default function AnimationProcess() {
         {/* =========================================================
             MIDDLE ROW: 5-Step Process Flow with Exact Concentric Omega Track
             ========================================================= */}
-        <div className="relative mb-16 sm:mb-20">
+        <div className="relative mb-10 sm:mb-12">
           
           {/* 5 Process Columns Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-0 items-stretch relative z-10">

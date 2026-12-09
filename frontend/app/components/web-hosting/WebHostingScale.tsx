@@ -96,7 +96,7 @@ export default function WebHostingScale() {
   const promises = useCmsData("WebHostingScale__promises", promises__cms);
 
   return (
-    <section className="relative overflow-hidden bg-[#f7f9fb] py-10 sm:py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-[#f7f9fb] py-8 sm:py-12 lg:py-16">
       <Container className="relative">
         <div className="relative mx-auto max-w-[1140px]">
           {/* header */}
@@ -106,13 +106,13 @@ export default function WebHostingScale() {
               {html($t("WebHostingScale__t1", "Built to scale"))}
             </span>
             <h2 className="text-h2 font-heading mt-4 font-bold tracking-[-0.02em]" style={{ color: NAVY }}>{rich($t("WebHostingScale__t2m", "More Traffic? <span class=\"text-[#0f766e]\">No Problem.</span>"))}</h2>
-            <p className="text-body mx-auto mt-3 max-w-[560px] text-slate-600">{rich($t("WebHostingScale__t4", "Your hosting grows with your business—so you never have to slow down."))}</p>
+            <p className="text-body mx-auto mt-3 max-w-[760px] text-slate-600">{rich($t("WebHostingScale__t4", "Your hosting grows with your business—so you never have to slow down."))}</p>
             <span aria-hidden className="mx-auto mt-5 flex w-fit items-center gap-1.5"><i className="h-[3px] w-10 rounded-full" style={{ background: TEAL }} /><i className="h-[3px] w-[3px] rounded-full" style={{ background: TEAL }} /></span>
           </motion.div>
 
           {/* floating note */}
           <motion.div
-            className="absolute right-0 top-[128px] hidden items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-[0_18px_40px_-24px_rgba(15,35,51,0.45)] ring-1 ring-slate-100 xl:flex"
+            className="absolute -right-10 top-[66px] z-10 hidden 2xl:-right-16 items-center gap-3 rounded-2xl bg-white px-5 py-3.5 shadow-[0_18px_40px_-24px_rgba(15,35,51,0.45)] ring-1 ring-slate-100 xl:flex"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -124,16 +124,53 @@ export default function WebHostingScale() {
 
           {/* stages */}
           <div className="relative mt-7 sm:mt-12 lg:mt-16">
-            <svg aria-hidden viewBox="0 0 1000 120" preserveAspectRatio="none" className="pointer-events-none absolute -top-16 left-[18%] hidden h-24 w-[66%] lg:block" fill="none">
-              <motion.path d="M0 110 C 200 60, 420 40, 560 45 S 800 40, 990 5" stroke="#5fb8aa" strokeWidth="2" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: "easeOut" }} />
-              <circle cx="560" cy="45" r="6" fill={TEAL} />
-              <circle cx="760" cy="38" r="6" fill={TEAL} />
-              <path d="M968 0 L996 4 L980 26Z" fill={TEAL} />
+            {/* growth line: a thin wavy line from card 01's top-right corner over cards 02/03; only the last stretch
+                widens into a gradient tail that ends in the arrowhead. Fixed aspect ratio (no stretching). */}
+            <svg aria-hidden viewBox="0 0 400 56" className="pointer-events-none absolute -top-[83px] left-[33%] z-10 hidden h-auto w-[57%] lg:block" fill="none">
+              <defs>
+                <linearGradient id="scaleWedge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#14b8a6" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="scaleWedgeFade" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="392" y2="0">
+                  <stop offset="0%" stopColor="#000" />
+                  <stop offset="100%" stopColor="#fff" />
+                </linearGradient>
+                <mask id="scaleWedgeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="56">
+                  <rect x="0" y="0" width="400" height="56" fill="url(#scaleWedgeFade)" />
+                </mask>
+              </defs>
+              <motion.path
+                d="M0 52 C50 50 110 38 180 36 C205 35 225 40 250 38 C300 35 350 26 392 15"
+                stroke="#3aa89a"
+                strokeWidth="0.95"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.4, ease: "easeOut" }}
+              />
+              <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 1.0 }}>
+                {/* soft wedge under the end of the line: fades downwards and to the left */}
+                <path d="M230 39 C285 36 345 27 392 15 L368 54 L230 54 Z" fill="url(#scaleWedge)" mask="url(#scaleWedgeMask)" />
+                {/* arrowhead at the tip of the line */}
+                <g transform="translate(393 14)">
+                  <path d="M0 0 L-9.7 16.5 L-18.3 5.5 Z" fill="#13897c" />
+                  <path d="M0 0 L-9.7 16.5 L-11.5 7.5 Z" fill="#0d6a60" opacity="0.8" />
+                </g>
+              </motion.g>
+              {[[0, 52], [180, 36], [250, 38]].map(([x, y], i) => (
+                <g key={i}>
+                  <circle cx={x} cy={y} r="6" fill="#14b8a6" opacity="0.18" />
+                  <circle cx={x} cy={y} r="3.2" fill="#0f766e" />
+                </g>
+              ))}
             </svg>
             <div className="grid items-center gap-6 lg:grid-cols-[90px_1fr_32px_1fr_32px_1fr_90px] lg:gap-3">
-              <div className="hidden flex-col items-center gap-2 lg:flex">
+              <div className="relative hidden flex-col items-center gap-2 lg:flex">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(15,35,51,0.45)] ring-1 ring-slate-100"><CmsIcon k="WebHostingScale__i11" icon={Rocket} className="h-7 w-7" style={{ color: TEAL }} /></span>
                 <span className="text-caption font-medium text-slate-600">{html($t("WebHostingScale__t9", "Get Started"))}</span>
+                <i aria-hidden className="absolute right-0 top-8 h-0 w-3 border-t border-dashed border-slate-300" />
               </div>
               {stages.map((s, i) => (
                 <React.Fragment key={i}>
@@ -162,9 +199,10 @@ export default function WebHostingScale() {
                   </motion.div>
                 </React.Fragment>
               ))}
-              <div className="hidden flex-col items-center gap-2 lg:flex">
+              <div className="relative hidden flex-col items-center gap-2 lg:flex">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(15,35,51,0.45)] ring-1 ring-slate-100"><CmsIcon k="WebHostingScale__i13" icon={BarChart3} className="h-7 w-7" style={{ color: TEAL }} /></span>
                 <span className="text-caption font-medium text-slate-600">{html($t("WebHostingScale__t10", "Keep Scaling"))}</span>
+                <i aria-hidden className="absolute left-0 top-8 h-0 w-3 border-t border-dashed border-slate-300" />
               </div>
             </div>
           </div>

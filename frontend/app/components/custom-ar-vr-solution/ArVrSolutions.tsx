@@ -204,7 +204,7 @@ export default function ArVrSolutions() {
   return (
     <section
       id="solutions"
-      className="relative w-full overflow-x-clip bg-gradient-to-b from-[#f4f5ff] via-white to-[#f4f5ff] pb-16 pt-14 sm:pt-20 lg:pb-24"
+      className="relative w-full overflow-x-clip bg-gradient-to-b from-[#f4f5ff] via-white to-[#f4f5ff] pb-10 pt-10 sm:pt-14 lg:pb-16"
     >
       <Container className="relative">
         {/* Heading */}

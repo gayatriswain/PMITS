@@ -5435,28 +5435,6 @@
   },
   {
     "_id": {
-      "$oid": "6b0675ed5c6508c4a47b8ebc"
-    },
-    "key": "results",
-    "page": {
-      "$oid": "6b043e9cdb56916197bb6f20"
-    },
-    "__v": 0,
-    "component": "ArVrResults",
-    "content": {},
-    "createdAt": {
-      "$date": "2026-11-25T05:45:17.862Z"
-    },
-    "enabled": true,
-    "hasUnpublishedChanges": false,
-    "label": "Ar Vr Results",
-    "order": 6,
-    "updatedAt": {
-      "$date": "2026-12-08T09:22:38.950Z"
-    }
-  },
-  {
-    "_id": {
       "$oid": "6b0675ed5c6508c4a47b8ebd"
     },
     "page": {
