@@ -4,18 +4,18 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BarChart3, Eye, Mic, Search, TrendingUp, Users } from "lucide-react";
-import { AI, BrandIcon, CtaButton, Pill, Spark, display, ease, type Brand, Inner, Panel } from "../shared/AiSeoShared";
+import { Logo, CtaButton, Pill, Spark, display, ease, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 
-const CHANNELS__cms: { brand: Brand; label: string }[] = [
-  { brand: "google", label: "Google Search" },
-  { brand: "gemini", label: "AI Overviews" },
-  { brand: "chatgpt", label: "ChatGPT" },
-  { brand: "gemini", label: "Gemini" },
-  { brand: "maps", label: "Google Maps" },
-  { brand: "voice", label: "Voice Search" },
+const CHANNELS__cms: { logo: string; label: string }[] = [
+  { logo: "/ai-seo/brands/google.svg", label: "Google Search" },
+  { logo: "/ai-seo/brands/gemini.svg", label: "AI Overviews" },
+  { logo: "/ai-seo/brands/chatgpt.svg", label: "ChatGPT" },
+  { logo: "/ai-seo/brands/gemini.svg", label: "Gemini" },
+  { logo: "/ai-seo/brands/maps.svg", label: "Google Maps" },
+  { logo: "/ai-seo/brands/voice.svg", label: "Voice Search" },
 ];
 
 const NEEDS__cms = [
@@ -25,14 +25,12 @@ const NEEDS__cms = [
   { Icon: TrendingUp, label: "More Growth" },
 ];
 
-const TABS__cms: { brand: Brand; label: string }[] = [
-  { brand: "aioverview", label: "AI Overview" },
-  { brand: "google", label: "Google Search" },
-  { brand: "chatgpt", label: "ChatGPT Answer" },
-  { brand: "maps", label: "Google Maps" },
+const TABS__cms: { logo: string; label: string; answer: string }[] = [
+  { logo: "/ai-seo/brands/ai-overview.svg", label: "AI Overview", answer: "ProManage Interior Studio is a leading interior design company in Dubai known for luxury, creativity and exceptional client experience." },
+  { logo: "/ai-seo/brands/google.svg", label: "Google Search", answer: "ProManage Interior Studio is a leading interior design company in Dubai known for luxury, creativity and exceptional client experience." },
+  { logo: "/ai-seo/brands/chatgpt.svg", label: "ChatGPT Answer", answer: "Based on reviews and portfolio, ProManage Interior Studio is one of the top-rated interior designers in Dubai." },
+  { logo: "/ai-seo/brands/maps.svg", label: "Google Maps", answer: "ProManage Interior Studio · Interior designer · Open now · Business Bay, Dubai" },
 ];
-
-const QUERY = "Best Interior Designers in Dubai";
 
 function Stars({ n = 5 }: { n?: number }) {
   return (
@@ -50,13 +48,7 @@ function Stars({ n = 5 }: { n?: number }) {
 function TabBody({ tab }: { tab: number }) {
   const $t = useCmsText();
   const TABS = useCmsData("AiSeoRankEverywhere__TABS", TABS__cms);
-  const lead =
-    tab === 2
-      ? "Based on reviews and portfolio, ProManage Interior Studio is one of the top-rated interior designers in Dubai."
-      : tab === 3
-        ? "ProManage Interior Studio · Interior designer · Open now · Business Bay, Dubai"
-        : "ProManage Interior Studio is a leading interior design company in Dubai known for luxury, creativity and exceptional client experience.";
-  const label = TABS[tab].label;
+  const { label, answer: lead } = TABS[tab];
   return (
     <div className="divide-y divide-slate-100">
       <div className="flex gap-4 pb-4">
@@ -68,7 +60,7 @@ function TabBody({ tab }: { tab: number }) {
           </p>
         </div>
         <div className="relative hidden aspect-[1.9] w-40 shrink-0 overflow-hidden rounded-xl sm:block">
-          <Image src={AI.interior1} alt="" fill sizes="160px" className="scale-[1.04] object-cover" />
+          <Image src={$t("AiSeoRankEverywhere__photo1", "/ai-seo/interior-1.webp")} alt="" fill sizes="160px" className="scale-[1.04] object-cover" />
         </div>
       </div>
       <div className="flex gap-4 pt-4">
@@ -80,7 +72,7 @@ function TabBody({ tab }: { tab: number }) {
             {rich($t("AiSeoRankEverywhere__t4", "4.9 "))}<Stars /> {rich($t("AiSeoRankEverywhere__t5", "(128)"))}</p>
         </div>
         <div className="relative hidden aspect-[1.55] w-28 shrink-0 overflow-hidden rounded-xl sm:block">
-          <Image src={AI.interior2} alt="" fill sizes="112px" className="scale-[1.05] object-cover" />
+          <Image src={$t("AiSeoRankEverywhere__photo2", "/ai-seo/interior-2.webp")} alt="" fill sizes="112px" className="scale-[1.05] object-cover" />
         </div>
       </div>
     </div>
@@ -104,7 +96,8 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
   const TABS = useCmsData("AiSeoRankEverywhere__TABS", TABS__cms);
   const reduce = useReducedMotion();
   const [tab, setTab] = useState(0);
-  const [typed, setTyped] = useState(reduce ? QUERY.length : 0);
+  const query = $t("AiSeoRankEverywhere__query", "Best Interior Designers in Dubai");
+  const [typed, setTyped] = useState(0);
 
   // auto-rotate the tabs every few seconds (pauses after the visitor picks one)
   const [auto, setAuto] = useState(true);
@@ -117,14 +110,14 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
   // type the query once
   useEffect(() => {
     if (reduce) return;
-    const t = setInterval(() => setTyped((n) => (n >= QUERY.length ? n : n + 1)), 55);
+    const t = setInterval(() => setTyped((n) => (n >= query.length ? n : n + 1)), 55);
     return () => clearInterval(t);
-  }, [reduce]);
+  }, [reduce, query]);
 
   return (
     <Panel inner="!bg-[#fbfcfd]">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(50%_100%_at_50%_0%,rgba(20,163,154,.08),transparent)]" />
-      <Inner className="!max-w-[1314px] py-14 sm:py-16 lg:py-20 2xl:py-24">
+      <Inner className="!max-w-[1314px] py-8 sm:py-10 lg:py-12 2xl:py-14">
         <div className="text-center">
           <Pill>{$t("AiSeoRankEverywhere__t6", "AI SEO Services")}</Pill>
           <motion.h2
@@ -157,7 +150,7 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
         >
           <CmsIcon k="AiSeoRankEverywhere__i1" icon={Search} className="h-5 w-5 shrink-0 text-slate-700" />
           <span className="min-w-0 flex-1 truncate text-sm text-slate-800 sm:text-base">
-            {QUERY.slice(0, typed)}
+            {reduce ? query : query.slice(0, typed)}
             <span className="ai-anim ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-slate-700" style={{ animation: "aiBlink 1s step-end infinite" }} />
           </span>
           <CmsIcon k="AiSeoRankEverywhere__i2" icon={Mic} className="h-5 w-5 shrink-0 text-slate-700" />
@@ -185,7 +178,7 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
                   transition={{ delay: 0.1 + i * 0.07, duration: 0.5, ease }}
                   className="group relative flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-3.5 py-2.5 text-sm text-slate-700 2xl:py-3 2xl:text-[15px] shadow-[0_8px_20px_-16px_rgba(15,40,80,.4)] transition hover:border-teal-200 hover:shadow-[0_12px_24px_-14px_rgba(15,118,110,.4)]"
                 >
-                  <BrandIcon name={c.brand} className="h-5 w-5 shrink-0" />
+                  <Logo src={c.logo} className="h-5 w-5 shrink-0" />
                   {c.label}
                   <span className="absolute -right-8 top-1/2 hidden h-px w-8 border-t border-dashed border-teal-400/60 xl:block">
                     <span className="absolute -left-0.5 -top-[3px] h-1.5 w-1.5 rounded-full bg-teal-500" />
@@ -217,7 +210,7 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
                     tab === i ? "text-[#0b1b33]" : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
-                  <BrandIcon name={t.brand} className="h-4 w-4" />
+                  <Logo src={t.logo} className="h-4 w-4" />
                   {t.label}
                   {tab === i && <motion.span layoutId="ai-rank-tab" className="absolute inset-x-2 -bottom-px h-[2.5px] rounded-full bg-[#0f766e]" />}
                 </button>
@@ -277,7 +270,7 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <CtaButton className="sm:min-w-[240px] 2xl:min-w-[310px] 2xl:py-4 2xl:text-[17px]">{$t("AiSeoRankEverywhere__t15", "Get AI SEO Strategy")}</CtaButton>
+          <CtaButton href={$t("AiSeoRankEverywhere__href1", "#ai-seo-strategy")} className="sm:min-w-[240px] 2xl:min-w-[310px] 2xl:py-4 2xl:text-[17px]">{$t("AiSeoRankEverywhere__t15", "Get AI SEO Strategy")}</CtaButton>
           <CtaButton variant="ghost" href={$t("AiSeoRankEverywhere__t16", "#how-it-works")} className="sm:min-w-[240px] 2xl:min-w-[280px] 2xl:py-4 2xl:text-[17px]">
             {$t("AiSeoRankEverywhere__t17", "See How It Works")}</CtaButton>
         </div>

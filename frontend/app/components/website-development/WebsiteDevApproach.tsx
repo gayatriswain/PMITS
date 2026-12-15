@@ -632,7 +632,7 @@ export default function WebsiteDevApproach() {
               {rich($t("WebsiteDevApproach__t11", "Our Proven 5-Step Approach"))}</p>
           </div>
           <p className="lg:hidden text-center text-[11px] font-bold tracking-[0.15em] uppercase mb-6" style={{ color: TEAL }}>
-            {rich($t("WebsiteDevApproach__t12", "Our Proven 5-Step Approach"))}</p>
+            {rich($t("WebsiteDevApproach__t11", "Our Proven 5-Step Approach"))}</p>
 
           <motion.div
             variants={listVariants}

@@ -7,12 +7,13 @@ import Container from "../shared/Container";
 import { CakeMark } from "./HireCakePhpExpertise";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { BadgeCheck, CakeSlice, ClipboardList, Clock, CodeXml, FlaskConical, Handshake, Headset, Rocket, Search, Target } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
 
 // Artwork on the left of the steps. Swap this path to change the cake.
-const CAKE_IMAGE = "/Photorealistic Red Velvet Cake Slice.webp";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 26 },
@@ -37,6 +38,7 @@ const STEPS__cms = [
   {
     title: "Discovery",
     text: "We understand your business, goals and technical requirements.",
+    Icon: Search,
     icon: (
       <svg {...I}>
         <path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 014 13.5v-8z" />
@@ -47,6 +49,7 @@ const STEPS__cms = [
   {
     title: "Planning",
     text: "We create a clear roadmap with architecture, timelines and deliverables.",
+    Icon: ClipboardList,
     icon: (
       <svg {...I}>
         <path d="M6 3h9l4 4v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z" />
@@ -58,6 +61,7 @@ const STEPS__cms = [
   {
     title: "Development",
     text: "Our CakePHP experts build clean, secure and scalable solutions.",
+    Icon: CodeXml,
     icon: (
       <svg {...I}>
         <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -68,6 +72,7 @@ const STEPS__cms = [
   {
     title: "Testing",
     text: "Rigorous testing ensures performance, security and bug-free delivery.",
+    Icon: FlaskConical,
     icon: (
       <svg {...I}>
         <path d="M12 2.5l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10v-6l8-3z" />
@@ -78,6 +83,7 @@ const STEPS__cms = [
   {
     title: "Deployment",
     text: "We deploy your application smoothly and ensure a seamless launch.",
+    Icon: Rocket,
     icon: (
       <svg {...I}>
         <path d="M14 4c3.5 0 6 2.5 6 6-3 1-5 3-6 6l-4-4c3-1 5-3 6-6" />
@@ -88,6 +94,7 @@ const STEPS__cms = [
   {
     title: "Support",
     text: "Ongoing maintenance and support to keep your application at its best.",
+    Icon: Headset,
     icon: (
       <svg {...I}>
         <path d="M4 14v-2a8 8 0 0116 0v2" />
@@ -103,6 +110,7 @@ const PRINCIPLES__cms = [
   {
     title: "Goal-Oriented",
     text: "Every step aligned with your business objectives.",
+    Icon: Target,
     icon: (
       <svg {...I}>
         <circle cx="12" cy="12" r="9" />
@@ -114,6 +122,7 @@ const PRINCIPLES__cms = [
   {
     title: "Quality Assured",
     text: "Best practices, clean code and high standards.",
+    Icon: BadgeCheck,
     icon: (
       <svg {...I}>
         <circle cx="12" cy="9" r="5.5" />
@@ -124,6 +133,7 @@ const PRINCIPLES__cms = [
   {
     title: "On-Time Delivery",
     text: "Agile execution with transparency and on-time results.",
+    Icon: Clock,
     icon: (
       <svg {...I}>
         <path d="M4 20V13M10 20V9M16 20v-5M22 20H2" />
@@ -134,6 +144,7 @@ const PRINCIPLES__cms = [
   {
     title: "Long-Term Partnership",
     text: "We grow with you and support your success.",
+    Icon: Handshake,
     icon: (
       <svg {...I}>
         <circle cx="9" cy="8" r="3.2" />
@@ -187,7 +198,7 @@ export default function HireCakePhpProcess() {
   return (
     <section
       id="process"
-      className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fcf8f8_60%,#ffffff_100%)] pb-14 pt-14 font-sans sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fcf8f8_60%,#ffffff_100%)] pb-10 pt-10 font-sans sm:pt-12 lg:pb-12"
     >
       <Container className="relative max-w-[1240px]">
         {/* Heading */}
@@ -199,17 +210,19 @@ export default function HireCakePhpProcess() {
         >
           <motion.div variants={fadeUp} custom={0} className="flex flex-col items-center gap-2">
             <span
-              className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em]"
+              className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               <i aria-hidden className="h-px w-10" style={{ background: RED, opacity: 0.45 }} />
               {html($t("HireCakePhpProcess__t1", "Our CakePHP Development Process"))}<i aria-hidden className="h-px w-10" style={{ background: RED, opacity: 0.45 }} />
             </span>
-            <svg viewBox="0 0 24 20" className="h-4 w-5" aria-hidden>
-              <path d="M2 8v5c0 2 4.5 3.5 10 3.5S22 15 22 13V8" fill="#d92b32" />
-              <path d="M2 8v2.5c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V8" fill="#fff" opacity=".85" />
-              <ellipse cx="12" cy="8" rx="10" ry="3.6" fill="#ee4a50" />
-            </svg>
+            <CmsIcon k="HireCakePhpProcess__titleIcon" icon={CakeSlice} className="h-4 w-5">
+              <svg viewBox="0 0 24 20" className="h-4 w-5" aria-hidden>
+                <path d="M2 8v5c0 2 4.5 3.5 10 3.5S22 15 22 13V8" fill="#d92b32" />
+                <path d="M2 8v2.5c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V8" fill="#fff" opacity=".85" />
+                <ellipse cx="12" cy="8" rx="10" ry="3.6" fill="#ee4a50" />
+              </svg>
+            </CmsIcon>
           </motion.div>
           <motion.h2
             variants={fadeUp}
@@ -241,7 +254,7 @@ export default function HireCakePhpProcess() {
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
               <Image
-                src={CAKE_IMAGE}
+                src={$t("HireCakePhpProcess__cakeImage", "/Photorealistic Red Velvet Cake Slice.webp")}
                 alt=""
                 width={1199}
                 height={1312}
@@ -264,7 +277,7 @@ export default function HireCakePhpProcess() {
                 {/* number + node on the wave */}
                 <div className="relative flex w-full flex-col items-center">
                   <span
-                    className="relative z-[2] mb-2 grid h-[18px] min-w-[22px] place-items-center rounded-full border bg-white px-1 text-[8.5px] font-bold"
+                    className="relative z-[2] mb-2 grid h-[18px] min-w-[22px] place-items-center rounded-full border bg-white px-1 text-[11.5px] font-bold"
                     style={{ color: RED, borderColor: "#f1c9cb" }}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -276,14 +289,14 @@ export default function HireCakePhpProcess() {
                         className="grid h-[58px] w-[58px] place-items-center rounded-full border border-[#f6dcdd]"
                         style={{ color: RED, background: "linear-gradient(180deg,#fff,#fff6f6)" }}
                       >
-                        {s.icon}
+                        <ArtIcon icon={s.Icon} art={s.icon} className="h-6 w-6" />
                       </span>
                     </span>
                   </div>
                 </div>
 
-                <h3 className="mt-5 px-2 text-[14px] font-bold text-[#0f1a2e]">{s.title}</h3>
-                <p className="mt-2 max-w-[170px] px-2 text-[11px] leading-relaxed text-slate-500">{s.text}</p>
+                <h3 className="mt-5 px-2 text-[17px] font-bold text-[#0f1a2e]">{s.title}</h3>
+                <p className="mt-2 max-w-[170px] px-2 text-[14px] leading-relaxed text-slate-500">{s.text}</p>
               </motion.li>
             ))}
           </ol>
@@ -300,12 +313,12 @@ export default function HireCakePhpProcess() {
           <div className="grid items-center gap-y-6 px-5 py-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)] lg:gap-x-6 lg:px-8">
             <div className="flex items-center gap-5">
               <span className="shrink-0 scale-90">
-                <CakeMark />
+                <CmsIcon k="HireCakePhpProcess__logoIcon" icon={CakeSlice} className="h-[66px] w-[76px] text-[#d92b32]"><CakeMark /></CmsIcon>
               </span>
               <span aria-hidden className="hidden h-16 w-px bg-[#eadada] sm:block" />
               <div>
                 <h3 className="text-h6 font-playfair font-bold text-[#0f1a2e]">{rich($t("HireCakePhpProcess__t5m", "Built with process.<br><span class=\"text-[#d92b32]\">Delivered with perfection.</span>"))}</h3>
-                <p className="mt-2 max-w-[260px] text-[11px] leading-relaxed text-slate-500">
+                <p className="mt-2 max-w-[260px] text-[14px] leading-relaxed text-slate-500">
                   {rich($t("HireCakePhpProcess__t7", "Our structured approach ensures quality at every step and results that drive your business forward."))}</p>
               </div>
             </div>
@@ -320,10 +333,10 @@ export default function HireCakePhpProcess() {
                     className="mb-2.5 grid h-10 w-10 place-items-center rounded-full border border-[#f3d3d5] bg-[#fff6f6]"
                     style={{ color: RED }}
                   >
-                    {p.icon}
+                    <ArtIcon icon={p.Icon} art={p.icon} className="h-6 w-6" />
                   </span>
-                  <h4 className="text-[12px] font-bold text-[#0f1a2e]">{p.title}</h4>
-                  <p className="mt-1 text-[10.5px] leading-snug text-slate-500">{p.text}</p>
+                  <h4 className="text-[15px] font-bold text-[#0f1a2e]">{p.title}</h4>
+                  <p className="mt-1 text-[13.5px] leading-snug text-slate-500">{p.text}</p>
                 </li>
               ))}
             </ul>

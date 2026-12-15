@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import Container from "./Container";
+import { ArrowRight, Headset, MousePointer2, PenTool, Scaling, ShieldCheck, Star } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -103,11 +105,11 @@ const ArrowIcon = ({ size = 15, color = DEEP_TEAL }: IconProps) => (
 );
 
 const REASONS__cms = [
-  { Icon: DesignIcon, title: "Contemporary Design", desc: "Modern, user-centric designs that reflect your brand personality and leave a lasting impression." },
-  { Icon: CursorIcon, title: "Smooth Navigation", desc: "Intuitive layouts and seamless navigation that keep visitors engaged and coming back." },
-  { Icon: ScaleIcon, title: "Totally Scalable", desc: "Future-ready solutions built to scale with your business and adapt to evolving needs." },
-  { Icon: ShieldIcon, title: "High Level Security", desc: "Robust security measures to protect your store and customer data from online threats." },
-  { Icon: HeadsetIcon, title: "24X7 Technical Support", desc: "Round-the-clock support from our experts to keep your store running smoothly." },
+  { Icon: PenTool, Art: DesignIcon, title: "Contemporary Design", desc: "Modern, user-centric designs that reflect your brand personality and leave a lasting impression." },
+  { Icon: MousePointer2, Art: CursorIcon, title: "Smooth Navigation", desc: "Intuitive layouts and seamless navigation that keep visitors engaged and coming back." },
+  { Icon: Scaling, Art: ScaleIcon, title: "Totally Scalable", desc: "Future-ready solutions built to scale with your business and adapt to evolving needs." },
+  { Icon: ShieldCheck, Art: ShieldIcon, title: "High Level Security", desc: "Robust security measures to protect your store and customer data from online threats." },
+  { Icon: Headset, Art: HeadsetIcon, title: "24X7 Technical Support", desc: "Round-the-clock support from our experts to keep your store running smoothly." },
 ];
 
 /* ---------- Product illustrations ---------- */
@@ -184,7 +186,7 @@ export default function WooWhyHire() {
             style={{ backgroundColor: PURPLE_SOFT, color: "#5b3a8c" }}
           >
             <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE }}>
-              <StarIcon />
+              <CmsIcon k="WooWhyHire__badgeIcon" icon={Star} className="h-[12px] w-[12px]" color="#fff"><StarIcon /></CmsIcon>
             </span>
             {html($t("WooWhyHire__t3", "Built for growth. Designed to convert."))}</motion.span>
 
@@ -246,7 +248,7 @@ export default function WooWhyHire() {
                   className="group flex flex-1 items-center gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-3.5 shadow-[0_15px_35px_-28px_rgba(15,40,60,0.45)] transition-[border-color,box-shadow] hover:border-teal-200 hover:shadow-[0_18px_35px_-24px_rgba(13,148,136,0.45)]"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-50 border border-teal-100 transition-colors group-hover:bg-teal-100">
-                    <r.Icon />
+                    <ArtIcon icon={r.Icon} art={<r.Art />} className="h-[22px] w-[22px]" color={TEAL} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-[15px] font-bold" style={{ color: NAVY }}>{r.title}</h3>
@@ -269,9 +271,11 @@ export default function WooWhyHire() {
         >
           <div className="flex items-center gap-4 shrink-0">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white border border-teal-100">
-              <svg {...base(22, TEAL, 1.6)}>
+              <CmsIcon k="WooWhyHire__stripIcon" icon={Star} className="h-[22px] w-[22px]" color="#0d9488" strokeWidth={1.6}>
+                <svg {...base(22, TEAL, 1.6)}>
                 <path d="M12 2.5 14.9 8.6 21.5 9.3 16.6 13.8 18 20.4 12 17 6 20.4 7.4 13.8 2.5 9.3 9.1 8.6Z" />
               </svg>
+              </CmsIcon>
             </span>
             <div>
               <p className="text-body font-bold" style={{ color: NAVY }}>{rich($t("WooWhyHire__t9", "We build more than just online stores"))}</p>
@@ -287,7 +291,7 @@ export default function WooWhyHire() {
             style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
           >
             {$t("WooWhyHire__t13", "Let's Build Your Store")}<span className="flex h-9 w-9 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
-              <ArrowIcon />
+              <CmsIcon k="WooWhyHire__arrowIcon" icon={ArrowRight} className="h-[15px] w-[15px]" color="#0f5c56"><ArrowIcon /></CmsIcon>
             </span>
           </Link>
         </motion.div>

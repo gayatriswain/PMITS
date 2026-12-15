@@ -5,6 +5,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ChartColumnIncreasing, Heart, Lightbulb, SquareCode, Users, type LucideIcon } from "lucide-react";
 
 const caveat = { className: "font-caveat" }; // global font from app/layout.tsx
 
@@ -72,7 +74,8 @@ type Step = {
   desc: string;
   photo: string;
   alt: string;
-  Icon: (p: IconProps) => React.ReactElement;
+  Icon: LucideIcon;
+  Art: (p: IconProps) => React.ReactElement;
   badge: string;
 };
 
@@ -83,7 +86,8 @@ const STEPS__cms: Step[] = [
     desc: "We understand, research and plan with clarity to find the right solution.",
     photo: "/career-step-think.webp",
     alt: "A developer thinking at his laptop",
-    Icon: BulbIcon,
+    Icon: Lightbulb,
+    Art: BulbIcon,
     badge: "linear-gradient(140deg,#22d3ee,#0e7490)",
   },
   {
@@ -92,7 +96,8 @@ const STEPS__cms: Step[] = [
     desc: "We share ideas, align together and solve problems as one team.",
     photo: "/career-step-collab.webp",
     alt: "Three teammates working round one laptop",
-    Icon: TeamIcon,
+    Icon: Users,
+    Art: TeamIcon,
     badge: "linear-gradient(140deg,#3b82f6,#1e3a8a)",
   },
   {
@@ -101,7 +106,8 @@ const STEPS__cms: Step[] = [
     desc: "We build, design and deliver with passion and precision.",
     photo: "/career-step-create.webp",
     alt: "A designer smiling at her laptop",
-    Icon: CodeIcon,
+    Icon: SquareCode,
+    Art: CodeIcon,
     badge: "linear-gradient(140deg,#2dd4bf,#0f766e)",
   },
   {
@@ -110,16 +116,17 @@ const STEPS__cms: Step[] = [
     desc: "We measure, learn and keep getting better every day.",
     photo: "/career-step-improve.webp",
     alt: "A tablet showing a performance dashboard",
-    Icon: ChartIcon,
+    Icon: ChartColumnIncreasing,
+    Art: ChartIcon,
     badge: "linear-gradient(140deg,#6366f1,#1e3a8a)",
   },
 ];
 
-function Photo({ step, size }: { step: Step; size: number }) {
+function Photo({ step, className }: { step: Step; className: string }) {
   return (
-    <span className="relative block shrink-0 rounded-full p-1.5 ring-1 ring-teal-100" style={{ width: size + 12, height: size + 12 }}>
+    <span className={`relative block shrink-0 rounded-full bg-white p-1.5 ring-1 ring-teal-100 ${className}`}>
       <span className="relative block h-full w-full overflow-hidden rounded-full shadow-[0_20px_40px_-20px_rgba(13,27,51,0.55)] ring-4 ring-white">
-        <Image src={step.photo} alt={step.alt} fill sizes={`${size}px`} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+        <Image src={step.photo} alt={step.alt} fill sizes="180px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
       </span>
     </span>
   );
@@ -139,14 +146,14 @@ function Badge({ step, size = 64 }: { step: Step; size?: number }) {
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
         aria-hidden
       />
-      <step.Icon size={size * 0.45} />
+      <ArtIcon icon={step.Icon} art={<step.Art size={size * 0.45} />} size={size * 0.45} color="#fff" />
     </span>
   );
 }
 
 function StepText({ step }: { step: Step }) {
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 lg:flex lg:flex-col lg:items-center lg:text-center">
       <p className="text-[30px] font-semibold leading-none" style={{ color: TEAL }}>
         {step.num}
       </p>
@@ -154,13 +161,13 @@ function StepText({ step }: { step: Step }) {
         {step.title}
       </h3>
       <span className="mt-2 block h-[2px] w-7 rounded-full" style={{ backgroundColor: TEAL }} />
-      <p className="text-small mt-3 max-w-[170px] text-slate-600">{step.desc}</p>
+      <p className="text-small mt-3 max-w-[230px] text-slate-600">{step.desc}</p>
     </div>
   );
 }
 
-/* Odd steps: photo up top with the badge on its foot, text beside it.
-   Even steps (lg only): badge up top with the text beside it, photo underneath. */
+/* Phones and tablets: photo on the left, words on the right.
+   Desktop: a zigzag - odd steps carry the photo on top, even steps carry it at the bottom. */
 function StepBlock({ step, i }: { step: Step; i: number }) {
   const low = i % 2 === 1;
   return (
@@ -169,63 +176,52 @@ function StepBlock({ step, i }: { step: Step; i: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: EASE, delay: 0.15 + i * 0.18 }}
-      className="group relative"
+      className={`group relative flex items-start gap-5 lg:h-[420px] lg:items-center lg:px-3 ${low ? "lg:flex-col-reverse lg:justify-start" : "lg:flex-col lg:justify-start"}`}
     >
-      {/* mobile and the high steps on desktop */}
-      <div className={`flex items-start gap-4 ${low ? "lg:hidden" : ""}`}>
-        <div className="relative pb-8">
-          <Photo step={step} size={150} />
-          <span className="absolute bottom-0 left-1/2 -translate-x-1/2">
-            <Badge step={step} />
-          </span>
-        </div>
-        <div className="pt-6">
-          <StepText step={step} />
-        </div>
+      <div className={`relative shrink-0 pb-6 ${low ? "lg:pb-0" : ""}`}>
+        <Photo step={step} className="h-[122px] w-[122px] lg:h-[172px] lg:w-[172px]" />
+        <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 ${low ? "lg:-top-8 lg:bottom-auto" : ""}`}>
+          <Badge step={step} size={56} />
+        </span>
       </div>
-
-      {/* the low steps on desktop */}
-      {low && (
-        <div className="hidden lg:block lg:pt-6">
-          <div className="flex items-start gap-4">
-            <Badge step={step} />
-            <StepText step={step} />
-          </div>
-          <div className="mt-4 pl-6">
-            <Photo step={step} size={150} />
-          </div>
-        </div>
-      )}
+      <div className={`pt-2 lg:pt-0 ${low ? "lg:mb-auto" : "lg:mt-5"}`}>
+        <StepText step={step} />
+      </div>
     </motion.li>
   );
 }
 
-/* The path that strings the steps together on desktop, with an arrowhead into each next step */
-function Path() {
-  const d = "M70 268 C 120 330, 230 300, 265 230 S 300 70, 360 72 M 520 300 C 600 330, 640 120, 700 140 S 760 300, 860 300 S 960 110, 1010 90";
+/* Desktop wave from photo to photo. It is drawn between the columns' centres, so it only
+   crosses the empty space between a step's words and its neighbour's photo. */
+function Path({ count }: { count: number }) {
+  const columns = Math.min(count, 4);
+  const x = (i: number) => ((i + 0.5) / 4) * 1000;
+  const y = (i: number) => (i % 2 ? 334 : 86); // photo centres in the 420px tall row
+  let d = `M ${x(0)} ${y(0)}`;
+  for (let i = 1; i < columns; i++) d += ` C ${(x(i - 1) + x(i)) / 2} ${y(i - 1)}, ${(x(i - 1) + x(i)) / 2} ${y(i)}, ${x(i)} ${y(i)}`;
   return (
-    <svg className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1200 460" preserveAspectRatio="none" fill="none" aria-hidden>
-      <defs>
-        <marker id="hww-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 10 5 0 10Z" fill="#2563eb" />
-        </marker>
-      </defs>
-      <motion.path
-        d={d}
-        stroke="url(#hww-grad)"
-        strokeWidth="2"
-        strokeDasharray="5 6"
-        markerEnd="url(#hww-arrow)"
-        initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 2.2, ease: EASE, delay: 0.3 }}
-      />
-      <linearGradient id="hww-grad" x1="0" x2="1">
-        <stop offset="0%" stopColor="#14b8a6" />
-        <stop offset="100%" stopColor="#2563eb" />
-      </linearGradient>
-    </svg>
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-[420px] lg:block">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 420" preserveAspectRatio="none" fill="none">
+        <linearGradient id="hww-grad" x1="0" x2="1">
+          <stop offset="0%" stopColor="#14b8a6" />
+          <stop offset="100%" stopColor="#2563eb" />
+        </linearGradient>
+        <motion.path
+          d={d}
+          stroke="url(#hww-grad)"
+          strokeWidth="2"
+          strokeDasharray="6 7"
+          vectorEffect="non-scaling-stroke"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.4, delay: 0.3 }}
+        />
+      </svg>
+      {Array.from({ length: columns - 1 }, (_, i) => (
+        <span key={i} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-[3px] ring-[#14b8a6]" style={{ left: `${(i + 1) * 25}%` }} />
+      ))}
+    </div>
   );
 }
 
@@ -233,7 +229,7 @@ export default function CareerHowWeWork() {
   const $t = useCmsText();
   const STEPS = useCmsData("CareerHowWeWork__STEPS", STEPS__cms);
   return (
-    <section className="relative w-full overflow-hidden py-16 lg:py-20">
+    <section className="relative w-full overflow-hidden py-10 lg:py-14">
       <Image src={$t("CareerHowWeWork__t1", "/career3.webp")} alt="" fill sizes="100vw" className="object-cover" aria-hidden />
 
       <Container className="relative">
@@ -258,9 +254,9 @@ export default function CareerHowWeWork() {
           <motion.p variants={fadeUp} className="text-body mx-auto mt-5 max-w-[520px] text-slate-600">{rich($t("CareerHowWeWork__t5m", "Our process is simple. Our focus is you. We think, collaborate, create, and continuously improve to deliver <span class=\"font-semibold text-[#0d9488]\">real results</span>."))}</motion.p>
         </motion.div>
 
-        <div className="relative mx-auto mt-14 max-w-[1200px]">
-          <Path />
-          <ol className="relative grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="relative mx-auto mt-10 max-w-[1280px]">
+          <Path count={STEPS.length} />
+          <ol className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0">
             {STEPS.map((s, i) => (
               <StepBlock key={s.num} step={s} i={i} />
             ))}
@@ -272,10 +268,10 @@ export default function CareerHowWeWork() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
-          className="mx-auto mt-14 flex w-fit flex-wrap items-center justify-center gap-4 rounded-full bg-white/90 px-6 py-3 shadow-[0_18px_40px_-22px_rgba(13,27,51,0.45)] ring-1 ring-slate-100 backdrop-blur sm:px-8"
+          className="mx-auto mt-10 flex w-fit flex-wrap items-center justify-center gap-4 rounded-3xl sm:rounded-full bg-white/90 px-6 py-3 shadow-[0_18px_40px_-22px_rgba(13,27,51,0.45)] ring-1 ring-slate-100 backdrop-blur sm:px-8"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-teal-200">
-            <HeartIcon size={22} color={TEAL} />
+            <CmsIcon k="CareerHowWeWork__i1" icon={Heart} size={22} color={TEAL}><HeartIcon size={22} color={TEAL} /></CmsIcon>
           </span>
           <span className="text-[15px] font-medium" style={{ color: INK }}>
             {html($t("CareerHowWeWork__t7", "Different steps. One goal."))}</span>

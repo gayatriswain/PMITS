@@ -149,6 +149,8 @@ const BlogCategorySchema = new Schema(
     name: { type: String, required: true, trim: true, maxlength: 120 },
     slug: { ...slugField },
     description: { type: String, trim: true, maxlength: 1000 },
+    /** Picked or uploaded in the admin; shown on the category chip of the blog page. */
+    icon: { type: Schema.Types.Mixed },
     order: { type: Number, default: 0 },
     /** The "Uncategorized" category: can be edited, never deleted (see lib/services/blogCategories.ts). */
     isDefault: { type: Boolean, default: false, index: true },
@@ -175,6 +177,8 @@ const BlogSchema = new Schema(
     faqs: [{ _id: false, question: { type: String, trim: true, maxlength: 300 }, answer: { type: String, trim: true, maxlength: 4000 } }],
     readingTime: { type: Number, default: 1 },
     relatedBlogs: [{ type: Schema.Types.ObjectId, ref: "Blog" }],
+    /** Old URLs of this article (e.g. from a WordPress site). The website redirects them to /blog/<slug>. */
+    redirectFrom: [{ type: String, trim: true, maxlength: 300 }],
     seo: { type: SeoSchema, default: {} },
     schemaType: { type: String, enum: ["BlogPosting", "Article", "NewsArticle", "HowTo"], default: "BlogPosting" },
     status: { type: String, enum: ["draft", "scheduled", "published"], default: "draft", index: true },
@@ -184,6 +188,7 @@ const BlogSchema = new Schema(
   { timestamps: true },
 );
 BlogSchema.index({ slug: 1 }, { unique: true });
+BlogSchema.index({ redirectFrom: 1 });
 BlogSchema.index({ title: "text", excerpt: "text", tags: "text" });
 export const Blog = model("Blog", BlogSchema);
 
@@ -335,6 +340,8 @@ const MediaSchema = new Schema(
     alt: { type: String, trim: true, maxlength: 300 },
     title: { type: String, trim: true, maxlength: 200 },
     folder: { type: String, trim: true, default: "general", index: true },
+    /** Where an imported file was downloaded from (blog import), so the same picture is never stored twice. */
+    sourceUrl: { type: String, trim: true, maxlength: 600, index: true },
     /** Public assets that already live in frontend/public (registered, not uploaded). */
     isFrontendAsset: { type: Boolean, default: false },
     /** Private uploads (e.g. CVs) are never listed publicly. */
@@ -482,6 +489,8 @@ const WebsiteSettingsSchema = new Schema(
     },
     analytics: { googleAnalyticsId: String, googleTagManagerId: String, metaPixelId: String },
     notificationEmails: [{ type: String, trim: true, lowercase: true }],
+    /** Settings -> Additional CSS: written by the admin, added to every page of the website. */
+    customCss: { type: String, default: "" },
   },
   { timestamps: true },
 );
@@ -553,6 +562,22 @@ const ActivityLogSchema = new Schema(
 ActivityLogSchema.index({ createdAt: -1 });
 ActivityLogSchema.index({ user: 1, createdAt: -1 });
 export const ActivityLog = model("ActivityLog", ActivityLogSchema);
+
+/** A running or finished blog import (progress is polled by the admin screen). Removed after 7 days. */
+const ImportJobSchema = new Schema(
+  {
+    kind: { type: String, default: "blogs" },
+    user: { type: Schema.Types.ObjectId, ref: "AdminUser" },
+    fileName: String,
+    status: { type: String, enum: ["running", "done", "failed"], default: "running" },
+    progress: { _id: false, phase: String, done: Number, total: Number },
+    report: { type: Schema.Types.Mixed },
+    error: String,
+  },
+  { timestamps: true },
+);
+ImportJobSchema.index({ createdAt: 1 }, { expireAfterSeconds: 7 * 24 * 3600 });
+export const ImportJob = model("ImportJob", ImportJobSchema);
 
 export type LeadDoc = InferSchemaType<typeof LeadSchema>;
 export type PageDoc = InferSchemaType<typeof PageSchema>;

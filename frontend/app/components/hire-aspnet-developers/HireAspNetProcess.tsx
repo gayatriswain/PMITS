@@ -4,11 +4,11 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowRight, ClipboardList, Code2, Headset, Rocket, ShieldCheck, UserSearch, type LucideIcon } from "lucide-react";
+import { ArrowRight, ClipboardList, Code2, Headset, Rocket, ShieldCheck, UserSearch } from "lucide-react";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
-import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TEAL = "#0d8a91";
@@ -19,17 +19,16 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const STEP_ICONS: LucideIcon[] = [cmsIcon("HireAspNetProcess__i1", UserSearch), cmsIcon("HireAspNetProcess__i2", ClipboardList), cmsIcon("HireAspNetProcess__i3", Code2), cmsIcon("HireAspNetProcess__i4", ShieldCheck), cmsIcon("HireAspNetProcess__i5", Rocket), cmsIcon("HireAspNetProcess__i6", Headset)];
 // teal -> indigo, one colour per step
 const STEP_COLORS = ["#0d8a91", "#0f8a9a", "#1b7fa6", "#2f6fb4", "#4a5fc0", "#6a4fcb"];
 
 const steps__cms = [
-  { title: "Discover", text: "Understand your goals and challenges." },
-  { title: "Plan", text: "Define the right approach and roadmap." },
-  { title: "Build", text: "Craft secure, scalable and clean solutions." },
-  { title: "Test", text: "Ensure quality, performance and reliability." },
-  { title: "Deploy", text: "Launch smoothly and efficiently." },
-  { title: "Support", text: "Support, optimize and help you grow." },
+  { title: "Discover", text: "Understand your goals and challenges.", icon: UserSearch },
+  { title: "Plan", text: "Define the right approach and roadmap.", icon: ClipboardList },
+  { title: "Build", text: "Craft secure, scalable and clean solutions.", icon: Code2 },
+  { title: "Test", text: "Ensure quality, performance and reliability.", icon: ShieldCheck },
+  { title: "Deploy", text: "Launch smoothly and efficiently.", icon: Rocket },
+  { title: "Support", text: "Support, optimize and help you grow.", icon: Headset },
 ];
 
 /** "Simple Steps. Powerful Results." - intro + glossy ribbon, then six connected steps. */
@@ -44,7 +43,7 @@ export default function HireAspNetProcess() {
       <Container className="relative max-w-[1240px]">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-6">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="relative z-10">
-            <motion.p variants={fadeUp} className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em]" style={{ color: TEAL }}>
+            <motion.p variants={fadeUp} className="flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]" style={{ color: TEAL }}>
               <i aria-hidden className="h-px w-10 bg-[#0d8a91]/60" />
               {html($t("HireAspNetProcess__t1", "Our ASP.NET development process"))}
             </motion.p>
@@ -58,7 +57,7 @@ export default function HireAspNetProcess() {
             <motion.div variants={fadeUp} custom={4} className="mt-9">
               <Link
                 href={$t("HireAspNetProcess__t6", "#aspnet-contact")}
-                className="group inline-flex items-center rounded-full border border-[#0d8a91]/45 bg-white pr-7 text-[13px] font-bold uppercase tracking-[0.06em] shadow-[0_14px_30px_-20px_rgba(16,27,61,0.5)] transition-colors hover:border-[#0d8a91]"
+                className="group inline-flex items-center rounded-full border border-[#0d8a91]/45 bg-white pr-5 text-[12.5px] font-bold uppercase tracking-[0.04em] sm:pr-7 sm:text-[16px] sm:tracking-[0.06em] shadow-[0_14px_30px_-20px_rgba(16,27,61,0.5)] transition-colors hover:border-[#0d8a91]"
                 style={{ color: NAVY }}
               >
                 <span className="mr-5 grid h-[52px] w-[52px] place-items-center rounded-full text-white transition-transform duration-300 group-hover:translate-x-1" style={{ background: NAVY }}>
@@ -90,15 +89,15 @@ export default function HireAspNetProcess() {
         </div>
 
         {/* six steps joined by wavy connectors */}
-        <ol className="relative mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:mt-6 lg:grid-cols-6">
+        <ol className="relative mt-10 grid grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-y-10 lg:mt-6 lg:grid-cols-6">
           {steps.map((s, i) => {
-            const Icon = STEP_ICONS[i % STEP_ICONS.length];
+            const Icon = s.icon;
             const color = STEP_COLORS[i % STEP_COLORS.length];
             const next = STEP_COLORS[(i + 1) % STEP_COLORS.length];
             return (
               <motion.li
                 key={i}
-                className="group relative flex flex-col items-center text-center"
+                className="group relative flex items-start gap-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:text-center"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
@@ -127,15 +126,19 @@ export default function HireAspNetProcess() {
                   </svg>
                 )}
                 <span
-                  className="grid h-[84px] w-[84px] place-items-center rounded-full bg-white shadow-[0_18px_34px_-20px_rgba(16,27,61,0.45)] ring-1 ring-slate-100 transition-transform duration-300 group-hover:-translate-y-1.5"
+                  className="grid h-[64px] w-[64px] shrink-0 place-items-center sm:h-[84px] sm:w-[84px] rounded-full bg-white shadow-[0_18px_34px_-20px_rgba(16,27,61,0.45)] ring-1 ring-slate-100 transition-transform duration-300 group-hover:-translate-y-1.5"
                   style={{ color }}
                 >
-                  <Icon className="h-8 w-8" strokeWidth={1.6} />
+                  <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.6} />
                 </span>
-                <span className="text-h5 font-heading mt-5 font-bold" style={{ color }}>{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-small mt-1 font-bold uppercase tracking-[0.08em]" style={{ color: NAVY }}>{s.title}</h3>
-                <i aria-hidden className="mt-3 block h-[2px] w-7 rounded-full" style={{ background: color }} />
-                <p className="text-caption mt-3 max-w-[180px] text-slate-500">{s.text}</p>
+                <div className="min-w-0 flex-1 sm:flex sm:w-full sm:flex-col sm:items-center">
+                <div className="flex items-baseline gap-2.5 sm:flex-col sm:items-center sm:gap-0">
+                <span className="text-h5 font-heading font-bold sm:mt-5" style={{ color }}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] font-bold uppercase tracking-[0.08em] sm:mt-1" style={{ color: NAVY }}>{s.title}</h3>
+                </div>
+                <i aria-hidden className="mt-2 block h-[2px] w-7 rounded-full sm:mt-3" style={{ background: color }} />
+                <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-2 text-slate-500 sm:mt-3 sm:max-w-[180px]">{s.text}</p>
+                </div>
               </motion.li>
             );
           })}

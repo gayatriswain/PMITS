@@ -149,6 +149,9 @@ function Parallax({
 
 export default function UiUxHero() {
   const $t = useCmsText();
+  // each line is one text in the admin; split into words only for the animation
+  const line1 = $t("UiUxHero__line1", "Crafting Experiences.").split(/\s+/).filter(Boolean);
+  const line2 = $t("UiUxHero__line2", "Creating Impact.").split(/\s+/).filter(Boolean);
   const steps = useCmsData("UiUxHero__steps", steps__cms);
   const swatches = useCmsData("UiUxHero__swatches", swatches__cms);
   const slides = useCmsData("UiUxHero__slides", slides__cms);
@@ -276,12 +279,12 @@ export default function UiUxHero() {
 
             <h1
               className={`${serif.className} mt-4 text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0c1e3d] sm:text-[48px] md:text-[52px] lg:text-[44px] xl:text-[56px]`}
-              aria-label="Crafting Experiences. Creating Impact."
+              aria-label={[...line1, ...line2].join(" ")}
             >
-              <RevealLine words={[$t("UiUxHero__t3", "Crafting"), $t("UiUxHero__t4", "Experiences.")]} />
+              <RevealLine words={line1} />
               <RevealLine
-                words={[$t("UiUxHero__t5", "Creating"), $t("UiUxHero__t6", "Impact.")]}
-                startIndex={2}
+                words={line2}
+                startIndex={line1.length}
                 className="[&_span>span]:bg-[linear-gradient(100deg,#0f766e_20%,#2dd4bf_45%,#0d9488_70%)] [&_span>span]:bg-[length:220%_100%] [&_span>span]:bg-clip-text [&_span>span]:text-transparent [&_span>span]:animate-[uiuxShine_6s_linear_infinite] [&_span>span]:pr-[0.06em]"
               />
             </h1>

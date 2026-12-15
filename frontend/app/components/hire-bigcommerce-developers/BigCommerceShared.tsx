@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Icon, ease, heading, type IconName } from "../shared/MagentoShared";
 import { useCmsText } from "@/components/cms/SectionContent";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight as ArrowRightIcon, type LucideIcon } from "lucide-react";
 
 export { ArrowRight, DotGrid, Eyebrow, Icon, ease, fadeUp, heading, useSeen, MagentoStyles, type IconName } from "../shared/MagentoShared";
 
@@ -173,7 +175,7 @@ function GlyphShape({ g, id }: { g: Glyph3D; id: string }) {
 }
 
 /** Glossy blue glass object inside a frosted bubble, with a soft halo. */
-export function Icon3D({ g, size = 96, active = false, className = "" }: { g: Glyph3D; size?: number; active?: boolean; className?: string }) {
+export function Icon3D({ g, size = 96, active = false, className = "", pick }: { g: Glyph3D; size?: number; active?: boolean; className?: string; pick?: LucideIcon }) {
   const reduce = useReducedMotion();
   const id = `bc3d-${g}`;
   return (
@@ -185,23 +187,29 @@ export function Icon3D({ g, size = 96, active = false, className = "" }: { g: Gl
         }`}
       />
       <span className="absolute inset-0 rounded-full border border-white/90 bg-[radial-gradient(circle_at_35%_25%,#ffffff,#eef4ff_55%,#dbe7fb)] shadow-[0_18px_34px_-16px_rgba(35,72,230,0.55),inset_0_-6px_14px_rgba(59,130,246,0.15)]" />
-      <motion.svg
-        viewBox="0 0 72 72"
-        className="relative"
-        style={{ width: size * 0.62, height: size * 0.62, filter: "drop-shadow(0 6px 8px rgba(29,78,216,0.35))" }}
-        animate={reduce ? undefined : active ? { y: [0, -4, 0], rotate: [0, -4, 4, 0] } : { y: 0, rotate: 0 }}
-        transition={{ duration: 1.2 }}
-        aria-hidden
-      >
-        <defs>
-          <linearGradient id={`${id}-f`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#60a5fa" />
-            <stop offset="0.55" stopColor="#2563eb" />
-            <stop offset="1" stopColor="#1e3a8a" />
-          </linearGradient>
-        </defs>
-        <GlyphShape g={g} id={id} />
-      </motion.svg>
+      {(() => {
+        const art = (
+          <motion.svg
+            viewBox="0 0 72 72"
+            className="relative"
+            style={{ width: size * 0.62, height: size * 0.62, filter: "drop-shadow(0 6px 8px rgba(29,78,216,0.35))" }}
+            animate={reduce ? undefined : active ? { y: [0, -4, 0], rotate: [0, -4, 4, 0] } : { y: 0, rotate: 0 }}
+            transition={{ duration: 1.2 }}
+            aria-hidden
+          >
+            <defs>
+              <linearGradient id={`${id}-f`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#60a5fa" />
+                <stop offset="0.55" stopColor="#2563eb" />
+                <stop offset="1" stopColor="#1e3a8a" />
+              </linearGradient>
+            </defs>
+            <GlyphShape g={g} id={id} />
+          </motion.svg>
+        );
+        // the drawn glyph stays until another icon is picked in the admin
+        return pick ? <ArtIcon icon={pick} art={art} className="relative text-[#2563eb]" strokeWidth={1.7} style={{ width: size * 0.5, height: size * 0.5 }} /> : art;
+      })()}
     </span>
   );
 }
@@ -247,6 +255,11 @@ export function HandNote({ children, className = "", light = false }: { children
   );
 }
 
+/** The glossy cart on the call-to-action tile. */
+export function CartArt({ id, className }: { id: string; className?: string }) {
+  return <svg viewBox="0 0 72 72" className={className} aria-hidden><GlyphShape g="cart" id={id} /></svg>;
+}
+
 /** Primary pill button (blue→teal gradient). */
 export function GradButton({ href = QUOTE_HREF, children, className = "", light = false }: { href?: string; children: React.ReactNode; className?: string; light?: boolean }) {
   return (
@@ -260,7 +273,9 @@ export function GradButton({ href = QUOTE_HREF, children, className = "", light 
     >
       <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/25 transition-[left] duration-700 group-hover:left-[120%]" />
       <span className="relative">{children}</span>
-      <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-1" />
+      <CmsIcon k="BigCommerceShared__i1" icon={ArrowRightIcon} className="relative h-4 w-4 transition-transform group-hover:translate-x-1">
+        <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </CmsIcon>
     </Link>
   );
 }
@@ -273,13 +288,15 @@ export function CtaStrip({
   checks,
   dark = false,
   tile = "ring",
+  tileIcon,
 }: {
   title: string;
   accent: string;
   text: string;
-  checks: { icon: IconName; label: string }[];
+  checks: { icon: React.ReactNode; label: string }[];
   dark?: boolean;
   tile?: "ring" | "square";
+  tileIcon: React.ReactNode;
 }) {
   const $t = useCmsText();
   const reduce = useReducedMotion();
@@ -311,7 +328,7 @@ export function CtaStrip({
             ))}
             <span className={`absolute inset-3 rounded-full ${dark ? "border border-cyan-200/50 bg-white/5" : "border border-blue-100 bg-white"} shadow-[0_0_30px_rgba(59,130,246,0.35)]`} />
             <span className="relative flex h-[62px] w-[62px] items-center justify-center rounded-full bg-gradient-to-br from-[#3b82f6] to-[#1d3fd8] shadow-[0_10px_24px_-8px_rgba(29,63,216,0.9)]">
-              <svg viewBox="0 0 72 72" className="h-9 w-9" aria-hidden><GlyphShape g="cart" id="cta" /></svg>
+              {tileIcon}
             </span>
           </>
         ) : (
@@ -320,7 +337,7 @@ export function CtaStrip({
             transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
             className="relative flex h-[84px] w-[96px] items-center justify-center rounded-[22px] bg-gradient-to-br from-[#4f8cff] to-[#1d3fd8] shadow-[0_18px_30px_-10px_rgba(29,63,216,0.8),inset_0_2px_6px_rgba(255,255,255,0.4)]"
           >
-            <svg viewBox="0 0 72 72" className="h-12 w-12" aria-hidden><GlyphShape g="cart" id="cta2" /></svg>
+            {tileIcon}
             <span className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#0d8f9a] text-white shadow-md">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg>
             </span>
@@ -336,7 +353,7 @@ export function CtaStrip({
         <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
           {checks.map((c, i) => (
             <li key={c.label} className={`flex items-center gap-2 text-[13px] ${dark ? "text-blue-50/90" : "text-slate-600"} ${i > 0 ? "md:border-l md:pl-5" : ""} ${dark ? "border-white/20" : "border-slate-200"}`}>
-              <Icon name={c.icon} className={`h-4 w-4 ${dark ? "text-cyan-200" : "text-[#2348e6]"}`} />
+              <span className={`flex ${dark ? "text-cyan-200" : "text-[#2348e6]"}`}>{c.icon}</span>
               {c.label}
             </li>
           ))}
@@ -344,7 +361,7 @@ export function CtaStrip({
       </div>
 
       <div className="relative flex shrink-0 flex-col items-center gap-2">
-        <GradButton light={dark}>{$t("BigCommerceShared__t1", "Start Your Free Trial")}</GradButton>
+        <GradButton light={dark} href={$t("BigCommerceShared__href", "#bigcommerce-quote")}>{$t("BigCommerceShared__t1", "Start Your Free Trial")}</GradButton>
         <HandNote light={dark}>{$t("BigCommerceShared__t2", "It’s free. It’s easy. It’s time.")}</HandNote>
       </div>
     </motion.div>

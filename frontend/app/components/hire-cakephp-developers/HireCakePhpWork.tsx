@@ -7,11 +7,12 @@ import { animate, motion, useInView, useReducedMotion, type Variants } from "fra
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, GraduationCap, HeartPulse, ShoppingCart } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
 const INK = "#0f1a2e";
-const CAKE_IMAGE = "/Red Velvet Layer Cake Cutaway.webp";
 
 /** Size helper: the laptop screens are built in container-query units so the mock UI scales with the card. */
 const cq = (n: number) => `${n}cqw`;
@@ -275,6 +276,7 @@ const WORK__cms = [
     title: "E-Commerce",
     sub: "CakePHP Development",
     screen: <StoreScreen />,
+    Icon: ShoppingCart,
     icon: (
       <svg {...ico}>
         <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 01-1.5 1.3H7.7a1.5 1.5 0 01-1.5-1.3L5 8z" />
@@ -286,6 +288,7 @@ const WORK__cms = [
     title: "Education",
     sub: "Custom Platform",
     screen: <EduScreen />,
+    Icon: GraduationCap,
     icon: (
       <svg {...ico}>
         <path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z" />
@@ -298,6 +301,7 @@ const WORK__cms = [
     title: "Healthcare",
     sub: "Secure Applications",
     screen: <HealthScreen />,
+    Icon: HeartPulse,
     icon: (
       <svg {...ico}>
         <path d="M12 20.5s-8-4.7-8-10.4A4.6 4.6 0 0112 7.6a4.6 4.6 0 018 2.5c0 5.7-8 10.4-8 10.4z" />
@@ -316,7 +320,7 @@ export default function HireCakePhpWork() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fdf9f9_60%,#ffffff_100%)] py-14 sm:py-20">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fdf9f9_60%,#ffffff_100%)] py-10 sm:py-12">
       <Container className="relative max-w-[1240px]">
         {/* ----------------------------- header ----------------------------- */}
         <div className="relative min-h-[170px] sm:min-h-[210px]">
@@ -374,7 +378,7 @@ export default function HireCakePhpWork() {
             >
               <motion.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
                 <Image
-                  src={CAKE_IMAGE}
+                  src={$t("HireCakePhpWork__cakeImage", "/Red Velvet Layer Cake Cutaway.webp")}
                   alt=""
                   width={1351}
                   height={1164}
@@ -389,7 +393,7 @@ export default function HireCakePhpWork() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="inline-block text-[11px] font-bold uppercase tracking-[0.24em]"
+              className="inline-block text-[14px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               {html($t("HireCakePhpWork__t52", "Our Work"))}</motion.span>
@@ -431,21 +435,23 @@ export default function HireCakePhpWork() {
 
               <div className="flex items-center gap-4 px-6 py-5">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#fff1f1] text-[#d92b32] transition-colors duration-300 group-hover:bg-[#d92b32] group-hover:text-white">
-                  {w.icon}
+                  <ArtIcon icon={w.Icon} art={w.icon} className="h-6 w-6" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-playfair text-[17px] font-bold leading-tight" style={{ color: INK }}>
                     {w.title}
                   </h3>
-                  <p className="text-caption mt-1.5 flex items-center gap-2 text-slate-500">
+                  <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-1.5 flex items-center gap-2 text-slate-500">
                     <span className="h-px w-5 shrink-0 transition-all duration-300 group-hover:w-8" style={{ background: RED }} />
                     <span className="truncate">{w.sub}</span>
                   </p>
                 </div>
-                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke={RED} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <polyline points="14 6 20 12 14 18" />
-                </svg>
+                <CmsIcon k="HireCakePhpWork__cardIcon" icon={ArrowRight} className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke={RED} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <polyline points="14 6 20 12 14 18" />
+                  </svg>
+                </CmsIcon>
               </div>
             </motion.li>
           ))}
@@ -461,15 +467,17 @@ export default function HireCakePhpWork() {
         >
           <Link
             href={$t("HireCakePhpWork__t56", "/portfolio")}
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-lg border bg-white px-8 py-3.5 text-[13.5px] font-semibold transition-colors duration-300 hover:text-white active:scale-95"
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-lg border bg-white px-8 py-3.5 text-[16.5px] font-semibold transition-colors duration-300 hover:text-white active:scale-95"
             style={{ borderColor: RED, color: RED }}
           >
             <span aria-hidden className="absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" style={{ background: RED }} />
             <span className="relative">{html($t("HireCakePhpWork__t57", "View More Case Studies"))}</span>
-            <svg viewBox="0 0 24 24" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <polyline points="14 6 20 12 14 18" />
-            </svg>
+            <CmsIcon k="HireCakePhpWork__moreIcon" icon={ArrowRight} className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5">
+              <svg viewBox="0 0 24 24" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <polyline points="14 6 20 12 14 18" />
+              </svg>
+            </CmsIcon>
           </Link>
         </motion.div>
       </Container>

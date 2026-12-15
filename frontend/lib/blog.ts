@@ -1,12 +1,9 @@
-import type { BlogCard } from "@/app/components/blog/BlogGrid";
+import type { BlogCard, BlogChip } from "@/app/components/blog/BlogGrid";
 import "server-only";
 import { absoluteUrl, getCollection } from "./cms";
 import { categorySlug } from "./blog-slug";
 
 export { categorySlug, categoryHref } from "./blog-slug";
-
-/** Category names the grid shows out of the box (kept in sync with BlogGrid's CATEGORIES). */
-export const DEFAULT_BLOG_CATEGORIES = ["SEO", "AI & GEO", "Ecommerce", "Local SEO", "Web & UX", "Digital Growth"];
 
 type PublicPost = {
   _id: string;
@@ -20,7 +17,7 @@ type PublicPost = {
   categories?: { name: string; slug?: string }[];
 };
 
-/** Published posts from the CMS, shaped for the grid. Empty → the grid keeps its built-in cards. */
+/** Published posts from the CMS, shaped for the grid. */
 export async function cmsPosts(): Promise<BlogCard[]> {
   const res = await getCollection<PublicPost>("blogs", { limit: 100 });
   return (res?.items ?? []).map((p) => ({
@@ -35,9 +32,16 @@ export async function cmsPosts(): Promise<BlogCard[]> {
   }));
 }
 
-/** Resolve a category slug to its display name (CMS categories, post categories, then the defaults). */
+/** Categories from the CMS, in their admin order ("Uncategorized" is not offered as a topic). */
+export async function cmsCategories(): Promise<BlogChip[]> {
+  const res = await getCollection<BlogChip & { slug?: string; isDefault?: boolean }>("blog-categories");
+  return (res?.items ?? [])
+    .filter((c) => !c.isDefault && c.slug !== "uncategorized")
+    .map((c) => ({ name: c.name, icon: c.icon }));
+}
+
+/** Resolve a category slug to its display name (CMS categories, then post categories). */
 export async function findCategory(slug: string, posts: BlogCard[]): Promise<string | null> {
-  const cms = await getCollection<{ name: string; slug?: string }>("blog-categories");
-  const names = [...(cms?.items ?? []).map((c) => c.name), ...posts.map((p) => p.category), ...DEFAULT_BLOG_CATEGORIES];
+  const names = [...(await cmsCategories()).map((c) => c.name), ...posts.map((p) => p.category)];
   return names.find((n) => n && categorySlug(n) === slug) ?? null;
 }

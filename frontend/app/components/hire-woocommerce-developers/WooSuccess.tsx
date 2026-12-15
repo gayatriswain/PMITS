@@ -7,8 +7,8 @@ import Container from "../shared/Container";
 import WORLD_DOT_MAP from "../shared/worldDotMap";
 import { useFitScale } from "../shared/useFitScale";
 import { WooBadge } from "./WooHireHero";
-import { Handbag } from "./WooPowered";
-import { Hoodie, Plant, Sneaker } from "../shared/WooWhyHire";
+import { ArrowRight, Award, ChartColumn, Globe, Heart, Rocket, ShieldCheck, ShoppingBag, ShoppingCart, Store, TrendingUp } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -50,19 +50,6 @@ const AwardIcon = ({ size = 22, color = PURPLE }: IconProps) => (
     <circle cx="12" cy="9" r="6" />
     <path d="m12 6.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3Z" />
     <path d="M8.5 14 7 21l5-2.5 5 2.5-1.5-7" />
-  </svg>
-);
-const CartIcon = ({ size = 22, color = "#fff" }: IconProps) => (
-  <svg {...base(size, color, 1.9)}>
-    <path d="M3 4h2.5l2.2 11h10.8l2-8H7" />
-    <circle cx="9.5" cy="19" r="1.3" />
-    <circle cx="17" cy="19" r="1.3" />
-  </svg>
-);
-const TrendIcon = ({ size = 34, color = TEAL }: IconProps) => (
-  <svg {...base(size, color, 1.8)}>
-    <path d="m2 18 6-6 4 3 9-9" />
-    <path d="M15 6h6v6" />
   </svg>
 );
 const GlobeIcon = ({ size = 18, color = "#fff" }: IconProps) => (
@@ -112,30 +99,43 @@ const StoreGlobeIcon = () => (
   </svg>
 );
 
-/* ---------------- Top-right: laptop + growth cards (620×360 canvas) ---------------- */
+/* ---------------- Top-right: laptop store + growth cards (620×340 canvas) ---------------- */
 const TOP_W = 620;
-const TOP_H = 360;
+const TOP_H = 340;
+const STAR_BLUE = "#3b6fd8";
 
-const PRODUCTS = [
-  { Art: Hoodie, cls: "h-[52px] w-[52px]" },
-  { Art: Sneaker, cls: "h-[34px] w-[66px]" },
-  { Art: Handbag, cls: "h-[48px] w-[54px]" },
-];
+/* zig-zag "going up" line of a growth card */
+const SparkIcon = ({ color }: { color: string }) => (
+  <svg width="46" height="30" viewBox="0 0 46 30" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m3 26 11-11 7 6L42 4" />
+    <path d="M32 4h10v10" />
+  </svg>
+);
 
-function GrowthCard({ label, value, delay }: { label: string; value: string; delay: number }) {
+/* cart with a bolt, for the purple tile */
+const BoltCartIcon = () => (
+  <svg {...base(34, "#fff", 1.7)}>
+    <path d="M3 4h2.2l2.3 11h10.4l2.1-8H6" />
+    <circle cx="9.5" cy="19" r="1.3" />
+    <circle cx="16.5" cy="19" r="1.3" />
+    <path d="M13.6 7.6 11.2 11h3.2L12 14" strokeWidth="1.5" />
+  </svg>
+);
+
+function GrowthCard({ label, value, color, icon, delay }: { label: string; value: string; color: string; icon: React.ReactNode; delay: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, x: 18 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: EASE, delay }}
-      className="flex w-[160px] items-end justify-between rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-20px_rgba(15,40,60,0.4)] ring-1 ring-slate-100"
+      className="flex w-[152px] items-center justify-between gap-2 rounded-2xl bg-white px-4 py-3.5 shadow-[0_22px_40px_-18px_rgba(15,40,60,0.35)] ring-1 ring-slate-100"
     >
       <div>
-        <p className="text-caption font-semibold" style={{ color: NAVY }}>{label}</p>
-        <p className="text-body mt-0.5 font-extrabold" style={{ color: TEAL }}>{value}</p>
+        <p className="text-[12px] font-semibold" style={{ color: NAVY }}>{label}</p>
+        <p className="mt-1 text-[21px] font-extrabold leading-none" style={{ color }}>{value}</p>
       </div>
-      <TrendIcon />
+      {icon}
     </motion.div>
   );
 }
@@ -143,21 +143,26 @@ function GrowthCard({ label, value, delay }: { label: string; value: string; del
 function TopVisual() {
   const $t = useCmsText();
   const { ref, scale } = useFitScale(TOP_W);
+  const products = [
+    { src: $t("WooSuccess__productImage1", "/woo-success/hoodie.svg"), alt: "Hoodie" },
+    { src: $t("WooSuccess__productImage2", "/woo-success/sneaker.svg"), alt: "Sneaker" },
+    { src: $t("WooSuccess__productImage3", "/woo-success/handbag.svg"), alt: "Handbag" },
+  ];
   return (
     <div ref={ref} className="relative w-full" style={{ aspectRatio: `${TOP_W} / ${TOP_H}` }}>
       <div className="absolute left-0 top-0" style={{ width: TOP_W, height: TOP_H, zoom: scale || 1, visibility: scale ? "visible" : "hidden" }}>
-        {/* orbit arc + dots */}
+        {/* soft circle, orbit arc and dots behind everything */}
+        <div className="absolute left-[130px] top-0 h-[330px] w-[330px] rounded-full bg-gradient-to-br from-[#e9f4f7] to-[#f6f2fc]" />
         <svg className="absolute inset-0" width={TOP_W} height={TOP_H} viewBox={`0 0 ${TOP_W} ${TOP_H}`} fill="none" aria-hidden>
-          <path d="M60 60C160 -10 360 -20 470 40" stroke="#cbd5e1" strokeWidth="1.2" />
-          <circle cx="60" cy="60" r="4" fill={TEAL} />
+          <path d="M104 66C150 14 270 -10 400 14" stroke="#d6dfea" strokeWidth="1.2" strokeDasharray="4 5" />
+          <circle cx="104" cy="66" r="4" fill={TEAL} />
+          {Array.from({ length: 20 }).map((_, i) => (
+            <circle key={i} cx={52 + (i % 5) * 13} cy={26 + Math.floor(i / 5) * 13} r="2" fill="#c7d2e0" />
+          ))}
           {Array.from({ length: 15 }).map((_, i) => (
-            <circle key={i} cx={530 + (i % 5) * 14} cy={14 + Math.floor(i / 5) * 14} r="2" fill="#cbd5e1" />
+            <circle key={i} cx={532 + (i % 5) * 13} cy={30 + Math.floor(i / 5) * 13} r="2" fill="#c7d2e0" />
           ))}
         </svg>
-        <div className="absolute left-[120px] top-[40px] h-[300px] w-[380px] rounded-full bg-teal-50 blur-3xl" />
-
-        {/* plant */}
-        <div className="absolute left-[34px] top-[66px] h-[200px] w-[130px]"><Plant /></div>
 
         {/* laptop */}
         <motion.div
@@ -165,41 +170,58 @@ function TopVisual() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="absolute left-[118px] top-[30px] w-[360px]"
-          style={{ perspective: "1200px" }}
+          className="absolute left-[124px] top-[34px] w-[350px]"
+          style={{ perspective: "1300px" }}
         >
-          <div style={{ transform: "rotateY(-14deg) rotateX(3deg)", transformOrigin: "right center" }}>
-            <div className="rounded-[16px] bg-gradient-to-b from-slate-200 to-slate-300 p-[8px] shadow-[0_40px_60px_-30px_rgba(15,40,60,0.45)]">
-              <div className="aspect-[16/10.5] overflow-hidden rounded-[9px] bg-white px-4 py-3">
+          <div style={{ transform: "rotateY(-9deg) rotateX(2deg)" }}>
+            <div className="rounded-t-[18px] rounded-b-[6px] bg-gradient-to-b from-[#eef1f6] to-[#d5dbe5] p-[9px] shadow-[0_40px_60px_-30px_rgba(15,40,60,0.45)] ring-1 ring-[#cfd6e2]">
+              <div className="h-[220px] overflow-hidden rounded-[9px] bg-white px-3 pt-3">
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1">
-                    <WooBadge className="h-[18px] w-[34px] rounded-[5px]" text="text-[10px]" />
-                    <span className="text-[11px] font-extrabold tracking-tight" style={{ color: NAVY }}>{html($t("WooSuccess__t1", "COMMERCE"))}</span>
+                  <span className="flex items-center gap-1.5">
+                    <WooBadge className="h-[22px] w-[42px] rounded-[6px]" text="text-[12px]" />
+                    <span className="text-[14px] font-extrabold tracking-tight" style={{ color: NAVY }}>{html($t("WooSuccess__t1", "COMMERCE"))}</span>
                   </span>
-                  <svg {...base(13, "#64748b", 2)}><path d="M3 4h2.5l2.2 11h10.8l2-8H7" /></svg>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-50 ring-1 ring-slate-100">
+                    <svg {...base(14, STAR_BLUE, 2)}><path d="M3 4h2.5l2.2 11h10.8l2-8H7" /><circle cx="9.5" cy="19" r="1.2" /><circle cx="17" cy="19" r="1.2" /></svg>
+                  </span>
                 </div>
-                <div className="mt-3 flex gap-2">
-                  <span className="flex w-4 flex-col gap-2 pt-1">
-                    {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-3 rounded-full bg-slate-200" />)}
+
+                <div className="mt-3.5 flex gap-2.5">
+                  {/* side menu */}
+                  <span className="flex w-[18px] shrink-0 flex-col items-center gap-3 border-r border-slate-100 pr-1.5 pt-1">
+                    {["M4 11 12 4l8 7v9h-5v-6H9v6H4Z", "M3 4h2.5l2.2 11h10.8l2-8H7", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21a7 7 0 0 1 14 0", "M12 20 4.5 12.5a4.6 4.6 0 0 1 6.5-6.5l1 1 1-1a4.6 4.6 0 0 1 6.5 6.5Z"].map((d) => (
+                      <svg key={d} {...base(12, "#a8b4c6", 2)}><path d={d} /></svg>
+                    ))}
                   </span>
+
                   <div className="grid flex-1 grid-cols-3 gap-2">
-                    {PRODUCTS.map((p, i) => (
-                      <div key={i} className="rounded-lg border border-slate-100 p-1.5">
-                        <div className="flex h-[66px] items-center justify-center rounded-md bg-slate-50">
-                          <div className={p.cls}><p.Art /></div>
+                    {products.map((p) => (
+                      <div key={p.alt} className="rounded-[10px] bg-white p-1.5 shadow-[0_10px_22px_-14px_rgba(15,40,60,0.4)] ring-1 ring-slate-100">
+                        <div className="flex h-[90px] items-center justify-center rounded-lg bg-[#f5f7fb] p-1.5">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- small artwork, often SVG */}
+                          <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain" />
                         </div>
-                        <p className="mt-1.5 text-[7px] tracking-[0.15em]" style={{ color: NAVY }}>★★★★<span className="text-slate-300">★</span></p>
-                        <span className="mt-1 block h-1 w-3/4 rounded-full bg-slate-200" />
-                        <span className="mt-1.5 block h-2.5 rounded-[3px]" style={{ backgroundColor: PURPLE }} />
+                        <p className="mt-2 text-center text-[9px] leading-none tracking-[0.1em]" style={{ color: STAR_BLUE }}>★★★★<span className="text-slate-300">★</span></p>
+                        <span className="mx-auto mt-2 block h-1 w-3/4 rounded-full bg-slate-200" />
+                        <span className="mt-2 flex h-[17px] items-center justify-center rounded-[5px]" style={{ backgroundColor: PURPLE }}>
+                          <span className="h-[3px] w-6 rounded-full bg-white/80" />
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
             </div>
-            <div className="relative -mt-0.5 ml-[-6%] h-[14px] w-[112%] rounded-b-[16px] rounded-t-[3px] bg-gradient-to-b from-slate-100 to-slate-300 shadow-[0_22px_26px_-14px_rgba(15,40,60,0.45)]" />
+            {/* base with the opening notch */}
+            <div className="relative ml-[-7%] h-[15px] w-[114%] rounded-b-[18px] rounded-t-[3px] bg-gradient-to-b from-[#f3f5f9] to-[#c3cbd8] shadow-[0_24px_28px_-14px_rgba(15,40,60,0.45)]">
+              <span className="absolute left-1/2 top-0 h-[5px] w-[64px] -translate-x-1/2 rounded-b-lg bg-[#c9d1de]" />
+            </div>
           </div>
         </motion.div>
+
+        {/* plant in front of the laptop's left edge */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
+        <img src={$t("WooSuccess__plantImage", "/woo-success/plant.svg")} alt="" aria-hidden className="absolute left-[6px] top-[78px] h-[220px] w-[132px] object-contain object-bottom" />
 
         {/* purple cart tile */}
         <motion.span
@@ -207,14 +229,31 @@ function TopVisual() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}
-          className="absolute left-[118px] top-[244px] flex h-[62px] w-[62px] items-center justify-center rounded-2xl shadow-[0_18px_30px_-12px_rgba(91,58,140,0.6)]"
-          style={{ background: `linear-gradient(135deg, #a07fd0, ${PURPLE_DARK})` }}
+          className="absolute left-[104px] top-[226px] flex h-[70px] w-[70px] items-center justify-center rounded-[18px] border-b-[5px] shadow-[0_20px_30px_-12px_rgba(91,58,140,0.65)]"
+          style={{ background: `linear-gradient(135deg, #a98be0, ${PURPLE})`, borderColor: PURPLE_DARK }}
         >
-          <CartIcon size={30} />
+          <CmsIcon k="WooSuccess__cartIcon" icon={ShoppingCart} className="h-[34px] w-[34px]" color="#fff"><BoltCartIcon /></CmsIcon>
         </motion.span>
 
-        <div className="absolute left-[452px] top-[66px]"><GrowthCard label={$t("WooSuccess__t2", "Traffic")} value={$t("WooSuccess__t3", "+146%")} delay={0.45} /></div>
-        <div className="absolute left-[452px] top-[178px]"><GrowthCard label={$t("WooSuccess__t4", "Sales")} value={$t("WooSuccess__t5", "+230%")} delay={0.6} /></div>
+        {/* Growth cards */}
+        <div className="absolute left-[462px] top-[78px]">
+          <GrowthCard
+            label={$t("WooSuccess__t2", "Traffic")}
+            value={$t("WooSuccess__t3", "+146%")}
+            color={TEAL}
+            icon={<CmsIcon k="WooSuccess__trafficIcon" icon={TrendingUp} className="h-[34px] w-[34px] shrink-0" color="#0d9488"><SparkIcon color={TEAL} /></CmsIcon>}
+            delay={0.45}
+          />
+        </div>
+        <div className="absolute left-[462px] top-[188px]">
+          <GrowthCard
+            label={$t("WooSuccess__t4", "Sales")}
+            value={$t("WooSuccess__t5", "+230%")}
+            color={PURPLE}
+            icon={<CmsIcon k="WooSuccess__salesIcon" icon={TrendingUp} className="h-[34px] w-[34px] shrink-0" color="#7f54b3"><SparkIcon color={PURPLE} /></CmsIcon>}
+            delay={0.6}
+          />
+        </div>
       </div>
     </div>
   );
@@ -244,10 +283,10 @@ const PEOPLE__cms = [
   { x: 0.84, y: 0.76, src: "https://randomuser.me/api/portraits/men/46.jpg", name: "Client" },
 ];
 const ICONS = [
-  { x: 0.24, y: 0.18, Icon: HeartIcon, bg: PURPLE },
-  { x: 0.87, y: 0.18, Icon: BagIcon, bg: TEAL },
-  { x: 0.23, y: 0.78, Icon: GlobeIcon, bg: TEAL },
-  { x: 0.95, y: 0.6, Icon: BarsIcon, bg: TEAL },
+  { x: 0.24, y: 0.18, icon: <CmsIcon k="WooSuccess__mapHeartIcon" icon={Heart} className="h-[18px] w-[18px]" color="#fff"><HeartIcon size={18} /></CmsIcon>, bg: PURPLE },
+  { x: 0.87, y: 0.18, icon: <CmsIcon k="WooSuccess__mapBagIcon" icon={ShoppingBag} className="h-[18px] w-[18px]" color="#fff"><BagIcon size={18} /></CmsIcon>, bg: TEAL },
+  { x: 0.23, y: 0.78, icon: <CmsIcon k="WooSuccess__mapGlobeIcon" icon={Globe} className="h-[18px] w-[18px]" color="#fff"><GlobeIcon size={18} /></CmsIcon>, bg: TEAL },
+  { x: 0.95, y: 0.6, icon: <CmsIcon k="WooSuccess__mapChartIcon" icon={ChartColumn} className="h-[18px] w-[18px]" color="#fff"><BarsIcon size={18} /></CmsIcon>, bg: TEAL },
 ];
 const px = (f: { x: number; y: number }) => ({ x: f.x * MAP_W, y: f.y * MAP_H });
 
@@ -348,7 +387,7 @@ function MapVisual() {
               style={{ left: a.x, top: a.y, backgroundColor: c.bg }}
               variants={{ hidden: { opacity: 0, scale: 0.5 }, show: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: EASE, delay: 1 + i * 0.1 } } }}
             >
-              <c.Icon size={18} />
+              {c.icon}
             </motion.span>
           );
         })}
@@ -356,10 +395,6 @@ function MapVisual() {
     </div>
   );
 }
-
-const Hl = ({ children, color = TEAL }: { children: React.ReactNode; color?: string }) => (
-  <span className="font-semibold" style={{ color }}>{children}</span>
-);
 
 export default function WooSuccess() {
   const $t = useCmsText();
@@ -397,20 +432,19 @@ export default function WooSuccess() {
               <span className="absolute left-[23px] top-12 bottom-12 w-px bg-gradient-to-b from-teal-200 to-purple-200" aria-hidden />
               <motion.li variants={fadeUp} className="relative flex gap-5">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-teal-100 bg-teal-50">
-                  <ShieldIcon />
+                  <CmsIcon k="WooSuccess__shieldIcon" icon={ShieldCheck} className="h-[22px] w-[22px]" color="#0d9488"><ShieldIcon /></CmsIcon>
                 </span>
                 <p className="text-small text-slate-600">
-                  {rich($t("WooSuccess__t10", "There are many WooCommerce developers available on the web. These developers claim to have expertise on this WordPress plugin for ecommerce. However, making tall claims is one thing and providing support in your WooCommerce journey is another thing. But when you hire developers from ProManage IT Solution, you can"))}{" "}
-                  <Hl>{$t("WooSuccess__t11", "relax and breathe easy.")}</Hl>
+                  {rich($t("WooSuccess__t10m", "There are many WooCommerce developers available on the web. These developers claim to have expertise on this WordPress plugin for ecommerce. However, making tall claims is one thing and providing support in your WooCommerce journey is another thing. But when you hire developers from ProManage IT Solution, you can <span class=\"font-semibold text-[#0d9488]\">relax and breathe easy.</span>"))}
                 </p>
               </motion.li>
               <motion.li variants={fadeUp} className="relative flex gap-5">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-purple-100 bg-purple-50">
-                  <AwardIcon />
+                  <CmsIcon k="WooSuccess__awardIcon" icon={Award} className="h-[22px] w-[22px]" color="#7f54b3"><AwardIcon /></CmsIcon>
                 </span>
                 <p className="text-small text-slate-600">
-                  {rich($t("WooSuccess__t12", "This is because our past track record in WooCommerce development is there for everyone to see and compare with other companies. You will be happy with the efforts of our WooCommerce developers when you see a"))}{" "}
-                  <Hl color={PURPLE}>{$t("WooSuccess__t13", "large amount of traffic")}</Hl> {rich($t("WooSuccess__t14", "coming to your website and "))}<Hl color={PURPLE}>{$t("WooSuccess__t15", "sales generated")}</Hl> {rich($t("WooSuccess__t16", "by the online store."))}</p>
+                  {rich($t("WooSuccess__t12m", "This is because our past track record in WooCommerce development is there for everyone to see and compare with other companies. You will be happy with the efforts of our WooCommerce developers when you see a <span class=\"font-semibold text-[#7f54b3]\">large amount of traffic</span> coming to your website and <span class=\"font-semibold text-[#7f54b3]\">sales generated</span> by the online store."))}
+                </p>
               </motion.li>
             </ol>
           </motion.div>
@@ -428,10 +462,11 @@ export default function WooSuccess() {
         >
           <div className="flex flex-col sm:flex-row items-start gap-6">
             <span className="flex h-[96px] w-[96px] shrink-0 items-center justify-center rounded-full bg-white shadow-[0_15px_35px_-20px_rgba(13,94,86,0.45)]">
-              <StoreGlobeIcon />
+              <CmsIcon k="WooSuccess__storeIcon" icon={Store} className="h-14 w-14" color="#0f5c56" strokeWidth={1.3}><StoreGlobeIcon /></CmsIcon>
             </span>
             <p className="text-small text-slate-700">
-              <span className="font-bold" style={{ color: NAVY }}>{html($t("WooSuccess__t17", "Why share your profits"))}</span> {rich($t("WooSuccess__t18", "from business with giant ecommerce platforms like Amazon or Shopify when you can "))}<Hl>{$t("WooSuccess__t19", "create and run your own online store")}</Hl> {rich($t("WooSuccess__t20", "and also attract customers to it? WooCommerce is an open source plugin for ecommerce platform. Give ProManage IT Solution a chance to become a "))}<Hl color={PURPLE}>{$t("WooSuccess__t21", "silent partner")}</Hl> {rich($t("WooSuccess__t22", "in your WooCommerce journey. Our WooCommerce development services are "))}<Hl>{$t("WooSuccess__t23", "loved by clients")}</Hl> {rich($t("WooSuccess__t24", "in diverse industries across the globe."))}</p>
+                  {rich($t("WooSuccess__t17m", "<span class=\"font-bold text-[#132a43]\">Why share your profits</span> from business with giant ecommerce platforms like Amazon or Shopify when you can <span class=\"font-semibold text-[#0d9488]\">create and run your own online store</span> and also attract customers to it? WooCommerce is an open source plugin for ecommerce platform. Give ProManage IT Solution a chance to become a <span class=\"font-semibold text-[#7f54b3]\">silent partner</span> in your WooCommerce journey. Our WooCommerce development services are <span class=\"font-semibold text-[#0d9488]\">loved by clients</span> in diverse industries across the globe."))}
+                </p>
           </div>
           <div className="mx-auto w-full max-w-[460px]">
             <MapVisual />
@@ -447,7 +482,7 @@ export default function WooSuccess() {
           className="mx-auto -mt-6 relative flex max-w-[960px] flex-col md:flex-row items-center gap-5 md:gap-7 rounded-[22px] bg-white px-6 py-5 shadow-[0_25px_55px_-30px_rgba(15,40,60,0.4)] ring-1 ring-slate-100"
         >
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-purple-50">
-            <RocketIcon />
+            <CmsIcon k="WooSuccess__rocketIcon" icon={Rocket} className="h-[26px] w-[26px]" color="#7f54b3"><RocketIcon /></CmsIcon>
           </span>
           <p className="text-body font-bold text-center md:text-left" style={{ color: NAVY }}>
             {rich($t("WooSuccess__t25", "Let's Build Something"))}{" "}
@@ -466,7 +501,7 @@ export default function WooSuccess() {
             style={{ background: `linear-gradient(90deg, ${PURPLE}, ${TEAL})` }}
           >
             {$t("WooSuccess__t30", "Get Started Today")}<span className="flex h-9 w-9 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
-              <ArrowIcon />
+              <CmsIcon k="WooSuccess__arrowIcon" icon={ArrowRight} className="h-[15px] w-[15px]" color="#7f54b3"><ArrowIcon /></CmsIcon>
             </span>
           </Link>
         </motion.div>

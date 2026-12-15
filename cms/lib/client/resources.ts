@@ -103,7 +103,7 @@ export const RESOURCE_UI: Record<string, ResourceUI> = {
       { name: "title", label: "Title", type: "text", required: true, max: 250 },
       { name: "slug", label: "Slug", type: "slug", from: "title", required: true, help: "The post URL becomes /blog/your-slug" },
       { name: "excerpt", label: "Excerpt", type: "textarea", max: 600, help: "Short summary for cards and search results." },
-      { name: "content", label: "Content", type: "richtext", placeholder: "Start writing…", help: "Headings (H2/H3) automatically build the “In this article” list." },
+      { name: "content", label: "Content", type: "html", placeholder: "Start writing…", help: "Headings (H2/H3) automatically build the “In this article” list." },
       { name: "keyTakeaways", label: "Key takeaways", type: "textlist", help: "One point per line. Shown in a box above the article. Leave empty to hide." },
       { name: "faqs", label: "FAQs", type: "list", fields: [{ name: "question", label: "Question", type: "text", max: 300 }, { name: "answer", label: "Answer", type: "textarea", max: 4000 }] },
       seo,
@@ -122,8 +122,9 @@ export const RESOURCE_UI: Record<string, ResourceUI> = {
       { name: "featured", label: "Featured post", type: "boolean" },
       { name: "schemaType", label: "Schema type", type: "select", required: true, options: ["BlogPosting", "Article", "NewsArticle", "HowTo"].map((v) => ({ value: v, label: v })) },
       { name: "relatedBlogs", label: "Related posts", type: "relation", relation: { resource: "blogs", labelKey: "title", multiple: true } },
+      { name: "redirectFrom", label: "Old URLs of this post", type: "textlist", help: "One path per line, e.g. /my-old-post. Visitors and Google using the old address are sent to this post (filled by the importer)." },
     ],
-    defaults: { status: "draft", content: "", keyTakeaways: [], faqs: [], tags: [], categories: [], relatedBlogs: [], schemaType: "BlogPosting", featured: false, seo: { robotsIndex: true, robotsFollow: true } },
+    defaults: { status: "draft", content: "", keyTakeaways: [], faqs: [], tags: [], categories: [], relatedBlogs: [], redirectFrom: [], schemaType: "BlogPosting", featured: false, seo: { robotsIndex: true, robotsFollow: true } },
     viewUrl: (d) => (d.status === "published" ? `/blog/${d.slug}` : null),
   },
   "blog-categories": {
@@ -140,6 +141,7 @@ export const RESOURCE_UI: Record<string, ResourceUI> = {
     fields: [
       { name: "name", label: "Name", type: "text", required: true, max: 120, half: true },
       { name: "slug", label: "Slug", type: "slug", from: "name", required: true, half: true },
+      { name: "icon", label: "Icon (shown with the category on the blog page)", type: "icon" },
       { name: "description", label: "Description", type: "textarea", max: 1000 },
     ],
     side: [order],

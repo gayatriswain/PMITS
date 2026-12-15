@@ -188,26 +188,9 @@ export default function BlogHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-body text-slate-600 mb-6 sm:mb-10 font-medium max-w-[460px]"
+              className="text-body text-slate-600 mb-7 sm:mb-12 font-medium max-w-[460px]"
             >
               {rich($t("BlogHero__t5", "Practical insights on SEO, AI, ecommerce, websites, and digital growth—without the jargon."))}</motion.p>
-            
-            {/* Search Box */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="relative w-full max-w-[460px] mb-7 sm:mb-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-xl"
-            >
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <CmsIcon k="BlogHero__i2" icon={Search} size={18} className="text-slate-400" />
-              </div>
-              <input 
-                type="text" 
-                placeholder={$t("BlogHero__t6", "Search articles, topics or keywords...")} 
-                className="w-full bg-white border border-slate-200 text-slate-800 text-[14px] rounded-xl pl-12 pr-4 py-4 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-all"
-              />
-            </motion.div>
             
             {/* Stats Row */}
             <motion.div 

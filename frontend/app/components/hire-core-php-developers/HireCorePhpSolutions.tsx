@@ -7,12 +7,15 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { AppWindow, ArrowRight, Database, Gauge, Headset, MessageSquare, Plug, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 interface SolutionCard {
   step: string;
   title: string;
   desc: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const solutions__cms: SolutionCard[] = [
@@ -20,6 +23,7 @@ const solutions__cms: SolutionCard[] = [
     step: "01",
     title: "Custom Web Applications",
     desc: "Powerful, secure and tailored web applications for your business.",
+    Icon: AppWindow,
     icon: (
       // Browser Window with </>
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -34,6 +38,7 @@ const solutions__cms: SolutionCard[] = [
     step: "02",
     title: "System Integrations",
     desc: "Seamless integrations with third-party systems, APIs and platforms.",
+    Icon: Plug,
     icon: (
       // Power Plug
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -48,6 +53,7 @@ const solutions__cms: SolutionCard[] = [
     step: "03",
     title: "Legacy PHP Modernization",
     desc: "Upgrade, refactor and optimize legacy applications for the future.",
+    Icon: Database,
     icon: (
       // Database Cylinders
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -61,6 +67,7 @@ const solutions__cms: SolutionCard[] = [
     step: "04",
     title: "Performance Optimization",
     desc: "Speed up, scale up and ensure optimal performance at every level.",
+    Icon: Gauge,
     icon: (
       // Speedometer Gauge
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -74,6 +81,7 @@ const solutions__cms: SolutionCard[] = [
     step: "05",
     title: "Maintenance & Support",
     desc: "Reliable support and maintenance to keep your application running smoothly.",
+    Icon: Headset,
     icon: (
       // Headset / Customer Support Agent
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -241,7 +249,7 @@ export default function HireCorePhpSolutions() {
                     animate={{ y: [0, -3, 0] }}
                     transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: idx * 0.3 }}
                   >
-                    {item.icon}
+                    <ArtIcon icon={item.Icon} art={item.icon} className="w-7 h-7 text-[#0d9488]" />
                   </motion.div>
 
                   {/* Step Number */}
@@ -298,18 +306,20 @@ export default function HireCorePhpSolutions() {
               className="group inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-[#061325] text-white text-[13px] sm:text-[13.5px] font-bold hover:bg-[#0f2340] active:scale-95 transition-all shadow-md cursor-pointer"
             >
               <span>{html($t("HireCorePhpSolutions__t11", "Hire Core PHP Developers"))}</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              <CmsIcon k="HireCorePhpSolutions__hireIcon" icon={ArrowRight} className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </CmsIcon>
             </Link>
 
             {/* White Outlined Button: Talk to an Expert 💬 */}
@@ -318,17 +328,19 @@ export default function HireCorePhpSolutions() {
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 text-[#0d9488] text-[13px] sm:text-[13.5px] font-bold transition-all active:scale-95 cursor-pointer shadow-sm"
             >
               <span>{html($t("HireCorePhpSolutions__t13", "Talk to an Expert"))}</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="w-4 h-4 text-[#0d9488]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
+              <CmsIcon k="HireCorePhpSolutions__talkIcon" icon={MessageSquare} className="w-4 h-4 text-[#0d9488]">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 text-[#0d9488]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </CmsIcon>
             </Link>
           </div>
         </motion.div>

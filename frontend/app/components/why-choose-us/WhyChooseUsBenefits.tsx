@@ -6,6 +6,8 @@ import Container from "../shared/Container";
 import { Counter } from "../shared/useCountUp";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ChartColumnIncreasing, ClipboardList, Globe, Handshake, Pencil, Puzzle, Rocket, Search, Star, Target, Users, type LucideIcon } from "lucide-react";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
@@ -101,22 +103,24 @@ const GlobeIcon = ({ size = 22, color = TEAL }: IconProps) => (
 );
 
 const LEFT_CARDS__cms = [
-  { Icon: TargetIcon, title: "Business First", desc: <>We start with your <b style={{ color: TEAL }}>goals</b> and build with <b style={{ color: TEAL }}>purpose</b>.</> },
-  { Icon: PuzzleIcon, title: "Custom Solutions", desc: <>Solutions <b style={{ color: TEAL }}>tailored</b> to your brand, audience and market.</> },
+  { Icon: Target, Art: TargetIcon, title: "Business First", desc: 'We start with your <span class="font-bold text-[#0d9488]">goals</span> and build with <span class="font-bold text-[#0d9488]">purpose</span>.' },
+  { Icon: Puzzle, Art: PuzzleIcon, title: "Custom Solutions", desc: 'Solutions <span class="font-bold text-[#0d9488]">tailored</span> to your brand, audience and market.' },
 ];
 const RIGHT_CARDS__cms = [
-  { Icon: ChartIcon, title: "Results That Matter", desc: <>We focus on performance that drives <b style={{ color: TEAL }}>real growth</b>.</> },
-  { Icon: HandshakeIcon, title: "Long-Term Partner", desc: <>We grow <b style={{ color: TEAL }}>with you,</b> beyond launch and delivery.</> },
+  { Icon: ChartColumnIncreasing, Art: ChartIcon, title: "Results That Matter", desc: 'We focus on performance that drives <span class="font-bold text-[#0d9488]">real growth</span>.' },
+  { Icon: Handshake, Art: HandshakeIcon, title: "Long-Term Partner", desc: 'We grow <span class="font-bold text-[#0d9488]">with you,</span> beyond launch and delivery.' },
 ];
 
 const STATS__cms = [
-  { Icon: UsersIcon, value: 250, suffix: "+", label: "Businesses Served", sub: "Across the globe" },
-  { Icon: RocketIcon, value: 500, suffix: "+", label: "Projects Delivered", sub: "With measurable impact" },
-  { Icon: StarIcon, value: 50, suffix: "+", label: "Experts & Innovators", sub: "Passionate problem solvers" },
-  { Icon: GlobeIcon, value: 10, suffix: "+", label: "Industries Empowered", sub: "Diverse. Dynamic. Growing." },
+  { Icon: Users, Art: UsersIcon, value: 250, suffix: "+", label: "Businesses Served", sub: "Across the globe" },
+  { Icon: Rocket, Art: RocketIcon, value: 500, suffix: "+", label: "Projects Delivered", sub: "With measurable impact" },
+  { Icon: Star, Art: StarIcon, value: 50, suffix: "+", label: "Experts & Innovators", sub: "Passionate problem solvers" },
+  { Icon: Globe, Art: GlobeIcon, value: 10, suffix: "+", label: "Industries Empowered", sub: "Diverse. Dynamic. Growing." },
 ];
 
-function Hexagon({ Icon }: { Icon: (p: IconProps) => React.ReactElement }) {
+type ArtFn = (p: IconProps) => React.ReactElement;
+
+function Hexagon({ Icon, Art }: { Icon: LucideIcon; Art: ArtFn }) {
   return (
     <div className="relative h-[92px] w-[84px] shrink-0 flex-none group">
       <div className="absolute inset-0 drop-shadow-[0_8px_16px_rgba(13,148,136,0.12)] transition-transform duration-300 group-hover:-translate-y-1">
@@ -132,19 +136,19 @@ function Hexagon({ Icon }: { Icon: (p: IconProps) => React.ReactElement }) {
         </svg>
       </div>
       <div className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1">
-        <Icon size={30} color={TEAL} />
+        <ArtIcon icon={Icon} art={<Art size={30} color={TEAL} />} size={30} color={TEAL} />
       </div>
     </div>
   );
 }
 
-function BenefitCard({ Icon, title, desc, align }: { Icon: (p: IconProps) => React.ReactElement; title: string; desc: React.ReactNode; align: "left" | "right" }) {
+function BenefitCard({ Icon, Art, title, desc, align }: { Icon: LucideIcon; Art: ArtFn; title: string; desc: string; align: "left" | "right" }) {
   return (
     <div className={`flex items-start gap-4 ${align === "right" ? "lg:flex-row-reverse" : ""}`}>
-      <Hexagon Icon={Icon} />
+      <Hexagon Icon={Icon} Art={Art} />
       <div>
         <h3 className="text-[18px] font-bold leading-tight" style={{ color: NAVY }}>{title}</h3>
-        <p className="text-small mt-1.5 text-slate-500 max-w-[230px]">{desc}</p>
+        <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal mt-1.5 text-slate-500 max-w-[230px]">{rich(desc)}</p>
       </div>
     </div>
   );
@@ -156,7 +160,7 @@ export default function WhyChooseUsBenefits() {
   const RIGHT_CARDS = useCmsData("WhyChooseUsBenefits__RIGHT_CARDS", RIGHT_CARDS__cms);
   const STATS = useCmsData("WhyChooseUsBenefits__STATS", STATS__cms);
   return (
-    <section className="relative w-full bg-white py-12 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white py-9 sm:py-12 lg:py-14 overflow-hidden">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -165,7 +169,7 @@ export default function WhyChooseUsBenefits() {
           transition={{ duration: 0.6, ease: EASE }}
           className="text-center max-w-[900px] mx-auto mb-10"
         >
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-bold tracking-[0.16em] uppercase" style={{ color: TEAL }}>
+          <span className="inline-flex items-center gap-1.5 text-[16px] font-bold tracking-[0.16em] uppercase" style={{ color: TEAL }}>
             {html($t("WhyChooseUsBenefits__t1", "Why Choose Us?"))}</span>
           <span className="block mx-auto mt-2 h-[3px] w-10 rounded-full" style={{ backgroundColor: TEAL }} />
           <h2 className="text-h2 max-sm:!text-[26px] font-heading mt-5 font-bold leading-[1.12] tracking-[-0.025em]" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t2m", "Because You Deserve More<br>Than Just a <span class=\"text-[#0d9488]\">Service Provider.</span>"))}</h2>
@@ -183,7 +187,7 @@ export default function WhyChooseUsBenefits() {
           {/* Left cards */}
           <div className="flex flex-col gap-16">
             {LEFT_CARDS.map((c) => (
-              <BenefitCard key={c.title} Icon={c.Icon} title={c.title} desc={c.desc} align="left" />
+              <BenefitCard key={c.title} Icon={c.Icon} Art={c.Art} title={c.title} desc={c.desc} align="left" />
             ))}
           </div>
 
@@ -241,13 +245,13 @@ export default function WhyChooseUsBenefits() {
             <div className="absolute" style={{ left: '21.4%', top: '21.4%' }}>
               <div className="absolute text-center flex flex-col items-center justify-center -translate-y-1/2" style={{ right: '36px' }}>
                 <p className="text-body font-extrabold" style={{ color: TEAL }}>{rich($t("WhyChooseUsBenefits__t9", "01"))}</p>
-                <p className="text-small font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t10", "Understand"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t10", "Understand"))}</p>
               </div>
               <div
                 className="absolute flex items-center justify-center rounded-full bg-white shadow-[0_8px_20px_rgba(13,148,136,0.15)] h-[52px] w-[52px] shrink-0 -translate-x-1/2 -translate-y-1/2"
                 style={{ border: `2px solid #e6f6f4` }}
               >
-                <SearchIcon size={20} color={TEAL} />
+                <CmsIcon k="WhyChooseUsBenefits__i1" icon={Search} size={20} color={TEAL}><SearchIcon size={20} color={TEAL} /></CmsIcon>
               </div>
             </div>
 
@@ -255,13 +259,13 @@ export default function WhyChooseUsBenefits() {
             <div className="absolute" style={{ left: '78.6%', top: '21.4%' }}>
               <div className="absolute text-center flex flex-col items-center justify-center -translate-y-1/2" style={{ left: '36px' }}>
                 <p className="text-body font-extrabold" style={{ color: TEAL }}>{rich($t("WhyChooseUsBenefits__t11", "02"))}</p>
-                <p className="text-small font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t12", "Strategize"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t12", "Strategize"))}</p>
               </div>
               <div
                 className="absolute flex items-center justify-center rounded-full bg-white shadow-[0_8px_20px_rgba(13,148,136,0.15)] h-[52px] w-[52px] shrink-0 -translate-x-1/2 -translate-y-1/2"
                 style={{ border: `2px solid #e6f6f4` }}
               >
-                <ClipboardIcon size={20} color={TEAL} />
+                <CmsIcon k="WhyChooseUsBenefits__i2" icon={ClipboardList} size={20} color={TEAL}><ClipboardIcon size={20} color={TEAL} /></CmsIcon>
               </div>
             </div>
 
@@ -269,13 +273,13 @@ export default function WhyChooseUsBenefits() {
             <div className="absolute" style={{ left: '21.4%', top: '78.6%' }}>
               <div className="absolute text-center flex flex-col items-center justify-center -translate-y-1/2" style={{ right: '36px' }}>
                 <p className="text-body font-extrabold" style={{ color: TEAL }}>{rich($t("WhyChooseUsBenefits__t13", "03"))}</p>
-                <p className="text-small font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t14", "Design"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t14", "Design"))}</p>
               </div>
               <div
                 className="absolute flex items-center justify-center rounded-full bg-white shadow-[0_8px_20px_rgba(13,148,136,0.15)] h-[52px] w-[52px] shrink-0 -translate-x-1/2 -translate-y-1/2"
                 style={{ border: `2px solid #e6f6f4` }}
               >
-                <PencilIcon size={20} color={TEAL} />
+                <CmsIcon k="WhyChooseUsBenefits__i3" icon={Pencil} size={20} color={TEAL}><PencilIcon size={20} color={TEAL} /></CmsIcon>
               </div>
             </div>
 
@@ -283,13 +287,13 @@ export default function WhyChooseUsBenefits() {
             <div className="absolute" style={{ left: '78.6%', top: '78.6%' }}>
               <div className="absolute text-center flex flex-col items-center justify-center -translate-y-1/2" style={{ left: '36px' }}>
                 <p className="text-body font-extrabold" style={{ color: TEAL }}>{rich($t("WhyChooseUsBenefits__t15", "04"))}</p>
-                <p className="text-small font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t16", "Deliver"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold mt-0.5" style={{ color: NAVY }}>{rich($t("WhyChooseUsBenefits__t16", "Deliver"))}</p>
               </div>
               <div
                 className="absolute flex items-center justify-center rounded-full bg-white shadow-[0_8px_20px_rgba(13,148,136,0.15)] h-[52px] w-[52px] shrink-0 -translate-x-1/2 -translate-y-1/2"
                 style={{ border: `2px solid #e6f6f4` }}
               >
-                <RocketIcon size={20} color={TEAL} />
+                <CmsIcon k="WhyChooseUsBenefits__i4" icon={Rocket} size={20} color={TEAL}><RocketIcon size={20} color={TEAL} /></CmsIcon>
               </div>
             </div>
           </div>
@@ -297,7 +301,7 @@ export default function WhyChooseUsBenefits() {
           {/* Right cards */}
           <div className="flex flex-col gap-16">
             {RIGHT_CARDS.map((c) => (
-              <BenefitCard key={c.title} Icon={c.Icon} title={c.title} desc={c.desc} align="right" />
+              <BenefitCard key={c.title} Icon={c.Icon} Art={c.Art} title={c.title} desc={c.desc} align="right" />
             ))}
           </div>
         </motion.div>
@@ -308,19 +312,19 @@ export default function WhyChooseUsBenefits() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
-          className="rounded-2xl bg-white shadow-[0_20px_50px_-25px_rgba(15,23,42,0.3)] ring-1 ring-slate-100 px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-8"
+          className="rounded-2xl bg-white shadow-[0_20px_50px_-25px_rgba(15,23,42,0.3)] ring-1 ring-slate-100 px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
         >
           {STATS.map((s, i) => (
             <div key={s.label} className={`flex items-center gap-3 ${i > 0 ? "lg:border-l lg:border-slate-100 lg:pl-8" : ""}`}>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4" }}>
-                <s.Icon />
+                <ArtIcon icon={s.Icon} art={<s.Art />} size={22} color={TEAL} />
               </span>
               <div>
                 <p className="text-body font-extrabold" style={{ color: NAVY }}>
                   <Counter target={s.value} suffix={s.suffix} />
                 </p>
-                <p className="text-caption font-semibold text-slate-600">{s.label}</p>
-                <p className="text-[11px] text-slate-400">{s.sub}</p>
+                <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal font-semibold text-slate-600">{s.label}</p>
+                <p className="text-[14px] text-slate-400">{s.sub}</p>
               </div>
             </div>
           ))}

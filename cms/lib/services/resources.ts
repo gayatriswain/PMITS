@@ -71,7 +71,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     statusField: "status",
     publicStatuses: ["published"],
     prepare: (d) => {
-      const html = sanitizeRichText(d.content as string);
+      const html = sanitizeContentHtml(d.content as string);
       const out: Doc = { ...d, content: html, readingTime: (d.readingTime as number) || readingTimeMinutes(html) };
       // A published post opens as its own page, so it needs an article body (otherwise visitors land on an empty page).
       if (out.status === "published" && !html.replace(/<[^>]*>/g, "").trim()) {

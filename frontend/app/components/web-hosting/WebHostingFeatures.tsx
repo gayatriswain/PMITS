@@ -171,7 +171,7 @@ export default function WebHostingFeatures() {
             viewport={{ once: true }}
             className="relative w-full h-[200px] sm:h-[250px] mix-blend-multiply"
           >
-            <Image src={$t("WebHostingFeatures__t6", "/web-hosting-2.webp")} alt={$t("WebHostingFeatures__t7", "Dashboard")} fill className="object-contain" />
+            <Image src={$t("WebHostingFeatures__t4", "/web-hosting-2.webp")} alt={$t("WebHostingFeatures__t7", "Dashboard")} fill className="object-contain" />
           </motion.div>
           
           {radialFeatures.map(f => (

@@ -309,7 +309,18 @@ export default function SocialMediaMarketingCaseStudy() {
   const stepRef = useRef(CASE_STUDIES.length);
   const isHoveredRef = useRef(false);
 
-  const applyStep = (newStep: number) => {
+  const applyStep = (nextStep: number) => {
+    let newStep = nextStep;
+    // The snap back into the middle copy happens when a slide finishes. If slides were cut short
+    // (rapid clicks, tab in the background) do it here, so the strip never runs out of cards.
+    const total = CASE_STUDIES.length;
+    if (stepRef.current >= total * 2 || stepRef.current < 0) {
+      const shift = stepRef.current < 0 ? total : -total * Math.floor(stepRef.current / total - 1);
+      stepRef.current += shift;
+      newStep += shift;
+      const moved = x.get() - shift * CARD_STEP;
+      x.set(moved <= 0 && moved >= -2 * LOOP_WIDTH ? moved : -stepRef.current * CARD_STEP);
+    }
     stepRef.current = newStep;
     const idx = ((newStep % CASE_STUDIES.length) + CASE_STUDIES.length) % CASE_STUDIES.length;
     setSelected(idx);
@@ -331,7 +342,7 @@ export default function SocialMediaMarketingCaseStudy() {
 
   useEffect(() => {
     const id = setInterval(() => {
-      if (isHoveredRef.current) return;
+      if (isHoveredRef.current || document.hidden) return;
       applyStep(stepRef.current + 1);
     }, 3000);
     return () => clearInterval(id);
@@ -396,93 +407,96 @@ export default function SocialMediaMarketingCaseStudy() {
           onMouseEnter={() => { isHoveredRef.current = true; }}
           onMouseLeave={() => { isHoveredRef.current = false; }}
         >
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div
-              key={active.brand}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12, position: "absolute" }}
-              transition={{ duration: crossfadeDuration, ease: EASE }}
-              className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-7"
-            >
-              {/* Visual */}
-              <div>
-                <div className="flex gap-2.5 h-[280px] sm:h-[320px]">
-                  <div className="relative flex-1 rounded-2xl overflow-hidden bg-slate-900">
-                    <Image src={displayedImage} alt={`${active.brand} campaign visual`} fill sizes="360px" className="object-cover" />
-                  </div>
+          {/* Old and new story share one grid cell, so the card keeps its height while they cross-fade */}
+          <div className="grid grid-cols-1">
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={active.brand}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: crossfadeDuration, ease: EASE }}
+                className="col-start-1 row-start-1 min-w-0 grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-7"
+              >
+                {/* Visual */}
+                <div>
+                  <div className="flex gap-2.5 h-[280px] sm:h-[320px]">
+                    <div className="relative flex-1 rounded-2xl overflow-hidden bg-slate-900">
+                      <Image src={displayedImage} alt={`${active.brand} campaign visual`} fill sizes="360px" className="object-cover" />
+                    </div>
 
-                  {/* Side thumbnails — click any to show it in the big visual on the left */}
-                  <div className="hidden sm:flex flex-col gap-2.5 w-[110px] shrink-0">
-                    {SIDE_THUMBS.map((t) => {
-                      const isShown = displayedImage === t.image;
-                      return (
-                        <button
-                          key={t.caption}
-                          type="button"
-                          onClick={() => setMainImageOverride(t.image)}
-                          className="relative flex-1 rounded-2xl overflow-hidden text-left transition-transform hover:scale-[1.02]"
-                          style={{ outline: isShown ? `2px solid ${TEAL}` : undefined, outlineOffset: isShown ? "-2px" : undefined }}
-                        >
-                          <Image src={t.image} alt={t.caption} fill sizes="110px" className="object-cover" />
-                          {t.video && (
-                            <span className="absolute inset-0 flex items-center justify-center">
-                              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/35">
-                                <PlayFillIcon size={11} />
+                    {/* Side thumbnails — click any to show it in the big visual on the left */}
+                    <div className="hidden sm:flex flex-col gap-2.5 w-[110px] shrink-0">
+                      {SIDE_THUMBS.map((t) => {
+                        const isShown = displayedImage === t.image;
+                        return (
+                          <button
+                            key={t.caption}
+                            type="button"
+                            onClick={() => setMainImageOverride(t.image)}
+                            className="relative flex-1 rounded-2xl overflow-hidden text-left transition-transform hover:scale-[1.02]"
+                            style={{ outline: isShown ? `2px solid ${TEAL}` : undefined, outlineOffset: isShown ? "-2px" : undefined }}
+                          >
+                            <Image src={t.image} alt={t.caption} fill sizes="110px" className="object-cover" />
+                            {t.video && (
+                              <span className="absolute inset-0 flex items-center justify-center">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/35">
+                                  <PlayFillIcon size={11} />
+                                </span>
                               </span>
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 mt-3 text-[11px] text-slate-500">
+                    <span className="flex items-center gap-1">❤ {active.engagement.likes}</span>
+                    <span className="flex items-center gap-1">💬 {active.engagement.comments}</span>
+                    <span className="flex items-center gap-1">↗ {active.engagement.shares}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {active.channelTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-slate-200 px-2.5 py-1 text-[10px] font-medium text-slate-500"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 mt-3 text-[11px] text-slate-500">
-                  <span className="flex items-center gap-1">❤ {active.engagement.likes}</span>
-                  <span className="flex items-center gap-1">💬 {active.engagement.comments}</span>
-                  <span className="flex items-center gap-1">↗ {active.engagement.shares}</span>
-                </div>
+                {/* Brand / Challenge / Strategy */}
+                <motion.div variants={listContainer} initial="hidden" animate="show">
+                  <motion.div variants={fadeUp}>
+                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t5", "The Brand"))}</p>
+                    <p className="text-body font-bold mt-1" style={{ color: NAVY }}>{active.brand}</p>
+                    <p className="text-caption text-slate-500">{active.category}</p>
+                  </motion.div>
 
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {active.channelTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-slate-200 px-2.5 py-1 text-[10px] font-medium text-slate-500"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                  <motion.div variants={fadeUp} className="mt-5">
+                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t6", "Challenge"))}</p>
+                    <p className="text-caption text-slate-500 mt-1.5">{active.challenge}</p>
+                  </motion.div>
 
-              {/* Brand / Challenge / Strategy */}
-              <motion.div variants={listContainer} initial="hidden" animate="show">
-                <motion.div variants={fadeUp}>
-                  <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t5", "The Brand"))}</p>
-                  <p className="text-body font-bold mt-1" style={{ color: NAVY }}>{active.brand}</p>
-                  <p className="text-caption text-slate-500">{active.category}</p>
-                </motion.div>
-
-                <motion.div variants={fadeUp} className="mt-5">
-                  <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t6", "Challenge"))}</p>
-                  <p className="text-caption text-slate-500 mt-1.5">{active.challenge}</p>
-                </motion.div>
-
-                <motion.div variants={fadeUp} className="mt-5">
-                  <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t7", "Our Strategy"))}</p>
-                  <ul className="flex flex-col gap-2 mt-2">
-                    {active.strategyPoints.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-[12.5px] text-slate-600">
-                        <span className="mt-0.5"><CheckIcon /></span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  <motion.div variants={fadeUp} className="mt-5">
+                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t7", "Our Strategy"))}</p>
+                    <ul className="flex flex-col gap-2 mt-2">
+                      {active.strategyPoints.map((point) => (
+                        <li key={point} className="flex items-start gap-2 text-[12.5px] text-slate-600">
+                          <span className="mt-0.5"><CheckIcon /></span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
                 </motion.div>
               </motion.div>
-            </motion.div>
-          </AnimatePresence>
+            </AnimatePresence>
+          </div>
         </div>
 
         {/* More growth stories — auto-advancing carousel (same `selected` state as the main card

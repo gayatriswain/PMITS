@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogHero from "../../../components/blog/BlogHero";
 import BlogGrid from "../../../components/blog/BlogGrid";
-import { categorySlug, cmsPosts, findCategory } from "../../../../lib/blog";
+import { categorySlug, cmsCategories, cmsPosts, findCategory } from "../../../../lib/blog";
 import CmsSections from "../../../../components/cms/CmsSections";
 
 type Props = { params: Promise<{ category: string }> };
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogCategoryPage({ params }: Props) {
   const { category } = await params;
-  const posts = await cmsPosts();
+  const [posts, categories] = await Promise.all([cmsPosts(), cmsCategories()]);
   const name = await findCategory(category, posts);
   if (!name) notFound();
   return (
@@ -33,7 +33,7 @@ export default async function BlogCategoryPage({ params }: Props) {
         path="/blog"
         sections={[
           ["hero", <BlogHero key="hero" />],
-          ["grid", <BlogGrid key="grid" posts={posts} activeCategory={name} />],
+          ["grid", <BlogGrid key="grid" posts={posts} categories={categories} activeCategory={name} />],
         ]}
       />
     </main>

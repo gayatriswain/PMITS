@@ -15,28 +15,28 @@ const STEPS__cms = [
   {
     id: "01",
     title: "UNDERSTAND",
-    desc: <>We learn about your business, your audience, and your goals to find the <span style={{ color: TEAL }} className="font-semibold">right opportunities</span>.</>,
+    desc: 'We learn about your business, your audience, and your goals to find the <span class="font-semibold text-[#0d9488]">right opportunities</span>.',
     icon: Search,
     image: "/why-choose-us/process-understand.webp",
   },
   {
     id: "02",
     title: "STRATEGIZE",
-    desc: <>We craft a <span style={{ color: TEAL }} className="font-semibold">custom strategy</span> tailored to your business and market needs.</>,
+    desc: 'We craft a <span class="font-semibold text-[#0d9488]">custom strategy</span> tailored to your business and market needs.',
     icon: Target,
     image: "/why-choose-us/process-strategize.webp",
   },
   {
     id: "03",
     title: "CREATE",
-    desc: <>We design and build digital experiences that are <span style={{ color: TEAL }} className="font-semibold">fast, beautiful</span>, and <span style={{ color: TEAL }} className="font-semibold">effective</span>.</>,
+    desc: 'We design and build digital experiences that are <span class="font-semibold text-[#0d9488]">fast, beautiful</span>, and <span class="font-semibold text-[#0d9488]">effective</span>.',
     icon: Pencil,
     image: "/why-choose-us/process-create.webp",
   },
   {
     id: "04",
     title: "GROW",
-    desc: <>We optimize, support, and scale your solution to <span style={{ color: TEAL }} className="font-semibold">keep your business growing</span>.</>,
+    desc: 'We optimize, support, and scale your solution to <span class="font-semibold text-[#0d9488]">keep your business growing</span>.',
     icon: TrendingUp,
     image: "/why-choose-us/process-grow.webp",
   }
@@ -46,12 +46,12 @@ export default function HowWeWorkProcess() {
   const $t = useCmsText();
   const STEPS = useCmsData("HowWeWorkProcess__STEPS", STEPS__cms);
   return (
-    <section id="how-we-work" className="py-12 sm:py-24 bg-white overflow-hidden relative">
+    <section id="how-we-work" className="py-9 sm:py-12 lg:py-14 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <p className="text-small font-bold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
+          <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
             <span className="w-8 h-px bg-current opacity-50"></span>
             {rich($t("HowWeWorkProcess__t1", "How We Work"))}<span className="w-8 h-px bg-current opacity-50"></span>
           </p>
@@ -98,9 +98,9 @@ export default function HowWeWorkProcess() {
 
               {/* Content */}
               <div className="relative z-10 px-2 flex-grow">
-                <h3 className="text-[15px] font-bold tracking-widest uppercase mb-3" style={{ color: NAVY }}>{step.title}</h3>
-                <p className="text-small text-slate-500 max-w-[220px] mx-auto">
-                  {step.desc}
+                <h3 className="text-[18px] font-bold tracking-widest uppercase mb-3" style={{ color: NAVY }}>{step.title}</h3>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal text-slate-500 max-w-[220px] mx-auto">
+                  {rich(step.desc)}
                 </p>
               </div>
 
@@ -128,32 +128,32 @@ export default function HowWeWorkProcess() {
             <div className="flex items-start gap-2">
               <CmsIcon k="HowWeWorkProcess__i2" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t8", "Custom Solutions"))}</p>
-                <p className="text-[11px] text-slate-500">{rich($t("HowWeWorkProcess__t9", "Built around your goals"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t8", "Custom Solutions"))}</p>
+                <p className="text-[14px] text-slate-500">{rich($t("HowWeWorkProcess__t9", "Built around your goals"))}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <CmsIcon k="HowWeWorkProcess__i3" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t10", "Experienced Team"))}</p>
-                <p className="text-[11px] text-slate-500">{rich($t("HowWeWorkProcess__t11", "Experts who deliver"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t10", "Experienced Team"))}</p>
+                <p className="text-[14px] text-slate-500">{rich($t("HowWeWorkProcess__t11", "Experts who deliver"))}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <CmsIcon k="HowWeWorkProcess__i4" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
-                <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t12", "Measurable Impact"))}</p>
-                <p className="text-[11px] text-slate-500">{rich($t("HowWeWorkProcess__t13", "Results you can track"))}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t12", "Measurable Impact"))}</p>
+                <p className="text-[14px] text-slate-500">{rich($t("HowWeWorkProcess__t13", "Results you can track"))}</p>
               </div>
             </div>
           </div>
 
           {/* Right: Buttons */}
           <div className="flex flex-col gap-3 shrink-0">
-            <Link href={$t("HowWeWorkProcess__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white text-sm font-semibold transition-transform hover:scale-105" style={{ backgroundColor: TEAL }}>
+            <Link href={$t("HowWeWorkProcess__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white text-[length:calc(14px+3px)] leading-normal font-semibold transition-transform hover:scale-105" style={{ backgroundColor: TEAL }}>
               {$t("HowWeWorkProcess__t14", "Let's Build Your Growth")}<CmsIcon k="HowWeWorkProcess__i5" icon={ArrowRight} size={16} />
             </Link>
-            <Link href={$t("HowWeWorkProcess__u1", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors hover:bg-slate-50" style={{ color: TEAL, border: `1.5px solid ${TEAL}` }}>
+            <Link href={$t("HowWeWorkProcess__u1", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[length:calc(14px+3px)] leading-normal font-semibold transition-colors hover:bg-slate-50" style={{ color: TEAL, border: `1.5px solid ${TEAL}` }}>
               <CmsIcon k="HowWeWorkProcess__i6" icon={Calendar} size={16} />
               {$t("HowWeWorkProcess__t15", "Schedule a Call")}<CmsIcon k="HowWeWorkProcess__i7" icon={ArrowRight} size={16} className="ml-1" />
             </Link>

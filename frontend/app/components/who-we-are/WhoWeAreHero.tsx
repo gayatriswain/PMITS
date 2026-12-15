@@ -8,6 +8,8 @@ import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Earth, Quote, ShieldCheck, TrendingUp, Users } from "lucide-react";
 
 const oswald = { className: "font-heading" }; // global font from app/layout.tsx
 const caveat = { className: "font-caveat" }; // global font from app/layout.tsx
@@ -79,10 +81,10 @@ const QuoteIcon = ({ size = 14, color = "#fff" }: IconProps) => (
 );
 
 const HIGHLIGHTS__cms = [
-  { Icon: GlobeUsersIcon, label: ["Global Clients", "75+ Cities"] },
-  { Icon: ShieldIcon, label: ["Proven", "Expertise"] },
-  { Icon: TeamIcon, label: ["Dedicated", "Team"] },
-  { Icon: ChartUpIcon, label: ["Results", "That Matter"] },
+  { Icon: Earth, Art: GlobeUsersIcon, label: ["Global Clients", "75+ Cities"] },
+  { Icon: ShieldCheck, Art: ShieldIcon, label: ["Proven", "Expertise"] },
+  { Icon: Users, Art: TeamIcon, label: ["Dedicated", "Team"] },
+  { Icon: TrendingUp, Art: ChartUpIcon, label: ["Results", "That Matter"] },
 ];
 
 /* ---------- Floating holographic panels over the office photo ---------- */
@@ -474,41 +476,32 @@ function FloatingTech() {
   );
 }
 
-/* Partner marks, drawn as simple wordmarks */
+/* Partner logos; each one is an image that can be replaced from the CMS. */
+const PARTNERS__cms: { image: string }[] = [
+  { image: "/who-we-are-partners/shopify.png" },
+  { image: "/who-we-are-partners/bigcommerce.png" },
+  { image: "/who-we-are-partners/google.png" },
+  { image: "/who-we-are-partners/elearning.png" },
+];
+
+/** Alt text for the bundled logos. */
+const PARTNER_ALT: Record<string, string> = {
+  "/who-we-are-partners/shopify.png": "Shopify Partners",
+  "/who-we-are-partners/bigcommerce.png": "BigCommerce Partner",
+  "/who-we-are-partners/google.png": "Google Partner",
+  "/who-we-are-partners/elearning.png": "eLearning.com",
+};
+
 function Partners() {
-  const $t = useCmsText();
+  const partners = useCmsData("WhoWeAreHero__PARTNERS", PARTNERS__cms).filter((p) => p.image);
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 items-center rounded-2xl border border-white/70 bg-white/85 px-4 py-3 shadow-[0_20px_45px_-25px_rgba(15,40,60,0.45)] backdrop-blur-md">
-      <div className="flex items-center justify-center gap-1.5 px-3 py-2">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#95bf47] text-[13px] font-extrabold text-white">{html($t("WhoWeAreHero__t1", "S"))}</span>
-        <span className="text-[15px] font-bold tracking-tight text-slate-800">
-          shopify<span className="font-normal italic text-slate-500">partners</span>
-        </span>
-      </div>
-      <div className="flex items-center justify-center gap-1.5 px-3 py-2 sm:border-l sm:border-slate-200">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#34313f] text-[13px] font-extrabold text-white">{html($t("WhoWeAreHero__t2", "B"))}</span>
-        <span className="leading-none">{rich($t("WhoWeAreHero__t3m", "<span class=\"block text-[11.5px] font-bold tracking-wide text-slate-800\">BIGCOMMERCE</span><span class=\"block text-[9.5px] text-slate-500\">Partner</span>"))}</span>
-      </div>
-      <div className="flex items-center justify-center px-3 py-2 border-t border-slate-200 sm:border-t-0 sm:border-l">
-        <span className="leading-none text-center">
-          <span className="block text-[15px] font-semibold">
-            <span className="text-[#4285f4]">{html($t("WhoWeAreHero__t5", "G"))}</span>
-            <span className="text-[#ea4335]">o</span>
-            <span className="text-[#fbbc05]">o</span>
-            <span className="text-[#4285f4]">g</span>
-            <span className="text-[#34a853]">l</span>
-            <span className="text-[#ea4335]">e</span>
-          </span>
-          <span className="block text-[14px] text-slate-600">{html($t("WhoWeAreHero__t6", "Partner"))}</span>
-        </span>
-      </div>
-      <div className="flex items-center justify-center gap-1.5 px-3 py-2 border-t border-l border-slate-200 sm:border-t-0">
-        <span className="flex h-6 w-6 rotate-45 items-center justify-center rounded-[5px]" style={{ background: `linear-gradient(135deg, ${DEEP_TEAL}, #22c55e)` }}>
-          <span className="-rotate-45 text-[12px] font-extrabold text-white">e</span>
-        </span>
-        <span className="text-[15px] font-semibold text-slate-700">
-          <span className="text-[#16a34a]">eLearning</span>{html($t("WhoWeAreHero__t7", ".com"))}</span>
-      </div>
+      {partners.map((p, i) => (
+        <div key={i} className={`flex min-w-0 items-center justify-center border-slate-200 px-3 py-2 ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} ${i > 0 ? "sm:border-l" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.image} alt={PARTNER_ALT[p.image] ?? "Partner logo"} className="h-11 w-auto max-w-full object-contain" />
+        </div>
+      ))}
     </div>
   );
 }
@@ -578,7 +571,7 @@ export default function WhoWeAreHero() {
                   className={`flex flex-col items-center gap-2.5 px-2 text-center ${i > 0 ? "sm:border-l sm:border-slate-200" : ""} ${i % 2 === 1 ? "border-l border-slate-200" : ""}`}
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-teal-100 bg-teal-50/80">
-                    <h.Icon />
+                    <ArtIcon icon={h.Icon} art={<h.Art />} className="h-[22px] w-[22px]" color={TEAL} />
                   </span>
                   <span className="text-[13px] font-semibold leading-snug" style={{ color: NAVY }}>
                     {h.label[0]}
@@ -595,7 +588,7 @@ export default function WhoWeAreHero() {
                   className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_15px_30px_-12px_rgba(13,148,136,0.7)] transition-transform group-hover:translate-x-1"
                   style={{ background: `linear-gradient(135deg, ${DEEP_TEAL}, ${TEAL})` }}
                 >
-                  <ArrowIcon />
+                  <CmsIcon k="WhoWeAreHero__i1" icon={ArrowRight} className="h-[18px] w-[18px]" color="#fff"><ArrowIcon /></CmsIcon>
                 </span>
                 <span className="relative text-[15px] font-bold uppercase tracking-[0.06em]" style={{ color: NAVY }}>
                   {html($t("WhoWeAreHero__t19", "Get My Free Proposal"))}<span className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left scale-x-75 rounded-full transition-transform group-hover:scale-x-100" style={{ backgroundColor: TEAL }} />
@@ -614,7 +607,7 @@ export default function WhoWeAreHero() {
               style={{ background: `radial-gradient(circle at 30% 25%, #14b8a6, ${DEEP_TEAL} 75%)` }}
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
-                <QuoteIcon />
+                <CmsIcon k="WhoWeAreHero__i2" icon={Quote} className="h-3.5 w-3.5" color="#fff"><QuoteIcon /></CmsIcon>
               </span>
               <p className="text-body mt-3">{rich($t("WhoWeAreHero__t20m", "We don't just build solutions, we build <span class=\"font-bold\">digital success stories.</span>"))}</p>
               <svg className="mt-2" width="70" height="8" viewBox="0 0 70 8" fill="none" aria-hidden>

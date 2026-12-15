@@ -7,6 +7,8 @@ import Container from "../shared/Container";
 import { ArrowIcon, BuildingIcon, CartIcon, CheckIcon, GearIcon, PencilIcon, PinIcon, PlusIcon, SearchIcon, TrophyIcon, UsersIcon } from "../shared/icons";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Building2, Check, MapPin, PencilLine, Plus, Search, Settings, ShoppingCart, Trophy, Users } from "lucide-react";
 
 const NAVY = "#132a43";
 
@@ -15,9 +17,9 @@ const TEAL = "#0d9488";
 const DARK = "#0b3b35";
 
 const digitalServiceHighlights__cms = [
-  { icon: PinIcon, title: "Local Focus", desc: "Deep understanding of Noida market & customer behavior." },
-  { icon: UsersIcon, title: "Business Growth", desc: "Solutions designed to generate leads, sales & growth." },
-  { icon: TrophyIcon, title: "Proven Results", desc: "Transparent work. Measurable results. Long-term impact." },
+  { Icon: MapPin, Art: PinIcon, title: "Local Focus", desc: "Deep understanding of Noida market & customer behavior." },
+  { Icon: Users, Art: UsersIcon, title: "Business Growth", desc: "Solutions designed to generate leads, sales & growth." },
+  { Icon: Trophy, Art: TrophyIcon, title: "Proven Results", desc: "Transparent work. Measurable results. Long-term impact." },
 ];
 
 const wpChecklist__cms = [
@@ -32,7 +34,8 @@ const wpChecklist__cms = [
 
 const wpServiceCards__cms = [
   {
-    icon: SearchIcon,
+    Icon: Search,
+    Art: SearchIcon,
     number: "01",
     title: "SEO Services",
     desc: "Rank higher on Google and attract the right customers in Noida.",
@@ -40,7 +43,8 @@ const wpServiceCards__cms = [
     href: "/seo",
   },
   {
-    icon: CartIcon,
+    Icon: ShoppingCart,
+    Art: CartIcon,
     number: "02",
     title: "E-commerce Development",
     desc: "Build online stores that convert visitors into paying customers.",
@@ -48,7 +52,8 @@ const wpServiceCards__cms = [
     href: "/web-software/shopify-web-design",
   },
   {
-    icon: PencilIcon,
+    Icon: PencilLine,
+    Art: PencilIcon,
     number: "03",
     title: "Website Design",
     desc: "Beautiful, responsive and conversion-focused websites for businesses.",
@@ -56,7 +61,8 @@ const wpServiceCards__cms = [
     href: "/web-software/website-development",
   },
   {
-    icon: GearIcon,
+    Icon: Settings,
+    Art: GearIcon,
     number: "04",
     title: "Website Maintenance",
     desc: "Keep your website secure, updated and performing at its best.",
@@ -66,11 +72,11 @@ const wpServiceCards__cms = [
 ];
 
 const noidaLocations__cms = [
-  { name: "Sector 62", sub: "Noida" },
-  { name: "Sector 18", sub: "Noida" },
-  { name: "Sector 126", sub: "Noida" },
-  { name: "Greater Noida", sub: "West" },
-  { name: "Noida Extension", sub: "NCR" },
+  { Icon: Building2, Art: BuildingIcon, name: "Sector 62", sub: "Noida" },
+  { Icon: Building2, Art: BuildingIcon, name: "Sector 18", sub: "Noida" },
+  { Icon: Building2, Art: BuildingIcon, name: "Sector 126", sub: "Noida" },
+  { Icon: Building2, Art: BuildingIcon, name: "Greater Noida", sub: "West" },
+  { Icon: Building2, Art: BuildingIcon, name: "Noida Extension", sub: "NCR" },
 ];
 
 /** Moved out of app/location/page.tsx so its content can be edited in the CMS (markup unchanged). */
@@ -109,7 +115,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                   className="row-span-2 flex h-11 w-11 items-center justify-center rounded-full"
                   style={{ backgroundColor: "#e6f6f4", color: TEAL }}
                 >
-                  <h.icon />
+                  <ArtIcon icon={h.Icon} art={<h.Art />} className="h-5 w-5" />
                 </span>
                 <p className="text-small font-bold" style={{ color: NAVY }}>
                   {h.title}
@@ -193,7 +199,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                   {wpChecklist.map((item) => (
                     <li key={item} className="flex items-center gap-2.5 text-sm text-slate-600">
                       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                        <CheckIcon className="h-2.5 w-2.5" />
+                        <CmsIcon k="LocationServices__i1" icon={Check} className="h-2.5 w-2.5" strokeWidth={3}><CheckIcon className="h-2.5 w-2.5" /></CmsIcon>
                       </span>
                       {item}
                     </li>
@@ -205,7 +211,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                     className="flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
                     style={{ backgroundColor: DARK }}
                   >
-                    {$t("LocationServices__t16", "Discuss Your Project ")}<ArrowIcon />
+                    {$t("LocationServices__t16", "Discuss Your Project ")}<CmsIcon k="LocationServices__i2" icon={ArrowRight} className="h-3.5 w-3.5"><ArrowIcon /></CmsIcon>
                   </Link>
                   <Link
                     href={$t("LocationServices__t17", "/portfolio")}
@@ -216,7 +222,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                       className="flex h-5 w-5 items-center justify-center rounded-full border"
                       style={{ borderColor: TEAL }}
                     >
-                      <PlusIcon className="h-2.5 w-2.5" />
+                      <CmsIcon k="LocationServices__i3" icon={Plus} className="h-2.5 w-2.5"><PlusIcon className="h-2.5 w-2.5" /></CmsIcon>
                     </span>
                   </Link>
                 </div>
@@ -240,7 +246,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                     className="flex h-11 w-11 items-center justify-center rounded-full"
                     style={{ backgroundImage: `linear-gradient(135deg, ${DARK}, ${TEAL})`, color: "#ffffff" }}
                   >
-                    <c.icon />
+                    <ArtIcon icon={c.Icon} art={<c.Art />} className="h-5 w-5" />
                   </span>
                   <p className="text-body mt-3 font-bold" style={{ color: NAVY }}>
                     {c.title}
@@ -251,7 +257,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                     className="mt-3 inline-flex items-center gap-1 text-xs font-semibold transition-opacity hover:opacity-80"
                     style={{ color: TEAL }}
                   >
-                    {c.cta} <ArrowIcon />
+                    {c.cta} <CmsIcon k="LocationServices__i4" icon={ArrowRight} className="h-3.5 w-3.5"><ArrowIcon /></CmsIcon>
                   </Link>
                 </div>
               ))}
@@ -282,7 +288,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white"
                   style={{ color: TEAL }}
                 >
-                  <BuildingIcon />
+                  <ArtIcon icon={l.Icon} art={<l.Art />} className="h-6 w-6" strokeWidth={1.5} />
                 </span>
                 <p className="text-caption font-bold" style={{ color: NAVY }}>
                   {l.name}

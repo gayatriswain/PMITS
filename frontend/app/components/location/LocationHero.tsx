@@ -7,6 +7,8 @@ import Container from "../shared/Container";
 import { ArrowIcon, CheckIcon, ClockIcon, GridIcon, LockIcon, PinIcon, PlayIcon, ShieldCheckIcon, StarIcon, UsersIcon } from "../shared/icons";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Check, Clock, LayoutGrid, Lock, MapPin, Play, ShieldCheck, Star, Users } from "lucide-react";
 
 const NAVY = "#132a43";
 
@@ -17,15 +19,15 @@ const DARK = "#0b3b35";
 const ACCENT = "#ff6321";
 
 const trustPoints__cms = [
-  { title: "Result Driven", sub: "Focused on measurable growth & ROI" },
-  { title: "Transparent Process", sub: "Clear communication, no hidden surprises" },
-  { title: "Growth Focused", sub: "Strategies that scale your business" },
+  { Icon: Check, Art: CheckIcon, title: "Result Driven", sub: "Focused on measurable growth & ROI" },
+  { Icon: Check, Art: CheckIcon, title: "Transparent Process", sub: "Clear communication, no hidden surprises" },
+  { Icon: Check, Art: CheckIcon, title: "Growth Focused", sub: "Strategies that scale your business" },
 ];
 
 const statHighlights__cms = [
-  { icon: GridIcon, value: "250+", label: "Projects Delivered" },
-  { icon: ShieldCheckIcon, value: "10+", label: "Years of Excellence" },
-  { icon: UsersIcon, value: "500+", label: "Happy Clients" },
+  { Icon: LayoutGrid, Art: GridIcon, value: "250+", label: "Projects Delivered" },
+  { Icon: ShieldCheck, Art: ShieldCheckIcon, value: "10+", label: "Years of Excellence" },
+  { Icon: Users, Art: UsersIcon, value: "500+", label: "Happy Clients" },
 ];
 
 /** Moved out of app/location/page.tsx so its content can be edited in the CMS (markup unchanged). */
@@ -42,7 +44,7 @@ export default function LocationHero() {
             className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide"
             style={{ borderColor: "rgba(13,148,136,0.3)", color: TEAL, backgroundColor: "#e6f6f4" }}
           >
-            <PinIcon /> {html($t("LocationHero__t1", "NOIDA, NCR"))}</span>
+            <CmsIcon k="LocationHero__i1" icon={MapPin} className="h-3.5 w-3.5"><PinIcon /></CmsIcon> {html($t("LocationHero__t1", "NOIDA, NCR"))}</span>
 
           <h1 className="text-h1 mt-4 font-serif font-bold" style={{ color: NAVY }}>
             {html($t("LocationHero__t2", "Your Local"))}<br />
@@ -63,7 +65,7 @@ export default function LocationHero() {
                   className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                   style={{ backgroundColor: "#e6f6f4", color: TEAL }}
                 >
-                  <CheckIcon />
+                  <ArtIcon icon={t.Icon} art={<t.Art />} className="h-3.5 w-3.5" strokeWidth={2.5} />
                 </span>
                 <div>
                   <p className="text-[11px] font-bold" style={{ color: NAVY }}>
@@ -81,7 +83,7 @@ export default function LocationHero() {
               className="flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{ backgroundColor: DARK }}
             >
-              {$t("LocationHero__t8", "Get Free Consultation ")}<ArrowIcon />
+              {$t("LocationHero__t8", "Get Free Consultation ")}<CmsIcon k="LocationHero__i2" icon={ArrowRight} className="h-3.5 w-3.5"><ArrowIcon /></CmsIcon>
             </Link>
             <Link
               href={$t("LocationHero__t9", "/portfolio")}
@@ -91,7 +93,7 @@ export default function LocationHero() {
                 className="flex h-5 w-5 items-center justify-center rounded-full text-white"
                 style={{ backgroundColor: NAVY }}
               >
-                <PlayIcon />
+                <CmsIcon k="LocationHero__i3" icon={Play} className="h-3 w-3" fill="currentColor"><PlayIcon /></CmsIcon>
               </span>
               {$t("LocationHero__t10", "View Our Work")}</Link>
           </div>
@@ -126,7 +128,7 @@ export default function LocationHero() {
               <ConsultationForm variant="location" formType="location-consultation" />
 
               <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-                <LockIcon className="h-3.5 w-3.5 text-slate-400" /> {rich($t("LocationHero__t16", "Your information is safe with us."))}</p>
+                <CmsIcon k="LocationHero__i4" icon={Lock} className="h-3.5 w-3.5 text-slate-400"><LockIcon className="h-3.5 w-3.5 text-slate-400" /></CmsIcon> {rich($t("LocationHero__t16", "Your information is safe with us."))}</p>
 
               <div
                 className="mt-4 flex items-center justify-between rounded-2xl px-4 py-3"
@@ -138,7 +140,7 @@ export default function LocationHero() {
                     {rich($t("LocationHero__t18", "24 Hours"))}</p>
                 </div>
                 <span style={{ color: TEAL }}>
-                  <ClockIcon />
+                  <CmsIcon k="LocationHero__i5" icon={Clock} className="h-3.5 w-3.5"><ClockIcon /></CmsIcon>
                 </span>
               </div>
             </div>
@@ -155,7 +157,7 @@ export default function LocationHero() {
                   <span className="text-sm font-bold" style={{ color: NAVY }}>
                     {html($t("LocationHero__t21", "4.9"))}</span>
                   <span className="flex items-center gap-0.5 text-amber-400">
-                    <StarIcon />
+                    <CmsIcon k="LocationHero__i6" icon={Star} className="h-3 w-3" fill="currentColor"><StarIcon /></CmsIcon>
                   </span>
                 </div>
                 <p className="text-caption text-slate-500">{rich($t("LocationHero__t22", "120+ Reviews"))}</p>
@@ -171,7 +173,7 @@ export default function LocationHero() {
                   <span className="text-sm font-bold" style={{ color: NAVY }}>
                     {html($t("LocationHero__t25", "4.8"))}</span>
                   <span className="flex items-center gap-0.5 text-red-500">
-                    <StarIcon />
+                    <CmsIcon k="LocationHero__i7" icon={Star} className="h-3 w-3" fill="currentColor"><StarIcon /></CmsIcon>
                   </span>
                 </div>
                 <p className="text-caption text-slate-500">{rich($t("LocationHero__t26", "50+ Reviews"))}</p>
@@ -186,7 +188,7 @@ export default function LocationHero() {
                     className="flex h-9 w-9 items-center justify-center rounded-lg"
                     style={{ backgroundColor: "#e6f6f4", color: TEAL }}
                   >
-                    <s.icon />
+                    <ArtIcon icon={s.Icon} art={<s.Art />} className="h-5 w-5" />
                   </span>
                   <div>
                     <p className="text-small font-bold" style={{ color: NAVY }}>

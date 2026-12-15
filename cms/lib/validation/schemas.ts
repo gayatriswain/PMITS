@@ -92,6 +92,7 @@ export const blogCategorySchema = z.object({
   name: trimmed(120).min(1, "Name is required"),
   slug,
   description: opt(1000),
+  icon: z.object({ name: z.string().max(80), node: z.array(z.unknown()).max(60), src: z.string().max(2000) }).partial().nullish(),
   order: z.coerce.number().int().min(0).max(10000).default(0),
 });
 
@@ -112,6 +113,12 @@ export const blogSchema = z
     faqs: z.array(z.object({ question: trimmed(300).min(1, "Question is required"), answer: trimmed(4000).min(1, "Answer is required") })).max(20).default([]),
     readingTime: z.coerce.number().int().min(1).max(240).optional(),
     relatedBlogs: z.array(objectId).max(10).default([]),
+    redirectFrom: z
+      .array(z.string().trim().max(300))
+      .max(20)
+      .default([])
+      // "/old/url/" -> "old/url" form: lower case, one leading slash, no trailing slash; anything that is not a plain path is dropped
+      .transform((a) => [...new Set(a.map((p) => `/${p.trim().replace(/^https?:\/\/[^/]+/i, "").replace(/^\/+|\/+$/g, "").toLowerCase()}`).filter((p) => /^\/[a-z0-9][a-z0-9\-/]*$/.test(p)))]),
     seo: seoSchema,
     schemaType: z.enum(["BlogPosting", "Article", "NewsArticle", "HowTo"]).default("BlogPosting"),
     status: z.enum(["draft", "scheduled", "published"]).default("draft"),
@@ -277,6 +284,8 @@ export const settingsSchema = z
       })
       .partial(),
     notificationEmails: z.array(z.string().trim().email()).max(10),
+    // CSS only: a closing </style> (or an HTML comment) could break out of the style tag
+    customCss: z.string().max(200000, "Too long (200,000 characters at most)").transform((v) => v.replace(/<\/?\s*style[^>]*>/gi, "").replace(/<!--|-->/g, "")),
   })
   .partial();
 

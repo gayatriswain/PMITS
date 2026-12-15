@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Bot, CheckCircle2, ClipboardCheck, Rocket, TrendingUp, Users } from "lucide-react";
-import CountUp from "../shared/CountUp";
-import { AI, FADE, H2, Hl, Pill, Spark, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
+import { Figure, FADE, H2, Hl, Pill, Spark, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
@@ -22,7 +21,7 @@ export default function AiSeoExperts() {
   const STEPS = useCmsData("AiSeoExperts__STEPS", STEPS__cms);
   return (
     <Panel inner="!bg-[#f5f7fb]">
-      <Inner className="py-14 sm:py-16 lg:py-20 2xl:py-24">
+      <Inner className="py-8 sm:py-10 lg:py-12 2xl:py-14">
         <div className="relative">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:items-center">
             <div className="min-w-0">
@@ -49,7 +48,7 @@ export default function AiSeoExperts() {
               className="relative mx-auto w-full max-w-[520px] lg:row-span-2 lg:-my-6 lg:max-w-none 2xl:-mr-6"
             >
               <div className="relative aspect-[1.34]">
-                <Image src={AI.robotHuman} alt={$t("AiSeoExperts__t6", "SEO expert working alongside an AI agent")} fill sizes="(min-width:1024px) 480px, 90vw" className="object-contain mix-blend-multiply" style={FADE} />
+                <Image src={$t("AiSeoExperts__photo", "/ai-seo/robot-human.webp")} alt={$t("AiSeoExperts__t6", "SEO expert working alongside an AI agent")} fill sizes="(min-width:1024px) 480px, 90vw" className="object-contain mix-blend-multiply" style={FADE} />
               </div>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -65,7 +64,7 @@ export default function AiSeoExperts() {
                     <div className="text-right">
                       <p className="text-[10px] text-slate-500">{rich($t("AiSeoExperts__t8", "Visibility Growth"))}</p>
                       <p className={`${heading.className} text-2xl font-bold leading-none text-[#0f766e]`}>
-                        +<CountUp to={180} suffix="%" />
+                        <Figure value={$t("AiSeoExperts__figure", "+180%")} />
                       </p>
                     </div>
                   </div>

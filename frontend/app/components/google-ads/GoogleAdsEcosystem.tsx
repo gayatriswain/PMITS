@@ -177,27 +177,22 @@ export default function GoogleAdsEcosystem() {
             ))}
           </div>
 
-          {/* MOBILE LAYOUT (Fallback Stack) */}
+          {/* PHONE / TABLET LAYOUT: no picture, the points stack (two per row from sm up) */}
           <div className="lg:hidden w-full flex flex-col gap-6 sm:gap-10">
             {/* Customer Intent */}
-            <div className="w-full flex flex-col gap-3">
-              <p className="text-caption font-bold text-slate-800 uppercase tracking-widest pl-4 mb-2">{rich($t("GoogleAdsEcosystem__t13", "Customer Intent"))}</p>
-              {INTENTS.map((intent) => (
-                <div key={intent.text} className="bg-white rounded-full shadow-[0_4px_15px_rgb(0,0,0,0.05)] border border-slate-100 py-3 px-5 flex items-center gap-3 w-full">
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <p className="sm:col-span-2 text-caption font-bold text-slate-800 uppercase tracking-widest pl-4 mb-2">{rich($t("GoogleAdsEcosystem__t11", "Customer Intent"))}</p>
+              {INTENTS.map((intent, i) => (
+                <div key={intent.text} className={`bg-white rounded-full shadow-[0_4px_15px_rgb(0,0,0,0.05)] border border-slate-100 py-3 px-5 flex items-center gap-3 w-full ${INTENTS.length % 2 && i === INTENTS.length - 1 ? "sm:col-span-2 sm:justify-center" : ""}`}>
                   <SearchIcon />
                   <span className="text-sm font-semibold text-slate-700">{intent.text}</span>
                 </div>
               ))}
             </div>
 
-            {/* Mobile Image */}
-            <div className="max-sm:hidden w-full max-w-[400px] mx-auto relative z-10 shrink-0">
-              <Image src={$t("GoogleAdsEcosystem__t14", "/google-ads.webp")} alt={$t("GoogleAdsEcosystem__t15", "Google Ads Ecosystem")} width={500} height={500} className="w-full h-auto drop-shadow-xl" />
-            </div>
-
             {/* Business Outcome */}
-            <div className="w-full flex flex-col gap-3">
-              <p className="text-caption font-bold text-slate-800 uppercase tracking-widest pl-4 mb-2 text-right">{rich($t("GoogleAdsEcosystem__t16", "Business Outcome"))}</p>
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <p className="sm:col-span-2 text-caption font-bold text-slate-800 uppercase tracking-widest pl-4 mb-2 text-right">{rich($t("GoogleAdsEcosystem__t12", "Business Outcome"))}</p>
               {OUTCOMES.map((outcome) => (
                 <div key={outcome.title} className="bg-white rounded-2xl shadow-[0_4px_15px_rgb(0,0,0,0.05)] border border-slate-100 p-4 flex items-start gap-3.5 w-full">
                   <span className="flex items-center justify-center w-10 h-10 rounded-full shrink-0" style={{ backgroundColor: outcome.bg }}>

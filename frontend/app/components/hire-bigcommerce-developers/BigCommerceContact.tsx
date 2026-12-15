@@ -4,30 +4,23 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
-import { ArrowRight, BC, BrandRow, Icon, ScreenOverlay, ease, fadeUp, heading, useWidth, type IconName } from "./BigCommerceShared";
+import TrustedBar from "../shared/TrustedBar";
+import { ArrowRight, BC, Icon, ScreenOverlay, ease, fadeUp, heading, useWidth, type IconName } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
+import { ArrowRight as ArrowRightIcon, ChartColumn, Check, FileText, Lock, Mail, ShieldCheck, Smartphone, TrendingUp, User, Users, Zap, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const IW = BC.office.w, IH = BC.office.h;
 const LID_QUAD: [[number, number], [number, number], [number, number], [number, number]] = [[298, 600], [628, 582], [696, 832], [400, 836]];
 
-const perks__cms: { icon: IconName; title: string; sub: string }[] = [
-  { icon: "bolt", title: "Quick Response", sub: "Within 24 hours" },
-  { icon: "users", title: "Free Consultation", sub: "No commitment" },
-  { icon: "shieldCheck", title: "Tailored Solutions", sub: "For your business" },
-];
-
-/* Placeholder brand names — replace with real client logos. */
-const brands__cms = [
-  { name: "NORTHPEAK", style: "font-black tracking-wider text-lg" },
-  { name: "CLAYMORE", style: "font-semibold tracking-[0.3em] text-base" },
-  { name: "LUMEA", style: "font-extrabold text-xl" },
-  { name: "Maple&Co", style: "font-bold text-lg" },
-  { name: "ORBIT", style: "font-light tracking-[0.4em] text-lg" },
-  { name: "◈ PAWSOME", style: "font-semibold tracking-wide text-lg" },
+const perks__cms: { icon: IconName; Icon: LucideIcon; title: string; sub: string }[] = [
+  { icon: "bolt", Icon: Zap, title: "Quick Response", sub: "Within 24 hours" },
+  { icon: "users", Icon: Users, title: "Free Consultation", sub: "No commitment" },
+  { icon: "shieldCheck", Icon: ShieldCheck, title: "Tailored Solutions", sub: "For your business" },
 ];
 
 /** Quote form. `fill` stretches it to its parent's height (used on the photo's glass panel). */
@@ -106,7 +99,7 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
               <label className="block">
                 <span className="sr-only">{html($t("BigCommerceContact__t8", "Your name"))}</span>
                 <span className={`${field} ${err.name ? "border-rose-300" : "border-slate-200"}`}>
-                  <Icon name="user" className="h-4 w-4 text-slate-400" />
+                  <CmsIcon k="BigCommerceContact__i1" icon={User} className="h-4 w-4 text-slate-400"><Icon name="user" className="h-4 w-4 text-slate-400" /></CmsIcon>
                   <input value={name} onChange={(e) => setName(e.target.value)} placeholder={$t("BigCommerceContact__t9", "Your Name *")} autoComplete="name" className={input} />
                 </span>
                 {err.name && <span className="mt-1 block text-[11px] text-rose-500">{err.name}</span>}
@@ -114,7 +107,7 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
               <label className="block">
                 <span className="sr-only">{html($t("BigCommerceContact__t10", "Your email address"))}</span>
                 <span className={`${field} ${err.email ? "border-rose-300" : "border-slate-200"}`}>
-                  <Icon name="mail" className="h-4 w-4 text-slate-400" />
+                  <CmsIcon k="BigCommerceContact__i2" icon={Mail} className="h-4 w-4 text-slate-400"><Icon name="mail" className="h-4 w-4 text-slate-400" /></CmsIcon>
                   <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={$t("BigCommerceContact__t11", "Your Email Address *")} autoComplete="email" className={input} />
                 </span>
                 {err.email && <span className="mt-1 block text-[11px] text-rose-500">{err.email}</span>}
@@ -122,14 +115,14 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
               <label className="block">
                 <span className="sr-only">{html($t("BigCommerceContact__t12", "Phone number (optional)"))}</span>
                 <span className={`${field} border-slate-200`}>
-                  <Icon name="phone" className="h-4 w-4 text-slate-400" />
+                  <CmsIcon k="BigCommerceContact__i3" icon={Smartphone} className="h-4 w-4 text-slate-400"><Icon name="phone" className="h-4 w-4 text-slate-400" /></CmsIcon>
                   <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={$t("BigCommerceContact__t13", "Phone Number (optional)")} autoComplete="tel" className={input} />
                 </span>
               </label>
               <label className={`flex flex-col ${fill ? "flex-1" : ""}`}>
                 <span className="sr-only">{html($t("BigCommerceContact__t14", "Tell us about your store (optional)"))}</span>
                 <span className={`${field} flex-1 items-start border-slate-200 pt-3.5`}>
-                  <Icon name="docText" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                  <CmsIcon k="BigCommerceContact__i4" icon={FileText} className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"><Icon name="docText" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" /></CmsIcon>
                   <textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -151,11 +144,11 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
               {status === "sending" ? (
                 <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> {$t("BigCommerceContact__t16", "Sending…")}</>
               ) : (
-                <>{$t("BigCommerceContact__t17", "Get My Free Quote ")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></>
+                <>{$t("BigCommerceContact__t17", "Get My Free Quote ")}<CmsIcon k="BigCommerceContact__i6" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon></>
               )}
             </button>
             <p className="text-caption mt-3 flex items-center justify-center gap-1.5 text-slate-500">
-              <Icon name="lock" className="h-3.5 w-3.5" /> {rich($t("BigCommerceContact__t18", "Your information is safe with us."))}</p>
+              <CmsIcon k="BigCommerceContact__i5" icon={Lock} className="h-3.5 w-3.5"><Icon name="lock" className="h-3.5 w-3.5" /></CmsIcon> {rich($t("BigCommerceContact__t18", "Your information is safe with us."))}</p>
           </motion.form>
         )}
       </AnimatePresence>
@@ -167,9 +160,9 @@ function StatCards() {
   const $t = useCmsText();
   const reduce = useReducedMotion();
   const cards = [
-    { icon: "trend" as IconName, label: $t("BigCommerceContact__t19", "More Traffic"), value: $t("BigCommerceContact__t20", "+320%"), pos: "left-[37%] top-[19%]" },
-    { icon: "chart" as IconName, label: $t("BigCommerceContact__t21", "Higher Revenue"), value: $t("BigCommerceContact__t22", "+248%"), pos: "left-[50.5%] top-[29%]" },
-    { icon: "check" as IconName, label: $t("BigCommerceContact__t23", "Stronger Brand"), value: "★★★★★", pos: "left-[48.5%] top-[42%]" },
+    { icon: <CmsIcon k="BigCommerceContact__i7" icon={TrendingUp} className="h-4 w-4"><Icon name="trend" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceContact__t19", "More Traffic"), value: $t("BigCommerceContact__t20", "+320%"), pos: "left-[37%] top-[19%]" },
+    { icon: <CmsIcon k="BigCommerceContact__i8" icon={ChartColumn} className="h-4 w-4"><Icon name="chart" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceContact__t21", "Higher Revenue"), value: $t("BigCommerceContact__t22", "+248%"), pos: "left-[50.5%] top-[29%]" },
+    { icon: <CmsIcon k="BigCommerceContact__i9" icon={Check} className="h-4 w-4"><Icon name="check" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceContact__t23", "Stronger Brand"), value: "★★★★★", pos: "left-[48.5%] top-[42%]" },
   ];
   return (
     <>
@@ -208,7 +201,7 @@ function StatCards() {
             className="flex items-center gap-2.5 rounded-xl border border-white bg-white/85 px-3.5 py-2.5 shadow-[0_16px_30px_-16px_rgba(35,72,230,0.5)] backdrop-blur"
           >
             <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${i === 2 ? "bg-emerald-50 text-emerald-600" : "bg-blue-50 text-[#2348e6]"}`}>
-              <Icon name={c.icon} className="h-4 w-4" />
+              {c.icon}
             </span>
             <span>
               <span className="block text-[11px] text-slate-500">{c.label}</span>
@@ -224,13 +217,12 @@ function StatCards() {
 export default function BigCommerceContact() {
   const $t = useCmsText();
   const perks = useCmsData("BigCommerceContact__perks", perks__cms);
-  const brands = useCmsData("BigCommerceContact__brands", brands__cms);
   const [coverRef, coverW] = useWidth<HTMLDivElement>();
 
   const copy = (
     <div className="max-w-[520px]">
       <motion.p variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-caption flex items-center gap-3 font-semibold uppercase tracking-[0.3em] text-[#2348e6]">
-        <span className="h-px w-8 bg-[#2348e6]" /> <span>{html($t("BigCommerceContact__t24", "Let’s build your "))}<span className="font-extrabold">success</span></span> <span className="h-px w-8 bg-[#2348e6]" />
+        <span className="h-px w-8 bg-[#2348e6]" /> <span>{rich($t("BigCommerceContact__t24m", "Let’s build your <span class=\"font-extrabold\">success</span>"))}</span> <span className="h-px w-8 bg-[#2348e6]" />
       </motion.p>
       <motion.h2
         variants={fadeUp}
@@ -249,7 +241,7 @@ export default function BigCommerceContact() {
       <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
         {perks.map((p, i) => (
           <motion.li key={p.title} variants={fadeUp} custom={2.5 + i * 0.4} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#2348e6] shadow-sm"><Icon name={p.icon} className="h-4 w-4" /></span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#2348e6] shadow-sm"><Icon name={p.icon} pick={p.Icon} className="h-4 w-4" /></span>
             <span className="text-[12px] leading-tight">
               <span className="block font-semibold text-[#0b1a4a]">{p.title}</span>
               <span className="text-slate-500">{p.sub}</span>
@@ -297,24 +289,20 @@ export default function BigCommerceContact() {
 
       {/* Mobile / tablet */}
       <div className="xl:hidden">
-        <Container className="relative py-12">
+        <Container className="relative py-8 sm:py-12">
           {copy}
-          <div className="relative mt-8 overflow-hidden rounded-3xl">
+          <div className="relative mt-8 hidden overflow-hidden rounded-3xl sm:block">
             <Image src={BC.office.src} alt="" width={IW} height={IH} sizes="92vw" className="aspect-[16/10] h-auto w-full object-cover object-[28%_85%]" />
           </div>
-          <div className="relative mx-auto -mt-10 max-w-[440px] px-2 sm:-mt-20">
+          <div className="relative mx-auto mt-7 max-w-[440px] sm:-mt-20 sm:px-2">
             <QuoteForm />
           </div>
         </Container>
       </div>
 
       {/* trusted strip */}
-      <Container className="relative pb-12 pt-8 xl:pt-14">
-        <div className="flex flex-col items-center gap-6 border-t border-slate-200/70 pt-8 lg:flex-row lg:gap-10">
-          <p className="shrink-0 text-center text-[11px] font-bold uppercase leading-relaxed tracking-[0.25em] text-slate-500 lg:border-r lg:border-slate-200 lg:pr-10 lg:text-left">{rich($t("BigCommerceContact__t38m", "Trusted by<br class=\"hidden lg:block\"> innovative brands"))}</p>
-          <BrandRow brands={brands} className="flex-1 lg:justify-between xl:!gap-x-6" />
-          <p className="font-caveat shrink-0 -rotate-6 text-2xl leading-tight text-[#2348e6]">{rich($t("BigCommerceContact__t40m", "Real Businesses.<br>Real Growth."))}</p>
-        </div>
+      <Container className="relative pb-10 pt-4 xl:pt-8">
+        <TrustedBar />
       </Container>
     </section>
   );

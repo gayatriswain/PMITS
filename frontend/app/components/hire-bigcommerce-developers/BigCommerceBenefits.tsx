@@ -3,17 +3,19 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
-import { CtaStrip, Eyebrow, Grad, Icon3D, Swoosh, fadeUp, heading, useSeen, type Glyph3D } from "./BigCommerceShared";
+import { CartArt, CtaStrip, Eyebrow, Icon, Grad, Icon3D, Swoosh, fadeUp, heading, useSeen, type Glyph3D } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ChartColumn, Check, Globe, Headset, Puzzle, Rocket, ShieldCheck, ShoppingCart, Zap, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
-const steps__cms: { n: string; title: string; text: string; g: Glyph3D }[] = [
-  { n: "01", title: "Launch Faster", text: "Get your store up and running quickly with built-in features.", g: "rocket" },
-  { n: "02", title: "Sell More", text: "Powerful marketing, SEO, and conversion tools help you drive more sales.", g: "chart" },
-  { n: "03", title: "Scale Without Limits", text: "Handle more traffic, more orders, and more growth — without slowing down.", g: "globe" },
-  { n: "04", title: "Enterprise Security", text: "Keep your business and customer data safe with industry-leading security.", g: "shield" },
-  { n: "05", title: "Work Your Way", text: "Flexible APIs and integrations let you connect the tools that work for you.", g: "puzzle" },
-  { n: "06", title: "Support You Can Rely On", text: "24/7 expert support from a team that’s here to help you succeed.", g: "headset" },
+const steps__cms: { n: string; title: string; text: string; g: Glyph3D; Icon: LucideIcon }[] = [
+  { n: "01", title: "Launch Faster", text: "Get your store up and running quickly with built-in features.", g: "rocket", Icon: Rocket },
+  { n: "02", title: "Sell More", text: "Powerful marketing, SEO, and conversion tools help you drive more sales.", g: "chart", Icon: ChartColumn },
+  { n: "03", title: "Scale Without Limits", text: "Handle more traffic, more orders, and more growth — without slowing down.", g: "globe", Icon: Globe },
+  { n: "04", title: "Enterprise Security", text: "Keep your business and customer data safe with industry-leading security.", g: "shield", Icon: ShieldCheck },
+  { n: "05", title: "Work Your Way", text: "Flexible APIs and integrations let you connect the tools that work for you.", g: "puzzle", Icon: Puzzle },
+  { n: "06", title: "Support You Can Rely On", text: "24/7 expert support from a team that’s here to help you succeed.", g: "headset", Icon: Headset },
 ];
 
 /* Wave in a 1200×150 box: crests over each icon (column centres), troughs between. */
@@ -43,7 +45,7 @@ export default function BigCommerceBenefits() {
   }, [reduce, live, hold]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f6f8fe] to-[#eef3fd] py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f6f8fe] to-[#eef3fd] py-8 sm:py-16">
       <Container className="relative">
         <div className="mx-auto max-w-[820px] text-center">
           <Eyebrow variant="line" className="tracking-[0.3em]">{$t("BigCommerceBenefits__t1", "Big benefits for your business")}</Eyebrow>
@@ -109,7 +111,7 @@ export default function BigCommerceBenefits() {
                     transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.35 }}
                     className="relative z-10 mt-4"
                   >
-                    <Icon3D g={s.g} size={110} active={on} />
+                    <Icon3D g={s.g} pick={s.Icon} size={110} active={on} />
                   </motion.div>
                   <p className={`mt-6 flex items-center gap-2 text-xl font-bold transition-colors ${on ? "text-[#2348e6]" : "text-[#2348e6]/80"}`}>
                     <span className="text-[10px] tracking-[0.2em] text-[#2348e6]/50">•</span>
@@ -127,11 +129,12 @@ export default function BigCommerceBenefits() {
         <div className="mt-12">
           <CtaStrip
             title={$t("BigCommerceBenefits__t6", "Ready to Build Something")}
-            accent="Amazing?"
+            accent={$t("BigCommerceBenefits__accent", "Amazing?")}
+            tileIcon={<CmsIcon k="BigCommerceBenefits__i3" icon={ShoppingCart} className="h-9 w-9 text-white"><CartArt id="cta" className="h-9 w-9" /></CmsIcon>}
             text={$t("BigCommerceBenefits__t7", "Join thousands of successful brands building their future with BigCommerce.")}
             checks={[
-              { icon: "check", label: $t("BigCommerceBenefits__t8", "No credit card required") },
-              { icon: "bolt", label: $t("BigCommerceBenefits__t9", "Setup in minutes") },
+              { icon: <CmsIcon k="BigCommerceBenefits__i1" icon={Check} className="h-4 w-4"><Icon name="check" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceBenefits__t8", "No credit card required") },
+              { icon: <CmsIcon k="BigCommerceBenefits__i2" icon={Zap} className="h-4 w-4"><Icon name="bolt" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceBenefits__t9", "Setup in minutes") },
             ]}
           />
         </div>

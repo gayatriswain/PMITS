@@ -5,6 +5,8 @@ import Container from "./Container";
 import { QuoteIcon, PlayIcon, UserIcon, CloseIcon } from "./icons";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { Play, Quote, User, X } from "lucide-react";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
@@ -168,7 +170,7 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
                 className="flex h-5 w-5 items-center justify-center rounded-full text-white"
                 style={{ backgroundColor: NAVY }}
               >
-                <UserIcon className="h-3 w-3" />
+                <CmsIcon k="ClientStories__i1" icon={User} className="h-3 w-3"><UserIcon className="h-3 w-3" /></CmsIcon>
               </span>
               <span className="text-xs font-bold tracking-wide" style={{ color: NAVY }}>
                 {html($t("ClientStories__t1", "Client Stories"))}</span>
@@ -202,7 +204,7 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
               >
                 <div className="rounded-2xl bg-slate-100 p-6">
                   <span className="inline-block" style={{ color: TEAL }}>
-                    <QuoteIcon className="h-4 w-5" />
+                    <CmsIcon k="ClientStories__i2" icon={Quote} className="h-4 w-5"><QuoteIcon className="h-4 w-5" /></CmsIcon>
                   </span>
                   <p className="text-small mt-4 text-slate-600">&ldquo;{t.quote}&rdquo;</p>
                 </div>
@@ -260,7 +262,7 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
                           className="flex h-12 w-12 items-center justify-center rounded-full bg-white"
                           style={{ color: NAVY }}
                         >
-                          <PlayIcon className="ml-0.5 h-4 w-4" />
+                          <CmsIcon k="ClientStories__i3" icon={Play} className="ml-0.5 h-4 w-4" fill="currentColor"><PlayIcon className="ml-0.5 h-4 w-4" /></CmsIcon>
                         </span>
                       </span>
                     </div>
@@ -294,7 +296,7 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
               aria-label="Close video"
               className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors hover:bg-white/25"
             >
-              <CloseIcon />
+              <CmsIcon k="ClientStories__i4" icon={X} className="h-5 w-5"><CloseIcon /></CmsIcon>
             </button>
             <video
               key={videoStories[openVideo].videoSrc}

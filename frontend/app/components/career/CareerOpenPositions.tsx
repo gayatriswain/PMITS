@@ -156,7 +156,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
   const visibleRoles = showAll ? OPEN_POSITIONS : OPEN_POSITIONS.slice(0, VISIBLE);
 
   return (
-    <section id="open-positions" className="relative w-full overflow-hidden py-16 lg:py-24 bg-[#fbfdfd]">
+    <section id="open-positions" className="relative w-full overflow-hidden py-10 lg:py-14 bg-[#fbfdfd]">
       {/* Background Graphic elements matching design */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         {/* Subtle dot grid in bottom corners */}
@@ -213,7 +213,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="mx-auto max-w-3xl text-center mb-12 lg:mb-14"
+          className="mx-auto max-w-3xl text-center mb-8 lg:mb-10"
         >
           {/* Subtitle / Tag */}
           <motion.div variants={fadeUp} className="inline-flex flex-col items-center">
@@ -350,7 +350,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
             ======================================================== */}
         {/* only when there are more openings than fit in one row */}
         {OPEN_POSITIONS.length > VISIBLE ? (
-          <div className="flex justify-center mb-12 lg:mb-14">
+          <div className="flex justify-center mb-8 lg:mb-10">
             <motion.button
               type="button"
               onClick={() => setShowAll((v) => !v)}
@@ -435,7 +435,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                 {rich($t("CareerOpenPositions__t14", "Share your details and we'll reach out when the perfect opportunity comes up."))}</p>
 
               <motion.a
-                href="#send-profile"
+                href={$t("CareerOpenPositions__href1", "#send-profile")}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
                 className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-[#0a1f2c] font-bold text-[13px] shadow-md hover:bg-slate-50 transition-all w-fit cursor-pointer"

@@ -4,6 +4,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ChartColumnIncreasing, ExternalLink, Heart, MessageSquareText, Star, Users } from "lucide-react";
 
 const caveat = { className: "font-caveat" }; // global font from app/layout.tsx
 
@@ -67,38 +69,10 @@ const TrendIcon = ({ size = 22, color = TEAL }: IconProps) => (
   </svg>
 );
 
-/* Platform marks, drawn as simple lettermarks in each platform's colours */
-const ClutchMark = () => {
-  const $t = useCmsText();
-  return ((
-  <span className="flex h-full w-full items-center justify-center rounded-full bg-[#17313b] text-[15px] font-bold tracking-tight text-white">
-    {html($t("TestimonialsPlatforms__t1", "Clutch"))}</span>
-));
-};
-const GoodFirmsMark = () => {
-  const $t = useCmsText();
-  return ((
-  <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
-    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1d6af2] text-[22px] font-black leading-none text-white">{html($t("TestimonialsPlatforms__t2", "F"))}</span>
-  </span>
-));
-};
-const UpworkMark = () => {
-  const $t = useCmsText();
-  return ((
-  <span className="flex h-full w-full items-center justify-center rounded-full bg-white text-[24px] font-bold tracking-tight text-[#14a800]">
-    {html($t("TestimonialsPlatforms__t3", "Up"))}</span>
-));
-};
-const TrustpilotMark = () => (
-  <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
-    <StarIcon size={30} color="#00b67a" />
-  </span>
-);
-
 type Platform = {
   name: string;
-  Mark: () => React.ReactElement;
+  /** Round logo on top of the card; replaceable from the CMS. */
+  image: string;
   score: string;
   sub: string;
   accent: string;
@@ -108,17 +82,17 @@ type Platform = {
 
 // placeholder figures from the design: swap in the real profile links and ratings before launch
 const PLATFORMS__cms: Platform[] = [
-  { name: "Clutch", Mark: ClutchMark, score: "5.0", sub: "50+ reviews", accent: "#17313b", href: "https://clutch.co", stars: "five" },
-  { name: "GoodFirms", Mark: GoodFirmsMark, score: "4.9", sub: "35+ reviews", accent: "#1d6af2", href: "https://www.goodfirms.co", stars: "five" },
-  { name: "Upwork", Mark: UpworkMark, score: "100%", sub: "Job Success Score", accent: "#14a800", href: "https://www.upwork.com", stars: "one" },
-  { name: "Trustpilot", Mark: TrustpilotMark, score: "4.8", sub: "80+ reviews", accent: "#00b67a", href: "https://www.trustpilot.com", stars: "five" },
+  { name: "Clutch", image: "/testimonial-platforms/clutch.png", score: "5.0", sub: "50+ reviews", accent: "#17313b", href: "https://clutch.co", stars: "five" },
+  { name: "GoodFirms", image: "/testimonial-platforms/goodfirms.png", score: "4.9", sub: "35+ reviews", accent: "#1d6af2", href: "https://www.goodfirms.co", stars: "five" },
+  { name: "Upwork", image: "/testimonial-platforms/upwork.png", score: "100%", sub: "Job Success Score", accent: "#14a800", href: "https://www.upwork.com", stars: "one" },
+  { name: "Trustpilot", image: "/testimonial-platforms/trustpilot.png", score: "4.8", sub: "80+ reviews", accent: "#00b67a", href: "https://www.trustpilot.com", stars: "five" },
 ];
 
 const STATS__cms = [
-  { Icon: UsersIcon, value: "10K+", label: "Happy Clients" },
-  { Icon: StarLineIcon, value: "4.8", suffix: "/5", label: "Average Rating" },
-  { Icon: TrendIcon, value: "98%", label: "Client Satisfaction" },
-  { Icon: ChatIcon, value: "1K+", label: "Positive Reviews" },
+  { Icon: Users, Art: UsersIcon, value: "10K+", label: "Happy Clients" },
+  { Icon: Star, Art: StarLineIcon, value: "4.8", suffix: "/5", label: "Average Rating" },
+  { Icon: ChartColumnIncreasing, Art: TrendIcon, value: "98%", label: "Client Satisfaction" },
+  { Icon: MessageSquareText, Art: ChatIcon, value: "1K+", label: "Positive Reviews" },
 ];
 
 function PlatformCard({ p, i }: { p: Platform; i: number }) {
@@ -133,7 +107,14 @@ function PlatformCard({ p, i }: { p: Platform; i: number }) {
     >
       {/* the platform's mark in a white disc, sitting on the card's top edge */}
       <span className="absolute left-1/2 top-0 z-10 h-[88px] w-[88px] -translate-x-1/2 rounded-full bg-white p-2 shadow-[0_14px_30px_-14px_rgba(13,27,51,0.45)] ring-1 ring-slate-100">
-        <p.Mark />
+        {p.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.image} alt={p.name} className="h-full w-full rounded-full object-contain" />
+        ) : (
+          <span className="flex h-full w-full items-center justify-center rounded-full text-[24px] font-bold text-white" style={{ background: p.accent }}>
+            {p.name.charAt(0)}
+          </span>
+        )}
       </span>
       <div className="h-full rounded-2xl border-t-[3px] bg-white px-5 pb-5 pt-14 shadow-[0_22px_44px_-26px_rgba(13,27,51,0.45)] ring-1 ring-slate-100" style={{ borderTopColor: p.accent }}>
         <h3 className="text-h6 font-semibold" style={{ color: INK }}>
@@ -144,7 +125,7 @@ function PlatformCard({ p, i }: { p: Platform; i: number }) {
             {p.score}
           </span>
           <span className="flex gap-0.5" aria-label={p.stars === "five" ? `${p.score} out of 5 stars` : undefined}>
-            {p.stars === "five" ? Array.from({ length: 5 }).map((_, k) => <StarIcon key={k} size={15} />) : <StarIcon size={20} color="#14a800" />}
+            {p.stars === "five" ? Array.from({ length: 5 }).map((_, k) => <CmsIcon k="TestimonialsPlatforms__i1" icon={Star} className="h-[15px] w-[15px]" key={k} color="#f59e0b" fill="#f59e0b"><StarIcon size={15} /></CmsIcon>) : <CmsIcon k="TestimonialsPlatforms__i2" icon={Star} className="h-5 w-5" color="#14a800" fill="#14a800"><StarIcon size={20} color="#14a800" /></CmsIcon>}
           </span>
         </p>
         <p className="text-small mt-2 text-slate-500">{p.sub}</p>
@@ -156,7 +137,7 @@ function PlatformCard({ p, i }: { p: Platform; i: number }) {
           style={{ color: p.accent === "#17313b" ? INK : p.accent }}
         >
           {html($t("TestimonialsPlatforms__t4", "View on "))}{p.name}
-          <ExternalIcon size={14} color={p.accent === "#17313b" ? INK : p.accent} />
+          <CmsIcon k="TestimonialsPlatforms__i3" icon={ExternalLink} className="h-3.5 w-3.5"><ExternalIcon size={14} color={p.accent === "#17313b" ? INK : p.accent} /></CmsIcon>
         </a>
       </div>
     </motion.li>
@@ -195,7 +176,7 @@ export default function TestimonialsPlatforms() {
           {/* left copy, with the stars bubble under it */}
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }} className="relative lg:pb-28">
             <motion.p variants={fadeUp} className="text-caption flex items-center gap-2 font-semibold uppercase tracking-[0.12em]" style={{ color: TEAL }}>
-              <ChatIcon size={17} />
+              <CmsIcon k="TestimonialsPlatforms__i4" icon={MessageSquareText} className="h-[17px] w-[17px]"><ChatIcon size={17} /></CmsIcon>
               {rich($t("TestimonialsPlatforms__t5", "Loved Across Platforms"))}</motion.p>
             <motion.h2 variants={fadeUp} className="text-h2 mt-4 font-bold tracking-tight">
               <span className="block" style={{ color: INK }}>
@@ -214,7 +195,7 @@ export default function TestimonialsPlatforms() {
               >
                 {Array.from({ length: 5 }).map((_, k) => (
                   <span key={k} className="drop-shadow-[0_2px_2px_rgba(180,83,9,0.45)]">
-                    <StarIcon size={30} />
+                    <CmsIcon k="TestimonialsPlatforms__i5" icon={Star} className="h-[30px] w-[30px]" color="#f59e0b" fill="#f59e0b"><StarIcon size={30} /></CmsIcon>
                   </span>
                 ))}
                 <span className="absolute -bottom-3 left-8 h-5 w-5 rotate-45 rounded-sm bg-[#eef2f7] shadow-[3px_3px_0_-1px_#dbe3ee]" />
@@ -229,9 +210,11 @@ export default function TestimonialsPlatforms() {
                 className="relative flex h-16 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7dd3fc] to-[#0ea5e9]"
                 style={{ boxShadow: "inset 0 2px 0 rgba(255,255,255,0.6), 4px 6px 0 -1px #0284c7, 0 22px 36px -18px rgba(2,132,199,0.6)" }}
               >
-                <svg width="32" height="30" viewBox="0 0 24 22" fill="#fff" aria-hidden>
-                  <path d="M12 21S2 14.6 2 7.5A5 5 0 0 1 12 4.6 5 5 0 0 1 22 7.5C22 14.6 12 21 12 21Z" />
-                </svg>
+                <CmsIcon k="TestimonialsPlatforms__i6" icon={Heart} className="h-8 w-8" color="#fff" fill="#fff">
+                  <svg width="32" height="30" viewBox="0 0 24 22" fill="#fff" aria-hidden>
+                    <path d="M12 21S2 14.6 2 7.5A5 5 0 0 1 12 4.6 5 5 0 0 1 22 7.5C22 14.6 12 21 12 21Z" />
+                  </svg>
+                </CmsIcon>
                 <span className="absolute -bottom-2.5 left-4 h-5 w-5 rotate-45 rounded-sm bg-[#0ea5e9]" />
               </span>
             </Bubble>
@@ -254,7 +237,7 @@ export default function TestimonialsPlatforms() {
           {STATS.map((s, i) => (
             <div key={s.label} className={`flex items-center justify-center gap-3 px-3 ${i > 0 ? "md:border-l md:border-dashed md:border-slate-200" : ""}`}>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-50">
-                <s.Icon size={22} color={TEAL} />
+                <ArtIcon icon={s.Icon} art={<s.Art size={22} color={TEAL} />} className="h-[22px] w-[22px]" color={TEAL} />
               </span>
               <span className="leading-tight">
                 <span className="block text-[22px] font-bold" style={{ color: INK }}>

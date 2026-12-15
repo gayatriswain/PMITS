@@ -118,6 +118,13 @@ export async function sitemapEntries() {
   ];
 }
 
+/** An old address (e.g. from a WordPress site) of a live article -> the article's slug. */
+export async function publicBlogRedirect(path: string) {
+  await connectDB();
+  const post = await Blog.findOne({ redirectFrom: path, ...blogLive() }, "slug").lean<{ slug: string }>();
+  return post ? { slug: post.slug } : null;
+}
+
 export async function publicPageExists(path: string) {
   await connectDB();
   return Page.exists({ path, status: "published" });

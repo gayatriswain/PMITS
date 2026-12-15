@@ -303,7 +303,7 @@ export default function CustomCrmStartJourney() {
             <p className="mt-5 text-2xl sm:text-[30px] font-medium text-[#0b2447] leading-snug">
               {rich($t("CustomCrmStartJourney__t18", "We can't wait to build something"))}<br />
               <span className="relative inline-block mr-2">
-                <span className="font-caveat italic font-bold text-[#0f8a83] text-[1.15em]">amazing</span>
+                <span className="font-caveat italic font-bold text-[#0f8a83] text-[1.15em]">{html($t("CustomCrmStartJourney__amazing", "amazing"))}</span>
                 <svg className="absolute left-0 -bottom-1 w-full h-2.5" viewBox="0 0 120 10" preserveAspectRatio="none" fill="none" stroke="#0f8a83" strokeWidth="2" strokeLinecap="round">
                   <path d="M2 7C30 2 60 9 118 3" />
                 </svg>

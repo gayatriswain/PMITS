@@ -25,7 +25,7 @@ import {
   Target,
   type LucideIcon,
 } from "lucide-react";
-import { GoogleWord, Inner, LButton, LPill, LS, Panel, PlayCircle, Stars, Swash, ease, heading } from "./LocalSeoShared";
+import { GoogleWord, Inner, LButton, LPill, Panel, PlayCircle, Stars, Swash, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
@@ -186,9 +186,9 @@ export default function LocalSeoHero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.25, ease }}
-              className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start 2xl:gap-5"
+              className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start 2xl:gap-5 max-sm:[&>a]:w-full max-sm:[&>a]:max-w-[320px]"
             >
-              <LButton>{$t("LocalSeoHero__t23", "Get My Free Consultation")}</LButton>
+              <LButton href={$t("LocalSeoHero__href1", "#local-seo-contact")}>{$t("LocalSeoHero__t23", "Get My Free Consultation")}</LButton>
               <LButton variant="ghost" href={$t("LocalSeoHero__t24", "#local-seo-results")} icon={<PlayCircle className="h-6 w-6" />}>
                 {$t("LocalSeoHero__t25", "See Our Results")}</LButton>
             </motion.div>
@@ -237,8 +237,8 @@ export default function LocalSeoHero() {
           </div>
 
           {/* visual */}
-          <div className="relative pt-[14%] lg:-mr-4">
-            <div className="@container relative aspect-[1.41] w-full">
+          <div className="relative pt-[14%] max-sm:-mx-4 max-sm:overflow-hidden max-sm:pt-[22%] lg:-mr-4">
+            <div className="@container relative aspect-[1.41] w-full max-sm:-ml-[22%] max-sm:w-[140%]">
               {/* google search bar */}
               <motion.div
                 initial={{ opacity: 0, y: -12 }}
@@ -246,10 +246,10 @@ export default function LocalSeoHero() {
                 transition={{ duration: 0.7, ease }}
                 className="absolute left-[18%] top-[-17%] z-20 flex h-[10%] w-[66%] items-center gap-[1.5cqw] rounded-full border border-white bg-white/95 px-[2cqw] shadow-[0_16px_36px_-20px_rgba(15,40,80,.45)]"
               >
-                <GoogleWord className="text-[2.6cqw]" />
-                <span className="flex h-[72%] flex-1 items-center rounded-full border border-slate-100 px-[1.6cqw] text-[1.45cqw] text-slate-700">{html($t("LocalSeoHero__t31", "restaurant near me"))}</span>
-                <CmsIcon k="LocalSeoHero__i9" icon={Mic} className="h-[2.2cqw] w-[2.2cqw] text-blue-500" />
-                <CmsIcon k="LocalSeoHero__i10" icon={Search} className="h-[2.2cqw] w-[2.2cqw] text-blue-500" />
+                <GoogleWord className="text-[2.6cqw] max-md:text-[15px]" />
+                <span className="flex h-[72%] flex-1 items-center rounded-full border border-slate-100 px-[1.6cqw] text-[1.45cqw] text-slate-700 max-md:text-[11px]">{html($t("LocalSeoHero__t31", "restaurant near me"))}</span>
+                <CmsIcon k="LocalSeoHero__i9" icon={Mic} className="h-[2.2cqw] w-[2.2cqw] text-blue-500 max-md:h-3.5 max-md:w-3.5" />
+                <CmsIcon k="LocalSeoHero__i10" icon={Search} className="h-[2.2cqw] w-[2.2cqw] text-blue-500 max-md:h-3.5 max-md:w-3.5" />
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, x: -14 }}
@@ -268,7 +268,7 @@ export default function LocalSeoHero() {
               </svg>
 
               <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease }} className="absolute inset-0">
-                <Image src={LS.heroScene} alt={$t("LocalSeoHero__t34", "Local shop with a pin and its Google Business Profile on a phone")} fill priority sizes="(min-width:1024px) 900px, 95vw" className="object-contain" style={SCENE_FADE} />
+                <Image src={$t("LocalSeoHero__scene", "/local-seo/hero-scene.webp")} alt={$t("LocalSeoHero__t34", "Local shop with a pin and its Google Business Profile on a phone")} fill priority sizes="(min-width:1024px) 900px, 95vw" className="object-contain" style={SCENE_FADE} />
                 <PhoneScreen />
               </motion.div>
 

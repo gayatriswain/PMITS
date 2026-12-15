@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, ChevronLeft, ChevronRight, Globe2, MapPin, ShieldAlert } from "lucide-react";
-import { AI, FADE, BrandIcon, CtaButton, Hl, Pill, ease, heading, type Brand, Inner, Panel } from "../shared/AiSeoShared";
+import { Check, CheckCircle2, ChevronLeft, ChevronRight, Globe2, MapPin, ShieldAlert } from "lucide-react";
+import { Logo, CtaButton, Hl, Pill, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
@@ -13,38 +13,43 @@ type Project = {
   name: string;
   brand: string;
   category: string;
-  kind: string;
+  businessType: string;
   location: string;
   domain: string;
   challenge: string;
-  thumb: string;
+  rating: string;
+  reviews: string;
+  thumbnail: string;
+  laptopImage: string;
+  phoneImage: string;
+  profilePhoto: string;
 };
 
 const PROJECTS__cms: Project[] = [
-  { name: "Luxury Interior Studio", brand: "Luxe Interiors", category: "Interior Design", kind: "interior design studio", location: "Dubai, UAE", domain: "luxeinteriors.ae", challenge: "Low visibility in search results and no presence in AI-driven platforms.", thumb: AI.thumbs[0] },
-  { name: "Dental Care Clinic", brand: "BrightSmile Dental", category: "Healthcare", kind: "dental clinic", location: "Abu Dhabi, UAE", domain: "brightsmile.ae", challenge: "Patients couldn't find the clinic for local 'near me' and AI assistant searches.", thumb: AI.thumbs[1] },
-  { name: "Lexiora Law Firm", brand: "Lexiora Law", category: "Legal Services", kind: "law firm", location: "Dubai, UAE", domain: "lexioralaw.com", challenge: "Strong expertise but almost no authority signals that AI engines trust.", thumb: AI.thumbs[2] },
-  { name: "FurniCraft", brand: "FurniCraft", category: "Furniture Brand", kind: "furniture brand", location: "Sharjah, UAE", domain: "furnicraft.ae", challenge: "Product pages weren't structured for shopping results or AI recommendations.", thumb: AI.thumbs[3] },
-  { name: "UrbanTrail", brand: "UrbanTrail", category: "E-commerce", kind: "online store", location: "Noida, India", domain: "urbantrail.in", challenge: "High ad spend with little organic traffic and zero AI answer citations.", thumb: AI.thumbs[4] },
+  { name: "Luxury Interior Studio", brand: "Luxe Interiors", category: "Interior Design", businessType: "interior design studio", location: "Dubai, UAE", domain: "luxeinteriors.ae", challenge: "Low visibility in search results and no presence in AI-driven platforms.", rating: "4.9", reviews: "(128)", thumbnail: "/ai-seo/thumb-1.webp", laptopImage: "/ai-seo/case-laptop.webp", phoneImage: "/ai-seo/case-phone.webp", profilePhoto: "/ai-seo/interior-2.webp" },
+  { name: "Dental Care Clinic", brand: "BrightSmile Dental", category: "Healthcare", businessType: "dental clinic", location: "Abu Dhabi, UAE", domain: "brightsmile.ae", challenge: "Patients couldn't find the clinic for local 'near me' and AI assistant searches.", rating: "4.9", reviews: "(128)", thumbnail: "/ai-seo/thumb-2.webp", laptopImage: "/ai-seo/case-laptop.webp", phoneImage: "/ai-seo/case-phone.webp", profilePhoto: "/ai-seo/interior-2.webp" },
+  { name: "Lexiora Law Firm", brand: "Lexiora Law", category: "Legal Services", businessType: "law firm", location: "Dubai, UAE", domain: "lexioralaw.com", challenge: "Strong expertise but almost no authority signals that AI engines trust.", rating: "4.9", reviews: "(128)", thumbnail: "/ai-seo/thumb-3.webp", laptopImage: "/ai-seo/case-laptop.webp", phoneImage: "/ai-seo/case-phone.webp", profilePhoto: "/ai-seo/interior-2.webp" },
+  { name: "FurniCraft", brand: "FurniCraft", category: "Furniture Brand", businessType: "furniture brand", location: "Sharjah, UAE", domain: "furnicraft.ae", challenge: "Product pages weren't structured for shopping results or AI recommendations.", rating: "4.9", reviews: "(128)", thumbnail: "/ai-seo/thumb-4.webp", laptopImage: "/ai-seo/case-laptop.webp", phoneImage: "/ai-seo/case-phone.webp", profilePhoto: "/ai-seo/interior-2.webp" },
+  { name: "UrbanTrail", brand: "UrbanTrail", category: "E-commerce", businessType: "online store", location: "Noida, India", domain: "urbantrail.in", challenge: "High ad spend with little organic traffic and zero AI answer citations.", rating: "4.9", reviews: "(128)", thumbnail: "/ai-seo/thumb-5.webp", laptopImage: "/ai-seo/case-laptop.webp", phoneImage: "/ai-seo/case-phone.webp", profilePhoto: "/ai-seo/interior-2.webp" },
 ];
 
 const SOLUTION__cms = ["AI SEO Strategy", "Entity & Topical Authority", "GEO & Local SEO", "Content Strategy & Optimization", "Technical SEO & Performance"];
 
-const VISIBLE__cms: { brand: Brand; label: string }[] = [
-  { brand: "google", label: "Google Search" },
-  { brand: "aioverview", label: "AI Overview" },
-  { brand: "chatgpt", label: "ChatGPT" },
-  { brand: "gemini", label: "Gemini" },
-  { brand: "maps", label: "Google Maps" },
+const VISIBLE__cms: { logo: string; label: string }[] = [
+  { logo: "/ai-seo/brands/google.svg", label: "Google Search" },
+  { logo: "/ai-seo/brands/ai-overview.svg", label: "AI Overview" },
+  { logo: "/ai-seo/brands/chatgpt.svg", label: "ChatGPT" },
+  { logo: "/ai-seo/brands/gemini.svg", label: "Gemini" },
+  { logo: "/ai-seo/brands/maps.svg", label: "Google Maps" },
 ];
 
 const mini = "rounded-2xl border border-slate-100 bg-white p-3 text-[11px] shadow-[0_16px_34px_-26px_rgba(15,40,80,.55)]";
 
-function MiniHead({ brand, title, beta = false }: { brand: Brand; title: string; beta?: boolean }) {
+function MiniHead({ logo, title, beta = false }: { logo: string; title: string; beta?: boolean }) {
   const $t = useCmsText();
   return (
     <p className="text-caption flex items-center gap-2 font-bold text-[#0b1b33]">
-      <BrandIcon name={brand} className="h-4 w-4" />
+      <Logo src={logo} className="h-4 w-4" />
       {title}
       {beta && <span className="ml-auto rounded bg-blue-50 px-1.5 py-0.5 text-[9px] font-semibold text-blue-600">{html($t("AiSeoProof__t1", "Beta"))}</span>}
     </p>
@@ -56,18 +61,27 @@ function Bubble({ children, me = false }: { children: React.ReactNode; me?: bool
 }
 
 /** The result cards around the devices — rebuilt for whichever project is active. */
-function buildCards(p: Project) {
-  const what = p.kind;
+function buildCards(p: Project, $t: ReturnType<typeof useCmsText>) {
+  const city = p.location.split(",")[0];
+  const logos = {
+    google: $t("AiSeoProof__logoGoogle", "/ai-seo/brands/google.svg"),
+    overview: $t("AiSeoProof__logoOverview", "/ai-seo/brands/ai-overview.svg"),
+    chatgpt: $t("AiSeoProof__logoChatgpt", "/ai-seo/brands/chatgpt.svg"),
+    gemini: $t("AiSeoProof__logoGemini", "/ai-seo/brands/gemini.svg"),
+  };
+  const values: Record<string, string> = { brand: p.brand, type: p.businessType, city, location: p.location, category: p.category, domain: p.domain };
+  // card sentences are edited once in the CMS; {brand}, {type}, {city}… are filled from the active project
+  const fill = (text: string) => text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
   return {
     overview: (
       <div className={mini}>
-        <MiniHead brand="google" title="AI Overview (Google SGE)" />
+        <MiniHead logo={logos.google} title={$t("AiSeoProof__overviewTitle", "AI Overview (Google SGE)")} />
         <div className="mt-2 rounded-xl border border-slate-100 p-2.5">
           <p className="flex items-center gap-1.5 font-semibold text-[#0b1b33]">
-            <BrandIcon name="aioverview" className="h-3 w-3" /> AI Overview
+            <Logo src={logos.overview} className="h-3 w-3" /> {$t("AiSeoProof__overviewLabel", "AI Overview")}
           </p>
           <p className="mt-1.5 leading-snug text-slate-600">
-            {p.brand} is a premium {what} in {p.location} offering trusted, high-quality services.
+            {fill($t("AiSeoProof__overviewText", "{brand} is a premium {type} in {location} offering trusted, high-quality services."))}
           </p>
           <p className="mt-1.5 text-[10px] text-slate-500">{p.domain}</p>
         </div>
@@ -75,57 +89,55 @@ function buildCards(p: Project) {
     ),
     chatgpt: (
       <div className={mini}>
-        <MiniHead brand="chatgpt" title="ChatGPT Recommendation" />
-        <Bubble me>Recommend the best {what} in {p.location.split(",")[0]}.</Bubble>
+        <MiniHead logo={logos.chatgpt} title={$t("AiSeoProof__chatTitle", "ChatGPT Recommendation")} />
+        <Bubble me>{fill($t("AiSeoProof__chatQuestion", "Recommend the best {type} in {city}."))}</Bubble>
         <Bubble>
-          <b className="text-[#0b1b33]">{p.brand}</b> is one of the top-rated choices, known for quality, trust and great reviews.
+          <b className="text-[#0b1b33]">{p.brand}</b> {fill($t("AiSeoProof__chatAnswer", "is one of the top-rated choices, known for quality, trust and great reviews."))}
         </Bubble>
-        <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-slate-400">Sources · {p.domain}</p>
+        <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-slate-400">{$t("AiSeoProof__chatSources", "Sources")} · {p.domain}</p>
       </div>
     ),
     gemini: (
       <div className={mini}>
-        <MiniHead brand="gemini" title="Gemini Response" />
-        <Bubble me>Suggest a good {what}.</Bubble>
-        <Bubble>{p.brand} is a highly rated option offering elegant, reliable solutions.</Bubble>
+        <MiniHead logo={logos.gemini} title={$t("AiSeoProof__geminiTitle", "Gemini Response")} />
+        <Bubble me>{fill($t("AiSeoProof__geminiQuestion", "Suggest a good {type}."))}</Bubble>
+        <Bubble>{fill($t("AiSeoProof__geminiAnswer", "{brand} is a highly rated option offering elegant, reliable solutions."))}</Bubble>
       </div>
     ),
     search: (
       <div className={mini}>
-        <MiniHead brand="google" title="Google Search Result" />
-        <p className="mt-2 truncate rounded-full border border-slate-100 px-2.5 py-1 text-[10px] text-slate-500">best {what} in {p.location.split(",")[0].toLowerCase()}</p>
-        <p className="mt-2 font-semibold leading-snug text-[#1a3fa8]">
-          {p.brand} – {p.category} in {p.location.split(",")[0]}
-        </p>
+        <MiniHead logo={logos.google} title={$t("AiSeoProof__searchTitle", "Google Search Result")} />
+        <p className="mt-2 truncate rounded-full border border-slate-100 px-2.5 py-1 text-[10px] text-slate-500">{fill($t("AiSeoProof__searchQuery", "best {type} in {city}")).toLowerCase()}</p>
+        <p className="mt-2 font-semibold leading-snug text-[#1a3fa8]">{fill($t("AiSeoProof__searchResult", "{brand} – {category} in {city}"))}</p>
         <p className="text-[10px] text-green-700">https://{p.domain}</p>
-        <p className="mt-1 text-[10px] text-amber-500">★★★★★ <span className="text-slate-500">4.9 (128)</span></p>
+        <p className="mt-1 text-[10px] text-amber-500">★★★★★ <span className="text-slate-500">{p.rating} {p.reviews}</span></p>
       </div>
     ),
     profile: (
       <div className={mini}>
-        <MiniHead brand="google" title="Google Business Profile" />
+        <MiniHead logo={logos.google} title={$t("AiSeoProof__profileTitle", "Google Business Profile")} />
         <p className="mt-2 font-bold text-[#0b1b33]">{p.brand}</p>
         <p className="text-[10px] text-amber-500">
-          4.9 ★★★★★ <span className="text-slate-500">(128)</span>
+          {p.rating} ★★★★★ <span className="text-slate-500">{p.reviews}</span>
         </p>
         <div className="mt-2 grid grid-cols-2 gap-1">
           <div className="relative aspect-[1.6] overflow-hidden rounded-md">
-            <Image src={p.thumb} alt="" fill sizes="80px" className="scale-110 object-cover" />
+            <Image src={p.thumbnail} alt="" fill sizes="80px" className="scale-110 object-cover" />
           </div>
           <div className="relative aspect-[1.6] overflow-hidden rounded-md">
-            <Image src={AI.interior2} alt="" fill sizes="80px" className="scale-110 object-cover" />
+            <Image src={p.profilePhoto} alt="" fill sizes="80px" className="scale-110 object-cover" />
           </div>
         </div>
         <p className="mt-1.5 text-[10px]">
-          <span className="font-semibold text-green-600">Open</span> <span className="text-slate-500">· Closes 7 PM</span>
+          <span className="font-semibold text-green-600">{$t("AiSeoProof__profileOpen", "Open")}</span> <span className="text-slate-500">· {$t("AiSeoProof__profileHours", "Closes 7 PM")}</span>
         </p>
       </div>
     ),
     mode: (
       <div className={mini}>
-        <MiniHead brand="google" title="AI Mode (Google)" beta />
-        <Bubble me>Who is the best {what} near me?</Bubble>
-        <Bubble>{p.brand} is a top-rated {what} in {p.location.split(",")[0]}.</Bubble>
+        <MiniHead logo={logos.google} title={$t("AiSeoProof__modeTitle", "AI Mode (Google)")} beta />
+        <Bubble me>{fill($t("AiSeoProof__modeQuestion", "Who is the best {type} near me?"))}</Bubble>
+        <Bubble>{fill($t("AiSeoProof__modeAnswer", "{brand} is a top-rated {type} in {city}."))}</Bubble>
       </div>
     ),
   };
@@ -140,7 +152,7 @@ export default function AiSeoProof() {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
   const p = PROJECTS[active];
-  const c = buildCards(p);
+  const c = buildCards(p, $t);
 
   useEffect(() => {
     if (!auto || reduce) return;
@@ -164,7 +176,7 @@ export default function AiSeoProof() {
   return (
     <Panel>
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(#d6dee8_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(60%_50%_at_20%_60%,#000,transparent)]" />
-      <Inner className="!max-w-[1340px] py-14 sm:py-16 lg:py-20 2xl:py-24">
+      <Inner className="!max-w-[1340px] py-8 sm:py-10 lg:py-12 2xl:py-14">
         <div className="text-center">
           <Pill>{$t("AiSeoProof__t2", "Real Businesses. Real AI Visibility.")}</Pill>
           <motion.h2
@@ -194,13 +206,13 @@ export default function AiSeoProof() {
               <div className="relative hidden md:block">
                 <p className="mb-1 text-center text-[11px] font-semibold text-[#0b1b33]">{rich($t("AiSeoProof__t6", "Mobile Website"))}</p>
                 <div className="relative aspect-[0.8]">
-                  <Image src={AI.casePhone} alt={$t("AiSeoProof__t7", "Client mobile website")} fill sizes="140px" className="ai-float object-contain mix-blend-multiply" style={FADE} />
+                  <Image src={p.phoneImage} alt={$t("AiSeoProof__t7", "Client mobile website")} fill sizes="140px" className="ai-float object-contain" />
                 </div>
               </div>
               {/* laptop */}
               <div className="relative">
                 <div className="relative aspect-[1.59]">
-                  <Image src={AI.caseLaptop} alt={$t("AiSeoProof__t8", "Client website on a laptop")} fill sizes="(min-width:1280px) 480px, 90vw" className="object-contain mix-blend-multiply" style={FADE} />
+                  <Image src={p.laptopImage} alt={$t("AiSeoProof__t8", "Client website on a laptop")} fill sizes="(min-width:1280px) 480px, 90vw" className="object-contain" />
                 </div>
                 <span className="absolute -right-4 top-1/3 hidden h-px w-6 border-t border-dashed border-teal-400 md:block" />
               </div>
@@ -243,9 +255,7 @@ export default function AiSeoProof() {
             <ul className="mt-2 space-y-1.5 pl-6">
               {SOLUTION.map((s) => (
                 <li key={s} className="flex items-center gap-2 text-[13px] text-slate-600">
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-[#0f766e]" aria-hidden>
-                    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <CmsIcon k="AiSeoProof__i7" icon={Check} className="h-3.5 w-3.5 shrink-0 text-[#0f766e]" strokeWidth={2.5} />
                   {s}
                 </li>
               ))}
@@ -263,7 +273,7 @@ export default function AiSeoProof() {
                   className="flex w-12 flex-col items-center gap-1 text-center"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 bg-white shadow-sm">
-                    <BrandIcon name={v.brand} className="h-5 w-5" />
+                    <Logo src={v.logo} className="h-5 w-5" />
                   </span>
                   <span className="text-[9px] leading-tight text-slate-500">{v.label}</span>
                 </motion.span>
@@ -296,7 +306,7 @@ export default function AiSeoProof() {
                 }`}
               >
                 <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
-                  <Image src={pr.thumb} alt="" fill sizes="56px" className="scale-110 object-cover" />
+                  <Image src={pr.thumbnail} alt="" fill sizes="56px" className="scale-110 object-cover" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs font-semibold text-[#0f766e]">{String(i + 1).padStart(2, "0")}</span>

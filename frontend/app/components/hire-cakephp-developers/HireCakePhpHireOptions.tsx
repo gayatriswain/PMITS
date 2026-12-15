@@ -7,6 +7,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CircleCheck, Eye, Layers, RefreshCw, ShieldCheck, Star, User, UserRoundCheck, type LucideIcon, ArrowRight } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
@@ -37,6 +39,7 @@ type Plan = {
   points: string[];
   cta: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
   featured?: boolean;
 };
 
@@ -52,6 +55,7 @@ const PLANS__cms: Plan[] = [
       "API Development & Integration",
     ],
     cta: "Hire Developer",
+    Icon: User,
     icon: (
       <svg {...I}>
         <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
@@ -70,6 +74,7 @@ const PLANS__cms: Plan[] = [
     ],
     cta: "Hire Full-Stack Developer",
     featured: true,
+    Icon: Layers,
     icon: (
       <svg {...I}>
         <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" />
@@ -88,6 +93,7 @@ const PLANS__cms: Plan[] = [
       "Maintenance & Support",
     ],
     cta: "Hire Specialist",
+    Icon: Star,
     icon: (
       <svg {...I}>
         <path d="M14.5 6.5a4 4 0 00-5.2 5.2L3.5 17.5a1.8 1.8 0 002.5 2.5l5.8-5.8a4 4 0 005.2-5.2l-2.5 2.5-2-.5-.5-2 2.5-2.5z" />
@@ -100,6 +106,7 @@ const PERKS__cms = [
   {
     title: "Dedicated Resource",
     text: "100% focused on your project",
+    Icon: UserRoundCheck,
     icon: (
       <svg {...I}>
         <circle cx="12" cy="8" r="3.5" />
@@ -110,6 +117,7 @@ const PERKS__cms = [
   {
     title: "Flexible Engagement",
     text: "Hourly, part-time or project-based",
+    Icon: RefreshCw,
     icon: (
       <svg {...I}>
         <circle cx="12" cy="12" r="9" />
@@ -120,6 +128,7 @@ const PERKS__cms = [
   {
     title: "Transparent Process",
     text: "Daily updates with full visibility",
+    Icon: Eye,
     icon: (
       <svg {...I}>
         <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
@@ -130,6 +139,7 @@ const PERKS__cms = [
   {
     title: "Risk-Free Trial",
     text: "Start with a risk-free trial period",
+    Icon: ShieldCheck,
     icon: (
       <svg {...I}>
         <path d="M12 2.5l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10v-6l8-3z" />
@@ -160,7 +170,7 @@ export default function HireCakePhpHireOptions() {
   return (
     <section
       id="hire-options"
-      className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fcf8f8_55%,#ffffff_100%)] pb-14 pt-14 font-sans sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fcf8f8_55%,#ffffff_100%)] pb-10 pt-10 font-sans sm:pt-12 lg:pb-12"
     >
       <div
         aria-hidden
@@ -178,7 +188,7 @@ export default function HireCakePhpHireOptions() {
           <motion.span
             variants={fadeUp}
             custom={0}
-            className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em]"
+            className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
             style={{ color: RED }}
           >
             <i aria-hidden className="h-px w-8" style={{ background: RED, opacity: 0.5 }} />
@@ -242,7 +252,7 @@ export default function HireCakePhpHireOptions() {
                 >
                   {p.featured && (
                     <span
-                      className="absolute right-4 top-0 -translate-y-1/2 rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white shadow-md"
+                      className="absolute right-4 top-0 -translate-y-1/2 rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.14em] text-white shadow-md"
                       style={{ background: RED }}
                     >
                       {html($t("HireCakePhpHireOptions__t7", "★ Most Popular"))}</span>
@@ -253,12 +263,12 @@ export default function HireCakePhpHireOptions() {
                       className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border"
                       style={{ color: RED, borderColor: "#f3d3d5", background: "#fff6f6" }}
                     >
-                      {p.icon}
+                      <ArtIcon icon={p.Icon} art={p.icon} className="h-5 w-5" />
                     </span>
                     <div>
                       <h3 className="text-[16px] font-bold leading-tight text-[#0f1a2e]">{p.title}</h3>
                       <p
-                        className="mt-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em]"
+                        className="mt-0.5 text-[12.5px] font-bold uppercase tracking-[0.14em]"
                         style={{ color: RED }}
                       >
                         {p.tag}
@@ -266,13 +276,13 @@ export default function HireCakePhpHireOptions() {
                     </div>
                   </div>
 
-                  <p className="text-caption mt-4 text-slate-500">{p.text}</p>
+                  <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-4 text-slate-500">{p.text}</p>
                   <hr className="my-4 border-[#f0e6e6]" />
 
                   <ul className="mb-6 flex-1 space-y-2.5">
                     {p.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-[12.5px] text-slate-700">
-                        <Check />
+                      <li key={pt} className="flex items-start gap-2.5 text-[15.5px] text-slate-700">
+                        <CmsIcon k="HireCakePhpHireOptions__checkIcon" icon={CircleCheck} className="mt-[3px] h-[14px] w-[14px] shrink-0 text-[#d92b32]"><Check /></CmsIcon>
                         {pt}
                       </li>
                     ))}
@@ -280,7 +290,7 @@ export default function HireCakePhpHireOptions() {
 
                   <Link
                     href={$t("HireCakePhpHireOptions__t8", "#contact")}
-                    className={`group inline-flex h-11 items-center justify-center gap-2.5 rounded-lg px-5 text-[13px] font-semibold transition ${
+                    className={`group inline-flex h-11 items-center justify-center gap-2.5 rounded-lg px-5 text-[16px] font-semibold transition ${
                       p.featured
                         ? "text-white shadow-[0_14px_28px_-10px_rgba(217,43,50,0.7)] hover:brightness-110"
                         : "border border-[#e6d3d4] bg-white text-[#0f1a2e] hover:border-[#d92b32] hover:text-[#d92b32]"
@@ -289,7 +299,7 @@ export default function HireCakePhpHireOptions() {
                   >
                     {p.cta}
                     <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                      →
+                      <CmsIcon k="HireCakePhpHireOptions__planArrowIcon" icon={ArrowRight} className="h-4 w-4">→</CmsIcon>
                     </span>
                   </Link>
                 </motion.li>
@@ -314,11 +324,11 @@ export default function HireCakePhpHireOptions() {
                       className="grid h-9 w-9 shrink-0 place-items-center rounded-full border"
                       style={{ color: RED, borderColor: "#f3d3d5", background: "#fff6f6" }}
                     >
-                      {f.icon}
+                      <ArtIcon icon={f.Icon} art={f.icon} className="h-5 w-5" />
                     </span>
                     <div>
-                      <h4 className="text-[11.5px] font-bold leading-tight text-[#0f1a2e]">{f.title}</h4>
-                      <p className="mt-0.5 text-[10.5px] leading-snug text-slate-500">{f.text}</p>
+                      <h4 className="text-[14.5px] font-bold leading-tight text-[#0f1a2e]">{f.title}</h4>
+                      <p className="mt-0.5 text-[13.5px] leading-snug text-slate-500">{f.text}</p>
                     </div>
                   </li>
                 ))}
@@ -328,17 +338,17 @@ export default function HireCakePhpHireOptions() {
                 className="rounded-xl border px-4 py-3 lg:w-[280px]"
                 style={{ borderColor: "#f1c9cb", background: "#fff8f8" }}
               >
-                <h4 className="text-[12.5px] font-bold leading-snug text-[#0f1a2e]">
+                <h4 className="text-[15.5px] font-bold leading-snug text-[#0f1a2e]">
                   {html($t("HireCakePhpHireOptions__t9", "Need help choosing the right developer?"))}</h4>
-                <p className="mt-1 text-[10.5px] leading-snug text-slate-500">
+                <p className="mt-1 text-[13.5px] leading-snug text-slate-500">
                   {rich($t("HireCakePhpHireOptions__t10", "Our experts will help you find the perfect fit for your project."))}</p>
                 <Link
                   href={$t("HireCakePhpHireOptions__t11", "#contact")}
-                  className="group mt-2 inline-flex items-center gap-1.5 text-[11.5px] font-semibold"
+                  className="group mt-2 inline-flex items-center gap-1.5 text-[14.5px] font-semibold"
                   style={{ color: RED }}
                 >
                   {$t("HireCakePhpHireOptions__t12", "Get a Free Consultation")}<span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                    →
+                    <CmsIcon k="HireCakePhpHireOptions__helpArrowIcon" icon={ArrowRight} className="h-4 w-4">→</CmsIcon>
                   </span>
                 </Link>
               </div>

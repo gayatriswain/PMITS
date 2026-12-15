@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, ChevronDown, Eye, EyeOff, Globe, Link2, Lock, MousePointerClick, PencilLine, Plus, RotateCcw, Save, Send, Trash2, Undo2 } from "lucide-react";
 import { api, ApiError } from "@/lib/client/api";
 import { Badge, Button, Card, Modal, PageHeader, Spinner, fmtDate, useConfirm, useToast, useUnsavedWarning } from "./ui";
-import { FieldGroup, type FieldDef } from "./fields";
+import { countSectionFields, FieldGroup, type FieldDef } from "./fields";
 import { VisualEditor, type PageDoc, type SaveState, type Section, type SectionDef } from "./VisualEditor";
 type Raw = { page: PageDoc; sections: (Section & { draftContent?: Record<string, unknown>; draftEnabled?: boolean; draftOrder?: number; order: number; hasUnpublishedChanges?: boolean })[] };
 
@@ -23,10 +23,6 @@ function editCount(def: SectionDef | undefined, content: Record<string, unknown>
 }
 
 /** Number of editable inputs in a section definition (presentational groups count their children). */
-function fieldCount(fields: FieldDef[]): number {
-  return fields.reduce((n, f) => n + (f.type === "group" && f.flat ? fieldCount(f.fields ?? []) : 1), 0);
-}
-
 function toState(raw: Raw) {
   const p = raw.page;
   const live = { ...p, ...(p.draft ?? {}) };
@@ -437,7 +433,7 @@ export function PageEditor({
                           {editCount(def, s.content) > 0 && <Badge value="in_progress" label={`${editCount(def, s.content)} edited`} />}
                         </span>
                         <span className="mt-0.5 block text-xs text-slate-500">
-                          {sharedAt ? "Edited once for the whole website" : editable ? `${fieldCount(def!.fields)} texts, links & images you can change` : "Layout only - nothing to edit here"}
+                          {sharedAt ? "Edited once for the whole website" : editable ? `${countSectionFields(def!.fields)} texts, links & images you can change` : "Layout only - nothing to edit here"}
                         </span>
                       </span>
                       {editable && (

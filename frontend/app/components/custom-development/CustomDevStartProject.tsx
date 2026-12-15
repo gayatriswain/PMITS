@@ -15,8 +15,6 @@ const DEEP_TEAL = "#0f5c56";
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-const PHONE_DISPLAY = "+91 98765 43210";
-const PHONE_TEL = "+919876543210";
 
 const IDEA_MIN = 10;
 const IDEA_MAX = 500;
@@ -460,14 +458,14 @@ function ContactStrip() {
         {rich($t("CustomDevStartProject__t15", "Prefer to talk?"))}<Squiggle className="-bottom-2 h-2.5" />
       </p>
 
-      <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 shrink-0">
+      <a href={$t("CustomDevStartProject__href1", "tel:+919876543210")} className="group flex items-center gap-4 shrink-0">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 border border-teal-100 transition group-hover:scale-105">
           <PhoneIcon />
         </span>
         <span>
           <span className="block text-[14px] font-semibold" style={{ color: NAVY }}>{html($t("CustomDevStartProject__t16", "We're just a call away."))}</span>
           <span className="block text-[12px] text-slate-500">{html($t("CustomDevStartProject__t17", "Mon - Sat (10 AM - 7 PM IST)"))}</span>
-          <span className="block text-[20px] font-bold" style={{ color: DEEP_TEAL }}>{PHONE_DISPLAY}</span>
+          <span className="block text-[20px] font-bold" style={{ color: DEEP_TEAL }}>{$t("CustomDevStartProject__phone", "+91 98765 43210")}</span>
         </span>
       </a>
 

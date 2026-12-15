@@ -6,12 +6,15 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, CodeXml, DraftingCompass, MessageSquare, MessageSquareQuote, Rocket, ShieldCheck, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 interface StepItem {
   number: string;
   title: string;
   description: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const steps__cms: StepItem[] = [
@@ -20,6 +23,7 @@ const steps__cms: StepItem[] = [
     title: "Understand",
     description:
       "We understand your goals, challenges and technical requirements in detail.",
+    Icon: MessageSquareQuote,
     icon: (
       // 3D Glossy Speech Bubble with Quotes
       <svg viewBox="0 0 70 70" className="w-14 h-14" fill="none">
@@ -71,6 +75,7 @@ const steps__cms: StepItem[] = [
     title: "Plan & Architect",
     description:
       "We plan the right architecture and strategy to ensure scalability and security.",
+    Icon: DraftingCompass,
     icon: (
       // 3D Blueprint / Wireframe Sheet Architecture
       <svg viewBox="0 0 70 70" className="w-14 h-14" fill="none">
@@ -113,6 +118,7 @@ const steps__cms: StepItem[] = [
     title: "Develop",
     description:
       "Our Core PHP developers build clean, efficient and robust applications.",
+    Icon: CodeXml,
     icon: (
       // 3D Code Window with </> and macOS dots
       <svg viewBox="0 0 70 70" className="w-14 h-14" fill="none">
@@ -176,6 +182,7 @@ const steps__cms: StepItem[] = [
     title: "Test & Secure",
     description:
       "Rigorous testing and security checks to deliver a bug-free and reliable solution.",
+    Icon: ShieldCheck,
     icon: (
       // 3D Glossy Security Shield with Checkmark
       <svg viewBox="0 0 70 70" className="w-14 h-14" fill="none">
@@ -225,6 +232,7 @@ const steps__cms: StepItem[] = [
     title: "Deploy",
     description:
       "We deploy with precision ensuring smooth launch and performance.",
+    Icon: Rocket,
     icon: (
       // 3D Rocket Launching at Angle with Blast Trails
       <svg viewBox="0 0 70 70" className="w-14 h-14" fill="none">
@@ -271,6 +279,7 @@ const steps__cms: StepItem[] = [
     title: "Support & Scale",
     description:
       "Continuous support and optimizations to help your business grow.",
+    Icon: TrendingUp,
     icon: (
       // 3D Growth Bar Chart with Sweeping Upward Curved Arrow
       <svg viewBox="0 0 70 70" className="w-14 h-14" fill="none">
@@ -324,11 +333,13 @@ const stats__cms = [
   {
     value: "100+",
     label: "Projects Delivered",
+    Icon: CodeXml,
     icon: <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />,
   },
   {
     value: "50+",
     label: "PHP Experts",
+    Icon: Users,
     icon: (
       <>
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -340,6 +351,7 @@ const stats__cms = [
   {
     value: "98%",
     label: "Client Satisfaction",
+    Icon: ShieldCheck,
     icon: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
@@ -381,7 +393,7 @@ function HexStep({ step, index }: { step: StepItem; index: number }) {
           animate={{ y: [0, -3, 0] }}
           transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: index * 0.3 }}
         >
-          {step.icon}
+          <ArtIcon icon={step.Icon} art={step.icon} className="w-10 h-10 text-[#0d9488]" />
         </motion.span>
       </div>
     </motion.div>
@@ -418,9 +430,11 @@ export default function HireCorePhpApproach() {
           <div className="text-[11px] font-bold tracking-[0.26em] text-[#0f8a83] uppercase">{html($t("HireCorePhpApproach__t1", "Our Approach"))}</div>
           <div className="mt-2 flex items-center justify-center gap-3 text-slate-300">
             <span className="w-16 h-px bg-gradient-to-r from-transparent to-slate-300" />
-            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-[#0f8a83]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
-            </svg>
+            <CmsIcon k="HireCorePhpApproach__dividerIcon" icon={CodeXml} className="w-3.5 h-3.5 text-[#0f8a83]">
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-[#0f8a83]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+              </svg>
+            </CmsIcon>
             <span className="w-16 h-px bg-gradient-to-l from-transparent to-slate-300" />
           </div>
           <h2 className="text-h2 mt-5 font-black tracking-tight text-[#0c1e3d]">{rich($t("HireCorePhpApproach__t2m", "From Idea to Impact.<br><span class=\"bg-gradient-to-r from-[#0f8a83] to-[#1aa6a6] bg-clip-text text-transparent\">We Build It Right.</span>"))}</h2>
@@ -490,30 +504,30 @@ export default function HireCorePhpApproach() {
               href={$t("HireCorePhpApproach__t8", "#contact")}
               className="group inline-flex items-center justify-center gap-2 h-[44px] px-6 rounded-lg bg-[#0d8a94] text-white text-[13px] font-semibold shadow-md shadow-teal-600/25 hover:bg-[#0b7a84] transition-colors whitespace-nowrap"
             >
-              {$t("HireCorePhpApproach__t9", "Hire PHP Developers")}<svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              {$t("HireCorePhpApproach__t9", "Hire PHP Developers")}<CmsIcon k="HireCorePhpApproach__hireIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
-              </svg>
+              </svg></CmsIcon>
             </Link>
             <Link
               href={$t("HireCorePhpApproach__t10", "#contact")}
               className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-lg bg-white border border-slate-300 text-[#0c1e3d] text-[13px] font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap"
             >
-              {$t("HireCorePhpApproach__t11", "Talk to an Expert")}<svg viewBox="0 0 24 24" className="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {$t("HireCorePhpApproach__t11", "Talk to an Expert")}<CmsIcon k="HireCorePhpApproach__talkIcon" icon={MessageSquare} className="w-4 h-4 text-slate-500"><svg viewBox="0 0 24 24" className="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
+              </svg></CmsIcon>
             </Link>
           </div>
 
-          <div className="flex items-center gap-5 divide-x divide-slate-200">
+          <div className="flex w-full flex-col gap-2.5 sm:mx-auto sm:max-w-[360px] lg:mx-0 lg:w-auto lg:max-w-none lg:flex-row lg:items-center lg:gap-5 lg:divide-x lg:divide-slate-200">
             {stats.map((s, i) => (
-              <div key={s.label} className={`flex items-center gap-2.5 text-left ${i ? "pl-5" : ""}`}>
-                <svg viewBox="0 0 24 24" className="w-7 h-7 text-[#0c1e3d] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <div key={s.label} className={`flex items-center gap-4 lg:gap-2.5 text-left max-lg:rounded-xl max-lg:border max-lg:border-slate-100 max-lg:bg-slate-50/80 max-lg:px-4 max-lg:py-3 ${i ? "lg:pl-5" : ""}`}>
+                <ArtIcon icon={s.Icon} className="w-7 h-7 text-[#0c1e3d] shrink-0" art={<svg viewBox="0 0 24 24" className="w-7 h-7 text-[#0c1e3d] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   {s.icon}
-                </svg>
+                </svg>} />
                 <div>
                   <div className="text-[17px] font-bold text-[#0c1e3d] leading-none">{s.value}</div>
-                  <div className="mt-1 text-[9.5px] text-slate-500 leading-tight">{s.label}</div>
+                  <div className="mt-1 text-[12px] lg:text-[9.5px] text-slate-500 leading-tight">{s.label}</div>
                 </div>
               </div>
             ))}

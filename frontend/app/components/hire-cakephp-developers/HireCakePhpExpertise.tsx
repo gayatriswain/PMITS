@@ -7,6 +7,8 @@ import Container from "../shared/Container";
 import WORLD_DOT_MAP from "../shared/worldDotMap";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CalendarDays, ChartNoAxesCombined, CloudUpload, CodeXml, Gauge, Globe, Plug, Rocket, ShieldCheck, Users, CakeSlice } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
@@ -34,6 +36,7 @@ const CARDS__cms = [
   {
     title: "Custom Development",
     text: "Build tailored web applications using the full power of CakePHP.",
+    Icon: CodeXml,
     icon: (
       <svg {...I} className="h-7 w-7">
         <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -44,6 +47,7 @@ const CARDS__cms = [
   {
     title: "API & Integrations",
     text: "Seamlessly integrate payment gateways, APIs and third-party services.",
+    Icon: Plug,
     icon: (
       <svg {...I} className="h-7 w-7">
         <path d="M6 4v16M12 4v16M18 4v16" />
@@ -56,6 +60,7 @@ const CARDS__cms = [
   {
     title: "Migration & Upgrade",
     text: "Upgrade smoothly to the latest CakePHP versions with zero downtime.",
+    Icon: CloudUpload,
     icon: (
       <svg {...I} className="h-7 w-7">
         <path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 10.5a3.8 3.8 0 01-.5 7.5H7z" />
@@ -66,6 +71,7 @@ const CARDS__cms = [
   {
     title: "Performance Optimization",
     text: "Optimize speed, security and scalability for high-performance applications.",
+    Icon: Gauge,
     icon: (
       <svg {...I} className="h-7 w-7">
         <path d="M4.5 18a8.5 8.5 0 1115 0" />
@@ -77,6 +83,7 @@ const CARDS__cms = [
   {
     title: "Maintenance & Support",
     text: "Keep your application secure, updated and running at its best.",
+    Icon: ShieldCheck,
     icon: (
       <svg {...I} className="h-7 w-7">
         <path d="M12 2.5l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10v-6l8-3z" />
@@ -87,6 +94,7 @@ const CARDS__cms = [
   {
     title: "Scalability",
     text: "Architect and build applications that grow with your business confidently.",
+    Icon: ChartNoAxesCombined,
     icon: (
       <svg {...I} className="h-7 w-7">
         <path d="M4 20V14M10 20V10M16 20v-4M22 20H2" />
@@ -103,6 +111,7 @@ const STATS__cms = [
     suffix: "+",
     title: "CakePHP Developers",
     text: "Skilled. Experienced. Dedicated.",
+    Icon: Users,
     icon: (
       <svg {...I} className="h-6 w-6">
         <circle cx="9" cy="8" r="3.2" />
@@ -117,6 +126,7 @@ const STATS__cms = [
     suffix: "+",
     title: "Years of Experience",
     text: "Delivering reliable digital solutions.",
+    Icon: CalendarDays,
     icon: (
       <svg {...I} className="h-6 w-6">
         <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -129,6 +139,7 @@ const STATS__cms = [
     suffix: "+",
     title: "Projects Delivered",
     text: "Across industries worldwide.",
+    Icon: Rocket,
     icon: (
       <svg {...I} className="h-6 w-6">
         <path d="M14 4c3.5 0 6 2.5 6 6-3 1-5 3-6 6l-4-4c3-1 5-3 6-6" />
@@ -141,6 +152,7 @@ const STATS__cms = [
     suffix: "+",
     title: "Cities Served",
     text: "Building long-term partnerships.",
+    Icon: Globe,
     icon: (
       <svg {...I} className="h-6 w-6">
         <circle cx="12" cy="12" r="9" />
@@ -208,12 +220,12 @@ export default function HireCakePhpExpertise() {
   return (
     <section
       id="expertise"
-      className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f7f1f1_0%,#fcfafa_45%,#ffffff_100%)] pb-14 pt-14 font-sans sm:pt-20 lg:pb-20"
+      className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f7f1f1_0%,#fcfafa_45%,#ffffff_100%)] pb-10 pt-10 font-sans sm:pt-12 lg:pb-12"
     >
       <Container className="relative max-w-[1240px]">
         {/* heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em]" style={{ color: RED }}>
+          <span className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.24em]" style={{ color: RED }}>
             <i aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
             {html($t("HireCakePhpExpertise__t1", "CakePHP Expertise"))}</span>
           <h2 className="text-h2 mt-4 font-serif font-bold tracking-tight text-[#0f1a2e]">{rich($t("HireCakePhpExpertise__t2m", "More than Developers.<br><span class=\"text-[#d92b32]\">A Complete CakePHP Partner.</span>"))}</h2>
@@ -233,10 +245,10 @@ export default function HireCakePhpExpertise() {
               className="group flex flex-col items-center rounded-2xl border border-white bg-white px-4 pb-5 pt-6 text-center shadow-[0_18px_44px_-24px_rgba(80,30,30,0.3)] transition-transform duration-300 hover:-translate-y-1.5"
             >
               <span className="grid h-14 w-14 place-items-center rounded-xl border border-[#f3d3d5] bg-[#fff7f7] text-[#d92b32] transition-colors duration-300 group-hover:border-[#d92b32] group-hover:bg-[#d92b32] group-hover:text-white">
-                {c.icon}
+                <ArtIcon icon={c.Icon} art={c.icon} className="h-7 w-7" />
               </span>
-              <h3 className="mt-4 text-sm font-bold text-[#0f1a2e]">{c.title}</h3>
-              <p className="mt-2 text-[11.5px] leading-relaxed text-slate-500">{c.text}</p>
+              <h3 className="mt-4 text-[17px] leading-[1.45] font-bold text-[#0f1a2e]">{c.title}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-slate-500">{c.text}</p>
             </motion.li>
           ))}
         </ul>
@@ -245,7 +257,7 @@ export default function HireCakePhpExpertise() {
         <div className="relative mt-8 overflow-hidden rounded-3xl border border-white bg-white/90 shadow-[0_24px_60px_-30px_rgba(80,30,30,0.35)]">
           <div className="grid items-center gap-y-6 px-5 py-5 lg:grid-cols-[auto_1fr_30%] lg:gap-x-6 lg:pl-8 lg:pr-4">
             <div className="flex flex-col items-center gap-1.5 lg:px-2">
-              <CakeMark />
+              <CmsIcon k="HireCakePhpExpertise__logoIcon" icon={CakeSlice} className="h-[66px] w-[76px] text-[#d92b32]"><CakeMark /></CmsIcon>
               <span className="text-[22px] font-extrabold leading-none tracking-tight" style={{ color: RED }}>
                 {html($t("HireCakePhpExpertise__t5", "CakePHP"))}</span>
             </div>
@@ -253,12 +265,12 @@ export default function HireCakePhpExpertise() {
             <ul className="grid grid-cols-2 gap-y-5 sm:grid-cols-4">
               {STATS.map((s, i) => (
                 <li key={s.title} className={`flex flex-col items-start px-4 ${i > 0 ? "sm:border-l sm:border-[#eee4e4]" : ""}`}>
-                  <span style={{ color: RED }}>{s.icon}</span>
+                  <span style={{ color: RED }}><ArtIcon icon={s.Icon} art={s.icon} className="h-6 w-6" /></span>
                   <p className="mt-2.5 text-[26px] font-extrabold leading-none text-[#0f1a2e]">
                     <CountUp value={s.value} suffix={s.suffix} />
                   </p>
-                  <p className="text-caption mt-2 font-bold text-[#0f1a2e]">{s.title}</p>
-                  <p className="mt-1 max-w-[150px] text-[10.5px] leading-snug text-slate-500">{s.text}</p>
+                  <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-2 font-bold text-[#0f1a2e]">{s.title}</p>
+                  <p className="mt-1 max-w-[150px] text-[13.5px] leading-snug text-slate-500">{s.text}</p>
                 </li>
               ))}
             </ul>

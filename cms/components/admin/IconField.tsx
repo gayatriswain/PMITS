@@ -3,13 +3,14 @@
 import { useMemo, useState, type ComponentType } from "react";
 import { Icon, icons, Search, type IconNode, type LucideProps } from "lucide-react";
 import { Modal } from "./ui";
+import { MediaPicker, mediaSrc } from "./MediaPicker";
 
 /**
- * Icon of a website section (Lucide). Stored as { name, node }: the icon's name and its drawing, so
- * the website draws it straight from the data (frontend/components/cms/iconValue.tsx).
+ * Icon of a website section: a Lucide icon, stored as { name, node } (its name and drawing), or an
+ * uploaded picture, stored as { src }. The website draws it straight from the data (frontend/components/cms/iconValue.tsx).
  * Loaded on demand (it carries every Lucide icon for the picker).
  */
-type IconValue = { name?: string; node?: IconNode };
+type IconValue = { name?: string; node?: IconNode; src?: string };
 
 const pascal = (name: string) => name.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 const kebab = (key: string) => key.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([a-zA-Z])(\d)/g, "$1-$2").toLowerCase();
@@ -23,6 +24,8 @@ function nodeOf(svg: SVGSVGElement | null): IconNode | undefined {
 }
 
 function Preview({ value, className }: { value?: IconValue; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (value?.src) return <img src={mediaSrc(value.src)} alt="" className={`object-contain ${className}`} />;
   if (value?.node?.length) {
     const node = (value.node as unknown as [string, Record<string, string>][]).map(([t, a], i) => [t, { ...a, key: `${t}-${i}` }]) as unknown as IconNode;
     return <Icon iconNode={node} className={className} />;
@@ -34,6 +37,7 @@ function Preview({ value, className }: { value?: IconValue; className?: string }
 export function IconField({ value, onChange }: { value: unknown; onChange: (v: IconValue) => void }) {
   const v = (value && typeof value === "object" ? value : {}) as IconValue;
   const [open, setOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [q, setQ] = useState("");
   const found = useMemo(() => {
     const words = q.trim().toLowerCase().split(/[\s-]+/).filter(Boolean);
@@ -41,19 +45,39 @@ export function IconField({ value, onChange }: { value: unknown; onChange: (v: I
     return { total: list.length, shown: list.slice(0, LIMIT) };
   }, [q]);
 
+  // in a narrow (half-width) field the two buttons stack beside the preview, so the row stays short
   return (
-    <div className="flex items-center gap-3">
+    <div className="@container">
+    <div className="flex items-center gap-2">
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-teal-700">
         <Preview value={v} className="h-5 w-5" />
       </span>
-      <span className="min-w-0 flex-1 truncate font-mono text-xs text-slate-500">{v.name || "—"}</span>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal/50 hover:text-teal"
-      >
-        Change icon
-      </button>
+      <span className="hidden min-w-0 flex-1 truncate font-mono text-xs text-slate-500 @3xs:block" title={v.src ? "Uploaded icon" : v.name}>{v.src ? "Uploaded icon" : v.name || "—"}</span>
+      <span className="flex flex-col gap-1 @3xs:flex-row @3xs:gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 transition hover:border-teal/50 hover:text-teal @3xs:px-3 @3xs:py-1.5 @3xs:text-xs"
+        >
+          Change icon
+        </button>
+        <button
+          type="button"
+          onClick={() => setUploading(true)}
+          className="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 transition hover:border-teal/50 hover:text-teal @3xs:px-3 @3xs:py-1.5 @3xs:text-xs"
+        >
+          Upload
+        </button>
+      </span>
+      {uploading && (
+        <MediaPicker
+          onClose={() => setUploading(false)}
+          onSelect={(m) => {
+            onChange({ src: m.url });
+            setUploading(false);
+          }}
+        />
+      )}
       {open && (
         <Modal title="Choose an icon" size="lg" onClose={() => setOpen(false)}>
           <label className="relative mb-3 block">
@@ -88,6 +112,7 @@ export function IconField({ value, onChange }: { value: unknown; onChange: (v: I
           </div>
         </Modal>
       )}
+    </div>
     </div>
   );
 }

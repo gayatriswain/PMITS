@@ -529,14 +529,14 @@ export default function CustomCrmBuiltAround() {
           <div className="lg:hidden mt-8">
             <div className="relative max-w-2xl mx-auto">
               <span className="absolute -top-[10px] left-1/2 -translate-x-1/2 z-10 px-3.5 py-[3px] rounded-md bg-[#14a89a] text-white text-[11px] font-bold tracking-wide">
-                {html($t("CustomCrmBuiltAround__t38", "YOUR CRM"))}</span>
+                {html($t("CustomCrmBuiltAround__t36", "YOUR CRM"))}</span>
               <div className="rounded-2xl overflow-hidden border border-[#bfe9ea] shadow-[0_26px_60px_-24px_rgba(15,35,51,0.35)]">
                 <ScaleBox width={760} height={484}>
                   <Dashboard />
                 </ScaleBox>
               </div>
             </div>
-            <p className="mt-8 text-center text-[11px] font-bold tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmBuiltAround__t39", "Built Exactly For You"))}</p>
+            <p className="mt-8 text-center text-[11px] font-bold tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmBuiltAround__t37", "Built Exactly For You"))}</p>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {builtFor.map((c) => (
                 <Card key={c.title} item={c} mobile />

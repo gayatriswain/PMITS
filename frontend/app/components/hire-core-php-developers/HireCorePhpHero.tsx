@@ -7,12 +7,15 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, CodeXml, Database, Gauge, Headset, MessageSquare, Puzzle, Send, ShieldCheck, Users, Zap } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const leftFeatures__cms = [
   {
     id: "custom-dev",
     title: "Custom Development",
     desc: "Build web applications tailored to your business.",
+    Icon: CodeXml,
     icon: (
       // Code brackets </>
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -25,6 +28,7 @@ const leftFeatures__cms = [
     id: "database",
     title: "Database Expertise",
     desc: "Design, optimize and manage high-performance databases.",
+    Icon: Database,
     icon: (
       // Database Cylinders
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -38,6 +42,7 @@ const leftFeatures__cms = [
     id: "integrations",
     title: "Third-Party Integrations",
     desc: "Seamless integration with APIs, gateways and external services.",
+    Icon: Puzzle,
     icon: (
       // Puzzle piece
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,6 +57,7 @@ const rightFeatures__cms = [
     id: "perf-opt",
     title: "Performance Optimization",
     desc: "Clean code, optimization and scaling for better performance.",
+    Icon: Gauge,
     icon: (
       // Speedometer Gauge
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -65,6 +71,7 @@ const rightFeatures__cms = [
     id: "security",
     title: "Secure & Reliable",
     desc: "Security-first approach to keep your application and data protected.",
+    Icon: ShieldCheck,
     icon: (
       // Shield Check
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -77,6 +84,7 @@ const rightFeatures__cms = [
     id: "support",
     title: "Maintenance & Support",
     desc: "Ongoing support and maintenance to keep your application running.",
+    Icon: Headset,
     icon: (
       // Headset / Customer Support
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -168,7 +176,7 @@ function FeatureRow({
         animate={{ y: [0, -3, 0] }}
         transition={{ duration: 4 + delay * 2, repeat: Infinity, ease: "easeInOut" }}
       >
-        {f.icon}
+        <ArtIcon icon={f.Icon} art={f.icon} className="w-5 h-5 text-[#0d9488]" />
       </motion.div>
       <div className="text-left w-[132px]">
         <h3 className={`text-[12.5px] font-bold leading-tight whitespace-nowrap transition-colors ${active ? "text-[#0d9488]" : "text-[#0c1e3d]"}`}>{f.title}</h3>
@@ -179,9 +187,9 @@ function FeatureRow({
 }
 
 const perks__cms = [
-  { a: "Flexible", b: "Engagements", d: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750" },
-  { a: "Quick", b: "Onboarding", d: "M13 2 4 14h7l-1 8 9-12h-7Z" },
-  { a: "Dedicated", b: "Support", d: "M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z" },
+  { Icon: Users, a: "Flexible", b: "Engagements", d: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750" },
+  { Icon: Zap, a: "Quick", b: "Onboarding", d: "M13 2 4 14h7l-1 8 9-12h-7Z" },
+  { Icon: Headset, a: "Dedicated", b: "Support", d: "M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z" },
 ];
 
 function BottomBanner({ className = "" }: { className?: string }) {
@@ -197,9 +205,11 @@ function BottomBanner({ className = "" }: { className?: string }) {
       <div className="h-full flex flex-col lg:flex-row items-center justify-between gap-4 px-6 py-4 lg:py-0">
         <div className="flex items-center gap-3.5 shrink-0">
           <span className="w-10 h-10 rounded-full bg-slate-50 border border-slate-200/70 flex items-center justify-center text-slate-500 shrink-0">
-            <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
+            <CmsIcon k="HireCorePhpHero__bannerIcon" icon={Send} className="w-[18px] h-[18px]">
+              <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </CmsIcon>
           </span>
           <div className="text-left leading-snug text-[13.5px] font-bold">
             <div className="text-[#0c1e3d]">{html($t("HireCorePhpHero__t1", "Your product deserves"))}</div>
@@ -207,32 +217,32 @@ function BottomBanner({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex w-full flex-col sm:w-auto sm:flex-row items-stretch sm:items-center gap-2.5 lg:gap-3 shrink-0">
           <Link
             href={$t("HireCorePhpHero__t3", "#contact")}
             className="group inline-flex items-center justify-center gap-2 h-[38px] px-5 rounded-lg bg-[#0d8a94] text-white text-[12px] font-semibold shadow-md shadow-teal-600/25 hover:bg-[#0b7a84] transition-colors whitespace-nowrap"
           >
-            {$t("HireCorePhpHero__t4", "Hire PHP Developers")}<svg viewBox="0 0 24 24" className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            {$t("HireCorePhpHero__t4", "Hire PHP Developers")}<CmsIcon k="HireCorePhpHero__hireIcon" icon={ArrowRight} className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
-            </svg>
+            </svg></CmsIcon>
           </Link>
           <Link
             href={$t("HireCorePhpHero__t5", "#contact")}
             className="inline-flex items-center justify-center gap-2 h-[38px] px-4 rounded-lg bg-white border border-slate-300 text-[#0c1e3d] text-[12px] font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap"
           >
-            {$t("HireCorePhpHero__t6", "Talk to an Expert")}<svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {$t("HireCorePhpHero__t6", "Talk to an Expert")}<CmsIcon k="HireCorePhpHero__talkIcon" icon={MessageSquare} className="w-3.5 h-3.5 text-slate-500"><svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
+            </svg></CmsIcon>
           </Link>
         </div>
 
-        <div className="flex items-center gap-4 text-left divide-x divide-slate-200 shrink-0">
+        <div className="grid w-full grid-cols-3 lg:flex lg:w-auto items-center lg:gap-4 text-center lg:text-left divide-x divide-slate-200 shrink-0">
           {perks.map((p, i) => (
-            <div key={p.a} className={`flex items-center gap-2 ${i ? "pl-4" : ""}`}>
-              <svg viewBox="0 0 24 24" className="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <div key={p.a} className={`flex flex-col lg:flex-row items-center gap-1.5 lg:gap-2 px-1 lg:px-0 ${i ? "lg:pl-4" : ""}`}>
+              <ArtIcon icon={p.Icon} className="w-4 h-4 text-slate-600 shrink-0" art={<svg viewBox="0 0 24 24" className="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d={p.d} />
-              </svg>
+              </svg>} />
               <div className="text-[9.5px] leading-tight text-slate-600 font-medium">
                 {p.a}
                 <br />
@@ -379,28 +389,28 @@ export default function HireCorePhpHero() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden text-center">
-          <div className="text-[11px] font-bold tracking-[0.22em] text-[#0f8a83] uppercase">{html($t("HireCorePhpHero__t16", "Core PHP Development"))}</div>
+          <div className="text-[11px] font-bold tracking-[0.22em] text-[#0f8a83] uppercase">{html($t("HireCorePhpHero__t11", "Core PHP Development"))}</div>
           <Heading className="mt-3 text-4xl sm:text-5xl leading-[1.08]" />
           <p className="text-body mt-4 mx-auto max-w-md text-slate-600">{subtitle}</p>
 
-          <div className="relative mt-8 mx-auto w-[300px] sm:w-[380px] h-[260px] sm:h-[310px]">
+          <div className="relative mt-4 mx-auto w-[300px] sm:w-[380px] h-[195px] sm:h-[246px]">
             <div className="absolute inset-x-0 bottom-0">
-              <Image src={$t("HireCorePhpHero__t17", "/core-php-base.webp")} alt={$t("HireCorePhpHero__t18", "Core PHP platform")} width={633} height={394} className="w-full h-auto" />
+              <Image src={$t("HireCorePhpHero__t12", "/core-php-base.webp")} alt={$t("HireCorePhpHero__t13", "Core PHP platform")} width={633} height={394} className="w-full h-auto" />
             </div>
             <motion.div
-              className="absolute left-1/2 -translate-x-1/2 top-0 w-[130px] sm:w-[165px] origin-bottom"
+              className="absolute left-1/2 -translate-x-1/2 bottom-[75px] sm:bottom-[95px] w-[130px] sm:w-[165px] origin-bottom"
               initial={{ opacity: 0, y: 30, scale: 0.12 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.5, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Image src={$t("HireCorePhpHero__t19", "/core-php-badge.webp")} alt={$t("HireCorePhpHero__t20", "Core PHP")} width={523} height={477} priority className="w-full h-auto drop-shadow-[0_14px_24px_rgba(14,116,144,0.4)]" />
+              <Image src={$t("HireCorePhpHero__t14", "/core-php-badge.webp")} alt={$t("HireCorePhpHero__t15", "Core PHP")} width={523} height={477} priority className="w-full h-auto drop-shadow-[0_14px_24px_rgba(14,116,144,0.4)]" />
             </motion.div>
           </div>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto">
             {[...leftFeatures, ...rightFeatures].map((f) => (
               <div key={f.id} className="flex items-center gap-3 rounded-2xl bg-white/90 border border-slate-100 shadow-sm p-3.5">
-                <span className="w-11 h-11 rounded-full bg-white border border-slate-100 shadow flex items-center justify-center shrink-0">{f.icon}</span>
+                <span className="w-11 h-11 rounded-full bg-white border border-slate-100 shadow flex items-center justify-center shrink-0"><ArtIcon icon={f.Icon} art={f.icon} className="w-5 h-5 text-[#0d9488]" /></span>
                 <div>
                   <h3 className="text-[13.5px] font-bold text-[#0c1e3d] leading-tight">{f.title}</h3>
                   <p className="mt-0.5 text-[11.5px] text-slate-500 leading-snug">{f.desc}</p>

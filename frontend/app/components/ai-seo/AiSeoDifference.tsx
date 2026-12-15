@@ -16,8 +16,7 @@ import {
   TrendingUp,
   Waypoints,
 } from "lucide-react";
-import CountUp from "../shared/CountUp";
-import { AI, BrandIcon, H2, Hl, Pill, Sparkle, ease, heading, type Brand, Inner, Panel } from "../shared/AiSeoShared";
+import { Figure, Logo, H2, Hl, Pill, Sparkle, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
@@ -35,22 +34,22 @@ const AFTER__cms = [
   { Icon: ShieldCheck, title: "High Trust & Authority", text: "AI understands, trusts and recommends your brand." },
 ];
 
-const PLATFORMS__cms: { brand: Brand; name: string; sub: string }[] = [
-  { brand: "chatgpt", name: "ChatGPT", sub: "Answers & Recommendations" },
-  { brand: "gemini", name: "Google Gemini", sub: "AI Overviews & Summaries" },
-  { brand: "google", name: "Google Search", sub: "Rankings & Rich Results" },
-  { brand: "perplexity", name: "Perplexity", sub: "AI Answers & Citations" },
-  { brand: "claude", name: "Claude", sub: "AI Conversations & Responses" },
-  { brand: "copilot", name: "Microsoft Copilot", sub: "AI Assistant Results" },
-  { brand: "youtube", name: "YouTube", sub: "Video Search Visibility" },
-  { brand: "voice", name: "Voice Search", sub: "Smart Speakers & Assistants" },
+const PLATFORMS__cms: { logo: string; name: string; sub: string }[] = [
+  { logo: "/ai-seo/brands/chatgpt.svg", name: "ChatGPT", sub: "Answers & Recommendations" },
+  { logo: "/ai-seo/brands/gemini.svg", name: "Google Gemini", sub: "AI Overviews & Summaries" },
+  { logo: "/ai-seo/brands/google.svg", name: "Google Search", sub: "Rankings & Rich Results" },
+  { logo: "/ai-seo/brands/perplexity.svg", name: "Perplexity", sub: "AI Answers & Citations" },
+  { logo: "/ai-seo/brands/claude.svg", name: "Claude", sub: "AI Conversations & Responses" },
+  { logo: "/ai-seo/brands/copilot.svg", name: "Microsoft Copilot", sub: "AI Assistant Results" },
+  { logo: "/ai-seo/brands/youtube.svg", name: "YouTube", sub: "Video Search Visibility" },
+  { logo: "/ai-seo/brands/voice.svg", name: "Voice Search", sub: "Smart Speakers & Assistants" },
 ];
 
 const STATS__cms = [
-  { Icon: TrendingUp, to: 180, suffix: "%+", title: "Increase in Organic Traffic", text: "Drive more qualified visitors that convert.", c: "text-teal-600", bg: "bg-teal-50" },
-  { Icon: Search, to: 200, suffix: "%+", title: "Growth in Keyword Rankings", text: "Rank higher for the keywords that matter most.", c: "text-violet-600", bg: "bg-violet-50" },
-  { Icon: Crown, to: 250, suffix: "%+", title: "AI Visibility Boost", text: "Be seen in AI Overviews, answers and recommendations.", c: "text-blue-600", bg: "bg-blue-50" },
-  { Icon: CircleDollarSign, to: 3, suffix: "X+", title: "More Leads & Revenue", text: "More visibility. More traffic. More business growth.", c: "text-orange-500", bg: "bg-orange-50" },
+  { Icon: TrendingUp, value: "180%+", title: "Increase in Organic Traffic", text: "Drive more qualified visitors that convert.", c: "text-teal-600", bg: "bg-teal-50" },
+  { Icon: Search, value: "200%+", title: "Growth in Keyword Rankings", text: "Rank higher for the keywords that matter most.", c: "text-violet-600", bg: "bg-violet-50" },
+  { Icon: Crown, value: "250%+", title: "AI Visibility Boost", text: "Be seen in AI Overviews, answers and recommendations.", c: "text-blue-600", bg: "bg-blue-50" },
+  { Icon: CircleDollarSign, value: "3X+", title: "More Leads & Revenue", text: "More visibility. More traffic. More business growth.", c: "text-orange-500", bg: "bg-orange-50" },
 ];
 
 function Column({ kind }: { kind: "before" | "after" }) {
@@ -102,7 +101,7 @@ export default function AiSeoDifference() {
   const STATS = useCmsData("AiSeoDifference__STATS", STATS__cms);
   return (
     <Panel inner="!bg-white">
-      <Inner className="py-14 sm:py-16 lg:py-20 2xl:py-24">
+      <Inner className="py-8 sm:py-10 lg:py-12 2xl:py-14">
         <div className="relative">
           <div className="grid gap-8 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-10">
             {/* left: robot + heading + before/after */}
@@ -116,7 +115,7 @@ export default function AiSeoDifference() {
               >
                 <div className="relative aspect-[0.86]">
                   <span aria-hidden className="absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,#e8effd_55%,rgba(232,239,253,0))]" />
-                  <Image src={AI.robotPresent} alt={$t("AiSeoDifference__t3", "AI SEO robot presenting results")} fill sizes="(min-width:1536px) 340px, 260px" className="ai-float object-contain"
+                  <Image src={$t("AiSeoDifference__robot", "/ai-seo/robot-presenter.webp")} alt={$t("AiSeoDifference__t3", "AI SEO robot presenting results")} fill sizes="(min-width:1536px) 340px, 260px" className="ai-float object-contain"
                     style={{ maskImage: "radial-gradient(62% 60% at 50% 46%, #000 72%, transparent 100%)", WebkitMaskImage: "radial-gradient(62% 60% at 50% 46%, #000 72%, transparent 100%)" }} />
                 </div>
               </motion.div>
@@ -164,7 +163,7 @@ export default function AiSeoDifference() {
                     className="group flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-2 py-4 text-center shadow-[0_12px_26px_-22px_rgba(15,40,80,.55)] transition duration-300 hover:-translate-y-1 hover:border-teal-100 hover:shadow-[0_18px_34px_-20px_rgba(15,118,110,.4)]"
                   >
                     <span className="flex h-10 items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                      <BrandIcon name={p.brand} className="h-8 w-8 2xl:h-10 2xl:w-10" />
+                      <Logo src={p.logo} className="h-8 w-8 2xl:h-10 2xl:w-10" />
                     </span>
                     <span className="mt-2 text-[12.5px] font-bold text-[#0b1b33] 2xl:text-[13.5px]">{p.name}</span>
                     <span className="mt-1 text-[10.5px] leading-snug text-slate-500">{p.sub}</span>
@@ -183,18 +182,18 @@ export default function AiSeoDifference() {
             className="mt-8 grid overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_20px_50px_-36px_rgba(15,40,80,.5)] md:grid-cols-[200px_1fr]"
           >
             <div className="relative hidden overflow-hidden md:block">
-              <Image src={AI.rocket} alt="" fill sizes="200px" className="object-cover" />
+              <Image src={$t("AiSeoDifference__rocket", "/ai-seo/rocket.webp")} alt="" fill sizes="200px" className="object-cover" />
               <div className="ai-float absolute inset-0" />
             </div>
             <div className="grid grid-cols-1 gap-y-5 p-5 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:p-6">
-              {STATS.map(({ Icon, to, suffix, title, text, c, bg }, i) => (
+              {STATS.map(({ Icon, value, title, text, c, bg }, i) => (
                 <div key={title} className={`flex gap-3 px-2 ${i ? "lg:border-l lg:border-slate-100 lg:pl-5" : ""}`}>
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${bg} ${c}`}>
                     <Icon className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <span>
                     <span className={`${heading.className} block text-2xl font-bold leading-none sm:text-[28px] ${c}`}>
-                      <CountUp to={to} suffix={suffix} />
+                      <Figure value={value} />
                     </span>
                     <span className="mt-1.5 block text-[13px] font-bold text-[#0b1b33]">{title}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-slate-500">{text}</span>

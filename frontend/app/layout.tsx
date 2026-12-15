@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, Caveat } from "next/font/google";
+import { Inter, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import Header from "./components/layout/Header";
 import PreviewBanner from "@/components/cms/PreviewBanner";
@@ -15,10 +16,12 @@ import "./globals.css";
  *  - Caveat: the few hand-written accents (.font-caveat)
  * Sizes and line-heights live in app/globals.css (type scale + text-h1 … text-caption utilities).
  */
-const jakarta = Plus_Jakarta_Sans({
+// Plus Jakarta Sans (latin, 200-800) is kept in app/fonts: Google now serves this family from URLs that Next's Turbopack
+// cannot resolve ("next/font/google queries have exactly one entry"), which broke dev and build once the font cache was empty.
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans-latin.woff2",
   variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "200 800",
   display: "swap",
 });
 const inter = Inter({
@@ -82,6 +85,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   ]);
   const headerItems = headerNav?.items ?? null;
   const a = settings?.analytics ?? {};
+  // CSS text only: nothing that could close the style tag
+  const customCss = (settings?.customCss ?? "").replace(/<\/?\s*style[^>]*>/gi, "").replace(/<!--|-->/g, "").trim();
   // IDs are validated so CMS values can never inject script code.
   const ga = a.googleAnalyticsId && GA.test(a.googleAnalyticsId) ? a.googleAnalyticsId : null;
   const gtm = a.googleTagManagerId && GTM.test(a.googleTagManagerId) ? a.googleTagManagerId : null;
@@ -105,6 +110,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <PreviewBanner />
+        {/* Admin -> Settings -> Additional CSS; last in the page so it overrides the built-in styles */}
+        {customCss && <style id="cms-custom-css" dangerouslySetInnerHTML={{ __html: customCss }} />}
         {mediaAlts && Object.keys(mediaAlts).length > 0 && <MediaAlts alts={mediaAlts} />}
         {gtm && (
           <Script id="gtm" strategy="afterInteractive">

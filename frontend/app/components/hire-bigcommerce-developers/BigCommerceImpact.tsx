@@ -5,9 +5,12 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
 import CountUp from "../shared/CountUp";
-import { BC, BrandRow, CtaStrip, Eyebrow, Icon, Swoosh, ease, fadeUp, heading, useSeen, type IconName } from "./BigCommerceShared";
+import TrustedBar from "../shared/TrustedBar";
+import { BC, CartArt, CtaStrip, Eyebrow, Icon, Swoosh, ease, fadeUp, heading, useSeen, type IconName } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { Check, Clock, Network, Search, ShoppingCart, TrendingUp, Zap, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 /*
  * NOTE: the case study below is placeholder content ("Hearth & Haven" is a fictional brand and
@@ -15,19 +18,10 @@ import { html, rich } from "@/components/cms/rich";
  */
 const BRAND = "Hearth & Haven";
 
-const results__cms: { icon: IconName; value: React.ReactNode; label: [string, string] }[] = [
-  { icon: "trend", value: <CountUp to={3.2} decimals={1} suffix="x" />, label: ["Revenue Growth", "in just 12 months"] },
-  { icon: "cart", value: <CountUp to={2.7} decimals={1} suffix="x" />, label: ["Increase in", "Conversion Rate"] },
-  { icon: "network", value: <CountUp to={40} suffix="%+" />, label: ["Growth in", "International Sales"] },
-];
-
-const brands__cms = [
-  { name: "Hearth & Haven", style: "font-serif italic text-xl" },
-  { name: "NORTHPEAK", style: "font-black tracking-wider text-lg" },
-  { name: "VELORA", style: "font-light tracking-[0.35em] text-lg" },
-  { name: "Maple&Co", style: "font-bold text-xl" },
-  { name: "SUMMIT", style: "font-serif tracking-[0.2em] text-lg" },
-  { name: "◈ PAWSOME", style: "font-semibold tracking-wide text-lg" },
+const results__cms: { icon: IconName; Icon: LucideIcon; value: React.ReactNode; label: [string, string] }[] = [
+  { icon: "trend", Icon: TrendingUp, value: <CountUp to={3.2} decimals={1} suffix="x" />, label: ["Revenue Growth", "in just 12 months"] },
+  { icon: "cart", Icon: ShoppingCart, value: <CountUp to={2.7} decimals={1} suffix="x" />, label: ["Increase in", "Conversion Rate"] },
+  { icon: "network", Icon: Network, value: <CountUp to={40} suffix="%+" />, label: ["Growth in", "International Sales"] },
 ];
 
 /* Chart milestones on the image's growth curve (image pixels). */
@@ -43,7 +37,6 @@ const py = (y: number) => `${(y / IH) * 100}%`;
 export default function BigCommerceImpact() {
   const $t = useCmsText();
   const results = useCmsData("BigCommerceImpact__results", results__cms);
-  const brands = useCmsData("BigCommerceImpact__brands", brands__cms);
   const milestones = useCmsData("BigCommerceImpact__milestones", milestones__cms);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -82,18 +75,27 @@ export default function BigCommerceImpact() {
             </motion.p>
             <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mt-3 max-w-[340px] text-slate-600">
               {rich($t("BigCommerceImpact__t8", "From inspiration to impact—scaling globally with BigCommerce."))}</motion.p>
-            <ul className="mt-6 grid grid-cols-3 border-t border-slate-200 pt-6">
+            <ul className="mt-6 grid grid-cols-1 divide-y divide-slate-200 border-t border-slate-200 pt-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:pt-6">
               {results.map((r, i) => (
-                <motion.li key={r.label[0]} variants={fadeUp} custom={1.5 + i * 0.4} initial="hidden" whileInView="show" viewport={{ once: true }} className={`group px-3 first:pl-0 ${i > 0 ? "border-l border-slate-200" : ""}`}>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white bg-white text-[#2348e6] shadow-[0_10px_22px_-12px_rgba(35,72,230,0.6)] transition-transform group-hover:-translate-y-1">
-                    <Icon name={r.icon} className="h-6 w-6" />
+                <motion.li
+                  key={r.label[0]}
+                  variants={fadeUp}
+                  custom={1.5 + i * 0.4}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="group flex items-center gap-4 py-3.5 sm:block sm:px-3 sm:py-0 sm:first:pl-0"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white bg-white text-[#2348e6] shadow-[0_10px_22px_-12px_rgba(35,72,230,0.6)] transition-transform group-hover:-translate-y-1 sm:h-12 sm:w-12">
+                    <Icon name={r.icon} pick={r.Icon} className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
-                  <p className={`${heading.className} mt-3 text-[26px] font-bold text-[#1d3fd8]`}>{r.value}</p>
-                  <p className="text-caption text-slate-600">
-                    <span className="font-medium text-[#0b1a4a]">{r.label[0]}</span>
-                    <br />
-                    {r.label[1]}
-                  </p>
+                  <div className="min-w-0 sm:mt-3">
+                    <p className={`${heading.className} text-[24px] font-bold leading-tight text-[#1d3fd8] sm:text-[26px]`}>{r.value}</p>
+                    <p className="text-caption mt-0.5 text-slate-600">
+                      <span className="font-medium text-[#0b1a4a]">{r.label[0]}</span>{" "}
+                      <span className="sm:block">{r.label[1]}</span>
+                    </p>
+                  </div>
                 </motion.li>
               ))}
             </ul>
@@ -134,8 +136,8 @@ export default function BigCommerceImpact() {
                 <span className="font-serif text-[1.55cqw] italic text-[#1f2937]">{BRAND}</span>
                 <span className="flex items-center gap-[1.4cqw] text-[0.62cqw] font-medium tracking-wider text-slate-600">
                   <span>{html($t("BigCommerceImpact__t13", "SHOP"))}</span><span>{html($t("BigCommerceImpact__t14", "COLLECTIONS"))}</span><span>{html($t("BigCommerceImpact__t15", "ABOUT US"))}</span><span>{html($t("BigCommerceImpact__t16", "SALE"))}</span>
-                  <Icon name="search" className="h-[1cqw] w-[1cqw]" />
-                  <Icon name="cart" className="h-[1cqw] w-[1cqw]" />
+                  <CmsIcon k="BigCommerceImpact__i1" icon={Search} className="h-[1cqw] w-[1cqw]"><Icon name="search" className="h-[1cqw] w-[1cqw]" /></CmsIcon>
+                  <CmsIcon k="BigCommerceImpact__i2" icon={ShoppingCart} className="h-[1cqw] w-[1cqw]"><Icon name="cart" className="h-[1cqw] w-[1cqw]" /></CmsIcon>
                 </span>
               </div>
               {/* tablet hero */}
@@ -162,7 +164,7 @@ export default function BigCommerceImpact() {
               <div className="absolute flex items-center justify-between text-[#1f2937]" style={{ left: px(212), top: py(282), width: px(196) }}>
                 <span className="text-[0.9cqw]">☰</span>
                 <span className="font-serif text-[0.8cqw] italic">{BRAND}</span>
-                <Icon name="cart" className="h-[0.9cqw] w-[0.9cqw]" />
+                <CmsIcon k="BigCommerceImpact__i3" icon={ShoppingCart} className="h-[0.9cqw] w-[0.9cqw]"><Icon name="cart" className="h-[0.9cqw] w-[0.9cqw]" /></CmsIcon>
               </div>
               <p className={`${heading.className} absolute text-[0.95cqw] font-medium leading-[1.2] text-[#1f2937]`} style={{ left: px(218), top: py(345) }}>{rich($t("BigCommerceImpact__t24m", "Timeless Style.<br>Inspired Living."))}</p>
               <p className="absolute text-[0.75cqw] font-semibold text-[#1f2937]" style={{ left: px(222), top: py(565) }}>{rich($t("BigCommerceImpact__t26", "Best Sellers"))}</p>
@@ -200,23 +202,21 @@ export default function BigCommerceImpact() {
           </div>
         </div>
 
-        <div className="mt-10 text-center">
-          <p className="flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#2348e6]">
-            <span className="h-px w-10 bg-[#2348e6]/50" /> {rich($t("BigCommerceImpact__t31", "Trusted by growing brands worldwide "))}<span className="h-px w-10 bg-[#2348e6]/50" />
-          </p>
-          <BrandRow brands={brands} className="mt-5" />
+        <div className="mt-10">
+          <TrustedBar />
         </div>
 
         <div className="mt-10">
           <CtaStrip
             dark
             title={$t("BigCommerceImpact__t32", "Ready to Make Your")}
-            accent="Growth Happen?"
+            accent={$t("BigCommerceImpact__accent", "Growth Happen?")}
+            tileIcon={<CmsIcon k="BigCommerceImpact__i7" icon={ShoppingCart} className="h-9 w-9 text-white"><CartArt id="cta" className="h-9 w-9" /></CmsIcon>}
             text={$t("BigCommerceImpact__t33", "Join thousands of brands turning potential into performance with BigCommerce.")}
             checks={[
-              { icon: "check", label: $t("BigCommerceImpact__t34", "No credit card required") },
-              { icon: "bolt", label: $t("BigCommerceImpact__t35", "Setup in minutes") },
-              { icon: "clock", label: $t("BigCommerceImpact__t36", "Cancel anytime") },
+              { icon: <CmsIcon k="BigCommerceImpact__i4" icon={Check} className="h-4 w-4"><Icon name="check" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceImpact__t34", "No credit card required") },
+              { icon: <CmsIcon k="BigCommerceImpact__i5" icon={Zap} className="h-4 w-4"><Icon name="bolt" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceImpact__t35", "Setup in minutes") },
+              { icon: <CmsIcon k="BigCommerceImpact__i6" icon={Clock} className="h-4 w-4"><Icon name="clock" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceImpact__t36", "Cancel anytime") },
             ]}
           />
         </div>

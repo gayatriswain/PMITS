@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
+import { ArrowRight, Rocket, ShieldCheck, ShoppingCart, TrendingUp, Trophy, Users, Zap } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -93,11 +95,11 @@ const ArrowIcon = ({ size = 16, color = "#fff" }: IconProps) => (
 );
 
 const REASONS__cms = [
-  { Icon: FastCartIcon, title: "Ecommerce Expertise", desc: "Build high-performing WooCommerce stores" },
-  { Icon: PeopleIcon, title: "Happy Clients", desc: "A long list of satisfied customers" },
-  { Icon: BoltIcon, title: "High Sales Results", desc: "Turn visitors into loyal buyers" },
-  { Icon: ShieldIcon, title: "Reliable & Secure", desc: "Built with WordPress + WooCommerce" },
-  { Icon: GrowthIcon, title: "Scalable Solutions", desc: "Grow your business without limits" },
+  { Icon: ShoppingCart, Art: FastCartIcon, title: "Ecommerce Expertise", desc: "Build high-performing WooCommerce stores" },
+  { Icon: Users, Art: PeopleIcon, title: "Happy Clients", desc: "A long list of satisfied customers" },
+  { Icon: Zap, Art: BoltIcon, title: "High Sales Results", desc: "Turn visitors into loyal buyers" },
+  { Icon: ShieldCheck, Art: ShieldIcon, title: "Reliable & Secure", desc: "Built with WordPress + WooCommerce" },
+  { Icon: TrendingUp, Art: GrowthIcon, title: "Scalable Solutions", desc: "Grow your business without limits" },
 ];
 
 /* Minimal mint wave background (waves, WordPress mark, shopping bag) */
@@ -139,7 +141,7 @@ export default function WooWhy() {
               className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-[13px] font-semibold"
               style={{ color: DEEP_TEAL }}
             >
-              <TrophyIcon /> {html($t("WooWhy__t2", "Why WooCommerce?"))}</span>
+              <CmsIcon k="WooWhy__badgeIcon" icon={Trophy} className="h-[14px] w-[14px]" color="#0d9488"><TrophyIcon /></CmsIcon> {html($t("WooWhy__t2", "Why WooCommerce?"))}</span>
             <span className="hidden sm:block h-px w-16 bg-gradient-to-l from-transparent to-teal-300" />
           </motion.div>
 
@@ -188,7 +190,7 @@ export default function WooWhy() {
                       isActive ? "bg-teal-50" : "bg-transparent"
                     }`}
                   >
-                    <r.Icon />
+                    <ArtIcon icon={r.Icon} art={<r.Art />} className="h-10 w-10" color={TEAL} strokeWidth={1.6} />
                   </span>
                   <h3 className="mt-4 text-[14.5px] font-bold" style={{ color: NAVY }}>{r.title}</h3>
                   <p className="text-caption mt-1.5 max-w-[170px] text-slate-500">{r.desc}</p>
@@ -208,8 +210,8 @@ export default function WooWhy() {
               className="group inline-flex items-center gap-3 rounded-full px-8 py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_35px_-14px_rgba(13,148,136,0.75)] transition hover:-translate-y-0.5"
               style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
             >
-              <RocketIcon />
-              {$t("WooWhy__t9", "Build Your WooCommerce Store")}<span className="transition-transform group-hover:translate-x-1"><ArrowIcon /></span>
+              <CmsIcon k="WooWhy__buttonIcon" icon={Rocket} className="h-[18px] w-[18px]" color="#fff"><RocketIcon /></CmsIcon>
+              {$t("WooWhy__t9", "Build Your WooCommerce Store")}<span className="transition-transform group-hover:translate-x-1"><CmsIcon k="WooWhy__arrowIcon" icon={ArrowRight} className="h-[16px] w-[16px]" color="#fff"><ArrowIcon /></CmsIcon></span>
             </Link>
             <p className="text-small text-slate-600">{rich($t("WooWhy__t10m", "Better Design. <span class=\"font-bold text-[#0d9488]\">Higher Sales.</span> Stronger Business."))}</p>
           </motion.div>

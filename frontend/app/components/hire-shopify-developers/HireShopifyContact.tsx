@@ -6,6 +6,8 @@ import { motion, useInView, useReducedMotion, type Variants } from "framer-motio
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Building2, ChevronDown, FileText, Mail, MessageSquare, ShieldCheck, User } from "lucide-react";
 import { goToThankYou } from "@/lib/forms";
 
 const heavy = { className: "font-heading" }; // global font from app/layout.tsx
@@ -44,15 +46,11 @@ const ic = {
 
 /* ------------------------------ Shopify logo (bag + wordmark) ------------------------------ */
 function ShopifyLogo() {
+  const $t = useCmsText();
   return (
     <div className="flex items-center gap-2.5">
-      <svg viewBox="0 0 40 46" className="h-10 w-9" aria-hidden>
-        <path d="M6 12.5L4 41l22 5 12-4.5L34 13z" fill="#95bf47" />
-        <path d="M34 13l4 28.5-12 4.5V13z" fill="#5e8e3e" />
-        <path d="M13 13c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="#4a7a2c" strokeWidth="2.6" strokeLinecap="round" />
-        <path d="M23.5 22.5c-1-.8-2.3-1.2-3.6-1.2-2 0-3.3 1-3.3 2.5 0 3.5 7.5 2.5 7.5 7.2 0 2.6-2.2 4.2-5 4.2-1.7 0-3.3-.5-4.4-1.4" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
-      </svg>
-      <span className="text-[26px] font-extrabold tracking-[-0.04em]" style={{ color: INK }}>shopify</span>
+      <img src={$t("HireShopifyContact__t23", "/hire-shopify/logo-mark.svg")} alt="" className="h-10 w-9 object-contain" />
+      <span className="text-[26px] font-extrabold tracking-[-0.04em]" style={{ color: INK }}>{html($t("HireShopifyContact__t24", "shopify"))}</span>
     </div>
   );
 }
@@ -122,25 +120,27 @@ function ProposalForm({ inView }: { inView: boolean }) {
 
   const sending = status === "sending";
   const rows = [
-    <Field key="n" icon={<svg {...ic}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5" /></svg>}>
+    <Field key="n" icon={<CmsIcon k="HireShopifyContact__i1" icon={User} className="h-[18px] w-[18px]" strokeWidth={1.6}><svg {...ic}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5" /></svg></CmsIcon>}>
       <input name="name" placeholder={$t("HireShopifyContact__t1", "Your Name *")} autoComplete="name" className={fieldCls} />
     </Field>,
-    <Field key="e" icon={<svg {...ic}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></svg>}>
+    <Field key="e" icon={<CmsIcon k="HireShopifyContact__i2" icon={Mail} className="h-[18px] w-[18px]" strokeWidth={1.6}><svg {...ic}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></svg></CmsIcon>}>
       <input name="email" type="email" placeholder={$t("HireShopifyContact__t2", "Your Email *")} autoComplete="email" className={fieldCls} />
     </Field>,
-    <Field key="b" icon={<svg {...ic}><rect x="5" y="3.5" width="14" height="17" rx="1.5" /><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20.5v-3h3v3" /></svg>}>
+    <Field key="b" icon={<CmsIcon k="HireShopifyContact__i3" icon={Building2} className="h-[18px] w-[18px]" strokeWidth={1.6}><svg {...ic}><rect x="5" y="3.5" width="14" height="17" rx="1.5" /><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20.5v-3h3v3" /></svg></CmsIcon>}>
       <input name="business" placeholder={$t("HireShopifyContact__t3", "Business Name")} autoComplete="organization" className={fieldCls} />
     </Field>,
-    <Field key="t" icon={<svg {...ic}><path d="M6 3.5h8l4 4v13H6z" /><path d="M14 3.5v4h4M9 12.5h6M9 16h4" /></svg>}>
+    <Field key="t" icon={<CmsIcon k="HireShopifyContact__i4" icon={FileText} className="h-[18px] w-[18px]" strokeWidth={1.6}><svg {...ic}><path d="M6 3.5h8l4 4v13H6z" /><path d="M14 3.5v4h4M9 12.5h6M9 16h4" /></svg></CmsIcon>}>
       <select name="type" defaultValue="" className={`${fieldCls} appearance-none`}>
         <option value="" disabled>{$t("HireShopifyContact__t4", "Project Type *")}</option>
         {PROJECT_TYPES.map((t) => (
           <option key={t} value={t}>{t}</option>
         ))}
       </select>
-      <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-[15px] h-4 w-4 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+      <CmsIcon k="HireShopifyContact__i6" icon={ChevronDown} className="pointer-events-none absolute right-3 top-[15px] h-4 w-4 text-slate-500">
+<svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-[15px] h-4 w-4 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+</CmsIcon>
     </Field>,
-    <Field key="p" icon={<svg {...ic}><path d="M4 6.5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4 3.5v-3.5H6a2 2 0 01-2-2z" /><path d="M8.5 9.5h7M8.5 12.5h4" /></svg>}>
+    <Field key="p" icon={<CmsIcon k="HireShopifyContact__i5" icon={MessageSquare} className="h-[18px] w-[18px]" strokeWidth={1.6}><svg {...ic}><path d="M4 6.5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4 3.5v-3.5H6a2 2 0 01-2-2z" /><path d="M8.5 9.5h7M8.5 12.5h4" /></svg></CmsIcon>}>
       <textarea name="project" rows={2} maxLength={300} placeholder={$t("HireShopifyContact__t5", "Tell us about your project *")} className={`${fieldCls} resize-none`} />
     </Field>,
   ];
@@ -168,17 +168,21 @@ function ProposalForm({ inView }: { inView: boolean }) {
       >
         <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
         <span className="relative">{sending ? $t("HireShopifyContact__t6", "Sending…") : $t("HireShopifyContact__t7", "Get My Free Proposal")}</span>
-        <svg viewBox="0 0 24 24" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <CmsIcon k="HireShopifyContact__i7" icon={ArrowRight} className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+<svg viewBox="0 0 24 24" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <line x1="4" y1="12" x2="20" y2="12" />
           <polyline points="14 6 20 12 14 18" />
         </svg>
+</CmsIcon>
       </motion.button>
 
       <p role="status" aria-live="polite" className={`mt-2 min-h-[1.25rem] text-center text-[12px] font-medium ${status === "error" ? "text-[#c0392b]" : "text-[#1f7a3f]"}`}>
         {status === "success" ? $t("HireShopifyContact__t8", "Thank you! We'll send your proposal within 24 hours.") : message}
       </p>
       <p className="mt-1 flex items-center justify-center gap-1.5 text-[10.5px] text-slate-500">
-        <svg viewBox="0 0 24 24" className="h-3 w-3" fill="#1f7a3f" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5l8-3zm-1 13l6-6-1.4-1.4L11 12.2 8.4 9.6 7 11l4 4z" /></svg>
+        <CmsIcon k="HireShopifyContact__i8" icon={ShieldCheck} className="h-3 w-3 shrink-0 text-[#1f7a3f]">
+<svg viewBox="0 0 24 24" className="h-3 w-3" fill="#1f7a3f" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5l8-3zm-1 13l6-6-1.4-1.4L11 12.2 8.4 9.6 7 11l4 4z" /></svg>
+</CmsIcon>
         {rich($t("HireShopifyContact__t9", "Your information is 100% secure and confidential."))}</p>
     </form>
   );
@@ -223,7 +227,7 @@ export default function HireShopifyContact() {
 
       {/* banner version for tablets / phones */}
       <div aria-hidden className="relative h-[220px] overflow-hidden bg-white sm:h-[300px] lg:hidden">
-        <Image src={$t("HireShopifyContact__t11", "/shopify-zipper-reveal.webp")} alt="" fill sizes="100vw" className="select-none object-cover" style={{ objectPosition: "50% 75%" }} />
+        <Image src={$t("HireShopifyContact__t10", "/shopify-zipper-reveal.webp")} alt="" fill sizes="100vw" className="select-none object-cover" style={{ objectPosition: "50% 75%" }} />
       </div>
 
       <Container className="relative max-w-[1240px]">

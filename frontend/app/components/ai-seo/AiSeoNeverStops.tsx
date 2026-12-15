@@ -18,8 +18,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
-import CountUp from "../shared/CountUp";
-import { CtaButton, Hl, Pill, Spark, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
+import { CtaButton, Figure, Hl, Pill, Spark, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
@@ -35,10 +34,10 @@ const FEED__cms = [
 ];
 
 const IMPACT__cms = [
-  { to: 18, suffix: " +", label: "Improvements Today", c: "#14a39a", bg: "from-teal-50", fg: "text-teal-600" },
-  { to: 2438, suffix: "", label: "Keywords Monitored", c: "#2563eb", bg: "from-blue-50", fg: "text-blue-600" },
-  { to: 24, suffix: "", label: "Content Optimized", c: "#8b5cf6", bg: "from-violet-50", fg: "text-violet-600" },
-  { to: 186, suffix: "%", label: "AI Visibility (30 Days)", c: "#14a39a", bg: "from-emerald-50", fg: "text-teal-600", arrow: true },
+  { value: "18 +", label: "Improvements Today", c: "#14a39a", bg: "from-teal-50", fg: "text-teal-600" },
+  { value: "2,438", label: "Keywords Monitored", c: "#2563eb", bg: "from-blue-50", fg: "text-blue-600" },
+  { value: "24", label: "Content Optimized", c: "#8b5cf6", bg: "from-violet-50", fg: "text-violet-600" },
+  { value: "186%", label: "AI Visibility (30 Days)", c: "#14a39a", bg: "from-emerald-50", fg: "text-teal-600", arrow: true },
 ];
 
 const RESULTS__cms = [
@@ -150,9 +149,9 @@ function GrowthChart() {
       </div>
       <div className="relative mt-3 flex gap-2">
         <div className="flex flex-col justify-between py-1 text-[9.5px] text-slate-400">
-          <span>200%</span>
-          <span>100%</span>
-          <span>0%</span>
+          <span>{$t("AiSeoNeverStops__axisTop", "200%")}</span>
+          <span>{$t("AiSeoNeverStops__axisMid", "100%")}</span>
+          <span>{$t("AiSeoNeverStops__axisBottom", "0%")}</span>
         </div>
         <div className="relative h-32 flex-1">
           <motion.svg
@@ -206,7 +205,7 @@ export default function AiSeoNeverStops() {
   const RESULTS = useCmsData("AiSeoNeverStops__RESULTS", RESULTS__cms);
   return (
     <Panel inner="bg-gradient-to-b !from-[#f6f8fb] !to-[#f1f7f7]">
-      <Inner className="!max-w-[1360px] py-14 sm:py-16 lg:py-20 2xl:py-24">
+      <Inner className="!max-w-[1360px] py-8 sm:py-10 lg:py-12 2xl:py-14">
         <div className="text-center">
           <Pill>{$t("AiSeoNeverStops__t15", "AI That Never Stops")}</Pill>
           <motion.h2
@@ -265,7 +264,7 @@ export default function AiSeoNeverStops() {
                   <div key={m.label} className={`flex flex-col items-center rounded-xl bg-gradient-to-b ${m.bg} to-white px-1.5 pt-3 text-center`}>
                     <span className={`${heading.className} text-lg font-bold leading-none ${m.fg}`}>
                       {m.arrow && "↑ "}
-                      <CountUp to={m.to} suffix={m.suffix} />
+                      <Figure value={m.value} />
                     </span>
                     <span className="mt-1.5 min-h-[2.4em] text-[10px] leading-tight text-slate-500">{m.label}</span>
                     <Spark color={m.c} className="mt-1 h-7 w-full" />
@@ -317,7 +316,7 @@ export default function AiSeoNeverStops() {
             <p className="text-small mt-1 text-slate-500">{rich($t("AiSeoNeverStops__t25", "Let our AI agents and SEO experts build more visibility, authority, and growth—every single day."))}</p>
           </div>
           <div className="relative flex flex-col gap-3 sm:flex-row">
-            <CtaButton>{$t("AiSeoNeverStops__t26", "Get Your AI SEO Strategy")}</CtaButton>
+            <CtaButton href={$t("AiSeoNeverStops__href1", "#ai-seo-strategy")}>{$t("AiSeoNeverStops__t26", "Get Your AI SEO Strategy")}</CtaButton>
             <CtaButton variant="ghost" href={$t("AiSeoNeverStops__t27", "#how-it-works")} className="!border-slate-200 !text-[#0b1b33]">
               {$t("AiSeoNeverStops__t28", "See How It Works")}</CtaButton>
           </div>

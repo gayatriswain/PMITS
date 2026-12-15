@@ -139,6 +139,7 @@ export default async function PortfolioItemPage({ params }: Props) {
 
   const ld = [
     {
+      
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       name: project.name,
@@ -171,9 +172,12 @@ export default async function PortfolioItemPage({ params }: Props) {
     <main className="min-h-screen bg-white font-sans">
       <LdScripts data={ld} />
       <PortfolioDetailView project={project} related={related} sections={parsePortfolioContent(cmsHtml ?? "")} />
-      <GlobalSlot>
-        <CtaSection />
-      </GlobalSlot>
+      {/* tighter space around the CTA on project pages only */}
+      <div className="[&_section]:py-5 sm:[&_section]:py-7">
+        <GlobalSlot>
+          <CtaSection />
+        </GlobalSlot>
+      </div>
     </main>
   );
 }

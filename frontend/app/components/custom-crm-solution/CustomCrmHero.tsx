@@ -419,13 +419,13 @@ export default function CustomCrmHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: IMAGE_DURATION, ease: [0.22, 1, 0.36, 1] }}
           >
-            <CrmVisual src={$t("CustomCrmHero__t18", "/custom-crm-hero-frame.webp")} alt={$t("CustomCrmHero__t19", "ProManage custom CRM dashboard")} />
+            <CrmVisual src={$t("CustomCrmHero__t10", "/custom-crm-hero-frame.webp")} alt={$t("CustomCrmHero__t11", "ProManage custom CRM dashboard")} />
           </motion.div>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>
               <h3 className="text-[11px] font-black tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmHero__t20m", "From Disconnected <span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
               <p className="text-small mt-2 text-slate-600">
-                {rich($t("CustomCrmHero__t22", "Bring your people, data and processes together in one intelligent system."))}</p>
+                {rich($t("CustomCrmHero__t14", "Bring your people, data and processes together in one intelligent system."))}</p>
               <div className="mt-4 grid gap-2.5">
                 {sources.map((c) => (
                   <Chip key={c.title} chip={c} />
@@ -435,7 +435,7 @@ export default function CustomCrmHero() {
             <div>
               <h3 className="text-[11px] font-black tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmHero__t23m", "Outcomes That <span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
               <p className="text-small mt-2 text-slate-600">
-                {rich($t("CustomCrmHero__t25", "Make smarter decisions, build stronger relationships and close more deals."))}</p>
+                {rich($t("CustomCrmHero__t17", "Make smarter decisions, build stronger relationships and close more deals."))}</p>
               <div className="mt-4 grid gap-2.5">
                 {outcomes.map((c) => (
                   <Chip key={c.title} chip={c} />

@@ -11,22 +11,34 @@ import WORLD_DOT_MAP from "../shared/worldDotMap";
 import { ArrowRight, Eyebrow, Icon, QUOTE_HREF, ease, fadeUp, heading, type IconName } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight as ArrowRightIcon, ShieldCheck, Store, Users, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
-/* Brands that run on the BigCommerce platform, shown as plain-text wordmarks (not logos). */
-const platformBrands__cms: { name: string; cls: string }[] = [
-  { name: "PAIGE", cls: "font-black tracking-[-0.02em] text-[26px] text-[#111]" },
-  { name: "BEN & JERRY’S", cls: "rounded-full border-2 border-[#3b2412] bg-[#f5e3c6] px-3 py-0.5 text-[13px] font-black italic text-[#3b2412]" },
-  { name: "Skullcandy", cls: "font-extrabold tracking-tight text-[22px] text-[#111]" },
-  { name: "TOMS", cls: "bg-[#a9d7ef] px-3 py-0.5 text-[22px] font-medium tracking-wide text-[#1f3d55]" },
-  { name: "MOLTON BROWN", cls: "!whitespace-normal max-w-[90px] text-center font-serif text-[17px] leading-[1.05] text-[#111]" },
-  { name: "TED BAKER", cls: "font-serif text-[16px] tracking-[0.35em] text-[#111]" },
+/* Brands that run on the BigCommerce platform; each logo is an image that can be replaced from the CMS. */
+const platformBrands__cms: { image: string }[] = [
+  { image: "/hire-bigcommerce/brand-paige.png" },
+  { image: "/hire-bigcommerce/brand-ben-and-jerrys.png" },
+  { image: "/hire-bigcommerce/brand-skullcandy.png" },
+  { image: "/hire-bigcommerce/brand-toms.png" },
+  { image: "/hire-bigcommerce/brand-molton-brown.png" },
+  { image: "/hire-bigcommerce/brand-ted-baker.png" },
 ];
 
-const stats__cms: { icon: IconName; value: React.ReactNode; label: [string, string] }[] = [
-  { icon: "store", value: <CountUp to={60000} suffix="+" />, label: ["Active Stores", "and Counting"] },
-  { icon: "network", value: <CountUp to={120} suffix="+" />, label: ["Countries", "Globally"] },
-  { icon: "users", value: "Millions", label: ["of Shoppers Served", "Worldwide"] },
-  { icon: "shieldCheck", value: <CountUp to={99.99} decimals={2} suffix="%" />, label: ["Platform Uptime", "You Can Rely On"] },
+/** Alt text for the bundled logos. */
+const BRAND_ALT: Record<string, string> = {
+  "/hire-bigcommerce/brand-paige.png": "PAIGE",
+  "/hire-bigcommerce/brand-ben-and-jerrys.png": "Ben & Jerry’s",
+  "/hire-bigcommerce/brand-skullcandy.png": "Skullcandy",
+  "/hire-bigcommerce/brand-toms.png": "TOMS",
+  "/hire-bigcommerce/brand-molton-brown.png": "Molton Brown",
+  "/hire-bigcommerce/brand-ted-baker.png": "Ted Baker",
+};
+
+const stats__cms: { icon: IconName; Icon: LucideIcon; value: React.ReactNode; label: [string, string] }[] = [
+  { icon: "store", Icon: Store, value: <CountUp to={60000} suffix="+" />, label: ["Active Stores", "and Counting"] },
+  { icon: "network", Icon: Globe, value: <CountUp to={120} suffix="+" />, label: ["Countries", "Globally"] },
+  { icon: "users", Icon: Users, value: "Millions", label: ["of Shoppers Served", "Worldwide"] },
+  { icon: "shieldCheck", Icon: ShieldCheck, value: <CountUp to={99.99} decimals={2} suffix="%" />, label: ["Platform Uptime", "You Can Rely On"] },
 ];
 
 /** Precomputed dense world map split cleanly into Left (Americas) and Right (Eurasia/Oceania) wings. */
@@ -74,10 +86,10 @@ function RealWorldDotMap() {
 
 export default function BigCommerceTrusted() {
   const $t = useCmsText();
-  const platformBrands = useCmsData("BigCommerceTrusted__platformBrands", platformBrands__cms);
+  const platformBrands = useCmsData("BigCommerceTrusted__platformBrands", platformBrands__cms).filter((b) => b.image);
   const stats = useCmsData("BigCommerceTrusted__stats", stats__cms);
   return (
-    <section className="relative overflow-hidden bg-[#f7f9fc] py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[#f7f9fc] py-7 sm:py-16">
       <Container className="relative">
         <div className="mx-auto max-w-[820px] text-center">
           <Eyebrow variant="line" className="tracking-[0.25em]">{$t("BigCommerceTrusted__t1", "Trusted by 60,000+ businesses worldwide")}</Eyebrow>
@@ -114,7 +126,8 @@ export default function BigCommerceTrusted() {
             <ul className="mag-anim flex w-max items-center max-md:[animation:bcMarquee_26s_linear_infinite] md:w-full md:justify-between">
               {[...platformBrands, ...platformBrands].map((b, i) => (
                 <li key={i} className={`flex shrink-0 items-center px-8 md:px-0 ${i >= platformBrands.length ? "md:hidden" : ""} ${i % platformBrands.length > 0 ? "md:border-l md:border-slate-200" : ""} md:flex-1 md:justify-center md:px-3`}>
-                  <span className={`select-none whitespace-nowrap transition duration-300 hover:scale-105 ${b.cls}`}>{b.name}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.image} alt={BRAND_ALT[b.image] ?? "Brand logo"} className="h-11 w-auto max-w-[150px] select-none object-contain transition duration-300 hover:scale-105" />
                 </li>
               ))}
             </ul>
@@ -122,7 +135,7 @@ export default function BigCommerceTrusted() {
         </motion.div>
 
         {/* stats with real dotted world map wings */}
-        <div className="relative mx-auto mt-10 max-w-[1360px] overflow-hidden py-8">
+        <div className="relative mx-auto mt-7 max-w-[1360px] overflow-hidden md:mt-10 md:py-8">
           <RealWorldDotMap />
           <ul className="relative z-10 mx-auto grid max-w-[740px] grid-cols-2 gap-y-8 md:grid-cols-4">
             {stats.map((s, i) => (
@@ -142,7 +155,7 @@ export default function BigCommerceTrusted() {
                   />
                 )}
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border border-slate-100 bg-white text-[#0d8f9a] shadow-[0_10px_24px_-14px_rgba(13,143,154,0.6)] transition-transform duration-300 group-hover:-translate-y-1">
-                  {s.icon === "network" ? <Globe className="h-7 w-7" strokeWidth={1.65} /> : <Icon name={s.icon} className="h-7 w-7" />}
+                  {s.icon === "network" ? <ArtIcon icon={s.Icon} art={<Globe className="h-7 w-7" strokeWidth={1.65} />} className="h-7 w-7" strokeWidth={1.65} /> : <Icon name={s.icon} pick={s.Icon} className="h-7 w-7" />}
                 </span>
                 <p className={`${heading.className} mt-3 text-[25px] sm:text-[26px] font-bold text-[#0b1a4a] leading-tight`}>{s.value}</p>
                 <p className="mt-1 text-[13px] leading-snug text-slate-600">
@@ -153,10 +166,10 @@ export default function BigCommerceTrusted() {
               </motion.li>
             ))}
           </ul>
-          <div className="relative z-10 mt-9 flex justify-center">
-            <Link href={QUOTE_HREF} className="group inline-flex items-center gap-3 text-[14px] sm:text-[15px] font-semibold text-[#0d8f9a]">
+          <div className="relative z-10 mt-6 flex justify-center sm:mt-9">
+            <Link href={$t("BigCommerceTrusted__href", "#bigcommerce-quote")} className="group inline-flex items-center gap-3 text-[14px] sm:text-[15px] font-semibold text-[#0d8f9a]">
               {$t("BigCommerceTrusted__t7", "See all customer stories")}<span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0d8f9a] text-white transition-transform group-hover:translate-x-1">
-                <ArrowRight className="h-4 w-4" />
+                <CmsIcon k="BigCommerceTrusted__i1" icon={ArrowRightIcon} className="h-4 w-4"><ArrowRight className="h-4 w-4" /></CmsIcon>
               </span>
             </Link>
           </div>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, Lock, User, Target, Search, ShoppingCart, ShieldCheck } from 'lucide-react';
+import { Check, Lock, User, Target, Search, ShoppingCart, ShieldCheck, ArrowRight, Store, ChartColumn, ChartArea } from "lucide-react";
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
 import { html, rich } from "@/components/cms/rich";
@@ -131,11 +131,11 @@ const ClarityIcon = () => (
 export default function GrowthPartnerSection() {
   const $t = useCmsText();
   return (
-    <section className="pt-8 pb-8 bg-white relative overflow-hidden font-sans">
+    <section className="pt-6 pb-6 bg-white relative overflow-hidden font-sans">
       <div className="max-w-[1640px] mx-auto relative z-10 px-5">
         
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px w-8 bg-[#0f766e]/30"></div>
             <span className="text-[11px] font-bold text-[#0f766e] tracking-[0.15em] uppercase">{html($t("GrowthPartnerSection__t1", "Your Growth Partner"))}</span>
@@ -197,7 +197,7 @@ export default function GrowthPartnerSection() {
               <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
                 <div className="w-8 h-8 rounded-full bg-[#e8f7f5] text-[#0f766e] font-black text-xs flex items-center justify-center mb-3">{html($t("GrowthPartnerSection__t5", "01"))}</div>
                 <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] border-[4px] border-white p-2">
-                  <StoreIcon />
+                  <CmsIcon k="GrowthPartnerSection__art1" icon={Store} className="w-11 h-11 relative z-10 text-[#0f766e]"><StoreIcon /></CmsIcon>
                 </div>
               </div>
               
@@ -241,7 +241,7 @@ export default function GrowthPartnerSection() {
               <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
                 <div className="w-8 h-8 rounded-full bg-[#0f766e] text-white font-black text-xs flex items-center justify-center mb-3 shadow-md">{html($t("GrowthPartnerSection__t12", "02"))}</div>
                 <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] border-[4px] border-white p-2">
-                  <AnalyzeIcon />
+                  <CmsIcon k="GrowthPartnerSection__art2" icon={ChartColumn} className="w-12 h-12 relative z-10 text-[#0f766e]"><AnalyzeIcon /></CmsIcon>
                 </div>
               </div>
               
@@ -284,7 +284,7 @@ export default function GrowthPartnerSection() {
               <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
                 <div className="w-8 h-8 rounded-full bg-[#e8f7f5] text-[#0f766e] font-black text-xs flex items-center justify-center mb-3">{html($t("GrowthPartnerSection__t20", "03"))}</div>
                 <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] border-[4px] border-white p-2">
-                  <ClarityIcon />
+                  <CmsIcon k="GrowthPartnerSection__art3" icon={ChartArea} className="w-12 h-12 relative z-10 text-[#0f766e]"><ClarityIcon /></CmsIcon>
                 </div>
               </div>
               
@@ -371,7 +371,7 @@ export default function GrowthPartnerSection() {
           className="flex justify-center relative z-10"
         >
           <Link href={$t("GrowthPartnerSection__u1", "/contact")} className="bg-white border-2 border-[#0f766e] text-[#0f766e] font-bold px-8 py-3 rounded-xl flex items-center gap-2 hover:bg-[#0f766e] hover:text-white transition-colors group text-[15px]">
-            {$t("GrowthPartnerSection__t33", "See What You Can Improve")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            {$t("GrowthPartnerSection__t33", "See What You Can Improve")}<CmsIcon k="GrowthPartnerSection__ic1" icon={ArrowRight} size={18} className="transition-transform group-hover:translate-x-1" strokeWidth={2.5} />
           </Link>
         </motion.div>
 

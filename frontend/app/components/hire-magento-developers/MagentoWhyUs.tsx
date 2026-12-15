@@ -6,17 +6,19 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
 import { ArrowRight, Emblem, Eyebrow, Icon, IMG, ease, fadeUp, heading, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { ArrowRight as ArrowRightIcon, Database, FileClock, Timer, UserCog, UsersRound, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { html, rich } from "@/components/cms/rich";
 
-type Card = { title: string; sub?: string; icon: IconName };
+type Card = { title: string; sub?: string; icon: IconName; Icon: LucideIcon };
 const leftCards__cms: Card[] = [
-  { title: "Proven track record", sub: "of timely completion of projects", icon: "stopwatch" },
-  { title: "Customized and cost", sub: "effective solutions", icon: "database" },
-  { title: "Daily reporting", icon: "report" },
+  { title: "Proven track record", sub: "of timely completion of projects", icon: "stopwatch", Icon: Timer },
+  { title: "Customized and cost", sub: "effective solutions", icon: "database", Icon: Database },
+  { title: "Daily reporting", icon: "report", Icon: FileClock },
 ];
 const rightCards__cms: Card[] = [
-  { title: "Industry leaders", sub: "in Magento development", icon: "team" },
-  { title: "Dedicated Magento developers", sub: "for your project", icon: "userCog" },
+  { title: "Industry leaders", sub: "in Magento development", icon: "team", Icon: UsersRound },
+  { title: "Dedicated Magento developers", sub: "for your project", icon: "userCog", Icon: UserCog },
 ];
 
 function ReasonCard({ c, on, onEnter, delay, from }: { c: Card; on: boolean; onEnter: () => void; delay: number; from: -1 | 1 }) {
@@ -39,13 +41,13 @@ function ReasonCard({ c, on, onEnter, delay, from }: { c: Card; on: boolean; onE
           on ? "bg-[#0d9488] text-white" : "bg-[#0d9488]/10 text-[#0c1e3d]"
         }`}
       >
-        <Icon name={c.icon} className="h-6 w-6" />
+        <Icon name={c.icon} pick={c.Icon} className="h-6 w-6" />
       </span>
       <span className="flex-1">
         <span className="block text-[15px] font-semibold text-[#0c1e3d]">{c.title}</span>
         {c.sub && <span className="block text-[13px] text-slate-500">{c.sub}</span>}
       </span>
-      <ArrowRight className={`h-4 w-4 shrink-0 transition-all duration-300 ${on ? "translate-x-1 text-[#0d9488]" : "text-slate-400"} group-hover:translate-x-1.5`} />
+      <CmsIcon k="MagentoWhyUs__i1" icon={ArrowRightIcon} className={`h-4 w-4 shrink-0 transition-all duration-300 ${on ? "translate-x-1 text-[#0d9488]" : "text-slate-400"} group-hover:translate-x-1.5`}><ArrowRight className={`h-4 w-4 shrink-0 transition-all duration-300 ${on ? "translate-x-1 text-[#0d9488]" : "text-slate-400"} group-hover:translate-x-1.5`} /></CmsIcon>
     </motion.button>
   );
 }
@@ -87,7 +89,7 @@ export default function MagentoWhyUs() {
             viewport={{ once: true }}
             className={`text-h2 ${heading.className} mt-5 font-bold tracking-tight text-[#0c1e3d]`}
           >
-            {$t("MagentoWhyUs__t2", "Why Hire Magento Developers from ")}<span className="text-[#0d9488]">{html($t("MagentoWhyUs__t3", "ProManage IT Solution"))}</span>
+            {rich($t("MagentoWhyUs__t2m", "Why Hire Magento Developers from <span class=\"text-[#0d9488]\">ProManage IT Solution</span>"))}
           </motion.h2>
           <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mt-4 text-slate-600">
             {rich($t("MagentoWhyUs__t4", "Partner with a team that understands Magento inside out and delivers real business value."))}</motion.p>
@@ -130,7 +132,7 @@ export default function MagentoWhyUs() {
             </div>
             <motion.div
               aria-hidden
-              className="absolute left-1/2 top-[42%] h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.18),transparent)]"
+              className="absolute left-1/2 top-[55%] h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.18),transparent)]"
               animate={reduce ? undefined : { scale: [0.9, 1.1, 0.9] }}
               transition={{ duration: 3.4, repeat: Infinity }}
             />
@@ -141,16 +143,16 @@ export default function MagentoWhyUs() {
               transition={{ duration: 0.9, ease }}
               className="absolute bottom-[2%] left-1/2 w-[250px] -translate-x-1/2"
             >
-              <Image src={IMG.podium.src} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="250px" className="h-auto w-full" />
+              <Image src={$t("MagentoWhyUs__imgPodium", "/magento/podium-warm.webp")} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="250px" className="h-auto w-full" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, scale: 0.6 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.2, ease }}
-              className="absolute left-1/2 top-[11%] w-[130px] -translate-x-1/2"
+              className="absolute bottom-[62px] left-1/2 w-[150px] -translate-x-1/2"
             >
-              <motion.div animate={reduce ? undefined : { y: [0, -10, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
+              <motion.div animate={reduce ? undefined : { y: [0, -6, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
                 <Emblem sizes="150px" className="w-full" />
               </motion.div>
             </motion.div>
@@ -176,8 +178,15 @@ export default function MagentoWhyUs() {
               viewport={{ once: true }}
               transition={{ duration: 1.4, delay: 0.6, ease: "easeInOut" }}
             >
-              <text x="8" y="48" className="font-caveat" fontSize="26" fill="currentColor" transform="rotate(-14 8 48)">{$t("MagentoWhyUs__t5", "Your Magento")}</text>
-              <text x="48" y="80" className="font-caveat" fontSize="26" fill="currentColor" transform="rotate(-14 48 80)">{$t("MagentoWhyUs__t6", "Success Partner")}</text>
+              {(() => {
+                const [lineA = "", lineB = ""] = $t("MagentoWhyUs__t5m", "Your Magento\nSuccess Partner").split(/\r?\n|<br\s*\/?>/i);
+                return (
+                  <>
+                    <text x="8" y="48" className="font-caveat" fontSize="26" fill="currentColor" transform="rotate(-14 8 48)">{lineA}</text>
+                    <text x="48" y="80" className="font-caveat" fontSize="26" fill="currentColor" transform="rotate(-14 48 80)">{lineB}</text>
+                  </>
+                );
+              })()}
               <path d="M40 96 C110 86 180 70 250 44" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
             </motion.svg>
           </div>

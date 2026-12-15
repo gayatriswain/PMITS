@@ -4,28 +4,29 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
-import { Emblem, Eyebrow, Icon, IMG, ease, fadeUp, heading, useSeen, type IconName } from "../shared/MagentoShared";
+import { Emblem, Eyebrow, Icon, IMG, Lines, ease, fadeUp, flatLine, heading, useSeen, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { AlarmClock, ChartColumn, Code, FileText, Gem, Headset, PenLine, Puzzle, Search, Settings, Users, type LucideIcon } from "lucide-react";
 import { html, rich } from "@/components/cms/rich";
 
-type Item = { text: string; icon: IconName };
+type Item = { text: string; icon: IconName; Icon: LucideIcon };
 const left__cms: Item[] = [
-  { text: "Magento Design and Development", icon: "pen" },
-  { text: "Vast research and development", icon: "search" },
-  { text: "Fair and honest quote upfront", icon: "doc" },
-  { text: "Zero downtime", icon: "clock" },
+  { text: "Magento Design and Development", icon: "pen", Icon: PenLine },
+  { text: "Vast research and development", icon: "search", Icon: Search },
+  { text: "Fair and honest quote upfront", icon: "doc", Icon: FileText },
+  { text: "Zero downtime", icon: "clock", Icon: AlarmClock },
 ];
 const right__cms: Item[] = [
-  { text: "Services for all sectors of economy", icon: "users" },
-  { text: "Customization of Magento extension", icon: "puzzle" },
-  { text: "Authorization to source code", icon: "code" },
-  { text: "Solid support round the clock", icon: "headset" },
+  { text: "Services for all sectors of economy", icon: "users", Icon: Users },
+  { text: "Customization of Magento extension", icon: "puzzle", Icon: Puzzle },
+  { text: "Authorization to source code", icon: "code", Icon: Code },
+  { text: "Solid support round the clock", icon: "headset", Icon: Headset },
 ];
-const badges__cms: { label: [string, string]; icon: IconName }[] = [
-  { label: ["Multi-Industry", "Experience"], icon: "diamond" },
-  { label: ["Certified", "Developers"], icon: "users" },
-  { label: ["Custom", "Solutions"], icon: "cog" },
-  { label: ["Scalable", "Performance"], icon: "chart" },
+const badges__cms: { label: string; icon: IconName; Icon: LucideIcon }[] = [
+  { label: "Multi-Industry\nExperience", icon: "diamond", Icon: Gem },
+  { label: "Certified\nDevelopers", icon: "users", Icon: Users },
+  { label: "Custom\nSolutions", icon: "cog", Icon: Settings },
+  { label: "Scalable\nPerformance", icon: "chart", Icon: ChartColumn },
 ];
 
 /* Geometry from the design mock, in a 1640×560 stage.
@@ -63,7 +64,7 @@ export default function MagentoExpertise() {
     <section className="relative overflow-hidden bg-white py-12 sm:py-16">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-[52%] h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(241,245,249,1),rgba(255,255,255,0))]" />
       <Container className="relative">
-        <div className="mx-auto max-w-[900px] text-center">
+        <div className="mx-auto max-w-[1240px] text-center">
           <Eyebrow variant="line" className="tracking-[0.3em]">{$t("MagentoExpertise__t1", "Industry focused expertise")}</Eyebrow>
           <motion.h2
             variants={fadeUp}
@@ -72,10 +73,9 @@ export default function MagentoExpertise() {
             viewport={{ once: true }}
             className={`text-h2 ${heading.className} mt-5 font-bold tracking-tight text-[#0c1e3d]`}
           >
-            {$t("MagentoExpertise__t2", "Magento Developers Having")}<br />
-            <span className="text-[#0d9488]">{html($t("MagentoExpertise__t3", "Industry Specific Expertise"))}</span>
+            {rich($t("MagentoExpertise__t2m", "Magento Developers Having<br><span class=\"text-[#0d9488]\">Industry Specific Expertise</span>"))}
           </motion.h2>
-          <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mx-auto mt-5 max-w-[760px] text-slate-600">
+          <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mx-auto mt-5 max-w-[1100px] text-slate-600">
             {rich($t("MagentoExpertise__t4", "When you choose ProManage IT Solution over its competitors, you get a unique benefit of hiring certified Magento developers having experience in your chosen niche. Yes, we have a team of very talented Magento developers coming from different backgrounds and industries. What this means is that besides hiring Magento developers on an hourly, monthly, or contractual basis, you also get industry specific experience in your Magento developers."))}</motion.p>
         </div>
 
@@ -174,7 +174,7 @@ export default function MagentoExpertise() {
             className="absolute"
             style={{ left: pct(CX - 338, SW), top: pct(246, SH), width: pct(677, SW) }}
           >
-            <Image src={IMG.podium.src} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="520px" className="h-auto w-full" />
+            <Image src={$t("MagentoExpertise__imgPodium", "/magento/podium-warm.webp")} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="520px" className="h-auto w-full" />
           </motion.div>
           <motion.span
             aria-hidden
@@ -217,7 +217,7 @@ export default function MagentoExpertise() {
                   }`}
                 >
                   {on && !reduce && <span className="absolute inset-0 animate-ping rounded-full border border-orange-300 [animation-duration:1.6s]" />}
-                  <Icon name={it.icon} className="h-[48%] w-[48%]" />
+                  <Icon name={it.icon} pick={it.Icon} className="h-[48%] w-[48%]" />
                 </span>
                 <span
                   className={`absolute top-1/2 w-[165px] -translate-y-1/2 text-[14px] leading-snug transition-colors ${
@@ -234,7 +234,7 @@ export default function MagentoExpertise() {
         {/* Mobile list */}
         <div className="mt-8 xl:hidden">
           <div className="relative mx-auto h-[180px] w-[220px]">
-            <Image src={IMG.podium.src} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="220px" className="absolute bottom-0 h-auto w-full" />
+            <Image src={$t("MagentoExpertise__imgPodium", "/magento/podium-warm.webp")} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="220px" className="absolute bottom-0 h-auto w-full" />
             <motion.div animate={reduce ? undefined : { y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity }} className="absolute left-1/2 top-0 w-[100px] -translate-x-1/2">
               <Emblem sizes="100px" className="w-full" />
             </motion.div>
@@ -243,7 +243,7 @@ export default function MagentoExpertise() {
             {[...left, ...right].map((it, i) => (
               <motion.li key={it.text} variants={fadeUp} custom={i * 0.4} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3 shadow-sm">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-500">
-                  <Icon name={it.icon} className="h-5 w-5" />
+                  <Icon name={it.icon} pick={it.Icon} className="h-5 w-5" />
                 </span>
                 <span className="text-sm text-[#0c1e3d]">{it.text}</span>
               </motion.li>
@@ -254,15 +254,13 @@ export default function MagentoExpertise() {
         <motion.ul initial="hidden" whileInView="show" viewport={{ once: true }} className="mx-auto mt-10 grid max-w-[640px] grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-0">
           {badges.map((b, i) => (
             <motion.li
-              key={b.label.join(" ")}
+              key={flatLine(b.label)}
               variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { delay: 0.2 + i * 0.1 } } }}
               className={`flex items-center justify-center gap-3 ${i > 0 ? "sm:border-l sm:border-slate-200" : ""}`}
             >
-              <Icon name={b.icon} className="h-6 w-6 text-[#0d9488]" />
+              <Icon name={b.icon} pick={b.Icon} className="h-6 w-6 text-[#0d9488]" />
               <span className="text-xs leading-tight text-slate-600">
-                {b.label[0]}
-                <br />
-                {b.label[1]}
+                <Lines text={b.label} />
               </span>
             </motion.li>
           ))}

@@ -6,12 +6,15 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { AppWindow, ArrowRight, Code, Gauge, Headset, Laptop, MessageSquare, Network, RefreshCw, ShieldCheck, ShoppingCart, Users, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 interface BuildCard {
   id: string;
   title: string;
   desc: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const leftCards__cms: BuildCard[] = [
@@ -19,6 +22,7 @@ const leftCards__cms: BuildCard[] = [
     id: "custom-web",
     title: "Custom Web Applications",
     desc: "High-performance web applications tailored to your business needs.",
+    Icon: AppWindow,
     icon: (
       // Browser Window with </>
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -33,6 +37,7 @@ const leftCards__cms: BuildCard[] = [
     id: "ecommerce",
     title: "E-Commerce Solutions",
     desc: "Secure, feature-rich online stores with seamless checkout experience.",
+    Icon: ShoppingCart,
     icon: (
       // Shopping Cart
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -46,6 +51,7 @@ const leftCards__cms: BuildCard[] = [
     id: "security",
     title: "Security & Data Protection",
     desc: "Secure coding practices and robust protection for your critical data.",
+    Icon: ShieldCheck,
     icon: (
       // Shield with Checkmark
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -61,6 +67,7 @@ const rightCards__cms: BuildCard[] = [
     id: "cms-portal",
     title: "CMS & Portal Applications",
     desc: "Dynamic portals and CMS solutions for easy content management.",
+    Icon: Laptop,
     icon: (
       // Laptop / Portal Screen Layout
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -75,6 +82,7 @@ const rightCards__cms: BuildCard[] = [
     id: "api-integrations",
     title: "API & System Integrations",
     desc: "Connect third-party services and automate your business workflows.",
+    Icon: Network,
     icon: (
       // API Network Nodes
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -91,6 +99,7 @@ const rightCards__cms: BuildCard[] = [
     id: "performance-opt",
     title: "Performance Optimization",
     desc: "Optimize speed, scalability and performance for the best user experience.",
+    Icon: Gauge,
     icon: (
       // Speedometer Gauge
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -106,6 +115,7 @@ const bottomPillars__cms = [
   {
     title: "Agile Development",
     desc: "Iterative, transparent and on-time delivery.",
+    Icon: RefreshCw,
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#2dd4bf]" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
@@ -116,6 +126,7 @@ const bottomPillars__cms = [
   {
     title: "Code Quality",
     desc: "Clean, maintainable and future-ready code.",
+    Icon: Code,
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#2dd4bf]" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="12" cy="8" r="6" />
@@ -127,6 +138,7 @@ const bottomPillars__cms = [
   {
     title: "Experienced Team",
     desc: "Skilled Core PHP experts with proven expertise.",
+    Icon: Users,
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#2dd4bf]" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -139,6 +151,7 @@ const bottomPillars__cms = [
   {
     title: "Ongoing Support",
     desc: "Continuous support and maintenance you can rely on.",
+    Icon: Headset,
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#2dd4bf]" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
@@ -223,7 +236,7 @@ function BuildCardView({
         animate={{ y: [0, -2.5, 0] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay }}
       >
-        {card.icon}
+        <ArtIcon icon={card.Icon} art={card.icon} className="w-5 h-5 text-[#0d9488]" />
       </motion.span>
       <div className="min-w-0 text-left">
         <h3 className={`text-[12px] font-bold leading-tight transition-colors ${active ? "text-[#0d9488]" : "text-[#0c1e3d]"}`}>{card.title}</h3>
@@ -378,8 +391,8 @@ export default function HireCorePhpWhatYouCanBuild() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden">
-          <div className="text-[11.5px] font-bold tracking-[0.24em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhatYouCanBuild__t6", "What you can build —"))}</div>
-          <h2 className="text-h2 mt-3 font-black tracking-tight text-[#0c1e3d]">{rich($t("HireCorePhpWhatYouCanBuild__t7m", "Powerful Solutions.<br><span class=\"text-[#0f8a83]\">Built With Core PHP.</span>"))}</h2>
+          <div className="text-[11.5px] font-bold tracking-[0.24em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhatYouCanBuild__t3", "What you can build —"))}</div>
+          <h2 className="text-h2 mt-3 font-black tracking-tight text-[#0c1e3d]">{$t("HireCorePhpWhatYouCanBuild__t4", "Powerful Solutions.")}<br /><span className="text-[#0f8a83]">{html($t("HireCorePhpWhatYouCanBuild__t5", "Built With Core PHP."))}</span></h2>
           <p className="text-body mt-4 text-slate-600 max-w-xl">{subtitle}</p>
           <div className="mt-5 w-11 h-[3px] rounded-full bg-[#0f8a83]" />
 
@@ -396,7 +409,7 @@ export default function HireCorePhpWhatYouCanBuild() {
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[...leftCards, ...rightCards].map((c) => (
               <div key={c.id} className="flex items-center gap-3 rounded-2xl bg-white/80 border border-white shadow-[0_14px_30px_-16px_rgba(15,35,80,0.2)] p-3.5">
-                <span className="w-11 h-11 rounded-xl bg-[#eef6f9] flex items-center justify-center shrink-0">{c.icon}</span>
+                <span className="w-11 h-11 rounded-xl bg-[#eef6f9] flex items-center justify-center shrink-0"><ArtIcon icon={c.Icon} art={c.icon} className="w-6 h-6 text-[#0d9488]" /></span>
                 <div>
                   <h3 className="text-[13.5px] font-bold text-[#0c1e3d] leading-tight">{c.title}</h3>
                   <p className="mt-1 text-[11.5px] text-slate-500 leading-snug">{c.desc}</p>
@@ -423,18 +436,20 @@ export default function HireCorePhpWhatYouCanBuild() {
                 href={$t("HireCorePhpWhatYouCanBuild__t13", "#contact")}
                 className="group inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-lg bg-[linear-gradient(90deg,#0f8a99,#1aa6a6)] text-white text-[12.5px] font-semibold shadow-[0_10px_22px_-8px_rgba(26,166,166,0.7)] hover:brightness-110 transition whitespace-nowrap"
               >
-                {$t("HireCorePhpWhatYouCanBuild__t14", "Hire Core PHP Developers")}<svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                {$t("HireCorePhpWhatYouCanBuild__t14", "Hire Core PHP Developers")}<CmsIcon k="HireCorePhpWhatYouCanBuild__hireIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
-                </svg>
+                </svg></CmsIcon>
               </Link>
               <Link
                 href={$t("HireCorePhpWhatYouCanBuild__t15", "#contact")}
                 className="inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-lg border border-white/25 text-white text-[12.5px] font-medium hover:bg-white/10 transition whitespace-nowrap"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
+                <CmsIcon k="HireCorePhpWhatYouCanBuild__talkIcon" icon={MessageSquare} className="w-4 h-4">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </CmsIcon>
                 {$t("HireCorePhpWhatYouCanBuild__t16", "Talk to an Expert")}</Link>
             </div>
           </div>
@@ -454,7 +469,7 @@ export default function HireCorePhpWhatYouCanBuild() {
                   animate={{ boxShadow: ["0 0 0 0 rgba(45,212,191,0)", "0 0 16px 2px rgba(45,212,191,0.3)", "0 0 0 0 rgba(45,212,191,0)"] }}
                   transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
                 >
-                  {p.icon}
+                  <ArtIcon icon={p.Icon} art={p.icon} className="w-5 h-5 text-[#2dd4bf]" />
                 </motion.span>
                 <h4 className="mt-3 text-[13px] font-bold text-white">{p.title}</h4>
                 <p className="mt-1.5 text-[11px] text-slate-300/80 leading-snug max-w-[150px]">{p.desc}</p>

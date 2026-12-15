@@ -133,7 +133,7 @@ export function techLogo(name: string, className?: string): ReactElement {
   if (n.includes(".net") || n.includes("asp")) return <DotNetLogo className={className} />;
   const initials = name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "•";
   return (
-    <span className={`${className ?? "h-9 w-9"} grid place-items-center rounded-lg bg-slate-800 text-[11px] font-bold text-white`} aria-hidden>
+    <span className={`${className ?? "h-9 w-9"} grid place-items-center rounded-lg bg-slate-800 text-[14px] font-bold text-white`} aria-hidden>
       {initials}
     </span>
   );

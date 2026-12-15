@@ -7,6 +7,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, CodeXml, Gauge, ShieldCheck, TrendingUp, Users, Phone } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
@@ -34,6 +36,7 @@ const FEATURES__cms = [
   {
     title: "Secure",
     text: "Built with best security practices",
+    Icon: ShieldCheck,
     icon: (
       <svg {...I}>
         <path d="M12 2.5l8 3v6c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10v-6l8-3z" />
@@ -44,6 +47,7 @@ const FEATURES__cms = [
   {
     title: "High Performance",
     text: "Optimized for speed and scalability",
+    Icon: Gauge,
     icon: (
       <svg {...I}>
         <path d="M4.5 18a8.5 8.5 0 1115 0" />
@@ -55,6 +59,7 @@ const FEATURES__cms = [
   {
     title: "Clean Code",
     text: "Follows PHP standards and best practices",
+    Icon: CodeXml,
     icon: (
       <svg {...I}>
         <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
@@ -64,6 +69,7 @@ const FEATURES__cms = [
   {
     title: "Scalable",
     text: "Flexible solutions for future growth",
+    Icon: TrendingUp,
     icon: (
       <svg {...I}>
         <path d="M4 20V13M10 20V9M16 20v-5M22 20H2" />
@@ -77,7 +83,7 @@ export default function HireCakePhpHero() {
   const $t = useCmsText();
   const FEATURES = useCmsData("HireCakePhpHero__FEATURES", FEATURES__cms);
   return (
-    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbf7f7_60%,#f7f1f1_100%)] pb-12 pt-10 font-sans sm:pt-14 lg:pb-16 lg:pt-16">
+    <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbf7f7_60%,#f7f1f1_100%)] pb-8 pt-8 font-sans sm:pt-10 lg:pb-10 lg:pt-12">
       {/* soft glow + ring behind the cake */}
       <div
         aria-hidden
@@ -95,7 +101,7 @@ export default function HireCakePhpHero() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="block text-[11px] font-bold uppercase tracking-[0.24em]"
+              className="block text-[14px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               {html($t("HireCakePhpHero__t1", "Hire CakePHP Developers"))}</motion.span>
@@ -118,22 +124,22 @@ export default function HireCakePhpHero() {
             <motion.div variants={fadeUp} custom={3} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
                 href={$t("HireCakePhpHero__t5", "#contact")}
-                className="group inline-flex h-12 items-center justify-center gap-3 rounded-lg px-6 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(217,43,50,0.7)] transition hover:brightness-110"
+                className="group inline-flex h-12 items-center justify-center gap-3 rounded-lg px-6 text-[17px] leading-[1.45] font-semibold text-white shadow-[0_14px_28px_-10px_rgba(217,43,50,0.7)] transition hover:brightness-110"
                 style={{ background: RED }}
               >
-                {$t("HireCakePhpHero__t6", "Hire a CakePHP Developer")}<svg {...I} className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.2}>
+                {$t("HireCakePhpHero__t6", "Hire a CakePHP Developer")}<CmsIcon k="HireCakePhpHero__hireIcon" icon={ArrowRight} className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"><svg {...I} className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.2}>
                   <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+                </svg></CmsIcon>
               </Link>
               <Link
                 href={$t("HireCakePhpHero__t7", "#contact")}
-                className="group inline-flex items-center gap-3 text-sm font-semibold text-[#0f1a2e] transition-colors hover:text-[#d92b32]"
+                className="group inline-flex items-center gap-3 text-[17px] leading-[1.45] font-semibold text-[#0f1a2e] transition-colors hover:text-[#d92b32]"
               >
                 <span
                   className="grid h-10 w-10 place-items-center rounded-full text-white shadow-[0_10px_22px_-8px_rgba(217,43,50,0.7)] transition-transform duration-300 group-hover:scale-110"
                   style={{ background: RED }}
                 >
-                  <span aria-hidden className="ml-0.5 text-[11px]">▶</span>
+                  <CmsIcon k="HireCakePhpHero__callIcon" icon={Phone} aria-hidden className="h-4 w-4" />
                 </span>
                 {$t("HireCakePhpHero__t8", "Discuss Your Project")}</Link>
             </motion.div>
@@ -155,12 +161,12 @@ export default function HireCakePhpHero() {
                     className="mb-2.5 grid h-9 w-9 place-items-center rounded-full border"
                     style={{ color: RED, borderColor: "#f3cfd1", background: "#fff6f6" }}
                   >
-                    {f.icon}
+                    <ArtIcon icon={f.Icon} art={f.icon} className="h-[18px] w-[18px]" />
                   </span>
-                  <h3 className="text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#0f1a2e]">
+                  <h3 className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#0f1a2e]">
                     {f.title}
                   </h3>
-                  <p className="mt-1 text-[10.5px] leading-snug text-slate-500">{f.text}</p>
+                  <p className="mt-1 text-[13.5px] leading-snug text-slate-500">{f.text}</p>
                 </li>
               ))}
             </motion.ul>
@@ -168,14 +174,16 @@ export default function HireCakePhpHero() {
             <motion.p
               variants={fadeUp}
               custom={5}
-              className="text-caption mt-5 flex items-center gap-2.5 text-slate-600"
+              className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-5 flex items-center gap-2.5 text-slate-600"
             >
-              <svg {...I} className="h-[18px] w-[18px] text-slate-500">
-                <circle cx="9" cy="8" r="3.2" />
-                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                <circle cx="17" cy="9" r="2.4" />
-                <path d="M17 14.2c2.4 0 4 1.7 4 4.3" />
-              </svg>
+              <CmsIcon k="HireCakePhpHero__trustIcon" icon={Users} className="h-[18px] w-[18px] text-slate-500">
+                <svg {...I} className="h-[18px] w-[18px] text-slate-500">
+                  <circle cx="9" cy="8" r="3.2" />
+                  <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                  <circle cx="17" cy="9" r="2.4" />
+                  <path d="M17 14.2c2.4 0 4 1.7 4 4.3" />
+                </svg>
+              </CmsIcon>
               <span>{rich($t("HireCakePhpHero__t9m", "Trusted by <strong class=\"font-semibold text-[#0f1a2e]\">2,700+</strong> businesses across <strong class=\"font-semibold text-[#0f1a2e]\">75+</strong> cities"))}</span>
             </motion.p>
           </motion.div>

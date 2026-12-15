@@ -115,25 +115,27 @@ export default function GoogleAdsIntent() {
         <div className="flex flex-col xl:flex-row gap-6 sm:gap-16 lg:gap-12">
 
           {/* Left Column */}
-          <div className="xl:w-[35%] flex flex-col items-start relative z-10">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="text-[#00acc1] font-bold text-xs tracking-widest uppercase">{html($t("GoogleAdsIntent__t3", "WHY GOOGLE ADS?"))}</span>
-              <span className="h-px w-8 bg-[#00acc1]"></span>
+          <div className="xl:w-[35%] flex flex-col items-start relative z-10 sm:max-xl:flex-row sm:max-xl:items-center sm:max-xl:gap-6">
+            <div className="flex w-full flex-col items-start sm:max-xl:w-1/2">
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-[#00acc1] font-bold text-xs tracking-widest uppercase">{html($t("GoogleAdsIntent__t3", "WHY GOOGLE ADS?"))}</span>
+                <span className="h-px w-8 bg-[#00acc1]"></span>
+              </div>
+
+              <h2 className="text-h2 font-bold text-[#132a43] mb-4 sm:mb-6 font-serif">{rich($t("GoogleAdsIntent__t4m", "Your Customers<br>Are Searching.<br><span class=\"text-[#0B4F55]\">We Make Sure</span><br><span class=\"text-[#00acc1]\">They Find You.</span>"))}</h2>
+
+              <p className="text-body text-slate-600 mb-6 sm:mb-10 max-w-sm">
+                {rich($t("GoogleAdsIntent__t8", "Google Ads puts your business in front of people at the exact moment they're ready to take action."))}</p>
+
+              <Link href={$t("GoogleAdsIntent__u1", "#how-it-works")} className="flex items-center gap-4 text-[#0B4F55] font-bold text-sm tracking-wider uppercase group">
+                {$t("GoogleAdsIntent__t9", "SEE HOW IT WORKS")}<span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#0B4F55] text-white group-hover:bg-[#00acc1] transition-colors">
+                  <ArrowRight />
+                </span>
+              </Link>
             </div>
 
-            <h2 className="text-h2 font-bold text-[#132a43] mb-4 sm:mb-6 font-serif">{rich($t("GoogleAdsIntent__t4m", "Your Customers<br>Are Searching.<br><span class=\"text-[#0B4F55]\">We Make Sure</span><br><span class=\"text-[#00acc1]\">They Find You.</span>"))}</h2>
-
-            <p className="text-body text-slate-600 mb-6 sm:mb-10 max-w-sm">
-              {rich($t("GoogleAdsIntent__t8", "Google Ads puts your business in front of people at the exact moment they're ready to take action."))}</p>
-
-            <Link href={$t("GoogleAdsIntent__u1", "#how-it-works")} className="flex items-center gap-4 text-[#0B4F55] font-bold text-sm tracking-wider uppercase group">
-              {$t("GoogleAdsIntent__t9", "SEE HOW IT WORKS")}<span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#0B4F55] text-white group-hover:bg-[#00acc1] transition-colors">
-                <ArrowRight />
-              </span>
-            </Link>
-
             {/* Illustration */}
-            <div className="mt-4 sm:mt-16 relative w-full flex justify-center lg:justify-start">
+            <div className="mt-4 sm:mt-16 relative w-full flex justify-center sm:max-xl:mt-0 sm:max-xl:w-1/2 xl:justify-start">
               <TargetIllustration />
 
               {/* Floating Box */}
@@ -158,7 +160,7 @@ export default function GoogleAdsIntent() {
           {/* Right Column */}
           <div className="xl:w-[65%] relative z-10 w-full sm:mt-10 xl:mt-0">
             {/* Search Bar Mockup */}
-            <div className="w-full max-w-[480px] bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.08)] border border-slate-200 py-3 px-5 flex items-center justify-between mb-8 sm:mb-16 xl:mb-20">
+            <div className="w-full max-w-[480px] mx-auto xl:mx-0 bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.08)] border border-slate-200 py-3 px-5 flex items-center justify-between mb-8 sm:mb-16 xl:mb-20">
               <div className="flex items-center gap-3">
                 <Image src={$t("GoogleAdsIntent__t12", "/Google_2015_logo.svg.webp")} alt={$t("GoogleAdsIntent__t13", "Google")} width={32} height={32} className="object-contain shrink-0" />
                 <p className="text-small text-slate-600">{rich($t("GoogleAdsIntent__t14m", "Someone <span class=\"font-bold text-[#132a43]\">searches</span> on Google..."))}</p>

@@ -8,6 +8,8 @@ import { Allura, Barlow_Condensed } from "next/font/google";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, CodeXml, PenTool, Play, ShieldCheck, Target, TrendingUp } from "lucide-react";
 
 const condensed = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 const script = Allura({ subsets: ["latin"], weight: "400", display: "swap" });
@@ -66,10 +68,10 @@ const ArrowIcon = () => (
 );
 
 const STEPS__cms = [
-  { Icon: TargetIcon, title: "Strategy", desc: ["Understand", "the business."] },
-  { Icon: PenIcon, title: "Design", desc: ["Shape the", "experience."] },
-  { Icon: CodeIcon, title: "Build", desc: ["Bring the", "solution to life."] },
-  { Icon: GrowIcon, title: "Grow", desc: ["Keep improving", "what comes next."] },
+  { Icon: Target, Art: TargetIcon, title: "Strategy", desc: ["Understand", "the business."] },
+  { Icon: PenTool, Art: PenIcon, title: "Design", desc: ["Shape the", "experience."] },
+  { Icon: CodeXml, Art: CodeIcon, title: "Build", desc: ["Bring the", "solution to life."] },
+  { Icon: TrendingUp, Art: GrowIcon, title: "Grow", desc: ["Keep improving", "what comes next."] },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -226,15 +228,17 @@ function Copy({ size, reduce }: { size: (n: number) => string; reduce: boolean }
           <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
           <span className="relative whitespace-nowrap">{html($t("WhoWeAreSolve__t17", "Start a Conversation"))}</span>
           <span className="relative flex shrink-0 items-center justify-center rounded-full bg-white text-[#0a4f73] transition-transform group-hover:translate-x-1" style={{ width: size(42), height: size(42) }}>
-            <span style={{ width: size(22), height: size(22) }}><ArrowIcon /></span>
+            <span style={{ width: size(22), height: size(22) }}><CmsIcon k="WhoWeAreSolve__i1" icon={ArrowRight} className="h-full w-full"><ArrowIcon /></CmsIcon></span>
           </span>
         </Link>
         <Link href={$t("WhoWeAreSolve__t18", "#how-we-work")} onClick={showSteps} className="group inline-flex items-center" style={{ gap: size(18) }}>
           <span className="relative flex shrink-0 items-center justify-center rounded-full border bg-white/70 transition-transform group-hover:scale-110" style={{ width: size(66), height: size(66), borderColor: "#7fb5c4" }}>
             {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-teal-500/40" style={{ animationDuration: "2.4s" }} />}
-            <svg viewBox="0 0 24 24" style={{ width: size(24), height: size(24), marginLeft: size(4) }} fill={INK} aria-hidden>
-              <path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.72l-12-7.500A1 1 0 0 0 7 4.500Z" />
-            </svg>
+            <CmsIcon k="WhoWeAreSolve__i2" icon={Play} style={{ width: size(24), height: size(24), marginLeft: size(4) }} color={INK} fill={INK}>
+              <svg viewBox="0 0 24 24" style={{ width: size(24), height: size(24), marginLeft: size(4) }} fill={INK} aria-hidden>
+                <path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.72l-12-7.500A1 1 0 0 0 7 4.500Z" />
+              </svg>
+            </CmsIcon>
           </span>
           <span className="whitespace-nowrap font-semibold" style={{ color: INK, fontSize: size(20) }}>{html($t("WhoWeAreSolve__t19", "See How We Work"))}</span>
         </Link>
@@ -265,7 +269,7 @@ function PromiseCard({ size, className = "", style }: { size: (n: number) => str
     >
       <span aria-hidden className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-2xl" />
       <p className="flex items-center font-semibold uppercase text-[#3fe0dc]" style={{ fontSize: size(17), letterSpacing: "0.06em", gap: size(14) }}>
-        <span className="shrink-0" style={{ width: size(34), height: size(34) }}><ShieldIcon /></span>
+        <span className="shrink-0" style={{ width: size(34), height: size(34) }}><CmsIcon k="WhoWeAreSolve__i3" icon={ShieldCheck} className="h-full w-full"><ShieldIcon /></CmsIcon></span>
         {rich($t("WhoWeAreSolve__t4", "Our Promise"))}
       </p>
       <span className="block bg-[#3fe0dc]" style={{ width: size(48), height: size(3), marginTop: size(22) }} />
@@ -330,7 +334,7 @@ function StepsStrip({ active, onPick, onHold, size, desktop }: { active: number;
               style={{ gap: size(24), padding: `${size(desktop ? 8 : 18)} ${size(14)} ${size(desktop ? 8 : 18)} ${size(34)}` }}
             >
               <Hexagon active={active === i} size={size}>
-                <s.Icon />
+                <ArtIcon icon={s.Icon} art={<s.Art />} className="h-full w-full" />
               </Hexagon>
               <span className="min-w-0">
                 <span className="block font-extrabold leading-none" style={{ color: active === i ? TEAL : "#12568a", fontSize: size(34) }}>{String(i + 1).padStart(2, "0")}</span>
@@ -343,7 +347,7 @@ function StepsStrip({ active, onPick, onHold, size, desktop }: { active: number;
             </button>
             {desktop && i < STEPS.length - 1 && (
               <span aria-hidden className="absolute top-1/2 z-10 flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full text-white transition-colors duration-500" style={{ right: 0, width: size(30), height: size(30), background: active > i ? TEAL : INK }}>
-                <span style={{ width: size(16), height: size(16) }}><ArrowIcon /></span>
+                <span style={{ width: size(16), height: size(16) }}><CmsIcon k="WhoWeAreSolve__i4" icon={ArrowRight} className="h-full w-full"><ArrowIcon /></CmsIcon></span>
               </span>
             )}
           </li>
@@ -375,7 +379,7 @@ export default function WhoWeAreSolve() {
   }, [active, reduce, held, inView]);
 
   const scene = $t("WhoWeAreSolve__t20", "/who-we-are-solve-scene.webp");
-  const sceneAlt = "ProManage IT Solutions: four stacked steps, Strategy, Design, Build and Grow, beside a dark code wall";
+  const sceneAlt = $t("WhoWeAreSolve__t21", "ProManage IT Solutions: four stacked steps, Strategy, Design, Build and Grow, beside a dark code wall");
   // stacked layout: design pixels scaled down; the headline also follows the screen width
   const stacked = (n: number) => (n === 122 ? "clamp(52px, 15vw, 92px)" : `${Math.round(n * 0.72 * 10) / 10}px`);
   const stackedStrip = (n: number) => `${Math.round(n * 0.8 * 10) / 10}px`;

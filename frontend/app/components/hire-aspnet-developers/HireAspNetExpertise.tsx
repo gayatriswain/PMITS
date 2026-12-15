@@ -32,83 +32,14 @@ const RIGHT__cms: Item[] = [
   { title: "Maintenance & Optimization", text: "Ongoing support, performance tuning, security updates and continuous improvements.", icon: ShieldCheck },
 ];
 
-/* ------------------------------ ecosystem logos ------------------------------ */
-function MsLogo() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-9 w-9" aria-hidden>
-      <rect x="2" y="2" width="13.500" height="13.500" fill="#f25022" />
-      <rect x="16.500" y="2" width="13.500" height="13.500" fill="#7fba00" />
-      <rect x="2" y="16.500" width="13.500" height="13.500" fill="#00a4ef" />
-      <rect x="16.500" y="16.500" width="13.500" height="13.500" fill="#ffb900" />
-    </svg>
-  );
-}
-function CsLogo() {
-  const $t = useCmsText();
-  return (
-    <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
-      <defs>
-        <linearGradient id="exCs" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7a6cf0" />
-          <stop offset="1" stopColor="#3b2fa8" />
-        </linearGradient>
-      </defs>
-      <path d="M24 3l17.500 10v22L24 45 6.500 35V13z" fill="url(#exCs)" />
-      <text x="24" y="31" textAnchor="middle" fontSize="17" fontWeight="800" fill="#fff" fontFamily="Arial, sans-serif">{$t("HireAspNetExpertise__t1", "C#")}</text>
-    </svg>
-  );
-}
-function CoreLogo() {
-  return (
-    <svg viewBox="0 0 64 36" className="h-8 w-14" fill="none" aria-hidden>
-      <defs>
-        <linearGradient id="exCore" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3aa6d6" />
-          <stop offset="1" stopColor="#1a3f9a" />
-        </linearGradient>
-      </defs>
-      <path d="M6 32V12c0-5 6-6 8.500-1.500L26 30c2.500 4 8 3 8-1.500V4M38 32V12c0-5 6-6 8.500-1.500L58 30" stroke="url(#exCore)" strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function EfLogo() {
-  return (
-    <span className={`${display.className} text-[34px] font-extrabold leading-none tracking-tight`} style={{ color: "#5b3fd0" }}>
-      e<span style={{ color: "#8a63ff" }}>f</span>
-    </span>
-  );
-}
-function SqlLogo() {
-  return (
-    <svg viewBox="0 0 40 40" className="h-10 w-10" fill="none" aria-hidden>
-      <path d="M6 34C12 8 20 6 24 6s6 3 4 8c-3 7-9 6-8 12 .5 3 4 3 8 0" stroke="#c9302c" strokeWidth="2.500" strokeLinecap="round" />
-      <path d="M10 30c4-12 10-18 22-20M14 34c5-10 10-14 20-16" stroke="#e05a4f" strokeWidth="1.800" strokeLinecap="round" opacity="0.8" />
-      <circle cx="30" cy="10" r="2.500" fill="#c9302c" />
-    </svg>
-  );
-}
-function AzureLogo() {
-  return (
-    <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden>
-      <defs>
-        <linearGradient id="exAz" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4fb3ff" />
-          <stop offset="1" stopColor="#1763d6" />
-        </linearGradient>
-      </defs>
-      <path d="M17 6h10L10 42H2z" fill="url(#exAz)" />
-      <path d="M27 6l17 36H17.500l6-10.500 8 5z" fill="#2a7de8" />
-    </svg>
-  );
-}
-
+/* ------------------------------ ecosystem logos (images, replaceable in the CMS) ------------------------------ */
 const ECOSYSTEM__cms = [
-  { label: ".NET 8", logo: <MsLogo /> },
-  { label: "C#", logo: <CsLogo /> },
-  { label: "ASP.NET Core", logo: <CoreLogo /> },
-  { label: "Entity\nFramework", logo: <EfLogo /> },
-  { label: "SQL Server", logo: <SqlLogo /> },
-  { label: "Azure", logo: <AzureLogo /> },
+  { label: ".NET 8", logo: "/aspnet/tech/microsoft.svg" },
+  { label: "C#", logo: "/aspnet/tech/csharp.svg" },
+  { label: "ASP.NET Core", logo: "/aspnet/tech/aspnet-core-wide.svg" },
+  { label: "Entity\nFramework", logo: "/aspnet/tech/entity-framework.svg" },
+  { label: "SQL Server", logo: "/aspnet/tech/sql-server.svg" },
+  { label: "Azure", logo: "/aspnet/tech/azure.svg" },
 ];
 
 /* ------------------------------ one side item ------------------------------ */
@@ -127,8 +58,8 @@ function SideItem({ item, side, i }: { item: Item; side: "l" | "r"; i: number })
         <Icon className="h-6 w-6" strokeWidth={1.6} />
       </span>
       <div className="max-w-[270px]">
-        <h3 className="text-[14.5px] font-bold leading-snug" style={{ color: NAVY }}>{item.title}</h3>
-        <p className="text-caption mt-1.5 text-slate-500">{item.text}</p>
+        <h3 className="text-[17.5px] font-bold leading-snug" style={{ color: NAVY }}>{item.title}</h3>
+        <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-1.5 text-slate-500">{item.text}</p>
       </div>
     </motion.li>
   );
@@ -149,7 +80,7 @@ export default function HireAspNetExpertise() {
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ header ------------------------------ */}
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mx-auto max-w-[760px] text-center">
-          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
+          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[14px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
             <i aria-hidden className="h-px w-8 bg-[#0d8a91]/45 sm:w-14" />
             {rich($t("HireAspNetExpertise__t2", "Engineering excellence"))}<i aria-hidden className="h-px w-8 bg-[#0d8a91]/45 sm:w-14" />
           </motion.p>
@@ -269,7 +200,7 @@ export default function HireAspNetExpertise() {
           className="mt-12 grid items-center gap-6 rounded-2xl border border-white bg-white/85 p-5 shadow-[0_24px_54px_-34px_rgba(22,38,77,0.45)] backdrop-blur-sm lg:grid-cols-[250px_1fr] lg:gap-8 lg:px-8"
         >
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: NAVY }}>{rich($t("HireAspNetExpertise__t9", "Built on the powerful"))}</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em]" style={{ color: NAVY }}>{rich($t("HireAspNetExpertise__t9", "Built on the powerful"))}</p>
             <p className={`text-body ${display.className} mt-1 whitespace-nowrap font-extrabold`} style={{ color: TEAL }}>{rich($t("HireAspNetExpertise__t10m", "<span class=\"text-[#16264d]\">.NET</span> ECOSYSTEM"))}</p>
           </div>
           <ul className="grid grid-cols-3 gap-y-5 lg:grid-cols-6 lg:divide-x lg:divide-slate-200/80">
@@ -282,8 +213,8 @@ export default function HireAspNetExpertise() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
               >
-                <span className="flex h-11 items-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">{e.logo}</span>
-                <span className="whitespace-pre-line text-[11.5px] font-medium leading-tight text-slate-600">{e.label}</span>
+                <span className="flex h-11 items-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">{e.logo ? <img src={e.logo} alt="" className="h-10 w-14 object-contain" /> : null}</span>
+                <span className="whitespace-pre-line text-[14.5px] font-medium leading-tight text-slate-600">{e.label}</span>
               </motion.li>
             ))}
           </ul>

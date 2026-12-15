@@ -5,29 +5,22 @@ import { motion, type Variants } from "framer-motion";
 import { display, heading } from "./MagentoShared";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html } from "@/components/cms/rich";
+import CountUp from "./CountUp";
 
 export { display, heading };
+
+/** "180%+", "Top 3", "2,438" … one editable figure from the CMS; the number inside it counts up. */
+export function Figure({ value, duration }: { value: string; duration?: number }) {
+  const m = /^(\D*)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(value);
+  if (!m) return <>{value}</>;
+  const [, prefix, num, suffix] = m;
+  return <CountUp to={Number(num.replace(/,/g, ""))} decimals={num.split(".")[1]?.length ?? 0} prefix={prefix} suffix={suffix} duration={duration} />;
+}
 
 export const TEAL = "#0f766e";
 export const TEAL_MID = "#14a39a";
 export const NAVY = "#0b1b33";
 export const ease = [0.22, 1, 0.36, 1] as const;
-
-/** Images for the AI SEO page live in /public/ai-seo (robots copied from /public/AI Seo, the rest cropped from the design). */
-export const AI = {
-  robotDesk: "/ai-seo/robot-desk.webp",
-  robotPoint: "/ai-seo/robot-point.webp",
-  robotHuman: "/ai-seo/robot-human.webp",
-  robotPresent: "/ai-seo/robot-presenter.webp",
-  robotStand: "/ai-seo/robot-stand.webp",
-  interior1: "/ai-seo/interior-1.webp",
-  interior2: "/ai-seo/interior-2.webp",
-  caseLaptop: "/ai-seo/case-laptop.webp",
-  casePhone: "/ai-seo/case-phone.webp",
-  rocket: "/ai-seo/rocket.webp",
-  avatars: "/ai-seo/avatars.webp",
-  thumbs: ["/ai-seo/thumb-1.webp", "/ai-seo/thumb-2.webp", "/ai-seo/thumb-3.webp", "/ai-seo/thumb-4.webp", "/ai-seo/thumb-5.webp"],
-};
 
 /** Feathers all four edges of a photo so its baked-in background melts into the section. */
 export const FADE: React.CSSProperties = {
@@ -201,6 +194,7 @@ export function CtaButton({
 /* Platform marks (simplified, monochrome-friendly glyphs)            */
 /* ------------------------------------------------------------------ */
 
+// Coded platform logos: still used by the Local SEO page (AI SEO uses uploaded <Logo>s).
 export type Brand =
   | "google"
   | "gemini"
@@ -305,6 +299,12 @@ export function BrandIcon({ name, className = "h-5 w-5" }: { name: Brand; classN
         </svg>
       );
   }
+}
+
+/** A platform logo from the CMS (SVG / PNG upload). */
+export function Logo({ src, className = "h-5 w-5" }: { src: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- small, often SVG
+  return src ? <img src={src} alt="" aria-hidden className={`shrink-0 object-contain ${className}`} /> : null;
 }
 
 /** Tiny animated sparkline used on stat cards. */

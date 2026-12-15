@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { WooBadge } from "./WooHireHero";
+import { ArrowRight, ShoppingCart, TrendingUp } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -119,12 +121,12 @@ function IntroVisual() {
           className="absolute left-[78px] top-[84px] w-[150px] rounded-xl border border-slate-100 bg-white px-3.5 py-3 shadow-[0_18px_35px_-18px_rgba(15,40,60,0.4)]"
         >
           <p className="text-caption flex items-start gap-2 font-bold" style={{ color: NAVY }}>
-            <span className="mt-px"><CartIcon /></span>
+            <span className="mt-px"><CmsIcon k="WooIntro__cardCartIcon" icon={ShoppingCart} className="h-[14px] w-[14px]" color="#0d9488"><CartIcon /></CmsIcon></span>
             {rich($t("WooIntro__t3", "Built For"))}<br />
             {rich($t("WooIntro__t4", "Performance"))}</p>
           <div className="mt-2 flex items-end justify-between gap-2">
             <p className="text-[10px] leading-snug text-slate-500">{rich($t("WooIntro__t5m", "High speed. Better<br>experience. More sales."))}</p>
-            <TrendIcon size={16} />
+            <CmsIcon k="WooIntro__cardTrendIcon" icon={TrendingUp} className="h-[16px] w-[16px]" color="#0d9488"><TrendIcon size={16} /></CmsIcon>
           </div>
         </motion.div>
 
@@ -183,7 +185,7 @@ export default function WooIntro() {
               style={{ color: DEEP_TEAL }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white border border-teal-100">
-                <CartIcon size={12} />
+                <CmsIcon k="WooIntro__badgeIcon" icon={ShoppingCart} className="h-[12px] w-[12px]" color="#0d9488"><CartIcon size={12} /></CmsIcon>
               </span>
               {html($t("WooIntro__t10", "WooCommerce Experts You Can Trust"))}</span>
 
@@ -204,7 +206,7 @@ export default function WooIntro() {
                 style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
-                  <ArrowIcon />
+                  <CmsIcon k="WooIntro__proposalIcon" icon={ArrowRight} className="h-[16px] w-[16px]" color="#0f5c56"><ArrowIcon /></CmsIcon>
                 </span>
                 {$t("WooIntro__t19", "Get My Free Proposal")}</Link>
               <div className="flex items-center gap-2.5">
@@ -212,13 +214,7 @@ export default function WooIntro() {
                   <path d="M2 7h26M7 2 2 7l5 5M23 2l5 5-5 5" stroke={NAVY} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <p className={`text-body ${caveat.className} `} style={{ color: NAVY }}>
-                  {rich($t("WooIntro__t20", "Let's build your store"))}<br />
-                  the{" "}
-                  <span className="relative inline-block">
-                    right
-                    <span className="absolute -bottom-0.5 left-0 h-[2px] w-full rounded-full" style={{ backgroundColor: TEAL }} />
-                  </span>{" "}
-                  {rich($t("WooIntro__t21", "way!"))}</p>
+                  {rich($t("WooIntro__t20m", "Let's build your store<br>the <span class=\"underline decoration-2 underline-offset-[6px] decoration-[#0d9488]\">right</span> way!"))}</p>
               </div>
             </div>
           </motion.div>

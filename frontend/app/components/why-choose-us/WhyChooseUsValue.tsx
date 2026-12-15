@@ -59,12 +59,12 @@ export default function WhyChooseUsValue() {
   const $t = useCmsText();
   const VALUES = useCmsData("WhyChooseUsValue__VALUES", VALUES__cms);
   return (
-    <section className="py-12 sm:py-20 lg:py-24 bg-[#f8f7f5] overflow-hidden relative">
+    <section className="py-9 sm:py-12 lg:py-14 bg-[#f8f7f5] overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 relative z-10">
-          <p className="text-[11px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
+          <p className="text-[14px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
             <span className="w-8 h-px bg-current opacity-50"></span>
             {rich($t("WhyChooseUsValue__t1", "WHAT YOU GET WITH PROMANAGE"))}<span className="w-8 h-px bg-current opacity-50"></span>
           </p>
@@ -134,7 +134,7 @@ export default function WhyChooseUsValue() {
                   <div className="w-5 h-[2px] mb-4" style={{ backgroundColor: "#0891b2" }}></div>
 
                   {/* Description */}
-                  <p className="text-caption text-slate-500 font-medium pr-2">
+                  <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-500 font-medium pr-2">
                     {val.desc}
                   </p>
                 </div>
@@ -169,15 +169,15 @@ export default function WhyChooseUsValue() {
           <div className="hidden md:block w-px h-16 bg-slate-200 mx-4 shrink-0"></div>
 
           <div className="relative z-10 w-full xl:w-auto text-center xl:text-left">
-            <p className="text-small text-slate-600 font-medium">{rich($t("WhyChooseUsValue__t7m", "Let's build something great together. <br class=\"hidden sm:block\">Your goals. Our expertise. <span class=\"font-bold text-[#0d9488]\">Real results.</span>"))}</p>
+            <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal text-slate-600 font-medium">{rich($t("WhyChooseUsValue__t7m", "Let's build something great together. <br class=\"hidden sm:block\">Your goals. Our expertise. <span class=\"font-bold text-[#0d9488]\">Real results.</span>"))}</p>
           </div>
 
           {/* Right: Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full xl:w-auto justify-center xl:justify-end mt-4 xl:mt-0">
-            <Link href={$t("WhyChooseUsValue__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white text-sm font-semibold transition-transform hover:scale-105 whitespace-nowrap shadow-md" style={{ backgroundColor: NAVY }}>
+            <Link href={$t("WhyChooseUsValue__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white text-[length:calc(14px+3px)] leading-normal font-semibold transition-transform hover:scale-105 whitespace-nowrap shadow-md" style={{ backgroundColor: NAVY }}>
               {$t("WhyChooseUsValue__t10", "Talk to an Expert")}<CmsIcon k="WhyChooseUsValue__i2" icon={ArrowRight} size={16} />
             </Link>
-            <Link href={$t("WhyChooseUsValue__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-sm font-semibold transition-colors hover:bg-slate-50 border-[1.5px] whitespace-nowrap" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
+            <Link href={$t("WhyChooseUsValue__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-[length:calc(14px+3px)] leading-normal font-semibold transition-colors hover:bg-slate-50 border-[1.5px] whitespace-nowrap" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
               {$t("WhyChooseUsValue__t11", "View Our Work")}<CmsIcon k="WhyChooseUsValue__i3" icon={ArrowRight} size={16} />
             </Link>
           </div>

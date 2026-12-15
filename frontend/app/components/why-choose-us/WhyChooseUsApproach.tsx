@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { TrendingUp, Flag, Users, Target, Code, Rocket, ArrowRight } from "lucide-react";
+import { TrendingUp, Flag, Users, Target, Code, Rocket, ArrowRight, Mountain, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
@@ -17,7 +17,7 @@ const STEPS__cms = [
   {
     id: "01",
     title: "UNDERSTAND",
-    desc: <>We listen, research and understand your <span className="font-bold text-[#0284c7]">goals, users</span> and <span className="font-bold text-[#0284c7]">challenges</span>.</>,
+    desc: 'We listen, research and understand your <span class="font-bold text-[#0284c7]">goals, users</span> and <span class="font-bold text-[#0284c7]">challenges</span>.',
     icon: Users,
     color: "#0ea5e9", // Light blue
     numberColor: "#bae6fd",
@@ -26,7 +26,7 @@ const STEPS__cms = [
   {
     id: "02",
     title: "STRATEGIZE",
-    desc: <>We plan the right approach with a solution <span className="font-bold text-[#0284c7]">tailored</span> to your business.</>,
+    desc: 'We plan the right approach with a solution <span class="font-bold text-[#0284c7]">tailored</span> to your business.',
     icon: Target,
     color: "#0ea5e9", // Light blue
     numberColor: "#bae6fd",
@@ -35,7 +35,7 @@ const STEPS__cms = [
   {
     id: "03",
     title: "BUILD",
-    desc: <>We design and develop <span className="font-bold text-[#16a34a]">powerful, scalable</span> and <span className="font-bold text-[#16a34a]">user-friendly</span> solutions.</>,
+    desc: 'We design and develop <span class="font-bold text-[#16a34a]">powerful, scalable</span> and <span class="font-bold text-[#16a34a]">user-friendly</span> solutions.',
     icon: Code,
     color: "#65a30d", // Green
     numberColor: "#d9f99d",
@@ -44,7 +44,7 @@ const STEPS__cms = [
   {
     id: "04",
     title: "GROW",
-    desc: <>We support, optimize and help you <span className="font-bold text-[#16a34a]">grow</span> continuously in the digital world.</>,
+    desc: 'We support, optimize and help you <span class="font-bold text-[#16a34a]">grow</span> continuously in the digital world.',
     icon: TrendingUp,
     color: "#65a30d", // Green
     numberColor: "#d9f99d",
@@ -66,12 +66,12 @@ export default function WhyChooseUsApproach() {
   const $t = useCmsText();
   const STEPS = useCmsData("WhyChooseUsApproach__STEPS", STEPS__cms);
   return (
-    <section className="py-12 sm:py-24 bg-white overflow-hidden relative">
+    <section className="py-9 sm:py-12 lg:py-14 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-0 relative z-10">
-          <p className="text-[11px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
+          <p className="text-[14px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
             <span className="w-8 h-px bg-current opacity-50"></span>
             {rich($t("WhyChooseUsApproach__t1", "WHY BUSINESSES CHOOSE PROMANAGE"))}<span className="w-8 h-px bg-current opacity-50"></span>
           </p>
@@ -96,12 +96,12 @@ export default function WhyChooseUsApproach() {
             {/* Un-skewed Content */}
             <div className="relative p-8 flex flex-col items-center text-center">
               <div className="w-16 h-16 rounded-full bg-[#f0f9ff] flex items-center justify-center mb-6 border-[3px] border-white shadow-sm">
-                <MountainFlagIcon color="#0284c7" size={32} />
+                <CmsIcon k="WhyChooseUsApproach__i6" icon={Mountain} size={32} color="#0284c7"><MountainFlagIcon color="#0284c7" size={32} /></CmsIcon>
               </div>
-              <h3 className="text-[14px] font-bold tracking-widest mb-6 leading-tight" style={{ color: "#0284c7" }}>{rich($t("WhyChooseUsApproach__t5m", "YOUR BUSINESS<br>CHALLENGE"))}</h3>
-              <p className="text-small text-slate-600 mb-6 font-medium">
+              <h3 className="text-[17px] font-bold tracking-widest mb-6 leading-tight" style={{ color: "#0284c7" }}>{rich($t("WhyChooseUsApproach__t5m", "YOUR BUSINESS<br>CHALLENGE"))}</h3>
+              <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal text-slate-600 mb-6 font-medium">
                 {rich($t("WhyChooseUsApproach__t7", "Every business faces unique challenges."))}</p>
-              <p className="text-small text-slate-600 font-medium">{rich($t("WhyChooseUsApproach__t8m", "We start by truly <br><span class=\"font-bold text-[#0284c7]\">understanding</span> them."))}</p>
+              <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal text-slate-600 font-medium">{rich($t("WhyChooseUsApproach__t8m", "We start by truly <br><span class=\"font-bold text-[#0284c7]\">understanding</span> them."))}</p>
             </div>
           </motion.div>
 
@@ -133,13 +133,13 @@ export default function WhyChooseUsApproach() {
             {/* Overlaid Text in Center */}
             <div className="absolute inset-0 flex flex-col items-center justify-center p-12 text-center -mt-2">
               <div className="w-6 h-6 mb-2 opacity-80 flex items-center justify-center">
-                 <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                 <CmsIcon k="WhyChooseUsApproach__i7" icon={Layers} color="white" className="h-full w-full"><svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></CmsIcon>
               </div>
-              <h3 className="text-[11px] font-extrabold tracking-widest text-white/90 mb-1.5 leading-tight uppercase">
+              <h3 className="text-[11px] sm:text-[14px] font-extrabold tracking-widest text-white/90 mb-1.5 leading-tight uppercase">
                 {html($t("WhyChooseUsApproach__t12", "THE PROMANAGE"))}</h3>
-              <h3 className="text-h6 font-black tracking-wider mb-5 uppercase" style={{ color: TEAL }}>
+              <h3 className="text-h6 max-sm:!text-[14px] font-black tracking-wider mb-1.5 sm:mb-5 uppercase" style={{ color: TEAL }}>
                 {html($t("WhyChooseUsApproach__t13", "APPROACH"))}</h3>
-              <p className="text-caption font-semibold text-white/90">{rich($t("WhyChooseUsApproach__t14m", "Smart strategy.<br>Creative thinking.<br>Powerful technology.<br>Real results."))}</p>
+              <p className="text-[11px] sm:text-[length:calc(var(--fs-caption)+3px)] leading-snug sm:leading-normal font-semibold text-white/90">{rich($t("WhyChooseUsApproach__t14m", "Smart strategy.<br>Creative thinking.<br>Powerful technology.<br>Real results."))}</p>
             </div>
           </motion.div>
 
@@ -166,9 +166,9 @@ export default function WhyChooseUsApproach() {
               <div className="w-16 h-16 rounded-full bg-[#f7fee7] flex items-center justify-center mb-6 border-[3px] border-white shadow-sm">
                 <CmsIcon k="WhyChooseUsApproach__i1" icon={TrendingUp} color="#65a30d" size={32} />
               </div>
-              <h3 className="text-[14px] font-bold tracking-widest mb-6 leading-tight" style={{ color: "#65a30d" }}>{rich($t("WhyChooseUsApproach__t18m", "YOUR BUSINESS<br>IMPACT"))}</h3>
+              <h3 className="text-[17px] font-bold tracking-widest mb-6 leading-tight" style={{ color: "#65a30d" }}>{rich($t("WhyChooseUsApproach__t18m", "YOUR BUSINESS<br>IMPACT"))}</h3>
               
-              <ul className="text-[13px] text-slate-600 font-bold space-y-3.5 text-left w-full max-w-[160px] mx-auto">
+              <ul className="text-[16px] text-slate-600 font-bold space-y-3.5 text-left w-full max-w-[160px] mx-auto">
                 <li className="flex items-center gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#65a30d] shrink-0"></div>
                   {html($t("WhyChooseUsApproach__t20", "Better performance."))}</li>
@@ -235,15 +235,15 @@ export default function WhyChooseUsApproach() {
 
                   {/* Title & Line */}
                   <div className="mb-4 text-center">
-                    <h3 className="text-[14px] font-extrabold tracking-widest uppercase" style={{ color: NAVY }}>
+                    <h3 className="text-[17px] font-extrabold tracking-widest uppercase" style={{ color: NAVY }}>
                       {step.title}
                     </h3>
                     <div className="w-6 h-[2px] mx-auto mt-3 rounded-full" style={{ backgroundColor: step.color }}></div>
                   </div>
 
                   {/* Description */}
-                  <p className="text-small text-slate-500 text-center font-medium">
-                    {step.desc}
+                  <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal text-slate-500 text-center font-medium">
+                    {rich(step.desc)}
                   </p>
 
                 </div>
@@ -268,10 +268,10 @@ export default function WhyChooseUsApproach() {
 
             {/* Right: Buttons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 border-l-0 lg:border-l-2 border-slate-100 lg:pl-8">
-              <Link href={$t("WhyChooseUsApproach__u2", "/contact")} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-white text-sm font-semibold transition-transform hover:scale-105" style={{ backgroundColor: "#0f4c5c" }}>
+              <Link href={$t("WhyChooseUsApproach__u2", "/contact")} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-white text-[length:calc(14px+3px)] leading-normal font-semibold transition-transform hover:scale-105" style={{ backgroundColor: "#0f4c5c" }}>
                 {$t("WhyChooseUsApproach__t26", "Let's Talk")}<CmsIcon k="WhyChooseUsApproach__i4" icon={ArrowRight} size={16} />
               </Link>
-              <Link href={$t("WhyChooseUsApproach__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-sm font-semibold transition-colors hover:bg-slate-50 border-2" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
+              <Link href={$t("WhyChooseUsApproach__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-[length:calc(14px+3px)] leading-normal font-semibold transition-colors hover:bg-slate-50 border-2" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
                 {$t("WhyChooseUsApproach__t27", "View Our Work")}<CmsIcon k="WhyChooseUsApproach__i5" icon={ArrowRight} size={16} />
               </Link>
             </div>

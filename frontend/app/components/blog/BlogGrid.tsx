@@ -1,144 +1,29 @@
 "use client";
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Grid, Search, Sparkles, ShoppingCart, MapPin, Monitor, 
-  TrendingUp, Filter, Calendar, Clock, ChevronDown, ChevronLeft, ChevronRight, FileText, ArrowRight 
+  TrendingUp, Check, Calendar, Clock, ChevronDown, ChevronLeft, ChevronRight, FileText, ArrowRight, Tag
 } from 'lucide-react';
-import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { categoryHref, categorySlug } from "@/lib/blog-slug";
-import { CmsIcon } from "@/components/cms/CmsIcon";
+import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
+import { iconFromValue } from "@/components/cms/iconValue";
 
-// --- Dummy Data ---
-const CATEGORIES__cms = [
-  { id: 'All', label: 'All', icon: Grid },
-  { id: 'SEO', label: 'SEO', icon: Search },
-  { id: 'AI & GEO', label: 'AI & GEO', icon: Sparkles },
-  { id: 'Ecommerce', label: 'Ecommerce', icon: ShoppingCart },
-  { id: 'Local SEO', label: 'Local SEO', icon: MapPin },
-  { id: 'Web & UX', label: 'Web & UX', icon: Monitor },
-  { id: 'Digital Growth', label: 'Digital Growth', icon: TrendingUp },
-];
+/** A category as sent by the server (Admin -> Blog categories). */
+export type BlogChip = { name: string; icon?: unknown };
 
-const AUTHORS = {
-  sudarshan: { name: 'Sudarshan', role: 'SEO Strategist', avatar: 'https://i.pravatar.cc/150?img=11' },
-  akash: { name: 'Akash', role: 'Growth Marketer', avatar: 'https://i.pravatar.cc/150?img=12' },
-  kabir: { name: 'Kabir', role: 'Product Designer', avatar: 'https://i.pravatar.cc/150?img=13' },
+// used for a category until an icon is picked for it in the admin
+const FALLBACK_ICONS: Record<string, typeof Tag> = {
+  seo: Search,
+  'ai-geo': Sparkles,
+  ecommerce: ShoppingCart,
+  'local-seo': MapPin,
+  'web-ux': Monitor,
+  'digital-growth': TrendingUp,
 };
-
-const ALL_ARTICLES__cms = [
-  {
-    id: 1,
-    category: 'AI & GEO',
-    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-20',
-    readTime: '6 min read',
-    title: 'AI Overviews & Organic Traffic: What the Data Really Shows',
-    author: AUTHORS.sudarshan
-  },
-  {
-    id: 2,
-    category: 'SEO',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-18',
-    readTime: '7 min read',
-    title: 'Ecommerce SEO in 2026: 10 Strategies That Actually Work',
-    author: AUTHORS.akash
-  },
-  {
-    id: 3,
-    category: 'Ecommerce',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-16',
-    readTime: '5 min read',
-    title: 'Product Page SEO: The Complete Optimization Checklist',
-    author: AUTHORS.kabir
-  },
-  {
-    id: 4,
-    category: 'Local SEO',
-    image: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-14',
-    readTime: '6 min read',
-    title: 'Local SEO for Ecommerce Brands: Rank Locally, Sell Globally',
-    author: AUTHORS.sudarshan
-  },
-  {
-    id: 5,
-    category: 'Web & UX',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-12',
-    readTime: '8 min read',
-    title: 'Core Web Vitals & SEO: The Real Impact on Rankings',
-    author: AUTHORS.akash
-  },
-  {
-    id: 6,
-    category: 'Digital Growth',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-10',
-    readTime: '8 min read',
-    title: 'From Traffic to Revenue: Building a Growth System That Scales',
-    author: AUTHORS.kabir
-  },
-  {
-    id: 7,
-    category: 'SEO',
-    image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-08',
-    readTime: '7 min read',
-    title: 'Google\'s March 2026 Core Update: Key Takeaways for Websites',
-    author: AUTHORS.sudarshan
-  },
-  {
-    id: 8,
-    category: 'AI & GEO',
-    image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-06',
-    readTime: '6 min read',
-    title: 'GEO vs Traditional SEO: What\'s Different and Why It Matters',
-    author: AUTHORS.akash
-  },
-  // Add a few more to test pagination
-  {
-    id: 9,
-    category: 'Digital Growth',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-04',
-    readTime: '5 min read',
-    title: 'Scaling Content Production Without Losing Quality',
-    author: AUTHORS.kabir
-  },
-  {
-    id: 10,
-    category: 'Local SEO',
-    image: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop',
-    date: '2026-05-02',
-    readTime: '4 min read',
-    title: 'Optimizing Google Business Profiles in 2026',
-    author: AUTHORS.sudarshan
-  },
-  {
-    id: 11,
-    category: 'SEO',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
-    date: '2026-04-30',
-    readTime: '9 min read',
-    title: 'Technical SEO Audit Guide for Enterprise Sites',
-    author: AUTHORS.akash
-  },
-  {
-    id: 12,
-    category: 'Web & UX',
-    image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=800&auto=format&fit=crop',
-    date: '2026-04-28',
-    readTime: '6 min read',
-    title: 'Designing for Conversion: UX Principles That Work',
-    author: AUTHORS.kabir
-  }
-];
 
 /** A card as the grid renders it. Published CMS posts are mapped to this shape on the server. */
 export type BlogCard = {
@@ -153,14 +38,33 @@ export type BlogCard = {
 };
 
 /** activeCategory: set on /blog/category/<slug>; the category chips are real links, so every topic has its own crawlable URL. */
-export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: BlogCard[]; activeCategory?: string }) {
+export default function BlogGrid({ posts, categories, activeCategory = 'All' }: { posts?: BlogCard[]; categories?: BlogChip[]; activeCategory?: string }) {
   const $t = useCmsText();
-  const CATEGORIES = useCmsData("BlogGrid__CATEGORIES", CATEGORIES__cms);
-  const ALL_ARTICLES = useCmsData("BlogGrid__ALL_ARTICLES", ALL_ARTICLES__cms);
-  // Live posts from the CMS when any are published, otherwise the built-in showcase cards.
-  const articles: BlogCard[] = posts && posts.length ? posts : ALL_ARTICLES;
+  const CATEGORIES = [
+    { id: 'All', label: $t("BlogGrid__t14", "All"), icon: cmsIcon("BlogGrid__i10", Grid) },
+    ...(categories ?? []).map((c) => ({
+      id: c.name,
+      label: c.name,
+      icon: iconFromValue(c.icon) ?? FALLBACK_ICONS[categorySlug(c.name)] ?? Tag,
+    })),
+  ];
+  // Only the posts published under Admin -> Blogs.
+  const articles: BlogCard[] = posts ?? [];
   const [sortBy, setSortBy] = useState('Latest First');
   const [currentPage, setCurrentPage] = useState(1);
+  const [query, setQuery] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const away = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('mousedown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); };
+  }, [menuOpen]);
+  const activeChip = CATEGORIES.find((c) => categorySlug(c.id) === categorySlug(activeCategory)) ?? CATEGORIES[0];
+  const ActiveIcon = activeChip.icon;
   const ITEMS_PER_PAGE = 8;
 
   // Formatting Date helper
@@ -178,15 +82,25 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
       result = result.filter(a => categorySlug(a.category) === slug);
     }
 
+    const q = query.trim().toLowerCase();
+    if (q) result = result.filter(a => `${a.title} ${a.category}`.toLowerCase().includes(q));
+
     if (sortBy === 'Latest First') {
       result.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     } else {
       result.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
     }
     return result;
-  }, [activeCategory, sortBy, articles]);
+  }, [activeCategory, sortBy, articles, query]);
 
   // Pagination Logic
+  // 1 2 3 … 13: the first and last page, the current one with its neighbours, and "…" for the rest
+  const pageItems = (current: number, total: number): (number | "gap")[] => {
+    if (total <= 4) return Array.from({ length: total }, (_, i) => i + 1);
+    const shown = new Set([1, 2, total, current]);
+    const sorted = [...shown].sort((a, b) => a - b);
+    return sorted.flatMap((n, i) => (i > 0 && n - sorted[i - 1] > 1 ? ["gap" as const, n] : [n]));
+  };
   const totalPages = Math.ceil(filteredArticles.length / ITEMS_PER_PAGE);
   const currentArticles = filteredArticles.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
@@ -205,34 +119,57 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
           <div className="h-px bg-gradient-to-l from-transparent to-[#14b8a6]/40 w-16"></div>
         </div>
 
-        {/* Categories & Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
-          <div className="flex flex-wrap items-center gap-3">
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              const isActive = categorySlug(activeCategory) === categorySlug(cat.id);
-              return (
-                <Link
-                  key={cat.id}
-                  href={`${categoryHref(cat.id)}#all-articles`}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all border ${
-                    isActive 
-                    ? 'bg-[#0f2923] text-white border-[#0f2923] shadow-md' 
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-[#14b8a6] hover:text-[#0f766e]'
-                  }`}
-                >
-                  <Icon size={16} className={isActive ? 'text-[#14b8a6]' : 'text-slate-400'} />
-                  {cat.label}
-                </Link>
-              );
-            })}
+        {/* Category dropdown + search */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8 sm:mb-10">
+          <div ref={menuRef} className="relative w-full sm:w-[260px] shrink-0">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-haspopup="listbox"
+              aria-expanded={menuOpen}
+              className="w-full flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-[#0f2923] border border-slate-200 hover:border-[#14b8a6] transition-all"
+            >
+              <ActiveIcon size={16} className="text-[#14b8a6] shrink-0" />
+              <span className="truncate">{activeChip.label}</span>
+              <CmsIcon k="BlogGrid__i2" icon={ChevronDown} size={14} className={`ml-auto shrink-0 text-slate-400 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {/* kept in the page (just hidden) so every category stays a crawlable link */}
+            <div className={`${menuOpen ? '' : 'hidden'} absolute left-0 top-full z-40 mt-2 w-full max-h-80 overflow-y-auto rounded-2xl border border-slate-100 bg-white p-1.5 shadow-[0_16px_40px_rgba(15,40,60,0.14)]`}>
+              {CATEGORIES.map((cat) => {
+                const Icon = cat.icon;
+                const isActive = categorySlug(activeCategory) === categorySlug(cat.id);
+                return (
+                  <Link
+                    key={cat.id}
+                    href={`${categoryHref(cat.id)}#all-articles`}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+                      isActive ? 'bg-[#e6f4f1] text-[#0f766e]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#0f766e]'
+                    }`}
+                  >
+                    <Icon size={15} className={isActive ? 'text-[#0f766e]' : 'text-slate-400'} />
+                    <span className="truncate">{cat.label}</span>
+                    {isActive && <Check size={15} className="ml-auto shrink-0" />}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
-          <button className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-[#14b8a6] hover:text-[#0f766e] transition-all ml-auto lg:ml-0">
-            <CmsIcon k="BlogGrid__i1" icon={Filter} size={16} className="text-slate-400" />
-            {html($t("BlogGrid__t2", "Filter "))}<CmsIcon k="BlogGrid__i2" icon={ChevronDown} size={14} className="ml-1" />
-          </button>
+          <div className="relative w-full sm:max-w-[420px] sm:flex-1">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+              <CmsIcon k="BlogGrid__i11" icon={Search} size={16} className="text-slate-400" />
+            </div>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setCurrentPage(1); }}
+              placeholder={$t("BlogGrid__t15", "Search articles, topics or keywords...")}
+              aria-label="Search articles"
+              className="w-full rounded-full border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-sm text-slate-800 transition-all focus:border-[#0f766e] focus:outline-none focus:ring-1 focus:ring-[#0f766e]"
+            />
+          </div>
         </div>
 
         {/* Title & Sort Bar */}
@@ -281,7 +218,7 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
                 {/* Image Area */}
                 {article.href && <Link href={article.href} className="absolute inset-0 z-20" aria-label={article.title} />}
                 <div className="relative h-48 w-full overflow-hidden bg-slate-100">
-                  <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-[10px] font-extrabold text-[#0f766e] uppercase tracking-wider shadow-sm">
+                  <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-[#0f766e] uppercase tracking-wider shadow-sm">
                     {article.category}
                   </div>
                   <img 
@@ -293,33 +230,33 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
 
                 {/* Content Area */}
                 <div className="p-5 flex flex-col flex-grow">
-                  <div className="flex items-center gap-4 text-[11px] text-slate-400 font-medium mb-3">
+                  <div className="flex items-center gap-4 text-[13px] text-slate-500 font-medium mb-3">
                     <div className="flex items-center gap-1.5">
-                      <CmsIcon k="BlogGrid__i4" icon={Calendar} size={12} />
+                      <CmsIcon k="BlogGrid__i4" icon={Calendar} size={14} />
                       {formatDate(article.date)}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <CmsIcon k="BlogGrid__i5" icon={Clock} size={12} />
+                      <CmsIcon k="BlogGrid__i5" icon={Clock} size={14} />
                       {article.readTime}
                     </div>
                   </div>
 
-                  <h4 className="text-[15px] font-bold text-[#0f2923] leading-[1.4] mb-6 line-clamp-2 group-hover:text-[#0f766e] transition-colors">
+                  <h4 className="text-[17px] font-bold text-[#0f2923] leading-[1.4] mb-6 line-clamp-2 group-hover:text-[#0f766e] transition-colors">
                     {article.title}
                   </h4>
 
                   {/* Author */}
                   <div className="mt-auto flex items-center gap-3 pt-4 border-t border-slate-50">
                     {article.author.avatar ? (
-                      <img src={article.author.avatar} alt={article.author.name} className="w-8 h-8 rounded-full bg-slate-200" />
+                      <img src={article.author.avatar} alt={article.author.name} className="w-9 h-9 rounded-full bg-slate-200" />
                     ) : (
-                      <span className="w-8 h-8 rounded-full bg-[#e6f4f1] text-[#0f766e] text-[12px] font-extrabold flex items-center justify-center">
+                      <span className="w-9 h-9 rounded-full bg-[#e6f4f1] text-[#0f766e] text-[14px] font-extrabold flex items-center justify-center">
                         {article.author.name.charAt(0).toUpperCase()}
                       </span>
                     )}
                     <div>
-                      <p className="text-caption font-extrabold text-slate-700">{article.author.name}</p>
-                      <p className="text-[10px] text-slate-500">{article.author.role}</p>
+                      <p className="text-[14px] font-extrabold text-slate-700">{article.author.name}</p>
+                      <p className="text-[12px] text-slate-500">{article.author.role}</p>
                     </div>
                   </div>
                 </div>
@@ -332,23 +269,25 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex flex-col items-center mt-10">
-            <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center gap-1.5 mb-3">
               <button 
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[13px] font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
               >
-                <CmsIcon k="BlogGrid__i6" icon={ChevronLeft} size={16} /> {html($t("BlogGrid__t8", "Previous"))}</button>
+                <CmsIcon k="BlogGrid__i6" icon={ChevronLeft} size={14} /> {html($t("BlogGrid__t8", "Previous"))}</button>
               
               <div className="flex items-center gap-1">
-                {Array.from({ length: totalPages }).map((_, i) => {
-                  const page = i + 1;
+                {pageItems(currentPage, totalPages).map((page, i) => {
+                  if (page === "gap") return <span key={`gap-${i}`} aria-hidden className="w-6 text-center text-[13px] font-bold text-slate-400">…</span>;
                   const isActive = page === currentPage;
                   return (
                     <button
                       key={page}
                       onClick={() => setCurrentPage(page)}
-                      className={`w-9 h-9 rounded-lg text-sm font-bold flex items-center justify-center transition-all ${
+                      aria-label={`Page ${page}`}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`w-8 h-8 rounded-lg text-[13px] font-bold flex items-center justify-center transition-all ${
                         isActive 
                         ? 'bg-[#0f766e] text-white shadow-md' 
                         : 'text-slate-600 hover:bg-slate-100'
@@ -363,14 +302,19 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
               <button 
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[13px] font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
               >
-                {html($t("BlogGrid__t9", "Next "))}<CmsIcon k="BlogGrid__i7" icon={ChevronRight} size={16} />
+                {html($t("BlogGrid__t9", "Next "))}<CmsIcon k="BlogGrid__i7" icon={ChevronRight} size={14} />
               </button>
             </div>
             
-            <p className="text-caption text-slate-500 font-medium">
-              {rich($t("BlogGrid__t10", "Showing "))}{(currentPage - 1) * ITEMS_PER_PAGE + 1} to {Math.min(currentPage * ITEMS_PER_PAGE, filteredArticles.length)} of {filteredArticles.length} articles
+            <p className="text-[12px] text-slate-500 font-medium">
+              {rich(
+                $t("BlogGrid__t10m", "Showing {from} to {to} of {total} articles")
+                  .replace("{from}", String((currentPage - 1) * ITEMS_PER_PAGE + 1))
+                  .replace("{to}", String(Math.min(currentPage * ITEMS_PER_PAGE, filteredArticles.length)))
+                  .replace("{total}", String(filteredArticles.length)),
+              )}
             </p>
           </div>
         )}
@@ -387,9 +331,9 @@ export default function BlogGrid({ posts, activeCategory = 'All' }: { posts?: Bl
               <CmsIcon k="BlogGrid__i8" icon={FileText} size={28} strokeWidth={1.6} />
             </span>
             <h3 className="relative mt-5 text-lg sm:text-xl font-extrabold text-[#0f2923]">
-              {html($t("BlogGrid__t11", "No articles found for this category."))}</h3>
+              {query.trim() ? $t("BlogGrid__t16", "No articles match your search.") : html($t("BlogGrid__t11", "No articles found for this category."))}</h3>
             <p className="relative mx-auto mt-2 max-w-md text-sm text-slate-500">
-              {rich($t("BlogGrid__t12", "New articles on this topic are on the way. Until then, explore the rest of our insights."))}</p>
+              {query.trim() ? $t("BlogGrid__t17", "Try a different keyword, or browse all our insights.") : rich($t("BlogGrid__t12", "New articles on this topic are on the way. Until then, explore the rest of our insights."))}</p>
             <Link
               href={`${categoryHref('All')}#all-articles`}
               className="relative mt-6 inline-flex items-center gap-2 rounded-full bg-[#0f766e] px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:gap-3 hover:bg-[#0c5f58]"

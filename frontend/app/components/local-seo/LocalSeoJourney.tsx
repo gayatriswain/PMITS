@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { BadgeCheck, Bookmark, CornerUpRight, Globe2, MapPin, Mic, Phone, Search, Star, Store, TrendingUp, Users } from "lucide-react";
-import { Inner, LH2, LPill, LS, Panel, Stars, Swash, T, ease, heading } from "./LocalSeoShared";
+import { Inner, LH2, LPill, Panel, Stars, Swash, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
@@ -67,12 +67,12 @@ function MapMock() {
   return (
     <div className={`${card} relative mx-auto h-full w-[92%] overflow-hidden p-2`}>
       <div className="relative h-[62%] overflow-hidden rounded-xl">
-        <Image src={LS.journeyMap} alt="" fill sizes="220px" className="object-cover" />
+        <Image src={$t("LocalSeoJourney__map", "/local-seo/journey-map.webp")} alt="" fill sizes="220px" className="object-cover" />
         <span className="ai-anim absolute left-1/2 top-[52%] h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-500/30" style={{ animation: "aiPing 2s ease-out infinite" }} />
       </div>
       <div className="absolute inset-x-2 bottom-2 flex gap-2 rounded-xl border border-slate-100 bg-white p-2 shadow-sm">
         <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg">
-          <Image src={LS.gbpThumbs[0]} alt="" fill sizes="44px" className="object-cover" />
+          <Image src={$t("LocalSeoJourney__mapThumb", "/local-seo/gbp-thumb-1.webp")} alt="" fill sizes="44px" className="object-cover" />
         </span>
         <span className="min-w-0 text-[10.5px] leading-tight">
           <span className="block text-[12px] font-semibold text-[#0b1b33]">{html($t("LocalSeoJourney__t6", "Your Business"))}</span>
@@ -90,7 +90,7 @@ function ProfileMock() {
   return (
     <div className={`${card} mx-auto h-full w-[94%] overflow-hidden p-2`}>
       <div className="relative h-[44%] overflow-hidden rounded-xl">
-        <Image src={LS.journeyPhoto} alt="" fill sizes="240px" className="object-cover transition-transform duration-700 hover:scale-105" />
+        <Image src={$t("LocalSeoJourney__photo", "/local-seo/journey-photo.webp")} alt="" fill sizes="240px" className="object-cover transition-transform duration-700 hover:scale-105" />
       </div>
       <div className="px-2 pt-2">
         <p className={`text-body ${heading.className} flex items-center gap-1.5 font-bold text-[#0b1b33]`}>
@@ -137,7 +137,7 @@ function ActionMock() {
         <p className="text-caption font-semibold text-[#0b1b33]">{rich($t("LocalSeoJourney__t22", "Get Directions"))}</p>
         <p className="text-[10.5px] text-slate-500">{rich($t("LocalSeoJourney__t23", "0.2 miles away"))}</p>
         <div className="relative mt-2 h-[52%] overflow-hidden rounded-lg">
-          <Image src={LS.journeyRoute} alt="" fill sizes="200px" className="object-cover" />
+          <Image src={$t("LocalSeoJourney__route", "/local-seo/journey-route.webp")} alt="" fill sizes="200px" className="object-cover" />
         </div>
       </div>
     </div>
@@ -149,7 +149,7 @@ function CustomersMock() {
   return (
     <div className="relative h-full">
       <div className="relative mx-auto h-[78%] w-full">
-        <Image src={LS.journeyShop} alt="" fill sizes="260px" className="object-contain [mask-image:linear-gradient(180deg,#000_80%,transparent)]" />
+        <Image src={$t("LocalSeoJourney__shop", "/local-seo/journey-shop.webp")} alt="" fill sizes="260px" className="object-contain [mask-image:linear-gradient(180deg,#000_80%,transparent)]" />
       </div>
       <motion.div
         initial={{ opacity: 0, y: 14 }}
@@ -162,7 +162,7 @@ function CustomersMock() {
           <CmsIcon k="LocalSeoJourney__i9" icon={Users} className="h-4 w-4 text-[#0f766e]" /> {rich($t("LocalSeoJourney__t24", "Happy Customers"))}</p>
         <p className="mt-0.5 text-[10.5px] leading-snug text-slate-500">{rich($t("LocalSeoJourney__t25", "More reviews. More referrals. More growth."))}</p>
         <div className="mt-2 flex items-center gap-1.5">
-          <Image src={LS.avatars} alt="" width={135} height={45} className="h-7 w-auto" />
+          <Image src={$t("LocalSeoJourney__avatars", "/local-seo/avatars.webp")} alt="" width={135} height={45} className="h-7 w-auto" />
           <span className="rounded-full bg-[#0f766e] px-2 py-1 text-[10px] font-bold text-white">{html($t("LocalSeoJourney__t26", "+120"))}</span>
         </div>
       </motion.div>
@@ -188,7 +188,7 @@ export default function LocalSeoJourney() {
           <p className="text-body mt-4 text-slate-500">
             {rich($t("LocalSeoJourney__t30", "We make sure they find you at"))}{" "}
             <span className="relative inline-block font-medium text-[#0f766e]">
-              every
+              {$t("LocalSeoJourney__every", "every")}
               <Swash className="-bottom-1.5 h-2" />
             </span>{" "}
             {rich($t("LocalSeoJourney__t31", "step."))}</p>
@@ -201,7 +201,7 @@ export default function LocalSeoJourney() {
             <path d="M0 20 C 60 0, 140 0, 200 20 S 340 40, 400 20 S 540 0, 600 20 S 740 40, 800 20 S 940 0, 1000 20" fill="none" stroke="#14a39a" strokeWidth="1.8" vectorEffect="non-scaling-stroke" className="ai-flow" />
           </svg>
 
-          <div className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-x-6">
+          <div className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-x-6 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-x-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-5 max-sm:[scrollbar-width:none]">
             {STEPS.map(({ Icon, title, text }, i) => {
               const Mock = MOCKS[i];
               return (
@@ -211,7 +211,7 @@ export default function LocalSeoJourney() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: i * 0.12, duration: 0.7, ease }}
-                  className="group relative flex flex-col items-center text-center"
+                  className="group relative flex flex-col items-center text-center max-sm:w-[76%] max-sm:shrink-0 max-sm:snap-center"
                 >
                   <span className={`${heading.className} pointer-events-none absolute left-0 top-0 select-none text-[56px] font-extrabold leading-none text-slate-100 2xl:text-[64px]`}>
                     {String(i + 1).padStart(2, "0")}

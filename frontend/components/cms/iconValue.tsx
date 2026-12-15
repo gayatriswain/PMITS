@@ -6,9 +6,10 @@ import { Icon, type IconNode, type LucideProps } from "lucide-react";
 /**
  * An icon chosen in the CMS: the Lucide icon's name and its drawing (`node`), saved by the admin's
  * icon picker. The website draws it straight from that data - nothing extra to download, and it
- * renders on the server like the coded icons. Without a valid value the coded icon is used.
+ * renders on the server like the coded icons. Instead of a Lucide icon the admin can upload a picture
+ * (`src`: SVG / PNG). Without a valid value the coded icon is used.
  */
-export type IconValue = { name?: string; node?: unknown };
+export type IconValue = { name?: string; node?: unknown; src?: string };
 
 const TAGS = new Set(["path", "circle", "rect", "line", "polyline", "polygon", "ellipse", "g"]);
 const ATTRS = new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "width", "height", "points", "fill", "stroke", "transform", "opacity", "stroke-width"]);
@@ -30,8 +31,25 @@ export function iconNode(v: unknown): IconNode | null {
 
 const cache = new Map<string, ComponentType<LucideProps>>();
 
+/** An uploaded picture behaving like an icon: same size classes, keeps its own colours. */
+function uploadedIcon(src: string): ComponentType<LucideProps> {
+  let C = cache.get(src);
+  if (!C) {
+    const Comp = ({ className, style, size }: LucideProps) => (
+      // eslint-disable-next-line @next/next/no-img-element -- icon-sized, often SVG
+      <img src={src} alt="" aria-hidden width={size} height={size} className={`object-contain ${className ?? ""}`} style={style} />
+    );
+    Comp.displayName = "CmsIcon(upload)";
+    C = Comp as ComponentType<LucideProps>;
+    cache.set(src, C);
+  }
+  return C;
+}
+
 /** A component (like a Lucide icon) drawing the chosen icon; stable per icon so React keeps the DOM. */
 export function iconFromValue(v: unknown): ComponentType<LucideProps> | null {
+  const src = (v as IconValue | null)?.src;
+  if (typeof src === "string" && /^(\/|https?:\/\/)\S+$/.test(src)) return uploadedIcon(src);
   const node = iconNode(v);
   if (!node) return null;
   const name = String((v as IconValue).name ?? "");

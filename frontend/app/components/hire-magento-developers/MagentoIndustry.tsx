@@ -5,34 +5,36 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import Container from "../shared/Container";
-import { ArrowRight, Eyebrow, Icon, IMG, ease, fadeUp, heading, type IconName } from "../shared/MagentoShared";
+import { ArrowRight, Eyebrow, Icon, IMG, Lines, ease, fadeUp, flatLine, heading, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { ArrowRight as ArrowRightIcon, Building2, ChartColumn, CirclePlus, Code, FileText, Gem, GraduationCap, Headset, Landmark, PenLine, Play, Puzzle, Search, Settings, ShoppingCart, Users, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { html, rich } from "@/components/cms/rich";
 
-const industries__cms: { label: [string, string?]; icon: IconName; tint: string; color: string }[] = [
-  { label: ["Retail &", "eCommerce"], icon: "cart", tint: "bg-teal-50", color: "text-[#0d9488]" },
-  { label: ["Healthcare"], icon: "health", tint: "bg-cyan-50", color: "text-[#0e7490]" },
-  { label: ["Real Estate"], icon: "building", tint: "bg-violet-50", color: "text-violet-600" },
-  { label: ["Education"], icon: "cap", tint: "bg-orange-50", color: "text-orange-500" },
-  { label: ["Finance"], icon: "bank", tint: "bg-teal-50", color: "text-[#0b5f5a]" },
+const industries__cms: { label: string; icon: IconName; Icon: LucideIcon; tint: string; color: string }[] = [
+  { label: "Retail &\neCommerce", icon: "cart", Icon: ShoppingCart, tint: "bg-teal-50", color: "text-[#0d9488]" },
+  { label: "Healthcare", icon: "health", Icon: CirclePlus, tint: "bg-cyan-50", color: "text-[#0e7490]" },
+  { label: "Real Estate", icon: "building", Icon: Building2, tint: "bg-violet-50", color: "text-violet-600" },
+  { label: "Education", icon: "cap", Icon: GraduationCap, tint: "bg-orange-50", color: "text-orange-500" },
+  { label: "Finance", icon: "bank", Icon: Landmark, tint: "bg-teal-50", color: "text-[#0b5f5a]" },
 ];
 
 /* Floating chips on the full-bleed image panel (percent of the panel, from the design mock). */
-const chips__cms: { text: [string, string]; icon: IconName; tint: string; pos: string; depth: number }[] = [
-  { text: ["Magento Design and", "Development"], icon: "pen", tint: "bg-orange-50 text-orange-500", pos: "left-[21%] top-[12%]", depth: 10 },
-  { text: ["Vast research and", "development"], icon: "search", tint: "bg-sky-50 text-sky-600", pos: "left-[5%] top-[28%]", depth: 14 },
-  { text: ["Fair and honest", "quote upfront"], icon: "doc", tint: "bg-violet-50 text-violet-600", pos: "left-[2%] top-[38.5%]", depth: 8 },
-  { text: ["Services for all", "sectors of economy"], icon: "users", tint: "bg-slate-100 text-[#0c1e3d]", pos: "right-[6%] top-[17%]", depth: -10 },
-  { text: ["Customization", "of Magento extension"], icon: "puzzle", tint: "bg-orange-50 text-orange-500", pos: "right-[3%] top-[30%]", depth: -14 },
-  { text: ["Authorization", "to source code"], icon: "code", tint: "bg-orange-50 text-orange-500", pos: "right-[4%] top-[42%]", depth: -8 },
-  { text: ["Solid support", "round the clock"], icon: "headset", tint: "bg-orange-50 text-orange-600", pos: "right-[4%] top-[53%]", depth: -12 },
+const chips__cms: { text: string; icon: IconName; Icon: LucideIcon; tint: string; pos: string; depth: number }[] = [
+  { text: "Magento Design and\nDevelopment", icon: "pen", Icon: PenLine, tint: "bg-orange-50 text-orange-500", pos: "left-[21%] top-[12%]", depth: 10 },
+  { text: "Vast research and\ndevelopment", icon: "search", Icon: Search, tint: "bg-sky-50 text-sky-600", pos: "left-[5%] top-[28%]", depth: 14 },
+  { text: "Fair and honest\nquote upfront", icon: "doc", Icon: FileText, tint: "bg-violet-50 text-violet-600", pos: "left-[2%] top-[38.5%]", depth: 8 },
+  { text: "Services for all\nsectors of economy", icon: "users", Icon: Users, tint: "bg-slate-100 text-[#0c1e3d]", pos: "right-[6%] top-[17%]", depth: -10 },
+  { text: "Customization\nof Magento extension", icon: "puzzle", Icon: Puzzle, tint: "bg-orange-50 text-orange-500", pos: "right-[3%] top-[30%]", depth: -14 },
+  { text: "Authorization\nto source code", icon: "code", Icon: Code, tint: "bg-orange-50 text-orange-500", pos: "right-[4%] top-[42%]", depth: -8 },
+  { text: "Solid support\nround the clock", icon: "headset", Icon: Headset, tint: "bg-orange-50 text-orange-600", pos: "right-[4%] top-[53%]", depth: -12 },
 ];
 
-const badges__cms: { label: [string, string]; icon: IconName }[] = [
-  { label: ["Multi-Industry", "Experience"], icon: "diamond" },
-  { label: ["Certified", "Developers"], icon: "users" },
-  { label: ["Custom", "Solutions"], icon: "cog" },
-  { label: ["Scalable", "Performance"], icon: "chart" },
+const badges__cms: { label: string; icon: IconName; Icon: LucideIcon }[] = [
+  { label: "Multi-Industry\nExperience", icon: "diamond", Icon: Gem },
+  { label: "Certified\nDevelopers", icon: "users", Icon: Users },
+  { label: "Custom\nSolutions", icon: "cog", Icon: Settings },
+  { label: "Scalable\nPerformance", icon: "chart", Icon: ChartColumn },
 ];
 
 function Badges({ className = "" }: { className?: string }) {
@@ -41,15 +43,13 @@ function Badges({ className = "" }: { className?: string }) {
     <motion.ul initial="hidden" whileInView="show" viewport={{ once: true }} className={className}>
       {badges.map((b, i) => (
         <motion.li
-          key={b.label.join(" ")}
+          key={flatLine(b.label)}
           variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { delay: 0.3 + i * 0.1 } } }}
           className={`group flex items-center justify-center gap-3 ${i > 0 ? "sm:border-l sm:border-slate-300/70" : ""}`}
         >
-          <Icon name={b.icon} className="h-7 w-7 text-[#0c1e3d] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0d9488]" />
+          <Icon name={b.icon} pick={b.Icon} className="h-7 w-7 text-[#0c1e3d] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0d9488]" />
           <span className="text-[13px] leading-tight text-[#0c1e3d]">
-            {b.label[0]}
-            <br />
-            {b.label[1]}
+            <Lines text={b.label} />
           </span>
         </motion.li>
       ))}
@@ -75,12 +75,10 @@ function Chip({ c, i, mx, my, reduce }: { c: (typeof chips__cms)[number]; i: num
           className="flex items-center gap-3 rounded-xl border border-white/80 bg-white/85 px-3.5 py-3 shadow-[0_14px_30px_-16px_rgba(12,30,61,0.35)] backdrop-blur-md"
         >
           <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${c.tint}`}>
-            <Icon name={c.icon} className="h-5 w-5" />
+            <Icon name={c.icon} pick={c.Icon} className="h-5 w-5" />
           </span>
           <span className="text-[12.5px] font-medium leading-snug text-[#0c1e3d]">
-            {c.text[0]}
-            <br />
-            {c.text[1]}
+            <Lines text={c.text} />
           </span>
         </motion.div>
       </motion.div>
@@ -133,7 +131,7 @@ export default function MagentoIndustry() {
           transition={{ duration: 1.2, ease }}
           className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%),linear-gradient(to_bottom,transparent_0%,black_6%,black_92%,transparent_100%)] [mask-composite:intersect]"
         >
-          <Image src={IMG.showcase.src} alt={$t("MagentoIndustry__t1", "Magento storefront on laptop and phone")} fill sizes="56vw" className="object-cover object-[50%_42%]" />
+          <Image src={$t("MagentoIndustry__imgShowcase", "/magento/showcase.webp")} alt={$t("MagentoIndustry__t1", "Magento storefront on laptop and phone")} fill sizes="56vw" className="object-cover object-[50%_42%]" />
         </motion.div>
         {/* soft white wash at the bottom so the badge row stays readable */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-white/85 to-transparent" />
@@ -147,14 +145,21 @@ export default function MagentoIndustry() {
           viewport={{ once: true }}
           transition={{ duration: 1.4, delay: 0.5, ease: "easeInOut" }}
         >
-          <text x="10" y="46" className="font-caveat" fontSize="32" fill="currentColor" transform="rotate(-10 10 46)">{$t("MagentoIndustry__t2", "Industry Knowledge")}</text>
-          <text x="80" y="82" className="font-caveat" fontSize="32" fill="currentColor" transform="rotate(-10 80 82)">{$t("MagentoIndustry__t3", "Real Impact")}</text>
+          {(() => {
+            const [note1 = "", note2 = ""] = $t("MagentoIndustry__t2m", "Industry Knowledge\nReal Impact").split(/\r?\n|<br\s*\/?>/i);
+            return (
+              <>
+                <text x="10" y="46" className="font-caveat" fontSize="32" fill="currentColor" transform="rotate(-10 10 46)">{note1}</text>
+                <text x="80" y="82" className="font-caveat" fontSize="32" fill="currentColor" transform="rotate(-10 80 82)">{note2}</text>
+              </>
+            );
+          })()}
           <path d="M76 102 C140 92 210 78 296 48" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         </motion.svg>
 
         <div className="pointer-events-auto">
           {chips.map((c, i) => (
-            <Chip key={c.text.join(" ")} c={c} i={i} mx={mx} my={my} reduce={reduce} />
+            <Chip key={flatLine(c.text)} c={c} i={i} mx={mx} my={my} reduce={reduce} />
           ))}
         </div>
 
@@ -173,8 +178,7 @@ export default function MagentoIndustry() {
               viewport={{ once: true }}
               className={`text-h2 ${heading.className} mt-5 font-bold tracking-tight text-[#0c1e3d]`}
             >
-              {$t("MagentoIndustry__t5", "Magento Developers Having")}<br />
-              <span className="text-[#0d9488]">{html($t("MagentoIndustry__t6", "Industry Specific Expertise"))}</span>
+              {rich($t("MagentoIndustry__t5m", "Magento Developers Having<br><span class=\"text-[#0d9488]\">Industry Specific Expertise</span>"))}
             </motion.h2>
             <motion.div variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-6 max-w-[600px] space-y-4 text-[15px] leading-relaxed text-slate-600">
               <p>
@@ -192,7 +196,7 @@ export default function MagentoIndustry() {
                 const on = i === active;
                 return (
                   <motion.button
-                    key={it.label.join(" ")}
+                    key={flatLine(it.label)}
                     type="button"
                     onMouseEnter={() => { setHold(true); setActive(i); }}
                     onFocus={() => setActive(i)}
@@ -206,11 +210,10 @@ export default function MagentoIndustry() {
                     }`}
                   >
                     <span className={`flex h-12 w-12 items-center justify-center rounded-full ${it.tint} ${it.color} transition-transform duration-300 ${on ? "scale-110" : ""}`}>
-                      <Icon name={it.icon} className="h-6 w-6" />
+                      <Icon name={it.icon} pick={it.Icon} className="h-6 w-6" />
                     </span>
                     <span className="mt-2 min-h-[32px] text-[12px] font-medium leading-tight text-[#0c1e3d]">
-                      {it.label[0]}
-                      {it.label[1] && (<><br />{it.label[1]}</>)}
+                      <Lines text={it.label} />
                     </span>
                     <span className={`absolute bottom-1 right-2 text-xl font-bold transition-colors ${on ? "text-[#0d9488]/30" : "text-slate-200"}`}>{html($t("MagentoIndustry__t9", "0"))}{i + 1}</span>
                   </motion.button>
@@ -223,12 +226,12 @@ export default function MagentoIndustry() {
                 href={$t("MagentoIndustry__t10", "#magento-proposal")}
                 className="group inline-flex items-center gap-2 rounded-full bg-[#0b4f4c] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(11,79,76,0.8)] transition hover:-translate-y-0.5 hover:bg-[#0b5f5a]"
               >
-                {$t("MagentoIndustry__t11", "Hire Magento Developers")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                {$t("MagentoIndustry__t11", "Hire Magento Developers")}<CmsIcon k="MagentoIndustry__i1" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon>
               </Link>
               <Link href={$t("MagentoIndustry__t12", "#magento-proposal")} className="group inline-flex items-center gap-3 text-sm font-semibold text-[#0c1e3d]">
                 <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm">
                   {!reduce && <span className="absolute inset-0 animate-ping rounded-full border border-[#0d9488]/40 [animation-duration:2.4s]" />}
-                  <Icon name="play" className="ml-0.5 h-4 w-4 text-[#0c1e3d]" />
+                  <CmsIcon k="MagentoIndustry__i2" icon={Play} className="ml-0.5 h-4 w-4 text-[#0c1e3d]"><Icon name="play" className="ml-0.5 h-4 w-4 text-[#0c1e3d]" /></CmsIcon>
                 </span>
                 <span className="border-b border-[#0c1e3d]/30 pb-1 transition-colors group-hover:border-[#0d9488] group-hover:text-[#0d9488]">{html($t("MagentoIndustry__t13", "Talk to Our Experts"))}</span>
               </Link>
@@ -238,7 +241,7 @@ export default function MagentoIndustry() {
           {/* visual — mobile / tablet only (desktop uses the full-bleed panel above) */}
           <div className="relative lg:hidden">
             <div className="relative mx-auto max-w-[560px] overflow-hidden rounded-[24px]">
-              <Image src={IMG.showcase.src} alt={$t("MagentoIndustry__t14", "Magento storefront on laptop and phone")} width={IMG.showcase.w} height={IMG.showcase.h} sizes="90vw" className="h-auto w-full" />
+              <Image src={$t("MagentoIndustry__imgShowcase", "/magento/showcase.webp")} alt={$t("MagentoIndustry__t1", "Magento storefront on laptop and phone")} width={IMG.showcase.w} height={IMG.showcase.h} sizes="90vw" className="h-auto w-full" />
             </div>
             <Badges className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-0" />
           </div>

@@ -671,7 +671,7 @@ export default function AppDevShowcase() {
                 badge={$t("AppDevShowcase__t43", "Start With an Idea")}
                 Icon={LightbulbIcon}
                 heading={$t("AppDevShowcase__t44", "We help you see")}
-                highlight="the big picture."
+                highlight={$t("AppDevShowcase__highlight1", "the big picture.")}
                 items={LEFT_CHECKLIST}
               />
             </div>
@@ -747,7 +747,7 @@ export default function AppDevShowcase() {
                 badge={$t("AppDevShowcase__t54", "Real Impact. Real Growth.")}
                 Icon={HeartIcon}
                 heading={$t("AppDevShowcase__t55", "We build apps that")}
-                highlight="deliver measurable results."
+                highlight={$t("AppDevShowcase__highlight2", "deliver measurable results.")}
                 items={RIGHT_CHECKLIST}
                 align="right"
               />

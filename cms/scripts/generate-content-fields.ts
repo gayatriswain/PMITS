@@ -14,6 +14,8 @@ import path from "node:path";
 import { Node, Project, ts, type SourceFile } from "ts-morph";
 import { NON_CONTENT_KEYS, NUMERIC_CONTENT_KEYS, STYLE_KEY, isContentString, staticValue, stripWrappers } from "./content-heuristics";
 import pages from "../lib/sections/pages.generated.json";
+import { sectionLayout, type LayoutInfo } from "./section-layout";
+import type { SectionLayout } from "../components/admin/section-layouts";
 
 const FRONT = path.resolve(process.cwd(), "../frontend");
 const COMPONENTS = path.join(FRONT, "app/components");
@@ -30,6 +32,10 @@ type Field = {
   flat?: boolean;
   /** formatted text: span classes used for coloured words (offered as "accent" buttons in the admin editor) */
   accents?: string[];
+  /** on the first group of a section: the automatic section-wise form (see section-layout.ts) */
+  layout?: SectionLayout;
+  /** one piece of a heading that the website builds from several keys; the admin edits them in one box */
+  heading?: { id: string; br?: boolean; accent?: "teal" | "gold"; text?: true };
 };
 
 const IMAGE_EXT = /\.(png|jpe?g|webp|svg|gif|avif)(\?.*)?$/i;
@@ -50,6 +56,11 @@ const words = (s: string) =>
     .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
     .replace(/^./, (c) => c.toUpperCase())
     .trim();
+/** "BENEFITS" / "StatsList" -> "Benefits" / "Stats list" */
+const listLabel = (s: string) => {
+  const t = words(s).toLowerCase();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 const preview = (s: string, n = 60) => {
   const one = s.replace(/<br[^>]*>/gi, " ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
   return one.length > n ? `${one.slice(0, n - 1)}…` : one;
@@ -94,10 +105,10 @@ function lucideNames(sf: SourceFile): Map<string, string> {
 function nearText(n: Node): string {
   let cur: Node | undefined = n;
   for (let depth = 0; cur && depth < 7; depth++, cur = cur.getParent()) {
-    const call = cur.getDescendants().find((d) => Node.isCallExpression(d) && d.getExpression().getText() === "$t" && d.getArguments()[1] && Node.isStringLiteral(d.getArguments()[1]));
+    const call = cur.getDescendants().find((d) => Node.isCallExpression(d) && d.getExpression().getText() === "$t" && d.getArguments()[1] && Node.isStringLiteral(d.getArguments()[1]) && !/^["']([/#]|https?:)/.test(d.getArguments()[1].getText()));
     if (call && Node.isCallExpression(call)) return preview((call.getArguments()[1] as Node & { getLiteralValue(): string }).getLiteralValue(), 40);
     const lit = Node.isObjectLiteralExpression(cur)
-      ? cur.getProperties().map((p) => (Node.isPropertyAssignment(p) ? p.getInitializer() : undefined)).find((i) => i && Node.isStringLiteral(i) && /[a-z]{3}/i.test(i.getLiteralValue()))
+      ? cur.getProperties().map((p) => (Node.isPropertyAssignment(p) ? p.getInitializer() : undefined)).find((i) => i && Node.isStringLiteral(i) && /[a-z]{3}/i.test(i.getLiteralValue()) && !/^([/#]|https?:)/.test(i.getLiteralValue()))
       : undefined;
     if (lit && Node.isStringLiteral(lit)) return preview(lit.getLiteralValue(), 40);
   }
@@ -169,9 +180,186 @@ function labelFor(call: Node, value: string): { label: string; hint: { attr?: st
   // JSX child text
   const el = call.getFirstAncestor((a) => Node.isJsxElement(a));
   const tag = el && Node.isJsxElement(el) ? el.getOpeningElement().getTagNameNode().getText().replace(/^motion\./, "") : "";
-  const h = /^h([1-6])$/.exec(tag);
+  const h = /^(?:h|LH)([1-6])$/.exec(tag);
   const kind = h ? `Heading (H${h[1]})` : TAG_LABELS[tag] ?? (tag && /^[A-Z]/.test(tag) ? words(tag) : "Text");
   return { label: `${kind}: ${preview(value)}`, hint: {} };
+}
+
+/* ------------------------ headings split over several $t() calls ------------------------ */
+
+const HEADING_TAG = /^(motion\.)?L?[hH][1-6]$/;
+const headingOf = (call: Node) =>
+  call.getFirstAncestor((a) => Node.isJsxElement(a) && (HEADING_TAG.test(a.getOpeningElement().getTagNameNode().getText()) || /\btext-h[1-6]\b/.test(a.getOpeningElement().getText())));
+
+/** The colour of a coloured word (preview only in the admin). Dark navy/black text is not a colour. */
+function accentOf(call: Node, heading: Node): "teal" | "gold" | undefined {
+  for (let cur = call.getParent(); cur && cur !== heading; cur = cur.getParent()) {
+    if (!Node.isJsxElement(cur)) continue;
+    const open = cur.getOpeningElement().getText();
+    if (/text-(amber|yellow)-|gold/i.test(open)) return "gold";
+    if (/<(Hl|T)\b|text-transparent|text-(teal|emerald|blue|indigo|violet|purple|orange|green|cyan|sky)-/.test(open)) return "teal";
+    const hex = /text-\[#([0-9a-f]{6})\]/i.exec(open)?.[1];
+    if (!hex) continue;
+    const [r, g, bl] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    if (Math.max(r, g, bl) > 90 && Math.max(r, g, bl) - Math.min(r, g, bl) > 60) return r > bl + 60 && g > bl + 30 ? "gold" : "teal";
+  }
+}
+
+/** Marks the fields that are pieces of one heading, with where the line breaks and colours are. */
+function markHeadings(sf: SourceFile, base: string, items: { pos: number; field: Field; call?: Node }[]) {
+  const groups = new Map<Node, { field: Field; call: Node }[]>();
+  const seen = new Set<string>();
+  for (const { field, call } of [...items].sort((a, b) => a.pos - b.pos)) {
+    if (seen.has(field.name)) continue;
+    seen.add(field.name);
+    const el = call && ["text", "textarea", "richinline"].includes(field.type) ? headingOf(call) : undefined;
+    if (el && call) groups.set(el, [...(groups.get(el) ?? []), { field, call }]);
+  }
+  const source = sf.getFullText();
+  for (const [el, parts] of groups) {
+    if (parts.length < 2) continue;
+    parts.forEach(({ field, call }, i) => {
+      const next = parts[i + 1]?.call;
+      const br = !!next && /<br\b|\bblock\b/.test(source.slice(call.getEnd(), next.getStart()));
+      field.heading = { id: `${base}:${el.getStart()}`, br: br || undefined, accent: accentOf(call, el) };
+    });
+  }
+}
+
+/**
+ * Sentences and taglines outside <h1>-<h6> that the website writes in several $t() pieces (a coloured
+ * word, a second line): one box in the admin, like a heading. Listed by hand, because neighbouring texts
+ * are often separate things (button pairs, a number and its label).
+ * After a name: `*` a coloured piece, `/` the website starts a new line after it (when the code between
+ * the two texts does not show that). `#` before the first name: label the box "Heading".
+ */
+const PHRASES: Record<string, string[][]> = {
+  BigCommerceAllInOne: [["#t11/", "t12*"]],
+  AnimationProcess: [["#t22/", "t23m*"]],
+  AppDevShowcase: [["#t44", "highlight1*"], ["#t55", "highlight2*"]],
+  BigCommerceBenefits: [["#t6", "accent*"]],
+  BigCommerceGrowth: [["#t20", "accent*"]],
+  BigCommerceImpact: [["#t32", "accent*"]],
+  BigCommerceHero: [["#heading1/", "heading2"]],
+  UiUxHero: [["#line1/", "line2*"]],
+  CareerHero: [["#t11/", "t12*"]],
+  CareerLife: [["#t2/", "t3*"]],
+  EcommerceSeoHero: [["#t52/", "t53*"]],
+  ShopifyMobileExperience: [["t4/", "t5"]],
+  WooExpertise: [["#t4/", "t5*"]],
+  WhyChooseUsFutureReady: [["#t7m/", "t9*"]],
+  WhyChooseUsApproach: [["#t12/", "t13*"]],
+  WooProposal: [["#t5/", "t6*"]],
+  HireCorePhpNextStep: [["t8", "t9"]],
+  HireCorePhpSignature: [["t7", "t8"]],
+  LocalSeoDominate: [["#t29", "t30*"]],
+  LocalSeoHero: [["t36/", "t37"], ["t39/", "t40"], ["t42/", "t43"], ["t45/", "t46/", "t47"]],
+  AiSeoDifference: [["t13", "t14"]],
+  AiSeoHero: [["t15", "t16"], ["t17", "t18", "t19"]],
+  AiSeoNeverStops: [["t5", "t6"]],
+  AiSeoProof: [["t15", "t16"]],
+  AiSeoTeam: [["t2", "t3"]],
+  AnimationImpactShowcase: [["t27", "t28"], ["t36", "t37"], ["#t31/", "t32*"]],
+  AnimationOurWork: [["t6", "t7"]],
+  AppDevHero: [["t1", "t2"], ["t4", "t5"]],
+  BigCommerceContact: [["t29", "t30"], ["t35", "t36", "t37"]],
+  CareerHowWeWork: [["t7", "t8"]],
+  CoreExpertise: [["t23", "t24"], ["t26", "t27"]],
+  CreativePartnershipSection: [["t23", "t24"], ["t33", "t34"]],
+  CustomCrmStartJourney: [["t18", "amazing", "t19"]],
+  CustomDevStartProject: [["t2", "t3"]],
+  EcommerceSeoResults: [["t6", "t7"]],
+  HireAspNetBuild: [["t27", "t28"]],
+  HireAspNetExpertise: [["t9", "t10m"]],
+  HireAspNetHero: [["t14", "t15", "t16"]],
+  HireAspNetStories: [["t2", "t3", "t4"]],
+  HireCakePhpEngagement: [["t20", "t21"], ["t22", "t23"]],
+  HireCakePhpFinalStep: [["t6", "t7"], ["t8", "performance"], ["t9", "t10"]],
+  HireCakePhpStartProject: [["t8", "t9"]],
+  HireCorePhpHero: [["t1", "t2"], ["t9", "t10"]],
+  HireCorePhpWhyChooseUs: [["t7", "t8"]],
+  HireShopifyContact: [["t18", "t19", "t20"]],
+  HireShopifyHero: [["t16", "t17"]],
+  HireShopifySolutions: [["t1", "t2", "t3"], ["t7", "t8", "t9", "t10"], ["t11", "into", "t12"]],
+  LocalSeoContact: [["t20", "t21"], ["t22", "t23"], ["t29/", "t30"]],
+  LocalSeoJourney: [["t30", "every", "t31"]],
+  LocalSeoOptimize: [["t6", "t7", "t8", "t9"]],
+  LocalSeoResults: [["t23", "t24"], ["t12", "t13"]],
+  LocationHero: [["t17", "t18"]],
+  SeoEcosystem: [["t8/", "t9*/", "t10"]],
+  SeoTransformation: [["t21", "t22"], ["t41", "t42"]],
+  ShopifyExpertise: [["t3", "t4", "t5"], ["t11", "t12"], ["t13", "t14"]],
+  SocialMediaMarketingCaseStudy: [["t5", "t6"]],
+  TestimonialsAwards: [["t8", "t9", "t10"]],
+  UiUxContactCTA: [["t16", "t17"]],
+  WebHostingHero: [["t29", "t30"], ["t32", "t33"]],
+  WhoWeAreMission: [["t4", "t5m"]],
+  WhoWeAreValues: [["#t1/", "t2*"]],
+  WhyChooseUsProposalForm: [["t26", "t33"], ["#t19/", "t20*"]],
+  WooCommitment: [["t10", "t11", "t12"]],
+  WooIntro: [["t3", "t4"]],
+  WooSuccess: [["t25", "t26", "t27"]],
+};
+
+function markPhrases(sf: SourceFile, base: string, items: { pos: number; field: Field; node?: Node }[]) {
+  const source = sf.getFullText();
+  (PHRASES[base] ?? []).forEach((marked, g) => {
+    const names = marked.map((n) => n.replace(/[#*/]/g, ""));
+    // `node`: texts passed as attributes (heading="…", lines={[…]}) can be listed here too
+    const parts = names.map((n) => items.find((i) => i.field.name === `${base}__${n}` && i.node));
+    if (parts.some((p) => !p?.node || p.field.heading)) {
+      console.warn(`PHRASES: ${base} ${names.join(", ")} no longer matches the code`);
+      return;
+    }
+    // the element that holds all the pieces: the colour of a piece is looked up inside it
+    const calls = parts.map((p) => p!.node!);
+    const host = calls[0].getFirstAncestor((a) => Node.isJsxElement(a) && calls.every((c) => c.getStart() > a.getStart() && c.getEnd() < a.getEnd()));
+    parts.forEach((p, i) => {
+      const next = calls[i + 1];
+      const br = !!next && (marked[i].endsWith("/") || /<br\b|\bblock\b/.test(source.slice(calls[i].getEnd(), next.getStart())));
+      const accent = marked[i].includes("*") ? ("teal" as const) : host ? accentOf(calls[i], host) : undefined;
+      const heading = { id: `${base}:p${g}`, br: br || undefined, accent, text: marked[0].startsWith("#") ? undefined : (true as const) };
+      // a text can be written twice (also as a label for screen readers): mark every use
+      for (const item of items) if (item.field.name === p!.field.name) item.field.heading = heading;
+    });
+  });
+}
+
+/** The same for lists: item fields that are two halves of one title or caption (`br`: on two lines). */
+const LIST_PHRASES: Record<string, { names: string[]; br?: boolean }> = {
+  CareerWhyLove__REASONS: { names: ["lead", "highlight"] },
+  HireAspNetBuild__PROMISES: { names: ["a", "b"], br: true },
+  HireAspNetHero__FEATURES: { names: ["a", "b"], br: true },
+  HireCorePhpHero__perks: { names: ["a", "b"], br: true },
+  HireShopifyHero__trust: { names: ["a", "b"], br: true },
+  HireCakePhpStartProject__PROJECT_TYPES: { names: ["label1", "label2"], br: true },
+  LocalSeoDominate__CHIPS: { names: ["line1", "line2"], br: true },
+  GoogleAdsCaseStudy__SAMPLE_STORIES: { names: ["title1", "title2"], br: true },
+  OurServicesList__services: { names: ["title", "highlight"] },
+  SeoHero__RIGHT_FEATURES: { names: ["text1", "text2"], br: true },
+  MagentoWhyUs__leftCards: { names: ["title", "sub"], br: true },
+  MagentoWhyUs__rightCards: { names: ["title", "sub"], br: true },
+  SocialMediaMarketingHero__pillars: { names: ["title", "subtitle"], br: true },
+  LocalSeoHero__BENEFITS: { names: ["title", "sub"], br: true },
+  HireCakePhpStartProject__MINI_FEATURES: { names: ["title", "sub"], br: true },
+  HireCakePhpStartProject__PROCESS_STEPS: { names: ["title", "sub"], br: true },
+  AppDevShowcase__STATS: { names: ["label", "sub"] },
+};
+
+function markListPhrases(fields: Field[]) {
+  for (const list of fields) {
+    const phrase = LIST_PHRASES[list.name];
+    if (!phrase) continue;
+    const parts = phrase.names.map((n) => list.fields?.find((f) => f.name === n));
+    if (parts.some((p) => !p)) {
+      console.warn(`LIST_PHRASES: ${list.name} ${phrase.names.join(", ")} no longer matches the code`);
+      continue;
+    }
+    parts.forEach((p, i) => {
+      const accent = /^(accent|highlight)$/.test(p!.name) ? ("teal" as const) : undefined;
+      p!.heading = { id: list.name, br: (phrase.br && i < parts.length - 1) || undefined, accent, text: true };
+    });
+  }
 }
 
 /* ------------------------ schema for data lists ------------------------ */
@@ -182,7 +370,13 @@ function schemaFor(name: string, label: string, v: unknown, key?: string): Field
     const urlish = key && ((IMAGE_KEYS.test(key) && LOOKS_MEDIA.test(v)) || (v === "" && EMPTY_IMAGE_KEYS.test(key)) || (HREF_KEYS.test(key) && LOOKS_URL.test(v)));
     if (!isContentString(v, key) && !urlish) return null;
     if (key && HREF_KEYS.test(key) && !LOOKS_URL.test(v) && /^[MmLlHhVvCcSsQqTtAaZz]/.test(v.trim())) return null; // SVG path data
-    return stringField(name, label, v, { key });
+    const f = stringField(name, label, v, { key });
+    if ((f.type === "text" || f.type === "textarea") && /<(span|b|strong|em|br)\b/i.test(v)) {
+      Object.assign(f, { type: "richinline", max: 5000 });
+      const accents = [...new Set([...v.matchAll(/<span class="([^"]+)">/g)].map((m) => m[1]))].slice(0, 4);
+      if (accents.length) f.accents = accents;
+    }
+    return f;
   }
   if (typeof v === "number") return key && NUMERIC_CONTENT_KEYS.has(key) ? { name, label, type: "number" } : null;
   if (Array.isArray(v)) {
@@ -195,7 +389,9 @@ function schemaFor(name: string, label: string, v: unknown, key?: string): Field
       const fields: Field[] = [];
       for (const item of items as Record<string, unknown>[]) {
         for (const [k, val] of Object.entries(item)) {
-          if (fields.some((f) => f.name === k) || NON_CONTENT_KEYS.has(k) || STYLE_KEY.test(k)) continue;
+          const seen = fields.find((f) => f.name === k);
+          if (seen?.type === "text" && typeof val === "string" && val.includes("\n")) Object.assign(seen, { type: "textarea", max: 5000 });
+          if (seen || NON_CONTENT_KEYS.has(k) || STYLE_KEY.test(k)) continue;
           const f = schemaFor(k, words(k), val, k);
           if (f) fields.push(f);
         }
@@ -254,7 +450,7 @@ function resolveImport(from: string, spec: string): string | null {
 function analyse(sf: SourceFile): FileInfo {
   const file = sf.getFilePath();
   const base = path.basename(file).replace(/\.tsx?$/, "");
-  const items: { pos: number; field: Field; def: unknown }[] = [];
+  const items: { pos: number; field: Field; def: unknown; call?: Node; node?: Node }[] = [];
   const icons = lucideNames(sf);
   const iconField = (n: Node, k: string, ident: Node | undefined) => {
     const name = ident && Node.isIdentifier(ident) ? icons.get(ident.getText()) : undefined;
@@ -293,7 +489,8 @@ function analyse(sf: SourceFile): FileInfo {
         const accents = [...new Set([...value.matchAll(/<span class="([^"]+)">/g)].map((m) => m[1]).filter((c) => /(^|\s)(text-|bg-|from-|italic|underline|font-)/.test(c)))].slice(0, 4);
         if (accents.length) field.accents = accents;
       }
-      items.push({ pos: n.getStart(), field, def: value });
+      // only visible text of an element, not an attribute (alt, placeholder…)
+      items.push({ pos: n.getStart(), field, def: value, call: hint.attr ? undefined : n, node: n });
     } else if (callee === "useCmsData" && d && Node.isIdentifier(d)) {
       const decl = sf.getVariableDeclaration(d.getText());
       const value = injectIcons(decl?.getInitializer(), staticValue(stripWrappers(decl?.getInitializer())), icons);
@@ -303,6 +500,8 @@ function analyse(sf: SourceFile): FileInfo {
       items.push({ pos: n.getStart(), field: f, def: pick(f, value) });
     }
   });
+  markHeadings(sf, base, items);
+  markPhrases(sf, base, items);
   // one field per key (a key can appear in several components of the same file)
   const seen = new Set<string>();
   const fields: Field[] = [];
@@ -317,6 +516,7 @@ function analyse(sf: SourceFile): FileInfo {
     .getImportDeclarations()
     .map((d) => resolveImport(file, d.getModuleSpecifierValue()))
     .filter((p): p is string => !!p && p.startsWith(path.normalize(COMPONENTS)) && !p.includes(`${path.sep}layout${path.sep}`));
+  markListPhrases(fields);
   return { base, fields, defaults, imports };
 }
 
@@ -324,10 +524,11 @@ function analyse(sf: SourceFile): FileInfo {
 
 const project = new Project({ compilerOptions: { jsx: ts.JsxEmit.Preserve }, skipAddingFilesFromTsConfig: true });
 const infos = new Map<string, FileInfo>();
+const sources = new Map<string, SourceFile>();
 for (const f of walk(COMPONENTS)) {
   const sf = project.addSourceFileAtPath(f);
   infos.set(path.normalize(f), analyse(sf));
-  project.removeSourceFile(sf);
+  sources.set(path.normalize(f), sf);
 }
 const byBase = new Map([...infos.entries()].map(([p, i]) => [i.base, p]));
 
@@ -346,16 +547,31 @@ for (const comp of [...components].sort()) {
     order.push(p);
     for (const i of infos.get(p)?.imports ?? []) if (infos.has(i)) queue.push(i);
   }
+  const known = new Map<string, LayoutInfo>();
+  for (const p of order) {
+    const info = infos.get(p)!;
+    for (const f of info.fields) {
+      if (!known.has(f.name)) known.set(f.name, { type: f.type, label: f.type === "icon" ? f.label : listLabel(f.label), value: info.defaults[f.name], headingId: f.heading?.id });
+    }
+  }
+  const { layout, used } = sectionLayout({ root, sources, resolve: resolveImport, info: known });
   const groups: Field[] = [];
   const defaults: Record<string, unknown> = {};
   for (const p of order) {
     const info = infos.get(p)!;
-    if (!info.fields.length) continue;
-    groups.push({ name: `g__${info.base}`, label: groups.length === 0 ? words(info.base) : `${words(info.base)} (inner part)`, type: "group", flat: true, fields: info.fields });
-    Object.assign(defaults, info.defaults);
-    totalFields += info.fields.length;
+    // a shared file offers many pieces: keep only the fields of those this section really renders
+    const fields = p !== root && layout ? info.fields.filter((f) => used.has(f.name)) : info.fields;
+    if (!fields.length) continue;
+    groups.push({ name: `g__${info.base}`, label: groups.length === 0 ? words(info.base) : `${words(info.base)} (inner part)`, type: "group", flat: true, fields });
+    for (const f of fields) {
+      if (info.defaults[f.name] !== undefined) defaults[f.name] = info.defaults[f.name];
+    }
+    totalFields += fields.length;
   }
-  if (groups.length) out[comp] = { fields: groups, defaults };
+  if (groups.length) {
+    if (layout) groups[0].layout = layout;
+    out[comp] = { fields: groups, defaults };
+  }
 }
 writeFileSync(OUT, JSON.stringify(out));
 console.log(`Wrote editable fields for ${Object.keys(out).length} section components (${totalFields} fields) -> ${path.relative(process.cwd(), OUT)}`);

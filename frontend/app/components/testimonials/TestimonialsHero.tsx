@@ -7,6 +7,8 @@ import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowDown, ChartColumnIncreasing, CodeXml, Heart, Rocket, Star, TrendingUp, Users } from "lucide-react";
 
 const INK = "#0d1b33";
 const TEAL = "#0d9488";
@@ -83,10 +85,10 @@ const ArrowDownIcon = ({ size = 18, color = DEEP_TEAL }: IconProps) => (
 );
 
 const STATS__cms = [
-  { Icon: UsersIcon, value: "200+", label: "Happy Clients" },
-  { Icon: RocketIcon, value: "5+", label: "Years of Impact" },
-  { Icon: BarsIcon, value: "50+", label: "Industries Served" },
-  { Icon: HeartIcon, value: "98%", label: "Client Satisfaction" },
+  { Icon: Users, Art: UsersIcon, value: "200+", label: "Happy Clients" },
+  { Icon: Rocket, Art: RocketIcon, value: "5+", label: "Years of Impact" },
+  { Icon: ChartColumnIncreasing, Art: BarsIcon, value: "50+", label: "Industries Served" },
+  { Icon: Heart, Art: HeartIcon, value: "98%", label: "Client Satisfaction" },
 ];
 
 // client avatars as coloured initials until real client photos are available
@@ -129,7 +131,7 @@ function CodeWindow() {
       <div className="flex h-full">
         <div className="flex flex-col items-center gap-4 border-r border-white/10 px-2.5 py-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-teal-500 shadow-[0_0_16px_rgba(34,211,238,0.6)]">
-            <CodeIcon size={15} color="#fff" />
+            <CmsIcon k="TestimonialsHero__i1" icon={CodeXml} className="h-[15px] w-[15px]" color="#fff"><CodeIcon size={15} color="#fff" /></CmsIcon>
           </span>
           {[0, 1, 2, 3].map((k) => (
             <span key={k} className="h-4 w-4 rounded border border-slate-500/70" />
@@ -181,7 +183,7 @@ function QuoteCard() {
         {rich($t("TestimonialsHero__t1", "ProManage transformed our outdated website into a modern, high-performing platform. Their team understood our goals perfectly and delivered beyond expectations."))}</p>
       <div className="mt-4 flex gap-1" aria-label="5 out of 5 stars">
         {Array.from({ length: 5 }).map((_, i) => (
-          <StarIcon key={i} size={17} />
+          <CmsIcon k="TestimonialsHero__i2" icon={Star} className="h-[17px] w-[17px]" key={i} color="#f59e0b" fill="#f59e0b"><StarIcon size={17} /></CmsIcon>
         ))}
       </div>
       <div className="mt-5 flex items-center gap-3">
@@ -270,13 +272,13 @@ function Showcase() {
         </motion.div>
 
         <FloatTile x={64} y={14} tilt="rotateY(-16deg) rotateZ(-6deg)" delay={0.8}>
-          <CodeIcon size={28} color="#0e7490" />
+          <CmsIcon k="TestimonialsHero__i3" icon={CodeXml} className="h-7 w-7" color="#0e7490"><CodeIcon size={28} color="#0e7490" /></CmsIcon>
         </FloatTile>
         <FloatTile x={520} y={40} size={76} tilt="rotateY(-20deg) rotateZ(6deg)" delay={1}>
-          <TrendIcon size={30} color="#0e7490" />
+          <CmsIcon k="TestimonialsHero__i4" icon={TrendingUp} className="h-[30px] w-[30px]" color="#0e7490"><TrendIcon size={30} color="#0e7490" /></CmsIcon>
         </FloatTile>
         <FloatTile x={30} y={320} size={62} tilt="rotateY(18deg) rotateZ(-8deg)" delay={1.2}>
-          <StarIcon size={26} color="#0e7490" />
+          <CmsIcon k="TestimonialsHero__i5" icon={Star} className="h-[26px] w-[26px]" color="#0e7490" fill="#0e7490"><StarIcon size={26} color="#0e7490" /></CmsIcon>
         </FloatTile>
       </div>
     </div>
@@ -294,7 +296,7 @@ function StatsBar() {
     >
       {STATS.map((s, i) => (
         <div key={s.label} className={`flex items-center justify-center gap-3 px-3 ${i > 0 ? "md:border-l md:border-slate-200" : ""} ${i % 2 === 1 ? "border-l border-slate-200" : ""}`}>
-          <s.Icon size={28} color={DEEP_TEAL} />
+          <ArtIcon icon={s.Icon} art={<s.Art size={28} color={DEEP_TEAL} />} className="h-7 w-7" color={DEEP_TEAL} />
           <span className="leading-tight">
             <span className="block text-[22px] font-bold" style={{ color: INK }}>
               {s.value}
@@ -349,8 +351,7 @@ export default function TestimonialsHero() {
                 >
                   {html($t("TestimonialsHero__t12", "200+"))}</span>
                 <span className="text-[14px] leading-snug text-slate-600">
-                  {html($t("TestimonialsHero__t13", "Happy clients"))}<br />
-                  worldwide
+                  {rich($t("TestimonialsHero__t13m", "Happy clients<br>worldwide"))}
                 </span>
               </span>
             </motion.div>
@@ -364,7 +365,7 @@ export default function TestimonialsHero() {
                 className="mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-[0_12px_24px_-12px_rgba(13,27,51,0.45)] ring-1 ring-teal-100 transition hover:translate-y-0.5"
               >
                 <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
-                  <ArrowDownIcon />
+                  <CmsIcon k="TestimonialsHero__i6" icon={ArrowDown} className="h-[18px] w-[18px]" color={DEEP_TEAL}><ArrowDownIcon /></CmsIcon>
                 </motion.span>
               </Link>
             </motion.div>

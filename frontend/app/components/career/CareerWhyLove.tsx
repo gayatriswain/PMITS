@@ -61,19 +61,19 @@ const REASONS__cms = [
   {
     Icon: RocketIcon,
     lead: "Build with",
-    accent: "Purpose",
+    highlight: "Purpose",
     desc: "Work on meaningful projects that solve real business challenges and create lasting impact.",
   },
   {
     Icon: TeamIcon,
     lead: "Grow",
-    accent: "Everyday",
+    highlight: "Everyday",
     desc: "Learn, upskill and grow with mentors who support and challenge you.",
   },
   {
     Icon: TargetIcon,
     lead: "Make an",
-    accent: "Impact",
+    highlight: "Impact",
     desc: "Your work creates value—for clients, for teams, and for you.",
   },
 ];
@@ -128,7 +128,7 @@ export default function CareerWhyLove() {
   const REASONS = useCmsData("CareerWhyLove__REASONS", REASONS__cms);
   return (
     <section className="relative w-full overflow-hidden bg-white">
-      <Container className="relative z-10 pt-16 lg:pt-20">
+      <Container className="relative z-10 pt-10 lg:pt-14">
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -159,7 +159,7 @@ export default function CareerWhyLove() {
 
         <div className="mx-auto mt-12 flex max-w-[960px] flex-col items-stretch gap-12 md:flex-row md:gap-6">
           {REASONS.map((r, i) => (
-            <div key={r.accent} className="contents">
+            <div key={r.highlight} className="contents">
               {i > 0 && <Divider />}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -170,7 +170,7 @@ export default function CareerWhyLove() {
               >
                 <ReasonIcon Icon={r.Icon} delay={0.4 + i * 0.15} />
                 <h3 className="text-h6 mt-5 font-bold" style={{ color: INK }}>
-                  {r.lead} <span style={{ color: TEAL }}>{r.accent}</span>
+                  {r.lead} <span style={{ color: TEAL }}>{r.highlight}</span>
                 </h3>
                 <span className="mt-3 h-[2px] w-8 rounded-full" style={{ backgroundColor: TEAL }} />
                 <p className="text-small mt-4 max-w-[250px] text-slate-600">{r.desc}</p>

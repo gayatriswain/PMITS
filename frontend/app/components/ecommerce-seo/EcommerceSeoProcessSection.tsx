@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Search, ShoppingBag, Code, Pen, Star, Link2, CheckCircle2 } from "lucide-react";
+import { Search, ShoppingBag, Code, Pen, Star, Link2, CheckCircle2, Rocket, ArrowRight, Target, ChartColumn, ClipboardList, User } from "lucide-react";
 import { motion, useAnimation, useInView } from "framer-motion";
 import { useCmsText } from "@/components/cms/SectionContent";
 import Link from "next/link";
@@ -11,11 +11,11 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 export default function EcommerceSeoProcessSection() {
   const $t = useCmsText();
   return (
-    <section className="py-10 sm:py-16 lg:py-24 bg-white relative overflow-hidden">
+    <section className="py-8 sm:py-10 lg:py-14 bg-white relative overflow-hidden">
       <div className="max-w-[1640px] mx-auto relative z-10 px-5">
         
         {/* Header */}
-        <div className="text-center mb-8 sm:mb-16">
+        <div className="text-center mb-8 sm:mb-10">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px w-8 bg-slate-300"></div>
             <span className="text-[13px] font-bold text-[#0f766e] tracking-[0.2em] uppercase">{html($t("EcommerceSeoProcessSection__t1", "What We Do"))}</span>
@@ -214,10 +214,10 @@ export default function EcommerceSeoProcessSection() {
           </div>
           
           <div className="lg:w-3/4 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <FeatureItem icon="🎯" title={$t("EcommerceSeoProcessSection__t25", "Integrated Strategy")} desc={$t("EcommerceSeoProcessSection__t26", "All SEO areas aligned for maximum impact.")} />
-            <FeatureItem icon="📊" title={$t("EcommerceSeoProcessSection__t27", "Data-Driven Decisions")} desc={$t("EcommerceSeoProcessSection__t28", "We act on data, not guesswork.")} />
-            <FeatureItem icon="📋" title={$t("EcommerceSeoProcessSection__t29", "Transparent Reporting")} desc={$t("EcommerceSeoProcessSection__t30", "Clear insights. Real results.")} />
-            <FeatureItem icon="👤" title={$t("EcommerceSeoProcessSection__t31", "Ecommerce Specialists")} desc={$t("EcommerceSeoProcessSection__t32", "We understand stores, customers and conversions.")} />
+            <FeatureItem icon={<CmsIcon k="EcommerceSeoProcessSection__art1" icon={Target} size={24} className="text-[#0f766e]">🎯</CmsIcon>} title={$t("EcommerceSeoProcessSection__t25", "Integrated Strategy")} desc={$t("EcommerceSeoProcessSection__t26", "All SEO areas aligned for maximum impact.")} />
+            <FeatureItem icon={<CmsIcon k="EcommerceSeoProcessSection__art2" icon={ChartColumn} size={24} className="text-[#0f766e]">📊</CmsIcon>} title={$t("EcommerceSeoProcessSection__t27", "Data-Driven Decisions")} desc={$t("EcommerceSeoProcessSection__t28", "We act on data, not guesswork.")} />
+            <FeatureItem icon={<CmsIcon k="EcommerceSeoProcessSection__art3" icon={ClipboardList} size={24} className="text-[#0f766e]">📋</CmsIcon>} title={$t("EcommerceSeoProcessSection__t29", "Transparent Reporting")} desc={$t("EcommerceSeoProcessSection__t30", "Clear insights. Real results.")} />
+            <FeatureItem icon={<CmsIcon k="EcommerceSeoProcessSection__art4" icon={User} size={24} className="text-[#0f766e]">👤</CmsIcon>} title={$t("EcommerceSeoProcessSection__t31", "Ecommerce Specialists")} desc={$t("EcommerceSeoProcessSection__t32", "We understand stores, customers and conversions.")} />
           </div>
         </div>
 
@@ -229,7 +229,7 @@ export default function EcommerceSeoProcessSection() {
           
           <div className="flex flex-col items-start sm:flex-row sm:items-center gap-4 sm:gap-6 relative z-10">
             <div className="w-16 h-16 rounded-full border-2 border-white/20 flex items-center justify-center shrink-0 bg-white/5">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 3.86-12A22 22 0 0 1 12 15z"/><path d="m15 12-3-3a22 22 0 0 1 12-3.86A22 22 0 0 1 15 12z"/></svg>
+              <CmsIcon k="EcommerceSeoProcessSection__ic1" icon={Rocket} size={28} strokeWidth={2} />
             </div>
             <div>
               <h3 className="text-h4 font-bold mb-2">{html($t("EcommerceSeoProcessSection__t33", "Ready to Grow Your Store?"))}</h3>
@@ -238,7 +238,7 @@ export default function EcommerceSeoProcessSection() {
           </div>
           
           <Link href={$t("EcommerceSeoProcessSection__u1", "/contact")} className="bg-white text-[#0f766e] font-bold px-5 sm:px-8 py-4 rounded-xl flex w-full justify-center sm:w-auto items-center gap-2 hover:bg-slate-50 transition-colors shrink-0 relative z-10 shadow-lg">
-            {$t("EcommerceSeoProcessSection__t35", "Get My Free SEO Strategy")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            {$t("EcommerceSeoProcessSection__t35", "Get My Free SEO Strategy")}<CmsIcon k="EcommerceSeoProcessSection__ic2" icon={ArrowRight} size={18} strokeWidth={2.5} />
           </Link>
         </div>
 
@@ -285,7 +285,7 @@ function IconNode({ icon, angle }: { icon: React.ReactNode, angle: number }) {
   );
 }
 
-function FeatureItem({ icon, title, desc }: { icon: string, title: string, desc: string }) {
+function FeatureItem({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) {
   return (
     <div className="flex items-start gap-3">
       <div className="text-2xl mt-1">{icon}</div>
@@ -310,8 +310,8 @@ function SearchIntentUI() {
         </div>
         <div className="text-[7.5px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoProcessSection__t37", "People also search for"))}</div>
         <div className="flex gap-1 overflow-hidden flex-wrap mb-2">
-          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">wireless</span>
-          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">bluetooth</span>
+          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__wireless", "wireless"))}</span>
+          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__bluetooth", "bluetooth"))}</span>
           <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__t38", "over ear"))}</span>
           <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__t39", "noise cancelling"))}</span>
         </div>
@@ -464,12 +464,7 @@ function SchemaUI() {
     >
       <div className="flex items-center gap-1.5 mb-2">
         {/* Google G Logo */}
-        <svg viewBox="0 0 24 24" width="13" height="13">
-          <path fill="#4285F4" d="M23.74 12.27c0-.86-.07-1.68-.22-2.47H12v4.67h6.58a6.3 6.3 0 0 1-2.73 4.14v3.42h4.42c2.58-2.38 4.07-5.88 4.07-9.76z" />
-          <path fill="#34A853" d="M12 24c3.31 0 6.08-1.1 8.11-2.97l-4.42-3.42c-1.1.74-2.51 1.18-4.07 1.18-3.13 0-5.78-2.11-6.72-4.96H.32v3.5A12.02 12.02 0 0 0 12 24z" />
-          <path fill="#FBBC05" d="M5.28 14.83a7.2 7.2 0 0 1 0-4.66v-3.5H.32a11.96 11.96 0 0 0 0 11.66l4.96-3.5z" />
-          <path fill="#EA4335" d="M12 4.79c1.8 0 3.42.62 4.69 1.83l3.52-3.52C18.08 1.1 15.31 0 12 0 7.37 0 3.32 2.65.32 6.67l4.96 3.5c.94-2.85 3.59-4.96 6.72-4.96z" />
-        </svg>
+        <img src={$t("EcommerceSeoProcessSection__logoGoogle", "/ecommerce-seo/google-mark.svg")} alt="" width={13} height={13} className="shrink-0 object-contain" />
         <span className="h-1.5 w-16 bg-slate-100 rounded"></span>
       </div>
       <div className="flex items-center gap-0.5 mb-1.5">

@@ -178,7 +178,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
   return (
     <section
       id="send-profile"
-      className="relative w-full overflow-hidden pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-28 lg:pb-36"
+      className="relative w-full overflow-hidden pt-10 lg:pt-14 pb-12 lg:pb-16"
       style={{
         backgroundImage: "url('/career4.webp')",
         backgroundSize: "cover",
@@ -700,10 +700,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                               </div>
                               <div className="text-left">
                                 <p className="text-small text-slate-700">
-                                  {rich($t("CareerSendProfile__t45", "Drag & drop your file here or"))}{" "}
-                                  <span className="text-[#008f9c] font-bold underline decoration-[#00a8b5] underline-offset-2">
-                                    browse
-                                  </span>
+                                  {rich($t("CareerSendProfile__t45m", "Drag & drop your file here or <span class=\"text-[#008f9c] font-bold underline decoration-[#00a8b5] underline-offset-2\">browse</span>"))}
                                 </p>
                               </div>
                             </div>

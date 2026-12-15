@@ -7,6 +7,7 @@ import { api, qs } from "@/lib/client/api";
 import { RESOURCE_UI } from "@/lib/client/resources";
 import { Badge, Button, Card, EmptyState, PageHeader, Pagination, PerPage, SearchInput, Select, Spinner, fmtDate, useConfirm, usePerPage, useToast } from "./ui";
 import { Thumb } from "./MediaPicker";
+import { BlogImportExport } from "./BlogImportExport";
 
 type Row = Record<string, unknown> & { _id: string };
 const FRONT = process.env.NEXT_PUBLIC_FRONTEND_URL || "http://localhost:3000";
@@ -94,13 +95,16 @@ export function ResourceList({ name, canWrite, canDelete }: { name: string; canW
         description={ui.description}
         crumbs={[{ label: "Dashboard", href: "/admin" }, { label: ui.label }]}
         actions={
-          canWrite && (
-            <Link href={`/admin/content/${name}/new`}>
-              <Button>
-                <Plus className="h-4 w-4" /> New {ui.singular}
-              </Button>
-            </Link>
-          )
+          <div className="flex flex-wrap items-center gap-2">
+            {name === "blogs" && <BlogImportExport canWrite={canWrite} exportFilters={{ status: filters.status ?? "", category: filters.categories ?? "", q }} onDone={load} />}
+            {canWrite && (
+              <Link href={`/admin/content/${name}/new`}>
+                <Button>
+                  <Plus className="h-4 w-4" /> New {ui.singular}
+                </Button>
+              </Link>
+            )}
+          </div>
         }
       />
       <Card className="overflow-hidden [&>div]:p-0">

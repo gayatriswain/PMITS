@@ -6,38 +6,40 @@ import { animate, motion, useReducedMotion } from "framer-motion";
 import { BC, Icon, ScreenOverlay, Sneaker, Swoosh, ease, fadeUp, heading, useSeen, useWidth, type IconName } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { Briefcase, ChartColumn, LayoutGrid, Lock, Puzzle, Rocket, Settings, ShoppingCart, Store, TrendingUp, Users, Zap, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 /* Monitor screen corners in the image's natural pixels (TL, TR, BR, BL). */
 const MON_QUAD: [[number, number], [number, number], [number, number], [number, number]] = [[445, 292], [1085, 252], [1068, 856], [400, 830]];
 const IW = BC.monitor.w, IH = BC.monitor.h;
 
-const points__cms: { title: string; text: string; icon: IconName }[] = [
-  { title: "Everything You Need to Sell Online", text: "Storefront, checkout, payments, shipping, and more.", icon: "store" },
-  { title: "Built for Growth", text: "From startups to global brands, scale without limits.", icon: "chart" },
-  { title: "Easy to Use", text: "No complex setup. Launch and manage with ease.", icon: "bolt" },
-  { title: "Open and Flexible", text: "Customize your store and integrate with the tools you love.", icon: "puzzle" },
+const points__cms: { title: string; text: string; icon: IconName; Icon: LucideIcon }[] = [
+  { title: "Everything You Need to Sell Online", text: "Storefront, checkout, payments, shipping, and more.", icon: "store", Icon: Store },
+  { title: "Built for Growth", text: "From startups to global brands, scale without limits.", icon: "chart", Icon: ChartColumn },
+  { title: "Easy to Use", text: "No complex setup. Launch and manage with ease.", icon: "bolt", Icon: Zap },
+  { title: "Open and Flexible", text: "Customize your store and integrate with the tools you love.", icon: "puzzle", Icon: Puzzle },
 ];
 
 /* Tiles around the monitor: [x, y] = top-left in image pixels, side for connector direction. */
-const tiles__cms: { label: [string, string]; icon: IconName; x: number; y: number; side: "l" | "r" }[] = [
-  { label: ["Beautiful", "Storefronts"], icon: "store", x: 190, y: 285, side: "l" },
-  { label: ["Secure", "Payments"], icon: "lock", x: 190, y: 505, side: "l" },
-  { label: ["Shipping", "Made Easy"], icon: "rocket", x: 190, y: 720, side: "l" },
-  { label: ["Customer", "Management"], icon: "users", x: 1150, y: 250, side: "r" },
-  { label: ["Powerful", "Analytics"], icon: "trend", x: 1150, y: 490, side: "r" },
-  { label: ["100+", "Integrations"], icon: "grid", x: 1150, y: 720, side: "r" },
+const tiles__cms: { label: [string, string]; icon: IconName; Icon: LucideIcon; x: number; y: number; side: "l" | "r" }[] = [
+  { label: ["Beautiful", "Storefronts"], icon: "store", Icon: Store, x: 190, y: 285, side: "l" },
+  { label: ["Secure", "Payments"], icon: "lock", Icon: Lock, x: 190, y: 505, side: "l" },
+  { label: ["Shipping", "Made Easy"], icon: "rocket", Icon: Rocket, x: 190, y: 720, side: "l" },
+  { label: ["Customer", "Management"], icon: "users", Icon: Users, x: 1150, y: 250, side: "r" },
+  { label: ["Powerful", "Analytics"], icon: "trend", Icon: TrendingUp, x: 1150, y: 490, side: "r" },
+  { label: ["100+", "Integrations"], icon: "grid", Icon: LayoutGrid, x: 1150, y: 720, side: "r" },
 ];
 const TILE_W = 128, TILE_H = 150;
 
-const menu__cms: { label: string; icon: IconName }[] = [
-  { label: "Home", icon: "store" },
-  { label: "Products", icon: "briefcase" },
-  { label: "Orders", icon: "cart" },
-  { label: "Customers", icon: "users" },
-  { label: "Analytics", icon: "chart" },
-  { label: "Marketing", icon: "rocket" },
-  { label: "Apps", icon: "grid" },
-  { label: "Settings", icon: "cog" },
+const menu__cms: { label: string; icon: IconName; Icon: LucideIcon }[] = [
+  { label: "Home", icon: "store", Icon: Store },
+  { label: "Products", icon: "briefcase", Icon: Briefcase },
+  { label: "Orders", icon: "cart", Icon: ShoppingCart },
+  { label: "Customers", icon: "users", Icon: Users },
+  { label: "Analytics", icon: "chart", Icon: ChartColumn },
+  { label: "Marketing", icon: "rocket", Icon: Rocket },
+  { label: "Apps", icon: "grid", Icon: LayoutGrid },
+  { label: "Settings", icon: "cog", Icon: Settings },
 ];
 
 function useCount(to: number, start: boolean, delay = 0) {
@@ -79,7 +81,7 @@ function Dashboard({ seen }: { seen: boolean }) {
             <li key={m.label} className="relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px]">
               {/* no layoutId here: layout animations mis-measure inside the matrix3d-transformed screen */}
               <span className={`absolute inset-0 rounded-lg bg-gradient-to-r from-[#2348e6] to-[#3b6cf6] transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} />
-              <Icon name={m.icon} className="relative h-5 w-5" />
+              <Icon name={m.icon} pick={m.Icon} className="relative h-5 w-5" />
               <span className="relative">{m.label}</span>
             </li>
           ))}
@@ -92,7 +94,7 @@ function Dashboard({ seen }: { seen: boolean }) {
           <div className="flex items-center gap-5 text-[13px] text-slate-600">
             {[$t("BigCommerceAllInOne__t6", "Products"), $t("BigCommerceAllInOne__t7", "Orders"), $t("BigCommerceAllInOne__t8", "Customers"), $t("BigCommerceAllInOne__t9", "Analytics")].map((t) => <span key={t}>{t}</span>)}
             <span className="relative text-[#0d1b45]">
-              <Icon name="cart" className="h-6 w-6" />
+              <CmsIcon k="BigCommerceAllInOne__i1" icon={ShoppingCart} className="h-6 w-6"><Icon name="cart" className="h-6 w-6" /></CmsIcon>
               <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#2348e6] text-[10px] font-bold text-white">{html($t("BigCommerceAllInOne__t10", "3"))}</span>
             </span>
           </div>
@@ -148,10 +150,10 @@ export default function BigCommerceAllInOne() {
   const seen = useSeen(stageRef, 0.25);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#f3f6fd] via-[#f5f8fe] to-[#eaf0fb] py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#f3f6fd] via-[#f5f8fe] to-[#eaf0fb] py-8 sm:py-16">
       <svg aria-hidden className="pointer-events-none absolute -left-24 bottom-0 hidden h-[420px] w-[420px] text-white lg:block" viewBox="0 0 200 200"><circle cx="60" cy="140" r="120" fill="currentColor" opacity="0.6" /></svg>
       <div className="relative mx-auto w-full max-w-[1640px] px-5">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-6">
+        <div className="grid items-center gap-3 sm:gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-6">
           {/* copy */}
           <div>
             <motion.p variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-caption flex items-center gap-3 font-semibold uppercase tracking-[0.25em] text-[#0d8f9a]">
@@ -178,7 +180,7 @@ export default function BigCommerceAllInOne() {
               {points.map((p, i) => (
                 <motion.li key={p.title} variants={fadeUp} custom={2.5 + i * 0.5} initial="hidden" whileInView="show" viewport={{ once: true }} className="group flex items-start gap-5 py-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white bg-white text-[#2348e6] shadow-[0_10px_24px_-14px_rgba(35,72,230,0.6)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
-                    <Icon name={p.icon} className="h-6 w-6" />
+                    <Icon name={p.icon} pick={p.Icon} className="h-6 w-6" />
                   </span>
                   <span>
                     <span className={`${heading.className} block text-[17px] font-semibold text-[#0b1a4a]`}>{p.title}</span>
@@ -190,8 +192,8 @@ export default function BigCommerceAllInOne() {
           </div>
 
           {/* monitor */}
-          <div ref={stageRef} className="relative">
-            <div ref={boxRef} className="relative mx-auto aspect-[1314/1197] w-full max-w-[760px] 2xl:max-w-[860px]">
+          <div ref={stageRef} className="relative max-sm:overflow-hidden">
+            <div ref={boxRef} className="relative left-1/2 mx-auto aspect-[1314/1197] w-[142%] -translate-x-1/2 max-sm:-my-[11%] sm:left-0 sm:w-full sm:max-w-[760px] sm:translate-x-0 2xl:max-w-[860px]">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={seen ? { opacity: 1, y: 0 } : undefined}
@@ -244,7 +246,7 @@ export default function BigCommerceAllInOne() {
                     whileHover={{ scale: 1.08 }}
                     className="flex flex-col items-center rounded-2xl border border-white bg-white/90 px-1 py-3 text-center shadow-[0_16px_32px_-18px_rgba(35,72,230,0.5)] backdrop-blur"
                   >
-                    <Icon name={t.icon} className="h-[clamp(20px,2.4vw,30px)] w-[clamp(20px,2.4vw,30px)] text-[#2348e6]" />
+                    <Icon name={t.icon} pick={t.Icon} className="h-[clamp(20px,2.4vw,30px)] w-[clamp(20px,2.4vw,30px)] text-[#2348e6]" />
                     <span className="mt-1.5 text-[clamp(9px,0.8vw,11.5px)] font-semibold leading-tight text-[#0b1a4a]">
                       {t.label[0]}
                       <br />

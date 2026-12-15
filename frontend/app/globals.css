@@ -397,6 +397,18 @@
 }
 
 /* Rich text coming from the CMS editor (blog articles, builder text blocks). */
+/* hand-drawn line under a coloured word of a heading (used inside CMS text) */
+.hero-swoosh { position: relative; display: inline-block; }
+.hero-swoosh::after {
+  content: "";
+  position: absolute;
+  left: -8%;
+  bottom: -12px;
+  width: 112%;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 10C70 3 200 1 298 8' fill='none' stroke='%230d9488' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
 .cms-prose { color: #334155; font-size: var(--fs-body); line-height: 1.7; }
 .cms-prose > * + * { margin-top: 1.15em; }
 .cms-prose h2 { font-family: var(--font-heading); color: #0f2333; font-size: var(--fs-h4); line-height: 1.25; font-weight: 700; margin-top: 2em; }

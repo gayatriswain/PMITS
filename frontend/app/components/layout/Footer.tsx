@@ -214,36 +214,40 @@ export default async function Footer() {
             </div>
           </div>
 
-          {/* Link columns */}
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4">
+          {/* Link columns: on phones a single card split into a 2 x 2 menu; open columns from sm up */}
+          <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_16px_36px_-24px_rgba(19,42,67,0.35)] sm:grid-cols-4 sm:gap-x-4 sm:gap-y-10 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none">
             {columns.map((col) => (
-              <div key={col.title}>
+              <div key={col.title} className="min-w-0 border-slate-100 px-3.5 py-5 max-sm:even:border-l max-sm:[&:nth-child(n+3)]:border-t sm:p-0">
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: TEAL }} />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: TEAL }} />
                   <h4 className="text-xs font-bold tracking-[0.15em]" style={{ color: NAVY }}>
                     {col.title.toUpperCase()}
                   </h4>
                 </div>
-                <div className="mt-1 h-px w-5" style={{ backgroundColor: TEAL }} />
-                <ul className="mt-4 flex flex-col gap-6">
-                  {col.links.map(({ label, href }) => (
-                    <li key={label}>
-                      {href ? (
-                        <Link
-                          href={href}
-                          className="flex items-center gap-1 text-sm text-slate-600 transition-colors hover:text-teal-700"
-                        >
+                <div className="mt-1.5 h-0.5 w-6 rounded-full sm:mt-1 sm:h-px sm:w-5" style={{ backgroundColor: TEAL }} />
+                <ul className="mt-3 flex flex-col gap-0.5 sm:mt-4 sm:gap-6">
+                  {col.links.map(({ label, href }) => {
+                    const cls = "flex items-start gap-1.5 py-2 text-[13px] leading-snug text-slate-600 sm:items-center sm:gap-1 sm:py-0 sm:text-sm";
+                    const content = (
+                      <>
+                        <span className="mt-[3px] shrink-0 max-sm:text-teal-600 sm:mt-0">
                           <ChevronRightIcon />
-                          {label}
-                        </Link>
-                      ) : (
-                        <span className="flex items-center gap-1 text-sm text-slate-600">
-                          <ChevronRightIcon />
-                          {label}
                         </span>
-                      )}
-                    </li>
-                  ))}
+                        <span className="min-w-0">{label}</span>
+                      </>
+                    );
+                    return (
+                      <li key={label}>
+                        {href ? (
+                          <Link href={href} className={`${cls} transition-colors hover:text-teal-700 active:text-teal-700`}>
+                            {content}
+                          </Link>
+                        ) : (
+                          <span className={cls}>{content}</span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

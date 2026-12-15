@@ -24,24 +24,24 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import CountUp from "../shared/CountUp";
-import { Inner, LH2, LPill, LS, Panel, Stars, T, ease, heading } from "./LocalSeoShared";
+import { Inner, LH2, LPill, Panel, Stars, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
 
-type Biz = { name: string; rating: number; reviews: number; type: string; dist: string; img: string };
+type Biz = { name: string; rating: number; reviews: string; category: string; distance: string; photo: string };
 type Case = {
   query: string;
   Icon: LucideIcon;
   title: string;
   area: string;
   challenge: string;
-  did: string;
-  views: number;
-  calls: number;
-  directions: number;
+  whatWeDid: string;
+  views: string;
+  calls: string;
+  directions: string;
   keywords: string;
-  list: Biz[];
+  businesses: Biz[];
 };
 
 const CASES__cms: Case[] = [
@@ -51,15 +51,15 @@ const CASES__cms: Case[] = [
     title: "Local Plumbing Business",
     area: "Servicing in Austin, TX",
     challenge: "Low visibility, few calls and minimal website traffic.",
-    did: "Optimized GBP, targeted local keywords, built citations and improved on-page local SEO.",
-    views: 215,
-    calls: 160,
-    directions: 168,
+    whatWeDid: "Optimized GBP, targeted local keywords, built citations and improved on-page local SEO.",
+    views: "215",
+    calls: "160",
+    directions: "168",
     keywords: "12+",
-    list: [
-      { name: "Local Plumbing Business", rating: 4.9, reviews: 256, type: "Plumber", dist: "0.3 mi", img: LS.plumbers[0] },
-      { name: "Competitor A", rating: 4.1, reviews: 120, type: "Plumber", dist: "0.6 mi", img: LS.plumbers[1] },
-      { name: "Competitor B", rating: 3.2, reviews: 83, type: "Plumber", dist: "1.2 mi", img: LS.plumbers[2] },
+    businesses: [
+      { name: "Local Plumbing Business", rating: 4.9, reviews: "256", category: "Plumber", distance: "0.3 mi", photo: "/local-seo/plumber-1.webp" },
+      { name: "Competitor A", rating: 4.1, reviews: "120", category: "Plumber", distance: "0.6 mi", photo: "/local-seo/plumber-2.webp" },
+      { name: "Competitor B", rating: 3.2, reviews: "83", category: "Plumber", distance: "1.2 mi", photo: "/local-seo/plumber-3.webp" },
     ],
   },
   {
@@ -68,15 +68,15 @@ const CASES__cms: Case[] = [
     title: "Neighbourhood Café",
     area: "Serving Downtown Dubai",
     challenge: "Great food but hidden behind bigger chains on Maps.",
-    did: "Rebuilt the profile with fresh photos, menu, posts and a steady review strategy.",
-    views: 240,
-    calls: 132,
-    directions: 190,
+    whatWeDid: "Rebuilt the profile with fresh photos, menu, posts and a steady review strategy.",
+    views: "240",
+    calls: "132",
+    directions: "190",
     keywords: "18+",
-    list: [
-      { name: "Neighbourhood Café", rating: 4.9, reviews: 312, type: "Cafe", dist: "0.2 mi", img: LS.gbpThumbs[0] },
-      { name: "Competitor A", rating: 4.0, reviews: 98, type: "Cafe", dist: "0.5 mi", img: LS.gbpThumbs[1] },
-      { name: "Competitor B", rating: 3.6, reviews: 64, type: "Cafe", dist: "0.9 mi", img: LS.gbpThumbs[2] },
+    businesses: [
+      { name: "Neighbourhood Café", rating: 4.9, reviews: "312", category: "Cafe", distance: "0.2 mi", photo: "/local-seo/gbp-thumb-1.webp" },
+      { name: "Competitor A", rating: 4.0, reviews: "98", category: "Cafe", distance: "0.5 mi", photo: "/local-seo/gbp-thumb-2.webp" },
+      { name: "Competitor B", rating: 3.6, reviews: "64", category: "Cafe", distance: "0.9 mi", photo: "/local-seo/gbp-thumb-3.webp" },
     ],
   },
   {
@@ -85,15 +85,15 @@ const CASES__cms: Case[] = [
     title: "Family Dental Clinic",
     area: "Serving Noida, India",
     challenge: "Patients chose clinics further away that ranked in the local pack.",
-    did: "Service-area pages, local schema, citation clean-up and review requests after visits.",
-    views: 198,
-    calls: 145,
-    directions: 152,
+    whatWeDid: "Service-area pages, local schema, citation clean-up and review requests after visits.",
+    views: "198",
+    calls: "145",
+    directions: "152",
     keywords: "10+",
-    list: [
-      { name: "Family Dental Clinic", rating: 4.8, reviews: 204, type: "Dentist", dist: "0.4 mi", img: "/ai-seo/thumb-2.webp" },
-      { name: "Competitor A", rating: 4.2, reviews: 77, type: "Dentist", dist: "0.8 mi", img: LS.plumbers[1] },
-      { name: "Competitor B", rating: 3.9, reviews: 41, type: "Dentist", dist: "1.4 mi", img: LS.plumbers[2] },
+    businesses: [
+      { name: "Family Dental Clinic", rating: 4.8, reviews: "204", category: "Dentist", distance: "0.4 mi", photo: "/ai-seo/thumb-2.webp" },
+      { name: "Competitor A", rating: 4.2, reviews: "77", category: "Dentist", distance: "0.8 mi", photo: "/local-seo/plumber-2.webp" },
+      { name: "Competitor B", rating: 3.9, reviews: "41", category: "Dentist", distance: "1.4 mi", photo: "/local-seo/plumber-3.webp" },
     ],
   },
   {
@@ -102,15 +102,15 @@ const CASES__cms: Case[] = [
     title: "Boutique Hair Salon",
     area: "Serving Gurugram, India",
     challenge: "Bookings depended on walk-ins; almost no calls from Google.",
-    did: "Optimized categories and services, weekly offers posts and a booking-ready website.",
-    views: 226,
-    calls: 171,
-    directions: 140,
+    whatWeDid: "Optimized categories and services, weekly offers posts and a booking-ready website.",
+    views: "226",
+    calls: "171",
+    directions: "140",
     keywords: "15+",
-    list: [
-      { name: "Boutique Hair Salon", rating: 4.9, reviews: 188, type: "Salon", dist: "0.3 mi", img: "/ai-seo/thumb-4.webp" },
-      { name: "Competitor A", rating: 4.3, reviews: 102, type: "Salon", dist: "0.7 mi", img: LS.gbpThumbs[2] },
-      { name: "Competitor B", rating: 3.8, reviews: 59, type: "Salon", dist: "1.1 mi", img: LS.plumbers[1] },
+    businesses: [
+      { name: "Boutique Hair Salon", rating: 4.9, reviews: "188", category: "Salon", distance: "0.3 mi", photo: "/ai-seo/thumb-4.webp" },
+      { name: "Competitor A", rating: 4.3, reviews: "102", category: "Salon", distance: "0.7 mi", photo: "/local-seo/gbp-thumb-3.webp" },
+      { name: "Competitor B", rating: 3.8, reviews: "59", category: "Salon", distance: "1.1 mi", photo: "/local-seo/plumber-2.webp" },
     ],
   },
 ];
@@ -211,21 +211,21 @@ export default function LocalSeoResults() {
               </p>
               <AnimatePresence mode="wait">
                 <motion.ul key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease }} className="mt-3 space-y-2">
-                  {c.list.map((b, k) => (
+                  {c.businesses.map((b, k) => (
                     <li
                       key={b.name}
                       className={`flex items-center gap-3 rounded-xl p-2.5 ${k === 0 ? "border-2 border-[#14a39a] bg-white shadow-[0_12px_28px_-18px_rgba(15,118,110,.6)]" : "border border-transparent"}`}
                     >
                       <span className="relative h-16 w-[72px] 2xl:h-20 2xl:w-24 shrink-0 overflow-hidden rounded-lg">
-                        <Image src={b.img} alt="" fill sizes="72px" className="object-cover" />
+                        <Image src={b.photo} alt="" fill sizes="72px" className="object-cover" />
                       </span>
                       <span className="min-w-0 flex-1 text-[12px] text-slate-500 2xl:text-[13.5px]">
                         <span className="block truncate text-[14px] font-semibold text-[#0b1b33] 2xl:text-[16px]">{b.name}</span>
                         <span className="flex items-center gap-1">
-                          {b.rating} <Stars n={Math.round(b.rating)} className="h-3 w-3" /> ({b.reviews}) · {b.type}
+                          {b.rating} <Stars n={Math.round(b.rating)} className="h-3 w-3" /> ({b.reviews}) · {b.category}
                         </span>
                         <span>
-                          {b.dist} · <span className="text-green-600">{html($t("LocalSeoResults__t12", "Open"))}</span> {html($t("LocalSeoResults__t13", "· Closes 7 PM"))}</span>
+                          {b.distance} · <span className="text-green-600">{html($t("LocalSeoResults__t12", "Open"))}</span> {html($t("LocalSeoResults__t13", "· Closes 7 PM"))}</span>
                       </span>
                       <span className="hidden gap-3 text-center text-[10.5px] text-slate-500 sm:flex">
                         {[
@@ -265,7 +265,7 @@ export default function LocalSeoResults() {
                   <div className="space-y-4">
                     {[
                       { I: cmsIcon("LocalSeoResults__i9", Target), h: $t("LocalSeoResults__t17", "Challenge"), t: c.challenge },
-                      { I: cmsIcon("LocalSeoResults__i10", Zap), h: $t("LocalSeoResults__t18", "What We Did"), t: c.did },
+                      { I: cmsIcon("LocalSeoResults__i10", Zap), h: $t("LocalSeoResults__t18", "What We Did"), t: c.whatWeDid },
                     ].map(({ I, h, t }) => (
                       <div key={h} className="flex gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-[#0f766e]">
@@ -302,9 +302,9 @@ export default function LocalSeoResults() {
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-teal-50/70 p-4 sm:grid-cols-4">
                   {[
-                    { I: cmsIcon("LocalSeoResults__i12", Eye), v: c.views, s: "%", l: $t("LocalSeoResults__t26", "More Visibility") },
-                    { I: cmsIcon("LocalSeoResults__i13", Phone), v: c.calls, s: "%", l: $t("LocalSeoResults__t27", "More Calls") },
-                    { I: cmsIcon("LocalSeoResults__i14", Navigation), v: c.directions, s: "%", l: $t("LocalSeoResults__t28", "More Directions") },
+                    { I: cmsIcon("LocalSeoResults__i12", Eye), v: Number(c.views) || 0, s: "%", l: $t("LocalSeoResults__t26", "More Visibility") },
+                    { I: cmsIcon("LocalSeoResults__i13", Phone), v: Number(c.calls) || 0, s: "%", l: $t("LocalSeoResults__t27", "More Calls") },
+                    { I: cmsIcon("LocalSeoResults__i14", Navigation), v: Number(c.directions) || 0, s: "%", l: $t("LocalSeoResults__t28", "More Directions") },
                     { I: cmsIcon("LocalSeoResults__i15", Trophy), v: 3, s: "", l: $t("LocalSeoResults__t29", "Rankings"), p: $t("LocalSeoResults__t30", "Top ") },
                   ].map(({ I, v, s, l, p }) => (
                     <div key={l} className="flex items-center gap-2.5">

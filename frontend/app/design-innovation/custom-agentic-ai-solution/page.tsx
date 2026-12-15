@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AgenticAiHero from "@/app/components/custom-agentic-ai-solution/AgenticAiHero";
 import AgenticAiWorkflow from "@/app/components/custom-agentic-ai-solution/AgenticAiWorkflow";
 import AgenticAiLiveAction from "@/app/components/custom-agentic-ai-solution/AgenticAiLiveAction";
-import AgenticAiFeatures from "@/app/components/custom-agentic-ai-solution/AgenticAiFeatures";
+import CustomCrmSmartTools from "@/app/components/custom-crm-solution/CustomCrmSmartTools";
 import AgenticAiPlatform from "@/app/components/custom-agentic-ai-solution/AgenticAiPlatform";
 import AgenticAiCTA from "@/app/components/custom-agentic-ai-solution/AgenticAiCTA";
 import { cmsMetadata } from "../../../lib/seo";
@@ -30,7 +30,7 @@ export default function CustomAgenticAiSolutionPage() {
           ["hero", <AgenticAiHero key="hero" />],
           ["workflow", <AgenticAiWorkflow key="workflow" />],
           ["live-action", <AgenticAiLiveAction key="live-action" />],
-          ["features", <AgenticAiFeatures key="features" />],
+          ["features", <CustomCrmSmartTools key="features" />],
           ["platform", <AgenticAiPlatform key="platform" />],
           ["cta", <AgenticAiCTA key="cta" />],
         ]}

@@ -63,13 +63,23 @@ type Block =
   | { type: "single"; kind: Kind; sub?: string; field: FieldDef }
   | { type: "button"; text: FieldDef; href: FieldDef }
   | { type: "image"; image: FieldDef; alt: FieldDef }
-  | { type: "joined"; label: string; parts: (JoinPart & { field: FieldDef })[] };
+  | { type: "joined"; label: string; sub?: string; parts: (JoinPart & { field: FieldDef })[] };
 
 /** Walk the fields in page order and pair link+text (buttons) and image+description. */
 function toBlocks(fields: FieldDef[]): Block[] {
   const out: Block[] = [];
+  const joined = new Set<FieldDef>();
   for (let i = 0; i < fields.length; i++) {
     const f = fields[i];
+    if (joined.has(f)) continue;
+    // a heading the website builds from several pieces: one box for all of them
+    const pieces = f.heading ? fields.filter((x) => x.heading?.id === f.heading?.id) : [];
+    if (pieces.length > 1) {
+      pieces.forEach((x) => joined.add(x));
+      const sub = pieces.map((x) => classify(x)).find((x) => x.kind === "heading")?.sub;
+      out.push({ type: "joined", label: f.heading?.text ? "Text" : "Heading", sub, parts: pieces.map((x) => ({ name: x.name, accent: x.heading?.accent, br: x.heading?.br, field: x })) });
+      continue;
+    }
     const c = classify(f);
     // A button's arrow icon sits between its link and its text in the code; look past icons so the
     // link and text still end up side by side (the icons are listed right after the pair).
@@ -145,7 +155,7 @@ function arrange(fields: FieldDef[], layout: SectionLayout) {
   return { rows, options };
 }
 
-const blockKind = (b: Block): Kind => (b.type === "button" ? "button" : b.type === "image" ? "image" : b.type === "joined" ? "heading" : b.kind);
+const blockKind = (b: Block): Kind => (b.type === "button" ? "button" : b.type === "image" ? "image" : b.type === "joined" ? (/heading/i.test(b.label) ? "heading" : "text") : b.kind);
 const blockFields = (b: Block): FieldDef[] =>
   b.type === "button" ? [b.text, b.href] : b.type === "image" ? [b.image, b.alt] : b.type === "joined" ? b.parts.map((p) => p.field) : [b.field];
 const wide = (b: Block) => b.type !== "single" || ["paragraph", "list", "image"].includes(b.kind);
@@ -251,8 +261,36 @@ export function SectionFields({
     ) : null;
   const caption = "mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400";
 
+  /** One box for all pieces of a heading; formatted pieces keep their own editors, stacked. */
+  const joinedBody = (b: Extract<Block, { type: "joined" }>): ReactNode => {
+    const text = (p: { name: string; field: FieldDef }, from: Values) => (p.field.type === "richinline" ? unescapeText(String(from[p.name] ?? "")) : String(from[p.name] ?? ""));
+    const formatted = b.parts.some((p) => /<[a-z]/i.test(`${v[p.name] ?? ""}${defaults[p.name] ?? ""}`));
+    if (formatted)
+      return (
+        <div className="space-y-2">
+          {b.parts.map((p) => (
+            <div key={p.name}>{input(p.field)}</div>
+          ))}
+        </div>
+      );
+    return (
+      <>
+        {/* anchors, so "click the text on the website" still finds this box */}
+        {b.parts.map((p) => (
+          <span key={p.name} data-fpath={prefix ? `${prefix}.${p.name}` : p.name} />
+        ))}
+        <JoinedText
+          label={b.label}
+          parts={b.parts}
+          values={b.parts.map((p) => text(p, v))}
+          defaults={b.parts.map((p) => text(p, defaults))}
+          onChange={(next) => onChange({ ...v, ...Object.fromEntries(b.parts.map((p, i) => [p.name, next[i]])) })}
+        />
+      </>
+    );
+  };
+
   const card = (b: Block): ReactNode => {
-    if (b.type === "joined") return null; // only layouts join fields
     const changed = blockFields(b).some(isEdited);
     const kind = blockKind(b);
     return (
@@ -261,10 +299,12 @@ export function SectionFields({
         className={`min-w-0 rounded-2xl border bg-white p-4 transition ${changed ? "border-amber-300 shadow-[0_0_0_3px_rgba(251,191,36,0.12)]" : "border-slate-200 hover:border-slate-300"} ${wide(b) ? "sm:col-span-2" : ""}`}
       >
         <div className="mb-2.5 flex items-center justify-between gap-2">
-          <Chip kind={kind} sub={b.type === "single" ? b.sub : undefined} />
+          <Chip kind={kind} sub={b.type === "single" || b.type === "joined" ? b.sub : undefined} />
           {changed && editedBadge(b)}
         </div>
-        {b.type === "button" ? (
+        {b.type === "joined" ? (
+          joinedBody(b)
+        ) : b.type === "button" ? (
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr]">
             <div>
               <p className={caption}>Button text</p>
@@ -319,13 +359,7 @@ export function SectionFields({
           {changed && editedBadge(b)}
         </div>
         {b.type === "joined" ? (
-          <JoinedText
-            label={b.label}
-            parts={b.parts}
-            values={b.parts.map((p) => (p.field.type === "richinline" ? unescapeText(String(v[p.name] ?? "")) : String(v[p.name] ?? "")))}
-            defaults={b.parts.map((p) => String(defaults[p.name] ?? ""))}
-            onChange={(next) => onChange({ ...v, ...Object.fromEntries(b.parts.map((p, i) => [p.name, next[i]])) })}
-          />
+          joinedBody(b)
         ) : b.type === "button" ? (
           <div className="@container">
             <div className="grid gap-2 @sm:grid-cols-2">

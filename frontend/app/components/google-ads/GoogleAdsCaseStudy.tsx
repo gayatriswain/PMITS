@@ -241,24 +241,24 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
               >
             
             {/* Left Panel - Info */}
-            <div className="w-full lg:w-[35%] relative flex flex-col overflow-hidden bg-white">
-              <div className="relative z-20 px-6 pt-6 pb-5 lg:px-8 lg:pt-7 flex flex-col">
+            <div className="w-full lg:w-[35%] relative flex flex-col sm:max-lg:flex-row overflow-hidden bg-white">
+              <div className="relative z-20 px-5 pt-6 pb-5 sm:px-6 lg:px-8 lg:pt-7 flex flex-col sm:max-lg:w-[60%] sm:max-lg:shrink-0 sm:max-lg:justify-center">
                 <div>
                   <div className="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 border border-teal-100 text-[#00897b] text-[10px] font-bold tracking-wider uppercase mb-5 shadow-sm">
                     <span>★</span> {isSample ? "Sample Case Study" : html($t("GoogleAdsCaseStudy__t8", "Featured Case Study"))}</div>
                   
-                  <div className="flex items-start gap-6">
+                  <div className="grid grid-cols-[auto_1fr] items-center gap-x-3.5 sm:flex sm:items-start sm:gap-6">
                     <div className="w-14 h-14 bg-[#004e48] rounded-[1.25rem] flex items-center justify-center text-white shadow-[0_8px_16px_rgba(0,78,72,0.2)] shrink-0">
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19v-2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M4 15V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M9 22h6"/></svg>
                     </div>
                     
-                    <div>
-                      <p className="text-[#00897b] text-[11px] font-bold tracking-[0.15em] uppercase mb-4 mt-1">{story.eyebrow}</p>
+                    <div className="max-sm:contents">
+                      <p className="text-[#00897b] text-[11px] font-bold tracking-[0.15em] uppercase sm:mb-4 sm:mt-1">{story.eyebrow}</p>
                       
-                      <h3 className="text-h4 font-bold text-[#132a43] mb-4 font-serif relative z-30 tracking-tight">
+                      <h3 className="text-h4 font-bold text-[#132a43] mb-4 max-sm:col-span-2 max-sm:mt-4 max-sm:mb-2.5 font-serif relative z-30 tracking-tight">
                         {story.title}</h3>
                       
-                      <p className="text-small text-slate-600 mb-5 max-w-[300px] relative z-30 font-medium">
+                      <p className="text-small text-slate-600 mb-5 sm:max-w-[300px] max-sm:col-span-2 relative z-30 font-medium">
                         {story.desc}</p>
                     </div>
                   </div>
@@ -283,8 +283,8 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
               </div>
 
               {/* photo fills whatever height is left under the text */}
-              <div className="relative min-h-[130px] flex-1">
-                <div className="absolute inset-0 bg-gradient-to-b from-white via-white/20 to-transparent z-10"></div>
+              <div className="relative min-h-[150px] flex-1 sm:max-lg:min-h-0">
+                <div className="absolute inset-0 bg-gradient-to-b sm:max-lg:bg-gradient-to-r from-white via-white/20 to-transparent z-10"></div>
                 <img src={story.image} alt={story.imageAlt} className={`absolute inset-0 w-full h-full object-cover ${isSample ? "object-[50%_38%]" : "object-bottom"}`} />
               </div>
             </div>
@@ -296,35 +296,35 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00897b" strokeWidth="3"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
                   {rich($t("GoogleAdsCaseStudy__t17", "The Results"))}</p>
                 
-                <div className="grid grid-cols-1 gap-4 mb-3 sm:grid-cols-3 sm:mb-7">
-                  <div className="flex items-center gap-4 sm:block">
-                    <div className="w-12 h-12 shrink-0 bg-[#e0f2f1] rounded-2xl flex items-center justify-center text-[#00897b] sm:mb-4">
+                <div className="grid grid-cols-1 gap-2.5 mb-5 sm:grid-cols-3 sm:gap-4 sm:mb-7">
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#f4f9f8] px-3 py-3 text-left sm:flex-col sm:gap-0 sm:px-1.5 sm:py-3.5 sm:text-center lg:block lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
+                    <div className="w-10 h-10 shrink-0 sm:mb-2 bg-[#e0f2f1] rounded-2xl flex items-center justify-center text-[#00897b] lg:w-12 lg:h-12 lg:mb-4">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
-                    <div>
-                      <h4 className="text-h4 font-bold text-[#00897b] mb-1">{story.stat1}</h4>
-                      <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat1Label}</p>
-                      <p className="text-[10px] text-slate-400">{story.stat1Note}</p>
+                    <div className="max-sm:grid max-sm:flex-1 max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3">
+                      <h4 className="max-sm:col-start-2 max-sm:row-start-1 max-sm:row-span-2 max-sm:!mb-0 text-h4 font-bold text-[#00897b] mb-1">{story.stat1}</h4>
+                      <p className="max-sm:col-start-1 max-sm:row-start-1 text-caption font-bold text-[#132a43] mb-1">{story.stat1Label}</p>
+                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[10px] text-slate-400">{story.stat1Note}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 sm:block">
-                    <div className="w-12 h-12 shrink-0 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-500 sm:mb-4 border border-slate-100">
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#f4f9f8] px-3 py-3 text-left sm:flex-col sm:gap-0 sm:px-1.5 sm:py-3.5 sm:text-center lg:block lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
+                    <div className="w-10 h-10 shrink-0 sm:mb-2 bg-white lg:bg-slate-50 rounded-2xl flex items-center justify-center text-slate-500 lg:w-12 lg:h-12 lg:mb-4 border border-slate-100">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                     </div>
-                    <div>
-                      <h4 className="text-h4 font-bold text-[#132a43] mb-1">{story.stat2}</h4>
-                      <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat2Label}</p>
-                      <p className="text-[10px] text-slate-400">{story.stat2Note}</p>
+                    <div className="max-sm:grid max-sm:flex-1 max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3">
+                      <h4 className="max-sm:col-start-2 max-sm:row-start-1 max-sm:row-span-2 max-sm:!mb-0 text-h4 font-bold text-[#132a43] mb-1">{story.stat2}</h4>
+                      <p className="max-sm:col-start-1 max-sm:row-start-1 text-caption font-bold text-[#132a43] mb-1">{story.stat2Label}</p>
+                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[10px] text-slate-400">{story.stat2Note}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 sm:block">
-                    <div className="w-12 h-12 shrink-0 bg-slate-50 rounded-2xl flex items-center justify-center text-[#00897b] sm:mb-4 border border-slate-100">
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#f4f9f8] px-3 py-3 text-left sm:flex-col sm:gap-0 sm:px-1.5 sm:py-3.5 sm:text-center lg:block lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
+                    <div className="w-10 h-10 shrink-0 sm:mb-2 bg-white lg:bg-slate-50 rounded-2xl flex items-center justify-center text-[#00897b] lg:w-12 lg:h-12 lg:mb-4 border border-slate-100">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
                     </div>
-                    <div>
-                      <h4 className="text-h4 font-bold text-[#00897b] mb-1">{story.stat3}</h4>
-                      <p className="text-caption font-bold text-[#132a43] mb-1">{story.stat3Label}</p>
-                      <p className="text-[10px] text-slate-400">{story.stat3Note}</p>
+                    <div className="max-sm:grid max-sm:flex-1 max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3">
+                      <h4 className="max-sm:col-start-2 max-sm:row-start-1 max-sm:row-span-2 max-sm:!mb-0 text-h4 font-bold text-[#00897b] mb-1">{story.stat3}</h4>
+                      <p className="max-sm:col-start-1 max-sm:row-start-1 text-caption font-bold text-[#132a43] mb-1">{story.stat3Label}</p>
+                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[10px] text-slate-400">{story.stat3Note}</p>
                     </div>
                   </div>
                 </div>
@@ -434,7 +434,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   {/* Tooltip (Animated entry) */}
                   <motion.div
                     initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, duration: 0.5 }} viewport={{once: true}}
-                    className="absolute right-0 top-[-25px] -translate-y-full transform bg-white shadow-[0_5px_15px_rgba(0,0,0,0.1)] border border-slate-50 rounded-lg px-3 py-1.5 flex flex-col items-center z-30"
+                    className="absolute right-0 top-[-6px] lg:top-[-25px] -translate-y-full transform bg-white shadow-[0_5px_15px_rgba(0,0,0,0.1)] border border-slate-50 rounded-lg px-3 py-1.5 flex flex-col items-center z-30"
                   >
                     <span className="text-[#00897b] font-bold text-sm leading-tight">{story.peak}</span>
                     <span className="text-slate-400 text-[9px] font-bold uppercase tracking-wider">{html($t("GoogleAdsCaseStudy__t29", "Leads"))}</span>
@@ -448,7 +448,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
             </div>
 
             {/* Right Panel - Testimonial */}
-            <div className="w-full lg:w-[25%] bg-[#fafdfc] p-6 lg:p-8 border-t lg:border-t-0 lg:border-l border-slate-100 flex flex-col justify-center relative z-20">
+            <div className="w-full lg:w-[25%] bg-[#fafdfc] p-6 lg:p-8 border-t lg:border-t-0 lg:border-l border-slate-100 flex flex-col justify-center relative z-20 max-lg:items-center max-lg:text-center">
               {isSample ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-5 text-center">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#00897b]">Sample layout</p>
@@ -458,14 +458,14 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                 </div>
               ) : (
                 <>
-                  <div className="text-[#004e48] text-6xl font-serif leading-none mb-4 opacity-80">“</div>
-                  <p className="text-body text-[#132a43] mb-6 font-medium">
+                  <div className="text-[#004e48] text-5xl lg:text-6xl font-serif leading-none max-lg:h-7 lg:mb-4 opacity-80">“</div>
+                  <p className="text-body text-[#132a43] mb-4 lg:mb-6 font-medium sm:max-lg:max-w-[32em]">
                     {rich($t("GoogleAdsCaseStudy__t34m", "\"ProManage delivered exactly what they promised. Our <span class=\"text-[#00897b]\">leads increased</span> and our <span class=\"text-[#00897b]\">cost finally went down.</span>\""))}
                   </p>
               
-                  <div className="w-10 h-px bg-slate-200 mb-6"></div>
+                  <div className="w-10 h-px bg-slate-200 mb-4 lg:mb-6"></div>
               
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 text-left">
                     <img src={$t("GoogleAdsCaseStudy__t38", "https://i.pravatar.cc/150?img=11")} alt={$t("GoogleAdsCaseStudy__t39", "Rohit Bansal")} className="w-10 h-10 rounded-full object-cover shadow-sm" />
                     <div>
                       <h5 className="text-sm font-bold text-[#132a43]">{html($t("GoogleAdsCaseStudy__t40", "Rohit Bansal"))}</h5>

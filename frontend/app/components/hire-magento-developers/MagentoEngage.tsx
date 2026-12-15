@@ -1,80 +1,103 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
-import { ArrowRight, DotGrid, Emblem, Eyebrow, Icon, IMG, ease, fadeUp, heading, type IconName } from "../shared/MagentoShared";
+import { ArrowRight, DotGrid, Emblem, Eyebrow, Icon, IMG, Lines, ease, fadeUp, heading, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { ArrowRight as ArrowRightIcon, Check, CircleCheck, ClipboardCheck, Laptop, MessagesSquare, Rocket, Target, UsersRound, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { html, rich } from "@/components/cms/rich";
 
-type Model = { n: string; title: string; tag: string; points: string[]; icon: IconName; featured?: boolean };
+type Model = { n: string; title: string; tag: string; items: string[]; icon: IconName; Icon: LucideIcon; featured?: boolean };
 const models__cms: Model[] = [
-  { n: "01", title: "Project-Based", tag: "For defined needs.", icon: "clipboard", points: ["Clear scope & deliverables", "Fixed timeline & budget", "Ideal for short-term projects"] },
-  { n: "02", title: "Dedicated Developer", tag: "For ongoing progress.", icon: "devLaptop", featured: true, points: ["Work with one dedicated expert", "Flexible hours & priority support", "Best for continuous development"] },
-  { n: "03", title: "Development Team", tag: "For big ambitions.", icon: "team", points: ["Multi-expert team on demand", "Scalable to match your growth", "Ideal for complex projects"] },
+  { n: "01", title: "Project-Based", tag: "For defined needs.", icon: "clipboard", Icon: ClipboardCheck, items: ["Clear scope & deliverables", "Fixed timeline & budget", "Ideal for short-term projects"] },
+  { n: "02", title: "Dedicated Developer", tag: "For ongoing progress.", icon: "devLaptop", Icon: Laptop, featured: true, items: ["Work with one dedicated expert", "Flexible hours & priority support", "Best for continuous development"] },
+  { n: "03", title: "Development Team", tag: "For big ambitions.", icon: "team", Icon: UsersRound, items: ["Multi-expert team on demand", "Scalable to match your growth", "Ideal for complex projects"] },
 ];
 
-const helpSteps__cms: { text: [string, string]; icon: IconName }[] = [
-  { text: ["Share your", "requirements"], icon: "chat" },
-  { text: ["We recommend the", "best engagement"], icon: "target" },
-  { text: ["You focus on growth,", "we handle the rest"], icon: "rocket" },
+const helpSteps__cms: { text: string; icon: IconName; Icon: LucideIcon }[] = [
+  { text: "Share your\nrequirements", icon: "chat", Icon: MessagesSquare },
+  { text: "We recommend the\nbest engagement", icon: "target", Icon: Target },
+  { text: "You focus on growth,\nwe handle the rest", icon: "rocket", Icon: Rocket },
 ];
 
-/* Connecting line for the desktop row: x in 1740 units across the row, y in px from the row top. */
-const ENG_PATH =
-  "M-40 380 C -110 340, -110 260, -30 215 C 30 182, 90 158, 160 154 C 380 140, 620 100, 800 94 C 850 92, 890 92, 940 94 C 1120 100, 1360 140, 1580 154 C 1650 158, 1710 182, 1770 215 C 1850 260, 1850 340, 1780 380";
+/* The desktop row is drawn on a 1200 x 450 stage (taken from the design) and scales with it.
+   Order: left card, tall centre card, right card. */
+const SW = 1200, SH = 450;
+const px = (v: number) => `${(v / SW) * 100}%`;
+const py = (v: number) => `${(v / SH) * 100}%`;
+const PLACES = [
+  { pedestal: { left: 52, top: 134, width: 215 }, card: { left: 40, top: 225, width: 350 } },
+  { pedestal: { left: 474, top: 51, width: 252 }, card: { left: 430, top: 81, width: 340 } },
+  { pedestal: { left: 933, top: 134, width: 215 }, card: { left: 810, top: 225, width: 350 } },
+];
+const LINES = [
+  "M92 298 C46 300 10 288 10 260 C10 228 72 206 160 183 C250 154 300 150 372 112 C430 80 480 40 560 34",
+  "M1108 298 C1154 300 1190 288 1190 260 C1190 228 1128 206 1040 183 C950 154 900 150 828 112 C770 80 720 40 640 34",
+];
 
-/** 3D pedestal: a glossy icon bubble standing on a thick, glowing disc. */
+/** A glossy icon bubble standing on a ringed, glowing disc. */
 function Pedestal({ m, i }: { m: Model; i: number }) {
   const reduce = useReducedMotion();
+  const id = useId();
   const orange = !!m.featured;
-  const W = orange ? 224 : 170; // disc width
-  const B = orange ? 112 : 96; // bubble size
-  const DH = orange ? 62 : 50; // disc ellipse height
-  const T = B - 30; // where the disc's top face starts
+  const deep = orange ? "#f4651c" : "#0b8fa3";
+  const light = orange ? "#ffc49b" : "#8fe3ea";
   return (
-    <div className="relative" style={{ width: W, height: T + DH + 14 }}>
-      {/* disc thickness (side) */}
-      <span
-        aria-hidden
-        className={`absolute inset-x-0 rounded-[50%] ${
-          orange
-            ? "bg-gradient-to-b from-[#ffe9dc] to-[#f6c4a6] shadow-[0_16px_30px_-8px_rgba(249,115,22,0.6)]"
-            : "bg-gradient-to-b from-[#eef2f6] to-[#cfd9e1] shadow-[0_16px_28px_-8px_rgba(45,212,191,0.6)]"
-        }`}
-        style={{ top: T + 12, height: DH }}
-      />
-      {/* disc top face */}
-      <span
-        aria-hidden
-        className={`absolute inset-x-0 rounded-[50%] border ${
-          orange
-            ? "border-[3px] border-orange-300/90 bg-[radial-gradient(ellipse_at_50%_45%,#ffffff,#fff4ec_60%,#ffe2cf)] shadow-[0_0_24px_rgba(251,146,60,0.45)]"
-            : "border-white bg-[radial-gradient(ellipse_at_50%_45%,#ffffff,#f3f6f9_65%,#e4eaef)]"
-        }`}
-        style={{ top: T, height: DH }}
-      />
-      {orange && (
-        <span aria-hidden className="absolute rounded-[50%] border-2 border-orange-200" style={{ top: T + DH * 0.18, height: DH * 0.64, left: "18%", right: "18%" }} />
-      )}
-      {/* glossy bubble */}
+    <div className="relative aspect-[220/150] w-full">
+      {/* the base: a thick round slab with a lit lower edge */}
+      <svg viewBox="0 0 220 150" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        <defs>
+          <linearGradient id={`${id}side`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor={orange ? "#fbd5bb" : "#d5e0ea"} />
+            <stop offset="0.35" stopColor={orange ? "#fff4ec" : "#fbfdfe"} />
+            <stop offset="0.75" stopColor={orange ? "#ffe3d0" : "#e6eef4"} />
+            <stop offset="1" stopColor={orange ? "#f4b48c" : "#bccbd9"} />
+          </linearGradient>
+          <linearGradient id={`${id}top`} x1="0" x2="0.4" y1="0" y2="1">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="1" stopColor={orange ? "#fff1e8" : "#eef4f8"} />
+          </linearGradient>
+          <linearGradient id={`${id}edge`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor={deep} stopOpacity={orange ? 0.9 : 0} />
+            <stop offset="0.55" stopColor={light} />
+            <stop offset="1" stopColor={deep} stopOpacity={orange ? 0.9 : 0.15} />
+          </linearGradient>
+          <filter id={`${id}blur`} x="-50%" y="-100%" width="200%" height="300%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+        {/* shadow on the floor */}
+        <ellipse cx="110" cy="121" rx="100" ry="27" fill={orange ? "#f97316" : "#33526e"} opacity={orange ? 0.4 : 0.22} filter={`url(#${id}blur)`} />
+        {/* side wall */}
+        <path d="M4 92 v16 c0 19 47.500 34 106 34 s106 -15 106 -34 v-16z" fill={`url(#${id}side)`} />
+        <path d="M6 108 c3 18 49 31 104 31 s101 -13 104 -31" fill="none" stroke={`url(#${id}edge)`} strokeWidth="4.500" strokeLinecap="round" />
+        {/* top face */}
+        <ellipse cx="110" cy="92" rx="106" ry="34" fill={`url(#${id}top)`} stroke={orange ? "#fb9a5c" : "#ffffff"} strokeWidth="2" />
+        <ellipse cx="110" cy="92" rx="103" ry="32" fill="none" stroke={orange ? "#fff" : "#dbe6ee"} strokeWidth="1" />
+        {orange && <ellipse cx="110" cy="94" rx="68" ry="21" fill="none" stroke="#fdba8c" strokeWidth="1.600" />}
+        {orange && [[5, 96], [214, 99], [196, 116]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" fill="#f97316" />)}
+        {/* where the bubble touches the base */}
+        <ellipse cx="110" cy="97" rx="48" ry="13" fill={deep} opacity="0.75" filter={`url(#${id}blur)`} />
+      </svg>
       <motion.span
-        animate={reduce ? undefined : { y: [0, -6, 0] }}
+        animate={reduce ? undefined : { y: [0, -5, 0] }}
         transition={{ duration: 3.6 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
-        className={`absolute left-1/2 top-0 -translate-x-1/2 rounded-full p-[3px] ${
-          orange ? "bg-gradient-to-b from-white via-orange-100 to-orange-300" : "bg-gradient-to-b from-white via-teal-50 to-[#5eead4]"
-        } ${orange ? "shadow-[0_16px_30px_-10px_rgba(249,115,22,0.55)]" : "shadow-[0_16px_30px_-10px_rgba(13,148,136,0.55)]"}`}
-        style={{ width: B, height: B }}
+        className={`absolute left-[27%] top-0 block aspect-square w-[46%] rounded-full px-[2px] pb-[6px] pt-[2px] ${
+          orange
+            ? "bg-[linear-gradient(180deg,#fff_0%,#ffe4d3_45%,#f4651c_100%)] shadow-[0_14px_18px_-10px_rgba(194,65,12,0.7)]"
+            : "bg-[linear-gradient(180deg,#fff_0%,#dff6f8_45%,#0b8fa3_100%)] shadow-[0_14px_18px_-10px_rgba(8,90,105,0.7)]"
+        }`}
       >
-        <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_28%,#ffffff,#f8fafc_55%,#e6edf3)] shadow-[inset_0_-8px_16px_rgba(148,163,184,0.25),inset_0_6px_10px_rgba(255,255,255,0.9)]">
-          <span aria-hidden className="absolute left-[18%] top-[10%] h-[30%] w-[50%] rotate-[-20deg] rounded-full bg-white/80 blur-[6px]" />
-          <Icon name={m.icon} className={`relative ${orange ? "h-[52%] w-[52%] text-[#5b2a12]" : "h-[50%] w-[50%] text-[#0c1e3d]"}`} />
+        <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_38%_30%,#ffffff_40%,#f4f7fa_70%,#e7edf3)] shadow-[inset_0_-6px_12px_rgba(148,163,184,0.18),inset_0_3px_6px_#fff]">
+          <Icon name={m.icon} pick={m.Icon} className={`h-[54%] w-[54%] ${orange ? "text-[#7c2d12]" : "text-[#0b6e86]"}`} />
         </span>
         {i === 0 && (
-          <span className="absolute bottom-[6%] right-[2%] flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#0d9488] text-white shadow-md">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg>
+          <span className="absolute bottom-[6%] right-0 flex aspect-square w-[30%] items-center justify-center rounded-full border-2 border-white bg-[#0b8fa3] text-white shadow-md">
+            <CmsIcon k="MagentoEngage__i3" icon={Check} className="h-[55%] w-[55%]"><svg viewBox="0 0 24 24" className="h-[55%] w-[55%]" fill="none" stroke="currentColor" strokeWidth="3.5" aria-hidden><path d="m5 12 5 5 9-10" /></svg></CmsIcon>
           </span>
         )}
       </motion.span>
@@ -82,70 +105,140 @@ function Pedestal({ m, i }: { m: Model; i: number }) {
   );
 }
 
-function ModelCard({ m, i, active, onEnter }: { m: Model; i: number; active: boolean; onEnter: () => void }) {
-  const $t = useCmsText();
-  const reduce = useReducedMotion();
-  const orange = !!m.featured;
-  const side = i === 0 ? "left" : i === 2 ? "right" : "center";
+function Tick({ orange }: { orange: boolean }) {
   return (
-    <motion.div
-      onMouseEnter={onEnter}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: 0.2 + i * 0.15, ease }}
-      className="relative"
-    >
-      <motion.div animate={reduce ? undefined : { y: active ? -8 : 0 }} transition={{ type: "spring", stiffness: 200, damping: 20 }} className="relative">
-        {/* pedestal (offset to the outer side on desktop, like the mock) */}
-        <div className={`relative z-10 flex justify-center ${side === "left" ? "lg:justify-start lg:pl-[6%]" : side === "right" ? "lg:justify-end lg:pr-[6%]" : ""}`}>
-          <Pedestal m={m} i={i} />
-        </div>
+    <CmsIcon k="MagentoEngage__i2" icon={CircleCheck} className={`h-[1.2em] w-[1.2em] shrink-0 ${orange ? "text-orange-500" : "text-[#0d9488]"}`}><svg viewBox="0 0 20 20" className={`h-[1.2em] w-[1.2em] shrink-0 ${orange ? "text-orange-500" : "text-[#0d9488]"}`} aria-hidden>
+      <circle cx="10" cy="10" r="10" fill="currentColor" />
+      <path d="m5.6 10.4 3 3 5.8-6.4" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg></CmsIcon>
+  );
+}
 
-        {/* card */}
-        <div
-          className={`relative -mt-[42px] border px-7 pb-9 pt-[62px] backdrop-blur-md transition-shadow duration-500 ${
-            orange
-              ? "rounded-b-[26px] rounded-t-[150px] border-orange-200/90 bg-gradient-to-b from-white/70 via-white/90 to-[#fff8f3] shadow-[0_34px_70px_-34px_rgba(249,115,22,0.55)]"
-              : `rounded-[26px] border-white bg-white/75 ${active ? "shadow-[0_34px_70px_-30px_rgba(13,148,136,0.5)]" : "shadow-[0_30px_60px_-34px_rgba(12,30,61,0.45)]"}`
-          }`}
-        >
-          {!orange && (
-            <span
-              className={`mb-3 block text-[28px] font-bold leading-none text-[#0d9488] lg:absolute lg:mb-0 ${side === "left" ? "text-center lg:left-[62%] lg:top-[20px]" : "text-center lg:left-[8%] lg:top-[22px]"}`}
+/** Title, tag line and ticked points. `fluid` sizes the text with the desktop stage. */
+function ModelText({ m, fluid }: { m: Model; fluid: boolean }) {
+  const orange = !!m.featured;
+  return (
+    <div className="text-center">
+      <h3 className={`${heading.className} font-bold uppercase leading-tight tracking-wide text-[#0c1e3d] ${fluid ? "text-[length:max(14px,1.6cqw)]" : "text-[17px]"}`}>{m.title}</h3>
+      <p className={`mt-[0.35em] font-semibold ${orange ? "text-orange-500" : "text-[#0d9488]"} ${fluid ? "text-[length:max(12px,1.25cqw)]" : "text-sm"}`}>{m.tag}</p>
+      <ul className={`mx-auto w-fit space-y-[0.7em] text-left text-slate-700 ${fluid ? "mt-[1.4cqw] text-[length:max(11px,1.15cqw)]" : "mt-4 text-[13.5px]"}`}>
+        {m.items.map((p) => (
+          <li key={p} className="flex items-center gap-[0.7em]">
+            <Tick orange={orange} />
+            {p}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function PopularTag({ className = "" }: { className?: string }) {
+  const $t = useCmsText();
+  return (
+    <span className={`absolute left-1/2 -translate-x-1/2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-orange-500 to-orange-400 px-[2.2em] py-[0.65em] font-bold uppercase tracking-wide text-white shadow-[0_10px_22px_-6px_rgba(249,115,22,0.8)] ${className}`}>
+      <span className="mag-anim pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,0.5)_50%,transparent_70%)] bg-[length:200%_100%]" style={{ animation: "magShine 2.8s linear infinite" }} />
+      <span className="relative">{html($t("MagentoEngage__t1", "Most Popular"))}</span>
+    </span>
+  );
+}
+
+function PlanNumber({ n, className = "" }: { n: string; className?: string }) {
+  return (
+    <span className={`block text-center font-bold leading-none text-[#0d9488] ${className}`}>
+      {n}
+      <span className="mx-auto mt-[0.25em] block h-[2px] w-[1em] rounded bg-[#0d9488]/60" />
+    </span>
+  );
+}
+
+const cardTone = (orange: boolean, active: boolean) =>
+  orange
+    ? "border-orange-200 bg-gradient-to-b from-white via-white to-[#fff4ec] shadow-[0_34px_70px_-34px_rgba(249,115,22,0.6)]"
+    : `border-white bg-white/90 ${active ? "shadow-[0_34px_70px_-30px_rgba(13,148,136,0.5)]" : "shadow-[0_30px_60px_-34px_rgba(12,30,61,0.4)]"}`;
+
+/** Cards and their bases rise into place together. */
+const rise = (i: number) => ({
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.8, delay: 0.15 + i * 0.15, ease },
+});
+
+function DesktopStage({ models, active, setActive }: { models: Model[]; active: number; setActive: (i: number) => void }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className="@container relative mx-auto mt-10 hidden aspect-[1200/450] w-full max-w-[1200px] lg:block">
+      {models.map((m, i) => {
+        const { card } = PLACES[i];
+        const tall = i === 1;
+        return (
+          <motion.div key={m.n} className="pointer-events-none absolute inset-0" {...rise(i)}>
+            {tall && (
+              <span className="absolute left-1/2 top-[-1%] -translate-x-1/2 text-[length:max(22px,2.7cqw)] font-bold leading-none text-[#0d9488]">{m.n}</span>
+            )}
+            <div
+              onMouseEnter={() => setActive(i)}
+              className={`pointer-events-auto absolute border transition-shadow duration-500 ${cardTone(!!m.featured, active === i)} ${
+                tall ? "min-h-[27cqw] rounded-b-[2.4cqw] rounded-t-[14cqw] px-[1.5cqw] pb-[3.4cqw] pt-[12.6cqw]" : "min-h-[17.1cqw] rounded-[2.2cqw] px-[1.5cqw] pb-[1.8cqw] pt-[4.9cqw]"
+              }`}
+              style={{ left: px(card.left), top: py(card.top), width: px(card.width) }}
             >
-              {m.n}
-              <span className="mx-auto mt-2 block h-[2px] w-7 rounded bg-[#0d9488]/70 lg:mx-0" />
-            </span>
-          )}
-          <div className={`${side === "left" ? "lg:pl-[22%]" : side === "right" ? "lg:pl-[2%]" : ""} ${orange ? "text-center" : "text-center lg:text-left"}`}>
-            <h3 className={`text-h6 ${heading.className} font-bold uppercase tracking-wide text-[#0c1e3d]`}>{m.title}</h3>
-            <p className={`mt-1 text-sm font-medium xl:text-[15px] ${orange ? "text-orange-500" : "text-[#0d9488]"}`}>{m.tag}</p>
-            <ul className={`mt-5 space-y-2.5 ${orange ? "mx-auto w-fit text-left" : "mx-auto w-fit text-left lg:mx-0"}`}>
-              {m.points.map((p, k) => (
-                <motion.li
-                  key={p}
-                  initial={{ opacity: 0, x: -8 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6 + i * 0.15 + k * 0.08 }}
-                  className="flex items-center gap-2.5 text-[13px] text-slate-700 xl:text-sm"
-                >
-                  <Icon name="check" className={`h-[18px] w-[18px] shrink-0 ${orange ? "text-orange-500" : "text-[#0d9488]"}`} />
-                  {p}
-                </motion.li>
-              ))}
-            </ul>
+              {!tall && <PlanNumber n={m.n} className={`absolute top-[1.4cqw] text-[length:max(20px,2.5cqw)] ${i === 0 ? "right-[3.6cqw]" : "left-[3.6cqw]"}`} />}
+              <ModelText m={m} fluid />
+              {m.featured && <PopularTag className="-bottom-[1.3cqw] text-[length:max(10px,0.95cqw)]" />}
+            </div>
+          </motion.div>
+        );
+      })}
+
+      {/* the line that links the three plans: drawn over the cards, so its two ends rest on the side ones */}
+      <svg aria-hidden viewBox={`0 0 ${SW} ${SH}`} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none">
+        {LINES.map((d) => (
+          <g key={d}>
+            <motion.path d={d} stroke="#5fb8bd" strokeWidth="1.8" initial={reduce ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, delay: 0.3 }} />
+            {!reduce && <path d={d} stroke="#2dd4bf" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="14 216" style={{ animation: "magFlow2 3.2s linear infinite" }} />}
+          </g>
+        ))}
+        {[[92, 298], [1108, 298], [560, 34], [640, 34]].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="6" fill="#0d9488" stroke="#fff" strokeWidth="2.5" />
+        ))}
+        {[[372, 112, -29], [828, 112, 29]].map(([x, y, turn]) => (
+          <path key={x} d="M-12 -7 -5 0 -12 7 M-2 -7 5 0 -2 7 M8 -7 15 0 8 7" transform={`translate(${x} ${y}) rotate(${turn})`} stroke="#0d9488" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </svg>
+
+      {models.map((m, i) => {
+        const { pedestal } = PLACES[i];
+        return (
+          <motion.div key={m.n} className="pointer-events-none absolute inset-0" {...rise(i)}>
+            <div className="absolute" style={{ left: px(pedestal.left), top: py(pedestal.top), width: px(pedestal.width) }}>
+              <Pedestal m={m} i={i} />
+            </div>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Phones and tablets (and any number of plans other than three): one card per plan. */
+function CardList({ models, className = "" }: { models: Model[]; className?: string }) {
+  return (
+    <div className={`mx-auto mt-10 grid max-w-[420px] gap-10 md:max-w-none md:grid-cols-3 md:gap-4 ${className}`}>
+      {models.map((m, i) => (
+        <motion.div key={m.n} className="flex flex-col" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1, ease }}>
+          <div className="relative z-10 mx-auto w-[190px]">
+            <Pedestal m={m} i={i} />
           </div>
-          {orange && (
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 overflow-hidden rounded-full bg-gradient-to-r from-orange-500 to-orange-400 px-7 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-[0_10px_22px_-6px_rgba(249,115,22,0.8)]">
-              <span className="mag-anim pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,0.5)_50%,transparent_70%)] bg-[length:200%_100%]" style={{ animation: "magShine 2.8s linear infinite" }} />
-              <span className="relative">{html($t("MagentoEngage__t1", "Most Popular"))}</span>
-            </span>
-          )}
-        </div>
-      </motion.div>
-    </motion.div>
+          <div className={`relative -mt-9 flex-1 border px-4 pb-9 pt-14 ${m.featured ? "rounded-b-[26px] rounded-t-[90px]" : "rounded-[26px]"} ${cardTone(!!m.featured, false)}`}>
+            <PlanNumber n={m.n} className="mb-3 text-[24px]" />
+            <ModelText m={m} fluid={false} />
+            {m.featured && <PopularTag className="-bottom-3.5 text-xs" />}
+          </div>
+        </motion.div>
+      ))}
+    </div>
   );
 }
 
@@ -173,85 +266,47 @@ export default function MagentoEngage() {
             viewport={{ once: true }}
             className={`text-h2 ${heading.className} mt-5 font-bold tracking-tight text-[#0c1e3d]`}
           >
-            {$t("MagentoEngage__t3", "Engage")}{" "}
-            <span className="relative inline-block text-[#0d9488]">
-              {html($t("MagentoEngage__t4", "your way"))}<svg aria-hidden className="absolute -bottom-3 left-0 w-full" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none">
-                <motion.path
-                  d="M4 12 C 60 2, 150 2, 216 10"
-                  stroke="#0b5f5a"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  initial={reduce ? false : { pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.5, ease }}
-                />
-              </svg>
-            </span>
-            <span className="text-[#0d9488]">.</span>
+            {(() => {
+              const title = $t("MagentoEngage__t3m", "Engage your way.").trim();
+              const sp = title.indexOf(" ");
+              const lead = sp === -1 ? title : title.slice(0, sp);
+              const tail = sp === -1 ? "" : title.slice(sp + 1);
+              return (
+                <>
+                  {lead}{tail ? " " : ""}
+                  {tail && (
+                    <span className="relative inline-block text-[#0d9488]">
+                      {tail}
+                      <svg aria-hidden className="absolute -bottom-3 left-0 w-full" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none">
+                        <motion.path
+                          d="M4 12 C 60 2, 150 2, 216 10"
+                          stroke="#0b5f5a"
+                          strokeWidth="5"
+                          strokeLinecap="round"
+                          initial={reduce ? false : { pathLength: 0 }}
+                          whileInView={{ pathLength: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.9, delay: 0.5, ease }}
+                        />
+                      </svg>
+                    </span>
+                  )}
+                </>
+              );
+            })()}
           </motion.h2>
           <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mx-auto mt-6 max-w-[460px] text-slate-600">
             {rich($t("MagentoEngage__t5", "Different needs. Different goals. Choose the engagement model that fits your project best."))}</motion.p>
         </div>
 
-        <div className="relative mx-auto mt-12 max-w-[1180px] sm:mt-14">
-          {/* connecting line (desktop). x in 1740 units across the row, y in real px (svg is 440px tall). */}
-          <svg aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-[440px] w-full overflow-visible lg:block" viewBox="0 0 1740 440" preserveAspectRatio="none" fill="none">
-            <defs>
-              <linearGradient id="magEngLine" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stopColor="#0d9488" />
-                <stop offset="0.5" stopColor="#94a3b8" stopOpacity="0.7" />
-                <stop offset="1" stopColor="#0d9488" />
-              </linearGradient>
-            </defs>
-            <motion.path
-              d={ENG_PATH}
-              stroke="url(#magEngLine)"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-              initial={reduce ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, delay: 0.3 }}
-            />
-            {!reduce && (
-              <path d={ENG_PATH} stroke="#2dd4bf" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="14 216" vectorEffect="non-scaling-stroke" style={{ animation: "magFlow2 3.2s linear infinite" }} />
-            )}
-          </svg>
-          {/* end dots + chevrons */}
-          {[
-            { cls: "left-[-2.3%]", k: 0 },
-            { cls: "left-[102.3%]", k: 1 },
-          ].map(({ cls, k }) => (
-            <span key={k} aria-hidden className={`absolute top-[380px] hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0d9488] shadow-[0_0_0_4px_rgba(13,148,136,0.15)] lg:block ${cls}`}>
-              {!reduce && <span className="absolute inset-0 animate-ping rounded-full bg-[#0d9488]/40 [animation-duration:2.2s]" />}
-            </span>
-          ))}
-          <motion.span aria-hidden className="absolute left-[32%] top-[106px] hidden -rotate-[24deg] text-lg font-bold tracking-[-0.2em] text-[#0d9488] lg:block" animate={reduce ? undefined : { x: [0, 5, 0], opacity: [0.6, 1, 0.6] }} transition={{ duration: 1.6, repeat: Infinity }}>
-            ›››
-          </motion.span>
-          <motion.span aria-hidden className="absolute left-[67%] top-[106px] hidden rotate-[24deg] text-lg font-bold tracking-[-0.2em] text-[#0d9488] lg:block" animate={reduce ? undefined : { x: [0, 5, 0], opacity: [0.6, 1, 0.6] }} transition={{ duration: 1.6, repeat: Infinity, delay: 0.4 }}>
-            ›››
-          </motion.span>
-
-          <div className="relative grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-[4.5%]">
-            {models.map((m, i) => (
-              <div key={m.n} className={`relative ${m.featured ? "" : "lg:pt-[106px]"}`}>
-                {m.featured && (
-                  <motion.p
-                    initial={{ opacity: 0, y: -10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="mb-1 h-9 text-center text-[28px] font-bold leading-9 text-[#0d9488]"
-                  >
-                    {m.n}
-                  </motion.p>
-                )}
-                <ModelCard m={m} i={i} active={active === i} onEnter={() => setActive(i)} />
-              </div>
-            ))}
-          </div>
-        </div>
+        {models.length === PLACES.length ? (
+          <>
+            <DesktopStage models={models} active={active} setActive={setActive} />
+            <CardList models={models} className="lg:hidden" />
+          </>
+        ) : (
+          <CardList models={models} />
+        )}
 
         {/* Not sure banner */}
         <motion.div
@@ -265,7 +320,7 @@ export default function MagentoEngage() {
           <div className="relative flex flex-col items-center gap-6 lg:flex-row lg:gap-10">
             <div className="relative h-[120px] w-[180px] shrink-0">
               <span aria-hidden className="absolute bottom-3 left-1/2 h-10 w-40 -translate-x-1/2 rounded-[50%] bg-cyan-400/30 blur-xl" />
-              <Image src={IMG.platform.src} alt="" width={IMG.platform.w} height={IMG.platform.h} sizes="180px" className="absolute bottom-[-14px] left-0 h-auto w-full" />
+              <Image src={$t("MagentoEngage__imgPlatform", "/magento/platform.webp")} alt="" width={IMG.platform.w} height={IMG.platform.h} sizes="180px" className="absolute bottom-[-14px] left-0 h-auto w-full" />
               <motion.div
                 className="absolute bottom-[42px] left-1/2 w-[64px] -translate-x-1/2"
                 animate={reduce ? undefined : { y: [0, -6, 0] }}
@@ -287,14 +342,12 @@ export default function MagentoEngage() {
             <div className="flex-1 text-center lg:text-left">
               <h3 className={`text-h5 ${heading.className} font-semibold`}>{html($t("MagentoEngage__t6", "Not sure which fits?"))}</h3>
               <p className={`text-body ${heading.className} font-medium text-[#2dd4bf]`}>{rich($t("MagentoEngage__t7", "We’ll help you find the right setup."))}</p>
-              <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 lg:flex-nowrap lg:justify-start">
+              <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 lg:justify-start xl:flex-nowrap">
                 {helpSteps.map((h) => (
-                  <li key={h.text[0]} className="flex items-center gap-2.5 text-left text-xs leading-snug text-slate-300">
-                    <Icon name={h.icon} className="h-6 w-6 text-slate-200" />
+                  <li key={h.text} className="flex items-center gap-2.5 text-left text-xs leading-snug text-slate-300">
+                    <Icon name={h.icon} pick={h.Icon} className="h-6 w-6 text-slate-200" />
                     <span>
-                      {h.text[0]}
-                      <br />
-                      {h.text[1]}
+                      <Lines text={h.text} />
                     </span>
                   </li>
                 ))}
@@ -305,7 +358,7 @@ export default function MagentoEngage() {
               className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border border-cyan-300/60 bg-gradient-to-r from-[#0e7490] to-[#0d9488] px-7 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-[0_0_30px_-6px_rgba(45,212,191,0.7)] transition hover:-translate-y-0.5"
             >
               <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/25 transition-[left] duration-700 group-hover:left-[120%]" />
-              {$t("MagentoEngage__t9", "Let’s find the right setup")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {$t("MagentoEngage__t9", "Let’s find the right setup")}<CmsIcon k="MagentoEngage__i1" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon>
             </Link>
           </div>
         </motion.div>

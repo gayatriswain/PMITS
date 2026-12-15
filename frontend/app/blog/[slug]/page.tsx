@@ -52,7 +52,7 @@ function img(src?: string) {
   try {
     const u = new URL(url);
     const cms = process.env.CMS_URL ? new URL(process.env.CMS_URL).host : "localhost:4000";
-    optimize = OPTIMIZED_HOSTS.includes(u.hostname) || u.host === cms || url.startsWith(SITE);
+    optimize = OPTIMIZED_HOSTS.includes(u.hostname) || u.host === cms; // /uploads/* on the site itself is served as-is (its host is not in next.config images)
   } catch {
     return null;
   }

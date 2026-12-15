@@ -80,6 +80,7 @@ function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: 
 export function Dashboard({ name, role }: { name: string; role: Role }) {
   const [s, setS] = useState<Stats | null>(null);
   const [err, setErr] = useState("");
+  const [hover, setHover] = useState<number | null>(null); // status slice under the pointer
   const [now] = useState(() => new Date());
   useEffect(() => {
     api<Stats>("/api/admin/dashboard").then(setS).catch((e) => setErr(e.message));
@@ -254,22 +255,23 @@ export function Dashboard({ name, role }: { name: string; role: Role }) {
                   <div className="relative h-48">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
-                        <Pie data={s.byStatus} dataKey="value" nameKey="name" innerRadius={58} outerRadius={82} paddingAngle={3} cornerRadius={6} stroke="none" animationDuration={1000}>
-                          {s.byStatus.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                        {/* no floating tooltip: it covered the centre label, so the hovered status is shown there */}
+                        <Pie data={s.byStatus} dataKey="value" nameKey="name" innerRadius={58} outerRadius={82} paddingAngle={3} cornerRadius={6} stroke="none" animationDuration={1000}
+                          onMouseEnter={(_, i) => setHover(i)} onMouseLeave={() => setHover(null)}>
+                          {s.byStatus.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} fillOpacity={hover === null || hover === i ? 1 : 0.35} />)}
                         </Pie>
-                        <Tooltip />
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
-                      <div>
-                        <p className="text-2xl font-bold text-slate-900">{statusTotal}</p>
-                        <p className="text-[11px] text-slate-500">total leads</p>
+                      <div className="max-w-[104px]">
+                        <p className="text-2xl font-bold text-slate-900">{(hover !== null && s.byStatus[hover]?.value) || statusTotal}</p>
+                        <p className="text-[11px] leading-tight text-slate-500">{hover !== null && s.byStatus[hover] ? `${pretty(s.byStatus[hover].name)} leads` : "total leads"}</p>
                       </div>
                     </div>
                   </div>
                   <ul className="mt-3 space-y-1.5">
                     {s.byStatus.map((d, i) => (
-                      <li key={d.name} className="flex items-center gap-2 text-sm">
+                      <li key={d.name} className="flex items-center gap-2 text-sm" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
                         <span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />
                         <span className="flex-1 text-slate-600">{pretty(d.name)}</span>
                         <b className="text-slate-900">{d.value}</b>

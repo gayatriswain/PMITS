@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight, Check, Gauge, Headset, Play, Plug, ShieldCheck, ShoppingCart, Smile, SquareCode, Store, TrendingUp, Trophy } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import YouTubeModal, { youTubeId } from "../shared/YouTubeModal";
 
 const caveat = { className: "font-caveat" }; // global font from app/layout.tsx
 
@@ -44,31 +48,6 @@ const CartIcon = ({ size = 14, color = TEAL }: IconProps) => (
     <circle cx="17" cy="19" r="1.3" />
   </svg>
 );
-const CodeWindowIcon = ({ size = 20, color = TEAL }: IconProps) => (
-  <svg {...base(size, color)}>
-    <rect x="3" y="4" width="18" height="16" rx="2" />
-    <path d="M3 8h18M10 12l-2 2 2 2M14 12l2 2-2 2" />
-  </svg>
-);
-const GaugeIcon = ({ size = 20, color = TEAL }: IconProps) => (
-  <svg {...base(size, color)}>
-    <path d="M4.5 17a8.5 8.5 0 1 1 15 0" />
-    <path d="m12 13 4-4" />
-    <circle cx="12" cy="13" r="1.2" fill={color} />
-  </svg>
-);
-const PlugIcon = ({ size = 20, color = TEAL }: IconProps) => (
-  <svg {...base(size, color)}>
-    <path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0Z" />
-    <path d="M12 16.5V21" />
-  </svg>
-);
-const ShieldIcon = ({ size = 20, color = TEAL }: IconProps) => (
-  <svg {...base(size, color)}>
-    <path d="M12 3 19.5 6V11.5C19.5 16.8 16 20 12 21.5 8 20 4.5 16.8 4.5 11.5V6Z" />
-    <path d="m8.7 12.2 2.2 2.1 4.4-4.8" />
-  </svg>
-);
 const ArrowIcon = ({ size = 16, color = DEEP_TEAL }: IconProps) => (
   <svg {...base(size, color, 2.2)}>
     <path d="M5 12h14" />
@@ -83,34 +62,6 @@ const PlayIcon = ({ size = 14, color = TEAL }: IconProps) => (
 const CheckIcon = ({ size = 10, color = "#fff" }: IconProps) => (
   <svg {...base(size, color, 3)}>
     <path d="m5 12 4.5 4.5L19 7" />
-  </svg>
-);
-const TrophyIcon = ({ size = 30, color = DEEP_TEAL }: IconProps) => (
-  <svg {...base(size, color, 1.5)}>
-    <path d="M8 4h8v5a4 4 0 0 1-8 0Z" />
-    <path d="M8 5H5a2 2 0 0 0 0 4h1M16 5h3a2 2 0 0 1 0 4h-1" />
-    <path d="M12 13v3M9 21h6M10 17h4v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2Z" />
-  </svg>
-);
-const StoreIcon = ({ size = 30, color = DEEP_TEAL }: IconProps) => (
-  <svg {...base(size, color, 1.5)}>
-    <path d="M4 9.5 5.5 4h13L20 9.5" />
-    <path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0" />
-    <path d="M5 12v8h14v-8M10 20v-5h4v5" />
-  </svg>
-);
-const SmileIcon = ({ size = 30, color = DEEP_TEAL }: IconProps) => (
-  <svg {...base(size, color, 1.5)}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" strokeWidth={2.2} />
-  </svg>
-);
-const HeadsetIcon = ({ size = 30, color = DEEP_TEAL }: IconProps) => (
-  <svg {...base(size, color, 1.5)}>
-    <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-    <rect x="3" y="13" width="4" height="6" rx="1.5" />
-    <rect x="17" y="13" width="4" height="6" rx="1.5" />
-    <path d="M19 19a3 3 0 0 1-3 3h-3" />
   </svg>
 );
 const ChartUpIcon = ({ size = 22, color = TEAL }: IconProps) => (
@@ -137,17 +88,17 @@ export function WooBadge({ className = "", text = "text-[26px]" }: { className?:
 }
 
 const FEATURES__cms = [
-  { Icon: CodeWindowIcon, label: ["Custom WooCommerce", "Development"] },
-  { Icon: GaugeIcon, label: ["Performance", "Optimization"] },
-  { Icon: PlugIcon, label: ["Theme & Plugin", "Customization"] },
-  { Icon: ShieldIcon, label: ["Secure & Scalable", "Solutions"] },
+  { Icon: SquareCode, label: ["Custom WooCommerce", "Development"] },
+  { Icon: Gauge, label: ["Performance", "Optimization"] },
+  { Icon: Plug, label: ["Theme & Plugin", "Customization"] },
+  { Icon: ShieldCheck, label: ["Secure & Scalable", "Solutions"] },
 ];
 
 const STATS__cms = [
-  { Icon: TrophyIcon, value: "10+", label: "Years of Experience" },
-  { Icon: StoreIcon, value: "250+", label: "WooCommerce Stores Built" },
-  { Icon: SmileIcon, value: "98%", label: "Client Satisfaction" },
-  { Icon: HeadsetIcon, value: "24/7", label: "Support & Maintenance" },
+  { Icon: Trophy, value: "10+", label: "Years of Experience" },
+  { Icon: Store, value: "250+", label: "WooCommerce Stores Built" },
+  { Icon: Smile, value: "98%", label: "Client Satisfaction" },
+  { Icon: Headset, value: "24/7", label: "Support & Maintenance" },
 ];
 
 const CHECKS__cms = ["More Sales", "Better UX", "Faster Stores", "Full Support"];
@@ -244,7 +195,9 @@ function HeroVisual() {
               {CHECKS.map((c) => (
                 <li key={c} className="flex items-center gap-1.5 text-[10.5px] font-medium" style={{ color: NAVY }}>
                   <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full" style={{ backgroundColor: TEAL }}>
-                    <CheckIcon size={8} />
+                    <CmsIcon k="WooHireHero__checkIcon" icon={Check} className="h-2 w-2 text-white">
+                      <CheckIcon size={8} />
+                    </CmsIcon>
                   </span>
                   {c}
                 </li>
@@ -284,7 +237,9 @@ function HeroVisual() {
         <motion.div {...float(1.4, 6)} className="absolute left-[4px] top-[392px]">
           <div className="flex items-end gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-[0_20px_40px_-18px_rgba(15,40,60,0.35)] border border-slate-100">
             <p className="text-small" style={{ color: NAVY }}>{rich($t("WooHireHero__t12m", "Your Vision<br>Our Development<br><span class=\"font-bold text-[#0f5c56]\">Real Results</span>"))}</p>
-            <ChartUpIcon />
+            <CmsIcon k="WooHireHero__visionIcon" icon={TrendingUp} className="h-[22px] w-[22px] text-[#0d9488]">
+              <ChartUpIcon />
+            </CmsIcon>
           </div>
         </motion.div>
 
@@ -319,6 +274,7 @@ function HeroVisual() {
 
 export default function WooHireHero() {
   const $t = useCmsText();
+  const [video, setVideo] = useState<string | null>(null);
   const FEATURES = useCmsData("WooHireHero__FEATURES", FEATURES__cms);
   const STATS = useCmsData("WooHireHero__STATS", STATS__cms);
   return (
@@ -340,7 +296,9 @@ export default function WooHireHero() {
               style={{ color: NAVY }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white border border-teal-100">
-                <CartIcon />
+                <CmsIcon k="WooHireHero__badgeIcon" icon={ShoppingCart} className="h-[14px] w-[14px] text-[#0d9488]">
+                  <CartIcon />
+                </CmsIcon>
               </span>
               {html($t("WooHireHero__t18", "WooCommerce Experts You Can Rely On"))}</motion.span>
 
@@ -364,7 +322,7 @@ export default function WooHireHero() {
               {FEATURES.map((f) => (
                 <li key={f.label[0]} className="flex items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-50 border border-teal-100">
-                    <f.Icon />
+                    <f.Icon size={20} color={TEAL} strokeWidth={1.7} />
                   </span>
                   <span className="text-[13.5px] font-medium leading-snug" style={{ color: NAVY }}>
                     {f.label[0]}
@@ -375,6 +333,7 @@ export default function WooHireHero() {
               ))}
             </motion.ul>
 
+            {/* Hero buttons */}
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={$t("WooHireHero__t25", "/contact")}
@@ -382,18 +341,33 @@ export default function WooHireHero() {
                 style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
-                  <ArrowIcon />
+                  <CmsIcon k="WooHireHero__proposalIcon" icon={ArrowRight} className="h-4 w-4 text-[#0f5c56]">
+                    <ArrowIcon />
+                  </CmsIcon>
                 </span>
                 {$t("WooHireHero__t26", "Get My Free Proposal")}</Link>
               <Link
-                href={$t("WooHireHero__t27", "#how-we-work")}
+                href={$t("WooHireHero__videoLink", "#how-we-work")}
+                onClick={(e) => {
+                  // a YouTube link plays in a popup; any other link opens as usual
+                  if (/youtu\.?be/i.test(e.currentTarget.href) && youTubeId(e.currentTarget.href)) {
+                    e.preventDefault();
+                    setVideo(e.currentTarget.href);
+                  }
+                }}
                 className="group inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white py-2 pl-2 pr-6 transition hover:border-teal-300"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-teal-200 transition-transform group-hover:scale-105">
-                  <PlayIcon />
+                  <CmsIcon k="WooHireHero__videoIcon" icon={Play} className="h-[18px] w-[18px] text-[#0d9488]">
+                    <PlayIcon />
+                  </CmsIcon>
                 </span>
-                <span className="leading-tight">{rich($t("WooHireHero__t28m", "<span class=\"block text-[14px] font-semibold text-[#132a43]\">See How We Work</span><span class=\"block text-[11.5px] text-slate-500\">Watch 2-min video</span>"))}</span>
+                <span className="leading-tight">
+                  <span className="block text-[14px] font-semibold text-[#132a43]">{$t("WooHireHero__videoTitle", "See How We Work")}</span>
+                  <span className="block text-[11.5px] text-slate-500">{$t("WooHireHero__videoNote", "Watch 2-min video")}</span>
+                </span>
               </Link>
+              {video && <YouTubeModal url={video} onClose={() => setVideo(null)} />}
             </motion.div>
           </motion.div>
 
@@ -415,7 +389,7 @@ export default function WooHireHero() {
               key={s.label}
               className={`flex items-center justify-center gap-4 px-5 py-5 ${i > 0 ? "lg:border-l lg:border-slate-100" : ""} ${i % 2 === 1 ? "border-l border-slate-100" : ""} ${i > 1 ? "border-t lg:border-t-0 border-slate-100" : ""}`}
             >
-              <s.Icon />
+              <s.Icon size={30} color={DEEP_TEAL} strokeWidth={1.5} />
               <div className="leading-tight">
                 <p className="text-[24px] font-extrabold" style={{ color: NAVY }}>{s.value}</p>
                 <p className="text-caption text-slate-500">{s.label}</p>

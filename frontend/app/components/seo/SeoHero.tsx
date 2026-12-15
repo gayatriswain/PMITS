@@ -580,7 +580,7 @@ export default function SeoHero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2, ease: EASE }}
           >
-            <Image src={$t("SeoHero__t26", "/seo-bg.webp")} alt="" fill priority sizes="100vw" className="object-contain" />
+            <Image src={$t("SeoHero__t9", "/seo-bg.webp")} alt="" fill priority sizes="100vw" className="object-contain" />
           </motion.div>
           {/* man sits above the cards (static, no animation) */}
           <div className="absolute inset-x-0 bottom-0 aspect-[1494/1052] z-30 pointer-events-none">

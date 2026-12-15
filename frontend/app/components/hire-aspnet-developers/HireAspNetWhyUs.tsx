@@ -7,7 +7,6 @@ import { Award, Clock3, Code2, Gauge, Globe2, ShieldCheck, TrendingUp, Trophy, U
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
-import { cmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TEAL = "#0d8a91";
@@ -18,23 +17,21 @@ const fadeUp: Variants = {
   show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.08 * i, ease: EASE } }),
 };
 
-const VALUE_ICONS: LucideIcon[] = [cmsIcon("HireAspNetWhyUs__i1", ShieldCheck), cmsIcon("HireAspNetWhyUs__i2", Gauge), cmsIcon("HireAspNetWhyUs__i3", TrendingUp), cmsIcon("HireAspNetWhyUs__i4", Code2), cmsIcon("HireAspNetWhyUs__i5", Users), cmsIcon("HireAspNetWhyUs__i6", Clock3)];
-const STAT_ICONS: LucideIcon[] = [cmsIcon("HireAspNetWhyUs__i7", Users), cmsIcon("HireAspNetWhyUs__i8", Trophy), cmsIcon("HireAspNetWhyUs__i9", Award), cmsIcon("HireAspNetWhyUs__i10", Globe2)];
 
 const values__cms = [
-  { title: "Secure by Design", text: "We build robust, secure and compliant applications from the ground up." },
-  { title: "High Performance", text: "Optimized solutions that deliver speed, scalability and reliability." },
-  { title: "Scalable Growth", text: "Future-ready architecture that grows with your business." },
-  { title: "Clean & Maintainable Code", text: "Well-structured, testable code that's easy to maintain and extend." },
-  { title: "Collaborative Partnership", text: "Transparent communication and agile collaboration at every step." },
-  { title: "On-Time Delivery", text: "We respect deadlines and ensure quality is never compromised." },
+  { title: "Secure by Design", text: "We build robust, secure and compliant applications from the ground up.", icon: ShieldCheck },
+  { title: "High Performance", text: "Optimized solutions that deliver speed, scalability and reliability.", icon: Gauge },
+  { title: "Scalable Growth", text: "Future-ready architecture that grows with your business.", icon: TrendingUp },
+  { title: "Clean & Maintainable Code", text: "Well-structured, testable code that's easy to maintain and extend.", icon: Code2 },
+  { title: "Collaborative Partnership", text: "Transparent communication and agile collaboration at every step.", icon: Users },
+  { title: "On-Time Delivery", text: "We respect deadlines and ensure quality is never compromised.", icon: Clock3 },
 ];
 
 const stats__cms = [
-  { value: "200+", label: "Projects Delivered" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "10+", label: "Years of Experience" },
-  { value: "20+", label: "Industries Served" },
+  { value: "200+", label: "Projects Delivered", icon: Users },
+  { value: "98%", label: "Client Satisfaction", icon: Trophy },
+  { value: "10+", label: "Years of Experience", icon: Award },
+  { value: "20+", label: "Industries Served", icon: Globe2 },
 ];
 
 /** "More than code. Delivering business value." - six value columns, a stats card and the glass .NET ribbon. */
@@ -47,7 +44,7 @@ export default function HireAspNetWhyUs() {
     <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f7f9fc_0%,#f1f4f9_100%)] pt-16 sm:pt-24">
       <Container className="relative max-w-[1240px]">
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mx-auto max-w-[780px] text-center">
-          <motion.p variants={fadeUp} className="flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
+          <motion.p variants={fadeUp} className="flex items-center justify-center gap-3 text-[14px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
             <i aria-hidden className="relative h-px w-10 bg-[#0d8a91]/50 sm:w-16"><b className="absolute -left-0.5 -top-[2px] h-[5px] w-[5px] rounded-full bg-[#0d8a91]" /></i>
             {html($t("HireAspNetWhyUs__t1", "Why businesses choose us"))}
             <i aria-hidden className="relative h-px w-10 bg-[#0d8a91]/50 sm:w-16"><b className="absolute -right-0.5 -top-[2px] h-[5px] w-[5px] rounded-full bg-[#0d8a91]" /></i>
@@ -66,24 +63,26 @@ export default function HireAspNetWhyUs() {
         </motion.div>
 
         {/* six value columns */}
-        <ul className="mt-12 grid grid-cols-2 gap-y-10 md:grid-cols-3 lg:mt-14 xl:grid-cols-6 xl:divide-x xl:divide-slate-200/80">
+        <ul className="mt-10 grid grid-cols-1 gap-y-7 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 md:grid-cols-3 lg:mt-14 xl:grid-cols-6 xl:divide-x xl:divide-slate-200/80">
           {values.map((v, i) => {
-            const Icon = VALUE_ICONS[i % VALUE_ICONS.length];
+            const Icon = v.icon;
             return (
               <motion.li
                 key={i}
-                className="group flex flex-col items-center px-2 text-center sm:px-5"
+                className="group flex items-start gap-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:px-5 sm:text-center"
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
               >
-                <span className="grid h-[76px] w-[76px] place-items-center rounded-full bg-white text-[#0d8a91] shadow-[0_18px_34px_-18px_rgba(22,38,77,0.45),inset_0_-4px_10px_rgba(13,138,145,0.06)] ring-1 ring-white transition-all duration-300 group-hover:-translate-y-1.5 group-hover:bg-[#0d8a91] group-hover:text-white">
-                  <Icon className="h-8 w-8" strokeWidth={1.7} />
+                <span className="grid h-[64px] w-[64px] shrink-0 place-items-center sm:h-[76px] sm:w-[76px] rounded-full bg-white text-[#0d8a91] shadow-[0_18px_34px_-18px_rgba(22,38,77,0.45),inset_0_-4px_10px_rgba(13,138,145,0.06)] ring-1 ring-white transition-all duration-300 group-hover:-translate-y-1.5 group-hover:bg-[#0d8a91] group-hover:text-white">
+                  <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.7} />
                 </span>
-                <h3 className="text-small mt-6 min-h-[2.6em] font-bold leading-snug sm:text-[16px]" style={{ color: NAVY }}>{v.title}</h3>
+                <div className="min-w-0 flex-1 sm:flex sm:w-full sm:flex-col sm:items-center">
+                <h3 className="text-[length:calc(var(--fs-small)+3px)] font-bold leading-snug sm:mt-6 sm:min-h-[2.6em] sm:text-[16px]" style={{ color: NAVY }}>{v.title}</h3>
                 <i aria-hidden className="mt-2 block h-[2px] w-7 rounded-full transition-all duration-300 group-hover:w-12" style={{ background: TEAL }} />
-                <p className="text-caption mt-4 max-w-[220px] leading-relaxed text-slate-500">{v.text}</p>
+                <p className="text-[length:calc(var(--fs-caption)+3px)] mt-2 leading-relaxed text-slate-500 sm:mt-4 sm:max-w-[220px]">{v.text}</p>
+                </div>
               </motion.li>
             );
           })}
@@ -101,12 +100,12 @@ export default function HireAspNetWhyUs() {
             className="grid grid-cols-2 gap-y-8 rounded-[28px] border border-white/90 bg-white/70 px-4 py-8 shadow-[0_30px_60px_-36px_rgba(22,38,77,0.4)] backdrop-blur-md sm:px-8 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/80 lg:py-10"
           >
             {stats.map((s, i) => {
-              const Icon = STAT_ICONS[i % STAT_ICONS.length];
+              const Icon = s.icon;
               return (
                 <li key={i} className="flex flex-col items-center text-center">
                   <Icon className="h-7 w-7" strokeWidth={1.6} style={{ color: TEAL }} />
                   <p className="text-h3 font-heading mt-2 font-extrabold tracking-tight" style={{ color: TEAL }}>{s.value}</p>
-                  <p className="text-small mt-1 font-medium" style={{ color: NAVY }}>{s.label}</p>
+                  <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] mt-1 font-medium" style={{ color: NAVY }}>{s.label}</p>
                 </li>
               );
             })}

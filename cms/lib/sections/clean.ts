@@ -34,9 +34,14 @@ function imageHostAllowed(url: string) {
 const ICON_TAGS = new Set(["path", "circle", "rect", "line", "polyline", "polygon", "ellipse", "g"]);
 const ICON_ATTRS = new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "width", "height", "points", "fill", "stroke", "transform", "opacity", "stroke-width"]);
 
-/** An icon picked in the admin: { name, node } where node is the Lucide drawing (plain SVG shapes only). */
+/** An icon picked in the admin: { name, node } (node = the Lucide drawing, plain SVG shapes only) or an uploaded { src }. */
 function cleanIcon(value: unknown, path: string) {
-  const v = (value && typeof value === "object" ? value : {}) as { name?: unknown; node?: unknown };
+  const v = (value && typeof value === "object" ? value : {}) as { name?: unknown; node?: unknown; src?: unknown };
+  if (typeof v.src === "string" && v.src.trim()) {
+    const src = v.src.trim().slice(0, 500);
+    if (!SAFE_IMG.test(src)) throw new HttpError(422, `Icon for ${path} must be a /path or https:// URL`);
+    return { src };
+  }
   const name = String(v.name ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
   if (v.node === undefined) return name ? { name } : undefined;
   if (!Array.isArray(v.node) || v.node.length > 60) throw new HttpError(422, `Icon for ${path} is not valid`);

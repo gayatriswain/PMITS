@@ -4,6 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { useCmsText } from "@/components/cms/SectionContent";
+import { ArtIcon } from "@/components/cms/CmsIcon";
+import type { LucideIcon } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Fonts & tokens shared by every Magento* section                    */
@@ -136,11 +138,28 @@ function Diamond() {
 }
 
 /** Magento emblem image (transparent). */
+/** Renders a multiline string (`\n` or `<br>`) as explicit line breaks while keeping CMS editing in one box. */
+export function Lines({ text, brClassName }: { text: string; brClassName?: string }) {
+  const parts = text.split(/<br\s*\/?>|\r?\n/i).filter(Boolean);
+  return (
+    <>
+      {parts.map((part, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && <br className={brClassName} />}
+          {part}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
+export const flatLine = (text: string) => text.replace(/<br\s*\/?>|\r?\n/gi, " ").replace(/\s+/g, " ").trim();
+
 export function Emblem({ className = "", priority = false, sizes = "200px" }: { className?: string; priority?: boolean; sizes?: string }) {
   const $t = useCmsText();
   return (
     <Image
-      src={IMG.emblem.src}
+      src={$t("MagentoShared__imgEmblem", "/magento/emblem.webp")}
       alt={$t("MagentoShared__t2", "Magento")}
       width={IMG.emblem.w}
       height={IMG.emblem.h}
@@ -241,7 +260,7 @@ export const Icons = {
   handshake: (p: IconProps) => (<S {...p}><path d="m2 11 4-4 4 1 2-1 4-1 6 5" /><path d="m6 7 0 0M2 11l3 3M22 11l-3 3" /><path d="m8 13 2 2a1.4 1.4 0 0 0 2-2l-1-1M11 16l1 1a1.4 1.4 0 0 0 2-2l-1-1M13.5 17.5l.5.5a1.4 1.4 0 0 0 2-2l-4-4-2 1.5a1.5 1.5 0 0 1-2-2L12 8" /></S>),
   browserCode: (p: IconProps) => (<S {...p}><rect x="2.5" y="4" width="19" height="16" rx="2" /><path d="M2.5 8.5h19M5.5 6.3h.01M8 6.3h.01M9.5 12l-2.5 2.5 2.5 2.5M14.5 12l2.5 2.5-2.5 2.5" /></S>),
   clipboard: (p: IconProps) => (<S {...p}><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M8.5 10l1 1 2-2M8.5 15l1 1 2-2M13.5 10.5h2M13.5 15.5h2" /></S>),
-  devLaptop: (p: IconProps) => (<S {...p}><circle cx="12" cy="6.5" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2" /><rect x="7" y="14" width="10" height="6" rx="1" /><path d="m10.7 16-1 1 1 1M13.3 16l1 1-1 1" /></S>),
+  devLaptop: (p: IconProps) => (<S {...p}><g strokeWidth="1.1"><path d="M8.800 6a3.200 3.400 0 0 1 6.400 0v1a3.200 3.400 0 0 1-6.400 0zM8.900 5.600c2.200.200 3.900-.5 4.800-1.700.3.900.8 1.500 1.500 1.800" /><circle cx="10.600" cy="7" r="1" /><circle cx="13.400" cy="7" r="1" /><path d="M11.600 7h.8M7.500 14.500c-1.600.5-2.500 1.500-2.500 2.800v3.500M16.500 14.500c1.600.5 2.500 1.500 2.500 2.800v3.500" /><rect x="7.500" y="13.800" width="9" height="6.4" rx=".8" /><path d="M3.500 21h17M10.800 15.700 9.600 17l1.200 1.300M13.200 15.700 14.4 17l-1.200 1.300" /></g></S>),
   team: (p: IconProps) => (<S {...p}><circle cx="12" cy="7.5" r="2.8" /><circle cx="5.5" cy="9.5" r="2.2" /><circle cx="18.5" cy="9.5" r="2.2" /><path d="M7 20a5 5 0 0 1 10 0M1.5 18.5a4 4 0 0 1 5-3.5M22.5 18.5a4 4 0 0 0-5-3.5" /></S>),
   target: (p: IconProps) => (<S {...p}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" /><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" /></S>),
   rocket: (p: IconProps) => (<S {...p}><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2" /><path d="M9 15 6 12c1-4 5-9 15-9 0 10-5 14-9 15l-3-3Z" /><circle cx="15" cy="9" r="2" /></S>),
@@ -261,7 +280,9 @@ export const Icons = {
 };
 export type IconName = keyof typeof Icons;
 
-export function Icon({ name, className }: { name: IconName; className?: string }) {
-  const C = Icons[name];
-  return <C className={className} />;
+export function Icon({ name, className, pick }: { name: IconName; className?: string; pick?: LucideIcon }) {
+  const Art = Icons[name];
+  const art = <Art className={className} />;
+  // `pick` is the item's icon field in the admin: the drawn icon stays until another one is chosen there
+  return pick ? <ArtIcon icon={pick} art={art} className={className ?? "h-6 w-6"} strokeWidth={1.6} /> : art;
 }

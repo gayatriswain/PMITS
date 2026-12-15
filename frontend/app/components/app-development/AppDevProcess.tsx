@@ -348,7 +348,7 @@ export default function AppDevProcess() {
             <div className="flex flex-col items-center lg:items-stretch justify-center lg:pr-10 lg:border-r border-slate-200/80">
               <h3 className="text-h4 font-serif font-bold" style={{ color: NAVY }}>
                 {html($t("AppDevProcess__t30", "From an idea in your mind"))}<br className="max-sm:hidden" />
-                {" "}to <span className="relative inline-block" style={{ color: TEAL }}>
+                {" "}{html($t("AppDevProcess__to", "to"))} <span className="relative inline-block" style={{ color: TEAL }}>
                   {html($t("AppDevProcess__t31", "millions in their hands."))}<svg className="absolute -bottom-1.5 left-0 w-full h-2" viewBox="0 0 200 10" fill="none" preserveAspectRatio="none" aria-hidden>
                     <path d="M2 8 Q 100 -2 198 8" stroke={GOLD} strokeWidth="2.5" fill="none" />
                   </svg>
@@ -416,7 +416,7 @@ export default function AppDevProcess() {
           className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 mt-8"
         >
           <HeartIcon color="#cbd5e1" size={13} />
-          {rich($t("AppDevProcess__t42", "Trusted by "))}<span className="font-semibold" style={{ color: TEAL }}>{html($t("AppDevProcess__t43", "ambitious brands"))}</span> worldwide
+          <span>{rich($t("AppDevProcess__t42m", "Trusted by <span class=\"font-semibold text-[#0d9488]\">ambitious brands</span> worldwide"))}</span>
         </motion.p>
       </Container>
     </section>

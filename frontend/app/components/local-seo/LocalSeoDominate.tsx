@@ -23,7 +23,7 @@ import {
   Users,
 } from "lucide-react";
 import CountUp from "../shared/CountUp";
-import { BrandIcon, Inner, LH2, LS, Panel, Spark, Stars, T, ease, heading } from "./LocalSeoShared";
+import { Inner, LH2, Panel, Spark, Stars, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { CmsIcon, cmsIcon } from "@/components/cms/CmsIcon";
@@ -38,9 +38,9 @@ const ITEMS__cms = [
 ];
 
 const CHIPS__cms = [
-  { Icon: Users, a: "People search", b: "You appear", pos: "right-[2%] top-[34%]" },
-  { Icon: Send, a: "They find you", b: "They visit", pos: "right-[0%] top-[52%]" },
-  { Icon: Users, a: "They trust you", b: "They come back", pos: "right-[4%] top-[80%]" },
+  { Icon: Users, line1: "People search", line2: "You appear", pos: "right-[2%] top-[34%]" },
+  { Icon: Send, line1: "They find you", line2: "They visit", pos: "right-[0%] top-[52%]" },
+  { Icon: Users, line1: "They trust you", line2: "They come back", pos: "right-[4%] top-[80%]" },
 ];
 
 /** The Google Business Profile card on the left. */
@@ -51,24 +51,24 @@ function ProfileCard() {
     <div className="relative mx-auto w-full max-w-[640px]">
       {/* soft city backdrop behind the profile card */}
       <div className="pointer-events-none absolute -left-8 -top-8 bottom-[-2rem] right-[-1rem] overflow-hidden rounded-[32px] opacity-45">
-        <Image src={LS.cityscape} alt="" fill sizes="640px" className="object-cover object-bottom [mask-image:radial-gradient(75%_70%_at_45%_55%,#000_40%,transparent)]" />
+        <Image src={$t("LocalSeoDominate__city", "/local-seo/cityscape.webp")} alt="" fill sizes="640px" className="object-cover object-bottom [mask-image:radial-gradient(75%_70%_at_45%_55%,#000_40%,transparent)]" />
       </div>
       {/* map backdrop with route + pin */}
       <div className="pointer-events-none absolute -bottom-6 -right-6 left-[30%] top-[45%] opacity-90">
-        <Image src={LS.routeScene} alt="" fill sizes="500px" className="object-cover object-right [mask-image:radial-gradient(70%_70%_at_60%_60%,#000_55%,transparent)]" />
+        <Image src={$t("LocalSeoDominate__routeImage", "/local-seo/route-map.webp")} alt="" fill sizes="500px" className="object-cover object-right [mask-image:radial-gradient(70%_70%_at_60%_60%,#000_55%,transparent)]" />
       </div>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease }}
-        className="relative w-[78%] rounded-[26px] 2xl:w-[66%] border border-slate-100 bg-white p-3 shadow-[0_30px_60px_-30px_rgba(15,40,80,.5)] sm:w-[70%]"
+        className="relative w-[78%] rounded-[26px] 2xl:w-[66%] border border-slate-100 bg-white p-3 shadow-[0_30px_60px_-30px_rgba(15,40,80,.5)] sm:w-[70%] max-sm:mx-auto max-sm:w-full max-sm:max-w-[360px]"
       >
         <div className="relative aspect-[2.4] overflow-hidden rounded-2xl">
-          <Image src={LS.gbpPhoto} alt={$t("LocalSeoDominate__t1", "Restaurant interior on the business profile")} fill sizes="420px" className="object-cover" />
+          <Image src={$t("LocalSeoDominate__photo", "/local-seo/gbp-photo.webp")} alt={$t("LocalSeoDominate__t1", "Restaurant interior on the business profile")} fill sizes="420px" className="object-cover" />
         </div>
         <span className="absolute -left-3 -top-3 z-10 flex sm:-left-5 sm:top-[22%] h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg sm:h-14 sm:w-14">
-          <BrandIcon name="google" className="h-7 w-7 sm:h-8 sm:w-8" />
+          <img src={$t("LocalSeoDominate__logoGoogle", "/ai-seo/brands/google.svg")} alt="" className="h-7 w-7 object-contain sm:h-8 sm:w-8" />
         </span>
         <div className="px-3 pb-2 pt-3">
           <p className={`text-body ${heading.className} flex items-center gap-2 font-bold text-[#0b1b33]`}>
@@ -112,8 +112,12 @@ function ProfileCard() {
               <CmsIcon k="LocalSeoDominate__i10" icon={Globe2} className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t19", "yourbusiness.com"))}</li>
           </ul>
           <div className="mt-3 grid grid-cols-3 gap-2">
-            {LS.gbpThumbs.map((src) => (
-              <span key={src} className="relative aspect-[1.15] overflow-hidden rounded-lg">
+            {[
+              $t("LocalSeoDominate__thumb1", "/local-seo/gbp-thumb-1.webp"),
+              $t("LocalSeoDominate__thumb2", "/local-seo/gbp-thumb-2.webp"),
+              $t("LocalSeoDominate__thumb3", "/local-seo/gbp-thumb-3.webp"),
+            ].map((src, i) => (
+              <span key={i} className="relative aspect-[1.15] overflow-hidden rounded-lg">
                 <Image src={src} alt="" fill sizes="120px" className="object-cover transition-transform duration-500 hover:scale-110" />
               </span>
             ))}
@@ -122,9 +126,9 @@ function ProfileCard() {
       </motion.div>
 
       {/* floating chips */}
-      {CHIPS.map(({ Icon, a, b, pos }, i) => (
+      {CHIPS.map(({ Icon, line1, line2, pos }, i) => (
         <motion.div
-          key={a}
+          key={line1}
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -134,8 +138,8 @@ function ProfileCard() {
           <div className="ai-float flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-[0_14px_30px_-18px_rgba(15,40,80,.45)]" style={{ animationDelay: `${i * 0.7}s` }}>
             <Icon className="h-4 w-4 text-[#0f766e]" />
             <span className="text-[11px] leading-tight">
-              <span className="block font-semibold text-[#0b1b33]">{a}</span>
-              <span className="block text-[#0f766e]">{b}</span>
+              <span className="block font-semibold text-[#0b1b33]">{line1}</span>
+              <span className="block text-[#0f766e]">{line2}</span>
             </span>
           </div>
         </motion.div>
@@ -160,7 +164,7 @@ function ProfileCard() {
       >
         <p className="text-[11px] text-slate-500">{rich($t("LocalSeoDominate__t20", "Profile Views"))}</p>
         <p className={`text-body ${heading.className} font-bold text-[#0f766e]`}>
-          +<CountUp to={215} suffix="%" />
+          +<CountUp to={Number($t("LocalSeoDominate__views", "215")) || 0} suffix="%" />
         </p>
         <Spark className="h-8 w-full" color="#0f766e" />
         <p className="text-[10px] text-slate-400">{rich($t("LocalSeoDominate__t21", "vs last 6 months"))}</p>
@@ -234,13 +238,13 @@ export default function LocalSeoDominate() {
             </p>
             <p className="text-small mt-4 text-slate-600">{rich($t("LocalSeoDominate__t31m", "Since working with ProManage, our profile views increased by <b class=\"text-[#0f766e]\">215%</b> and calls by <b class=\"text-[#0f766e]\">160%</b>."))}</p>
             <div className="mt-5 flex items-center gap-3">
-              <Image src={LS.sarah} alt={$t("LocalSeoDominate__t33", "Sarah Johnson")} width={48} height={49} className="h-12 w-12 rounded-full object-cover" />
+              <Image src={$t("LocalSeoDominate__avatar", "/local-seo/avatar-sarah.webp")} alt={$t("LocalSeoDominate__t33", "Sarah Johnson")} width={48} height={49} className="h-12 w-12 rounded-full object-cover" />
               <span>{rich($t("LocalSeoDominate__t34m", "<span class=\"block text-sm font-semibold text-[#0b1b33]\">Sarah Johnson</span><span class=\"block text-xs text-slate-500\">Marketing Manager</span>"))}</span>
             </div>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[
-                { I: cmsIcon("LocalSeoDominate__i14", Eye), l: $t("LocalSeoDominate__t36", "Profile Views"), v: 215 },
-                { I: cmsIcon("LocalSeoDominate__i15", Navigation), l: $t("LocalSeoDominate__t37", "Calls from Profile"), v: 160 },
+                { I: cmsIcon("LocalSeoDominate__i14", Eye), l: $t("LocalSeoDominate__t36", "Profile Views"), v: Number($t("LocalSeoDominate__stat1", "215")) || 0 },
+                { I: cmsIcon("LocalSeoDominate__i15", Navigation), l: $t("LocalSeoDominate__t37", "Calls from Profile"), v: Number($t("LocalSeoDominate__stat2", "160")) || 0 },
               ].map(({ I, l, v }) => (
                 <div key={l} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <p className="flex items-center gap-1.5 text-[10.5px] text-slate-500">
@@ -256,7 +260,7 @@ export default function LocalSeoDominate() {
             </div>
           </motion.aside>
           <div className="pointer-events-none relative -mt-2 hidden aspect-[1.875] w-[120%] opacity-60 xl:block">
-            <Image src={LS.cornerShop} alt="" fill sizes="360px" className="object-contain [mask-image:linear-gradient(180deg,transparent,#000_25%,#000_80%,transparent)]" />
+            <Image src={$t("LocalSeoDominate__cornerShop", "/local-seo/corner-shop.webp")} alt="" fill sizes="360px" className="object-contain [mask-image:linear-gradient(180deg,transparent,#000_25%,#000_80%,transparent)]" />
           </div>
           </div>
         </div>

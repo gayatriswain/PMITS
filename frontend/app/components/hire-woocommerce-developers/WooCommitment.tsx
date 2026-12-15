@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
+import { ArrowRight, ChartColumn, Headset, Phone, Rocket, ShieldCheck, ShoppingCart, Star, ThumbsUp, User, Zap } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -104,32 +106,32 @@ const ArrowIcon = ({ size = 15, color = PURPLE }: IconProps) => (
 
 const POINTS__cms = [
   {
-    Icon: ShieldIcon,
+    Icon: ShieldCheck, Art: ShieldIcon,
     text: "Hiring qualified and experienced developers and not freelancers means your online store never experiences downtime. It also means all your projects are finished on time.",
   },
   {
-    Icon: UserIcon,
+    Icon: User, Art: UserIcon,
     text: "With a freelancer, you are not sure if they would be available for your next project. But when you choose ProManage IT Solution, you get dedicated WooCommerce developers who are always available on an hourly, monthly, contractual, or permanent basis. Our developers are not only knowledgeable but they also have access to all the resources at our disposal to solve the issues of the client.",
   },
   {
-    Icon: CartIcon,
+    Icon: ShoppingCart, Art: CartIcon,
     text: "Our WooCommerce development services have been used by customers in all industries and sizes. Apart from start ups, our developers have also designed and developed Ecommerce portals for established players in healthcare, education, finance, travel, lifestyle, and many other spheres of economy.",
   },
   {
-    Icon: ThumbIcon,
+    Icon: ThumbsUp, Art: ThumbIcon,
     text: "Most of the clients of ProManage IT Solution are doing fairly well and if they face any difficulty, they are most welcome to get these issues sorted out by our developers.",
   },
   {
-    Icon: RocketIcon,
+    Icon: Rocket, Art: RocketIcon,
     text: "ProManage IT Solution provides very cost effective WooCommerce development solutions to its customers. At down to earth prices, you stand to receive all the benefits that one expects from a global IT company. Call us today to learn how we can help you through WooCommerce development services.",
   },
 ];
 
 const PROMISES__cms = [
-  { Icon: ShieldIcon, title: "Secure & Reliable", desc: "Your store is in safe hands." },
-  { Icon: BoltIcon, title: "Fast & Scalable", desc: "Built for speed and growth." },
-  { Icon: BarsIcon, title: "Results Driven", desc: "Better stores. Higher sales." },
-  { Icon: HeadsetIcon, title: "24X7 Support", desc: "We're here anytime you need us." },
+  { Icon: ShieldCheck, Art: ShieldIcon, title: "Secure & Reliable", desc: "Your store is in safe hands." },
+  { Icon: Zap, Art: BoltIcon, title: "Fast & Scalable", desc: "Built for speed and growth." },
+  { Icon: ChartColumn, Art: BarsIcon, title: "Results Driven", desc: "Better stores. Higher sales." },
+  { Icon: Headset, Art: HeadsetIcon, title: "24X7 Support", desc: "We're here anytime you need us." },
 ];
 
 /* Right visual: 600×450 canvas, zoomed to fit */
@@ -172,7 +174,7 @@ function CommitmentVisual() {
           className="absolute left-[452px] top-[150px] flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 shadow-[0_18px_35px_-18px_rgba(30,20,60,0.45)] ring-1 ring-purple-50"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ backgroundColor: PURPLE_SOFT }}>
-            <BarsIcon size={20} />
+            <CmsIcon k="WooCommitment__growthIcon" icon={ChartColumn} className="h-[20px] w-[20px]" color="#7f54b3"><BarsIcon size={20} /></CmsIcon>
           </span>
           <p className="text-[11px] font-bold leading-tight" style={{ color: NAVY }}>{rich($t("WooCommitment__t3m", "Growing<br>Your Business<br><span class=\"text-[#7f54b3]\">is Our Goal!</span>"))}</p>
         </motion.div>
@@ -198,7 +200,7 @@ export default function WooCommitment() {
               style={{ backgroundColor: PURPLE_SOFT, color: PURPLE_DARK }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE }}>
-                <StarIcon />
+                <CmsIcon k="WooCommitment__badgeIcon" icon={Star} className="h-[12px] w-[12px]" color="#fff"><StarIcon /></CmsIcon>
               </span>
               {html($t("WooCommitment__t6", "Your success. Our commitment."))}</motion.span>
 
@@ -218,7 +220,7 @@ export default function WooCommitment() {
                   <span
                     className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white shadow-[0_8px_18px_-10px_rgba(91,58,140,0.45)]"
                   >
-                    <p.Icon />
+                    <ArtIcon icon={p.Icon} art={<p.Art />} className="h-[18px] w-[18px]" color={PURPLE} />
                   </span>
                   <p className="text-small pt-1 text-slate-600">{p.text}</p>
                 </motion.li>
@@ -243,7 +245,7 @@ export default function WooCommitment() {
                   className={`flex flex-col items-center px-3 py-5 text-center ${i > 0 ? "sm:border-l border-slate-100" : ""} ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""}`}
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE_SOFT }}>
-                    <p.Icon size={24} />
+                    <ArtIcon icon={p.Icon} art={<p.Art size={24} />} className="h-6 w-6" color={PURPLE} strokeWidth={1.6} />
                   </span>
                   <p className="text-small mt-3 font-bold" style={{ color: NAVY }}>{p.title}</p>
                   <p className="text-caption mt-1 max-w-[130px] text-slate-500">{p.desc}</p>
@@ -267,7 +269,7 @@ export default function WooCommitment() {
             <path d="M40 120C110 70 200 110 300 50" stroke="#e5d8f6" strokeWidth="1" />
           </svg>
           <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_12px_25px_-12px_rgba(91,58,140,0.5)]">
-            <PhoneIcon />
+            <CmsIcon k="WooCommitment__phoneIcon" icon={Phone} className="h-[26px] w-[26px]" color="#7f54b3"><PhoneIcon /></CmsIcon>
           </span>
           <div className="relative flex-1 text-center md:text-left">
             <p className="text-[22px] sm:text-[26px] font-extrabold tracking-tight" style={{ color: NAVY }}>
@@ -287,7 +289,7 @@ export default function WooCommitment() {
             style={{ background: `linear-gradient(90deg, ${PURPLE_DARK}, ${PURPLE})` }}
           >
             {$t("WooCommitment__t15", "Let's Get Started")}<span className="flex h-9 w-9 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
-              <ArrowIcon />
+              <CmsIcon k="WooCommitment__arrowIcon" icon={ArrowRight} className="h-[15px] w-[15px]" color="#7f54b3"><ArrowIcon /></CmsIcon>
             </span>
           </Link>
         </motion.div>

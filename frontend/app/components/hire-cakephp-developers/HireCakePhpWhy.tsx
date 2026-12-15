@@ -9,11 +9,12 @@ import CountUp from "../shared/CountUp";
 import { CakeMark } from "./HireCakePhpExpertise";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, Briefcase, Clock, Headset, MapPin, MessageCircle, ShieldCheck, UserRoundCheck, Users, type LucideIcon, CakeSlice } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
 const INK = "#0f1a2e";
-const CAKE = "/Red_Velvet_Cake_with_Glowing_Rim-removebg-preview.webp";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -111,6 +112,7 @@ type Item = {
   title: string;
   text: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
   leftPct: string;
   topPct: string;
   width: string;
@@ -125,6 +127,7 @@ const ITEMS__cms: Item[] = [
   {
     title: "Experienced",
     text: "Skilled CakePHP developers with years of real-world experience.",
+    Icon: UserRoundCheck,
     icon: ic.userStar,
     leftPct: "8.68%",
     topPct: "24.52%",
@@ -135,6 +138,7 @@ const ITEMS__cms: Item[] = [
   {
     title: "Transparent",
     text: "Clear communication and complete visibility at every step.",
+    Icon: MessageCircle,
     icon: ic.chat,
     leftPct: "5.31%",
     topPct: "50.68%",
@@ -145,6 +149,7 @@ const ITEMS__cms: Item[] = [
   {
     title: "On-Time Delivery",
     text: "We respect deadlines and deliver what we promise.",
+    Icon: Clock,
     icon: ic.clock,
     leftPct: "16.75%",
     topPct: "76.32%",
@@ -156,6 +161,7 @@ const ITEMS__cms: Item[] = [
   {
     title: "Reliable Quality",
     text: "Clean code, best practices and rigorous testing for bug-free delivery.",
+    Icon: ShieldCheck,
     icon: ic.shield,
     leftPct: "64.11%",
     topPct: "24.52%",
@@ -166,6 +172,7 @@ const ITEMS__cms: Item[] = [
   {
     title: "Flexible Engagement",
     text: "Hire dedicated developers or scale your team as per your project needs.",
+    Icon: Users,
     icon: ic.users,
     leftPct: "67.71%",
     topPct: "47.65%",
@@ -176,6 +183,7 @@ const ITEMS__cms: Item[] = [
   {
     title: "Ongoing Support",
     text: "Dependable post-launch support whenever you need us.",
+    Icon: Headset,
     icon: ic.headset,
     leftPct: "61.83%",
     topPct: "69.35%",
@@ -200,6 +208,12 @@ const ACCENT_DOTS = [
 const COUNTRIES__cms = ["USA", "UK", "Australia", "UAE", "India"];
 
 /* ------------------------------ pieces ------------------------------ */
+/** "250+" -> counts up to 250, then shows "+" */
+const stat = (text: string) => {
+  const [, n = "0", s = ""] = /^\D*(\d+)(.*)$/.exec(text.replace(/,/g, "")) ?? [];
+  return { n: Number(n), s };
+};
+
 function IconTile({ children }: { children: React.ReactNode }) {
   return (
     <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-2xl bg-white text-[#d92b32] shadow-[0_10px_22px_-8px_rgba(217,43,50,0.35)] ring-1 ring-[#f6e1e2] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#d92b32] group-hover:text-white">
@@ -226,24 +240,24 @@ function OrbitItem({ item, i }: { item: Item; i: number }) {
       {/* If left side: text comes FIRST, then icon on the right (adjacent to orbit circle) */}
       {isLeft && (
         <div className="pt-0.5">
-          <h3 className="text-[12.5px] font-bold leading-tight" style={{ color: INK }}>
+          <h3 className="text-[15.5px] font-bold leading-tight" style={{ color: INK }}>
             {item.title}
           </h3>
-          <p className="mt-0.5 text-[9.5px] leading-[1.42] text-slate-500">
+          <p className="mt-0.5 text-[12.5px] leading-[1.42] text-slate-500">
             {item.text}
           </p>
         </div>
       )}
 
-      <IconTile>{item.icon}</IconTile>
+      <IconTile><ArtIcon icon={item.Icon} art={item.icon} className="h-5 w-5" /></IconTile>
 
       {/* If right side: icon comes first, then text on the right */}
       {!isLeft && (
         <div className="pt-0.5">
-          <h3 className="text-[12.5px] font-bold leading-tight" style={{ color: INK }}>
+          <h3 className="text-[15.5px] font-bold leading-tight" style={{ color: INK }}>
             {item.title}
           </h3>
-          <p className="mt-0.5 text-[9.5px] leading-[1.42] text-slate-500">
+          <p className="mt-0.5 text-[12.5px] leading-[1.42] text-slate-500">
             {item.text}
           </p>
         </div>
@@ -282,10 +296,10 @@ export default function HireCakePhpWhy() {
   const CIRCLE_MOTION_PATH = `M ${ORBIT_CX} ${ORBIT_CY - ORBIT_R} a ${ORBIT_R} ${ORBIT_R} 0 1 1 0 ${2 * ORBIT_R} a ${ORBIT_R} ${ORBIT_R} 0 1 1 0 -${2 * ORBIT_R} Z`;
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fdf9f9_100%)] py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fdf9f9_100%)] py-9 sm:py-11">
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ 2-COLUMN MAIN ROW ------------------------------ */}
-        <div className="grid items-center gap-6 lg:grid-cols-[0.66fr_1.34fr] xl:grid-cols-[0.62fr_1.38fr] xl:gap-8">
+        <div className="grid items-center gap-6 xl:grid-cols-[0.62fr_1.38fr] xl:gap-8">
           {/* Left Column: Copy */}
           <motion.div
             initial="hidden"
@@ -294,7 +308,7 @@ export default function HireCakePhpWhy() {
             className="relative z-10 flex flex-col items-start"
           >
             <motion.div variants={fadeUp} custom={0} className="flex items-center gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
+              <span className="text-[14px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
                 {html($t("HireCakePhpWhy__t1", "WHY PROMANAGE"))}</span>
               <span className="h-[1.5px] w-6 opacity-60" style={{ background: RED }} />
             </motion.div>
@@ -311,17 +325,17 @@ export default function HireCakePhpWhy() {
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="text-small mt-4 max-w-[420px] text-slate-600"
+              className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] mt-4 max-w-[420px] text-slate-600"
             >
               {rich($t("HireCakePhpWhy__t6", "We combine deep CakePHP expertise with a client-first approach to deliver secure, scalable and high-performing applications."))}</motion.p>
 
             <motion.div variants={fadeUp} custom={3} className="mt-6 flex flex-col items-start">
               <Link
                 href={$t("HireCakePhpWhy__t7", "#cakephp-contact")}
-                className="group inline-flex items-center gap-2 text-[13px] font-semibold transition-colors hover:opacity-90"
+                className="group inline-flex items-center gap-2 text-[16px] font-semibold transition-colors hover:opacity-90"
                 style={{ color: RED }}
               >
-                {$t("HireCakePhpWhy__t8", "Hire a CakePHP Developer")}<span className="transition-transform duration-300 group-hover:translate-x-1.5">{ic.arrow}</span>
+                {$t("HireCakePhpWhy__t8", "Hire a CakePHP Developer")}<span className="transition-transform duration-300 group-hover:translate-x-1.5"><CmsIcon k="HireCakePhpWhy__hireIcon" icon={ArrowRight} className="h-3.5 w-3.5">{ic.arrow}</CmsIcon></span>
               </Link>
               <motion.span
                 className="mt-2 block h-[1.5px] w-8 origin-left"
@@ -335,7 +349,7 @@ export default function HireCakePhpWhy() {
           </motion.div>
 
           {/* Right Column: Orbit Stage (TRUE CIRCLE, CONTENT TO LEFT OF ICON FOR LEFT POINTS) */}
-          <div className="relative mx-auto hidden aspect-[860/500] w-full max-w-[860px] select-none md:block">
+          <div className="relative mx-auto hidden aspect-[860/500] w-full max-w-[860px] select-none xl:block">
             {/* SVG Orbit Lines: True Round Circle */}
             <svg
               viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
@@ -434,11 +448,11 @@ export default function HireCakePhpWhy() {
               transition={{ duration: 0.65 }}
             >
               <span className="scale-[0.85]">
-                <CakeMark />
+                <CmsIcon k="HireCakePhpWhy__logoIcon" icon={CakeSlice} className="h-[66px] w-[76px] text-[#d92b32]"><CakeMark /></CmsIcon>
               </span>
-              <h3 className="mt-1 text-[13px] font-bold leading-tight" style={{ color: INK }}>
+              <h3 className="mt-1 text-[16px] font-bold leading-tight" style={{ color: INK }}>
                 {html($t("HireCakePhpWhy__t9", "CakePHP"))}</h3>
-              <p className="mt-0.5 text-[9.5px] leading-snug text-slate-500">
+              <p className="mt-0.5 text-[12.5px] leading-snug text-slate-500">
                 {rich($t("HireCakePhpWhy__t10", "The solid foundation for your next big idea."))}</p>
             </motion.div>
 
@@ -462,7 +476,7 @@ export default function HireCakePhpWhy() {
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Image
-                  src={CAKE}
+                  src={$t("HireCakePhpWhy__cakeImage", "/Red_Velvet_Cake_with_Glowing_Rim-removebg-preview.webp")}
                   alt={$t("HireCakePhpWhy__t11", "CakePHP 3D Architecture Cake")}
                   width={612}
                   height={408}
@@ -480,18 +494,18 @@ export default function HireCakePhpWhy() {
         </div>
 
         {/* ------------------------ Mobile Stacked Version ------------------------ */}
-        <div className="mt-10 md:hidden">
+        <div className="mt-10 xl:hidden">
           <div className="flex flex-col items-center text-center">
-            <CakeMark />
+            <CmsIcon k="HireCakePhpWhy__logoIcon" icon={CakeSlice} className="h-[66px] w-[76px] text-[#d92b32]"><CakeMark /></CmsIcon>
             <h3 className="mt-2 text-[16px] font-bold" style={{ color: INK }}>
-              {html($t("HireCakePhpWhy__t12", "CakePHP"))}</h3>
-            <p className="text-caption mt-1 text-slate-500">
-              {rich($t("HireCakePhpWhy__t13", "The solid foundation for your next big idea."))}</p>
+              {html($t("HireCakePhpWhy__t9", "CakePHP"))}</h3>
+            <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-1 text-slate-500">
+              {rich($t("HireCakePhpWhy__t10", "The solid foundation for your next big idea."))}</p>
           </div>
           <div className="mx-auto mt-6 w-[250px]">
             <Image
-              src={CAKE}
-              alt={$t("HireCakePhpWhy__t14", "CakePHP 3D Architecture Cake")}
+              src={$t("HireCakePhpWhy__cakeImage", "/Red_Velvet_Cake_with_Glowing_Rim-removebg-preview.webp")}
+              alt={$t("HireCakePhpWhy__t11", "CakePHP 3D Architecture Cake")}
               width={612}
               height={408}
               sizes="250px"
@@ -504,12 +518,12 @@ export default function HireCakePhpWhy() {
                 key={it.title}
                 className="group flex items-start gap-3.5 rounded-xl border border-[#f5e6e6] bg-white p-3.5 shadow-sm"
               >
-                <IconTile>{it.icon}</IconTile>
+                <IconTile><ArtIcon icon={it.Icon} art={it.icon} className="h-5 w-5" /></IconTile>
                 <div>
-                  <h3 className="text-[13.5px] font-bold" style={{ color: INK }}>
+                  <h3 className="text-[16.5px] font-bold" style={{ color: INK }}>
                     {it.title}
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">{it.text}</p>
+                  <p className="mt-0.5 text-[14.5px] leading-relaxed text-slate-500">{it.text}</p>
                 </div>
               </div>
             ))}
@@ -526,18 +540,18 @@ export default function HireCakePhpWhy() {
         >
           {/* Col 1: Global Clients */}
           <div>
-            <p className="text-small font-semibold" style={{ color: INK }}>{rich($t("HireCakePhpWhy__t15m", "Working with clients<br>across the globe"))}</p>
+            <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] font-semibold" style={{ color: INK }}>{rich($t("HireCakePhpWhy__t15m", "Working with clients<br>across the globe"))}</p>
             <ul className="mt-2.5 flex flex-wrap gap-x-3.5 gap-y-1.5">
               {COUNTRIES.map((c, i) => (
                 <motion.li
                   key={c}
-                  className="flex items-center gap-1 text-[10.5px] font-medium text-slate-600"
+                  className="flex items-center gap-1 text-[13.5px] font-medium text-slate-600"
                   initial={{ opacity: 0, y: 6 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3 + i * 0.08 }}
                 >
-                  <span className="text-[#d92b32]">{ic.pin}</span>
+                  <span className="text-[#d92b32]"><CmsIcon k="HireCakePhpWhy__pinIcon" icon={MapPin} className="h-3 w-3">{ic.pin}</CmsIcon></span>
                   {c}
                 </motion.li>
               ))}
@@ -550,8 +564,8 @@ export default function HireCakePhpWhy() {
           {/* Col 2: Numbers */}
           <div className="flex items-center gap-7">
             {[
-              { n: 100, s: "+", l: $t("HireCakePhpWhy__t17", "Projects Delivered"), icon: ic.users },
-              { n: 15, s: "+", l: $t("HireCakePhpWhy__t18", "Industries Served"), icon: ic.briefcase },
+              { ...stat($t("HireCakePhpWhy__projectsCount", "100+")), l: $t("HireCakePhpWhy__t17", "Projects Delivered"), icon: <CmsIcon k="HireCakePhpWhy__projectsIcon" icon={Users} className="h-5 w-5">{ic.users}</CmsIcon> },
+              { ...stat($t("HireCakePhpWhy__industriesCount", "15+")), l: $t("HireCakePhpWhy__t18", "Industries Served"), icon: <CmsIcon k="HireCakePhpWhy__industriesIcon" icon={Briefcase} className="h-5 w-5">{ic.briefcase}</CmsIcon> },
             ].map((s) => (
               <div key={s.l} className="flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#fdeeee] text-[#d92b32]">
@@ -561,7 +575,7 @@ export default function HireCakePhpWhy() {
                   <p className="text-body font-extrabold" style={{ color: INK }}>
                     <CountUp to={s.n} suffix={s.s} />
                   </p>
-                  <p className="mt-1 text-[10px] text-slate-500">{s.l}</p>
+                  <p className="mt-1 text-[13px] text-slate-500">{s.l}</p>
                 </div>
               </div>
             ))}
@@ -571,15 +585,15 @@ export default function HireCakePhpWhy() {
           <div className="relative overflow-hidden rounded-xl bg-[linear-gradient(110deg,#fff2f2_0%,#ffe8e8_100%)] px-5 py-4">
             <h3 className="font-playfair text-[15.5px] font-bold" style={{ color: INK }}>
               {html($t("HireCakePhpWhy__t19", "Have a project in mind?"))}</h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">{rich($t("HireCakePhpWhy__t20", "Let's build something great together."))}</p>
+            <p className="mt-0.5 text-[14px] text-slate-500">{rich($t("HireCakePhpWhy__t20", "Let's build something great together."))}</p>
             <Link
               href={$t("HireCakePhpWhy__t21", "#cakephp-contact")}
-              className="group relative mt-3 inline-flex items-center gap-1.5 overflow-hidden rounded-lg px-4 py-2 text-[11.5px] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(217,43,50,0.7)] transition-transform hover:-translate-y-0.5 active:scale-95"
+              className="group relative mt-3 inline-flex items-center gap-1.5 overflow-hidden rounded-lg px-4 py-2 text-[14.5px] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(217,43,50,0.7)] transition-transform hover:-translate-y-0.5 active:scale-95"
               style={{ background: RED }}
             >
               <span className="relative">{html($t("HireCakePhpWhy__t22", "Get In Touch"))}</span>
               <span className="relative transition-transform duration-300 group-hover:translate-x-1">
-                {ic.arrow}
+                <CmsIcon k="HireCakePhpWhy__moreIcon" icon={ArrowRight} className="h-3.5 w-3.5">{ic.arrow}</CmsIcon>
               </span>
             </Link>
             <Plane />

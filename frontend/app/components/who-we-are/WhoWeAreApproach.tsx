@@ -5,6 +5,8 @@ import Container from "../shared/Container";
 import ProposalLink from "./ProposalLink";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { AppWindow, Box, Megaphone, TrendingUp } from "lucide-react";
 
 const INK = "#0d1b33";
 const TEAL = "#0d9488";
@@ -66,7 +68,8 @@ const ChartUpIcon = ({ size = 30, color = TEAL }: IconProps) => (
 
 const CARDS__cms = [
   {
-    Icon: BrowserCodeIcon,
+    Icon: AppWindow,
+    Art: BrowserCodeIcon,
     num: "01",
     title: "Web Design & Development:",
     desc: "Creating responsive, visually compelling websites with robust functionality.",
@@ -74,7 +77,8 @@ const CARDS__cms = [
     tint: "#e6f6f4",
   },
   {
-    Icon: CubeIcon,
+    Icon: Box,
+    Art: CubeIcon,
     num: "02",
     title: "Digital Products:",
     desc: "Building secure, scalable applications and platforms tailored to business needs.",
@@ -82,7 +86,8 @@ const CARDS__cms = [
     tint: "#f1ebfe",
   },
   {
-    Icon: MegaphoneIcon,
+    Icon: Megaphone,
+    Art: MegaphoneIcon,
     num: "03",
     title: "Digital Marketing & SEO:",
     desc: "Increasing visibility and conversions by utilising performance-driven strategies, such as PPC and SEO.",
@@ -139,7 +144,7 @@ function ApproachCard({ card, index }: { card: (typeof CARDS__cms)[number]; inde
               className="flex h-[84px] w-[84px] items-center justify-center rounded-[18px]"
               style={{ background: `linear-gradient(145deg, ${card.tint}, #ffffff)`, boxShadow: `inset 0 0 0 1px ${card.color}22` }}
             >
-              <card.Icon size={44} color={card.color} />
+              <ArtIcon icon={card.Icon} art={<card.Art size={44} color={card.color} />} className="h-11 w-11" color={card.color} />
             </span>
           </span>
           <span
@@ -166,12 +171,14 @@ function ApproachCard({ card, index }: { card: (typeof CARDS__cms)[number]; inde
 
 const RING_R = 44;
 const RING_C = 2 * Math.PI * RING_R;
-const RETENTION = 0.92;
 
 function RetentionRing() {
   const $t = useCmsText();
+  const percent = $t("WhoWeAreApproach__t1", "92");
+  // the ring fills to the same number that is written inside it
+  const ratio = Math.min(100, Math.max(0, parseFloat(percent) || 0)) / 100;
   // the arc's end, where the dot sits; the ring starts at 12 o'clock and runs clockwise
-  const end = -Math.PI / 2 + RETENTION * 2 * Math.PI;
+  const end = -Math.PI / 2 + ratio * 2 * Math.PI;
   return (
     <div className="relative h-[112px] w-[112px] shrink-0">
       <svg width="112" height="112" viewBox="0 0 112 112" className="-rotate-90">
@@ -192,7 +199,7 @@ function RetentionRing() {
           fill="none"
           strokeDasharray={RING_C}
           initial={{ strokeDashoffset: RING_C }}
-          whileInView={{ strokeDashoffset: RING_C * (1 - RETENTION) }}
+          whileInView={{ strokeDashoffset: RING_C * (1 - ratio) }}
           viewport={{ once: true }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
         />
@@ -206,7 +213,7 @@ function RetentionRing() {
         style={{ left: 56 + RING_R * Math.cos(end), top: 56 + RING_R * Math.sin(end), backgroundColor: TEAL }}
       />
       <span className="absolute inset-0 flex items-center justify-center text-[34px] font-bold" style={{ color: DEEP_TEAL }}>
-        {html($t("WhoWeAreApproach__t1", "92"))}<span className="mt-2 text-[18px]">%</span>
+        {html(percent)}<span className="mt-2 text-[18px]">%</span>
       </span>
     </div>
   );
@@ -227,7 +234,7 @@ function RetentionStrip() {
       <p className="text-small flex-1 text-center text-slate-600 md:text-left">{rich($t("WhoWeAreApproach__t2m", "We have maintained a <strong class=\"font-bold text-[#0d9488]\">92%</strong> customer retention rate thanks to our consistent focus on transparency, client satisfaction, and quantifiable return on investment. This accomplishment speaks to the quality of our work and the confidence we gain from our clients."))}</p>
       <span className="hidden h-16 w-px bg-slate-200 md:block" />
       <span className="relative z-10 flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl bg-white lg:mr-12 shadow-[0_12px_28px_-14px_rgba(13,27,51,0.4)] ring-1 ring-slate-100">
-        <ChartUpIcon size={32} color={DEEP_TEAL} />
+        <CmsIcon k="WhoWeAreApproach__i1" icon={TrendingUp} className="h-8 w-8" color={DEEP_TEAL}><ChartUpIcon size={32} color={DEEP_TEAL} /></CmsIcon>
       </span>
       <Dots cols={4} rows={4} className="absolute right-3 top-1/2 hidden -translate-y-1/2 opacity-70 lg:block" />
     </motion.div>

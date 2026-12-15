@@ -1,14 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import Container from "./Container";
 import { ArrowIcon, CursorIcon, PlusIcon } from "./icons";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, MousePointer2, Plus } from "lucide-react";
 
 const NAVY = "#132a43";
 
 type Link_ = { label?: string; href?: string };
-export type CtaContent = { eyebrow?: string; heading?: string; button?: Link_; availability?: string; cardTitle?: string; cardText?: string; cardButton?: Link_ };
+export type CtaContent = { eyebrow?: string; heading?: string; button?: Link_; availability?: string; cardTitle?: string; cardText?: string; cardButton?: Link_; personName?: string; youLabel?: string };
 
 /** `content` comes from the CMS; anything missing falls back to the original copy. */
 export default function CtaSection({ content: c = {} }: { content?: CtaContent } = {}) {
+  const person = c.personName || "Amanda";
   const heading = c.heading || "Ready to start your next project?";
   const [h1, h2] = heading.includes(" your ") ? [heading.slice(0, heading.indexOf(" your ")), heading.slice(heading.indexOf(" your ") + 1)] : [heading, ""];
   return (
@@ -39,7 +44,7 @@ export default function CtaSection({ content: c = {} }: { content?: CtaContent }
                   className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform duration-300 hover:scale-105"
                   style={{ backgroundColor: NAVY }}
                 >
-                  {c.button?.label || "Get started"} <ArrowIcon />
+                  {c.button?.label || "Get started"} <CmsIcon k="CtaSection__i1" icon={ArrowRight} className="h-3.5 w-3.5"><ArrowIcon /></CmsIcon>
                 </Link>
               </div>
 
@@ -47,12 +52,12 @@ export default function CtaSection({ content: c = {} }: { content?: CtaContent }
               <div className="relative mx-auto w-full max-w-sm lg:ml-auto lg:mr-8">
                 {/* Floating collaborator cursor tag */}
                 <div className="animate-cursor-float absolute -right-3 top-14 z-10 hidden items-center gap-1.5 sm:flex">
-                  <CursorIcon className="text-slate-900 drop-shadow" />
+                  <CmsIcon k="CtaSection__i2" icon={MousePointer2} className="h-3.5 w-3.5 text-slate-900 drop-shadow" fill="currentColor"><CursorIcon className="text-slate-900 drop-shadow" /></CmsIcon>
                   <span
                     className="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md"
                     style={{ backgroundColor: NAVY }}
                   >
-                    Amanda
+                    {person}
                   </span>
                 </div>
 
@@ -72,14 +77,14 @@ export default function CtaSection({ content: c = {} }: { content?: CtaContent }
                       className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold text-white ring-4 ring-white"
                       style={{ backgroundImage: "linear-gradient(135deg, #fb923c, #9a3412)" }}
                     >
-                      A
+                      {person.charAt(0)}
                     </span>
-                    <PlusIcon className="text-slate-300" />
+                    <CmsIcon k="CtaSection__i3" icon={Plus} className="h-3.5 w-3.5 text-slate-300"><PlusIcon className="text-slate-300" /></CmsIcon>
                     <span
                       className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold text-white ring-4 ring-white"
                       style={{ backgroundColor: NAVY }}
                     >
-                      You
+                      {c.youLabel || "You"}
                     </span>
                   </div>
 

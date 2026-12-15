@@ -6,6 +6,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Eye, GraduationCap, HeartPulse, Landmark, LayoutGrid, ShoppingCart, Truck } from "lucide-react";
 
 const INK = "#0d1b33";
 const TEAL = "#0d9488";
@@ -89,12 +91,12 @@ const ArrowIcon = ({ size = 18, color = "#fff" }: IconProps) => (
 );
 
 const INDUSTRIES__cms = [
-  { Icon: CapIcon, label: "Education" },
-  { Icon: BankIcon, label: "Banking" },
-  { Icon: HeartPulseIcon, label: "Healthcare" },
-  { Icon: CartIcon, label: "E-commerce" },
-  { Icon: TruckIcon, label: "Logistics" },
-  { Icon: GridIcon, label: "And More" },
+  { Icon: GraduationCap, Art: CapIcon, label: "Education" },
+  { Icon: Landmark, Art: BankIcon, label: "Banking" },
+  { Icon: HeartPulse, Art: HeartPulseIcon, label: "Healthcare" },
+  { Icon: ShoppingCart, Art: CartIcon, label: "E-commerce" },
+  { Icon: Truck, Art: TruckIcon, label: "Logistics" },
+  { Icon: LayoutGrid, Art: GridIcon, label: "And More" },
 ];
 
 function Dots({
@@ -137,7 +139,7 @@ function IndustryList() {
       viewport={{ once: true, amount: 0.3 }}
       className="relative flex flex-col gap-5"
     >
-      {INDUSTRIES.map(({ Icon, label }, i) => (
+      {INDUSTRIES.map(({ Icon, Art, label }, i) => (
         <motion.li
           key={label}
           variants={{
@@ -151,7 +153,7 @@ function IndustryList() {
           className="relative flex w-[200px] items-center gap-4 rounded-xl bg-white/95 px-4 py-3.5 shadow-[0_14px_30px_-18px_rgba(13,27,51,0.45)] ring-1 ring-slate-100 backdrop-blur"
         >
           <span className="flex w-7 shrink-0 justify-center">
-            <Icon size={26} color={DEEP_TEAL} />
+            <ArtIcon icon={Icon} art={<Art size={26} color={DEEP_TEAL} />} className="h-[26px] w-[26px]" color={DEEP_TEAL} />
           </span>
           <span className="h-7 w-px bg-slate-200" />
           <span className="text-[13.5px] font-semibold" style={{ color: INK }}>
@@ -182,7 +184,7 @@ function VisionProposalLink() {
       }}
     >
       <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/80 transition-transform group-hover:translate-x-1">
-        <ArrowIcon size={20} />
+        <CmsIcon k="WhoWeAreVision__i1" icon={ArrowRight} className="h-5 w-5" color="#fff"><ArrowIcon size={20} /></CmsIcon>
       </span>
       <span className="h-8 w-px bg-white/40" />
       {$t("WhoWeAreVision__t2", "Get My Free Proposal")}</Link>
@@ -244,7 +246,7 @@ export default function WhoWeAreVision() {
               className="mt-10 flex max-w-[440px] items-center gap-5 rounded-2xl bg-white px-6 py-6 shadow-[0_24px_50px_-28px_rgba(13,27,51,0.4)] ring-1 ring-slate-100"
             >
               <span className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-teal-50 ring-8 ring-teal-50/50">
-                <EyeIcon size={36} color={TEAL} />
+                <CmsIcon k="WhoWeAreVision__i2" icon={Eye} className="h-9 w-9" color={TEAL}><EyeIcon size={36} color={TEAL} /></CmsIcon>
                 {/* little ticks round the eye, like a lens */}
                 <span className="absolute -top-3 left-1/2 h-2 w-px -translate-x-1/2 bg-teal-300" />
                 <span className="absolute -bottom-3 left-1/2 h-2 w-px -translate-x-1/2 bg-teal-300" />

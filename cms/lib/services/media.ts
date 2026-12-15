@@ -110,7 +110,7 @@ async function removeStored(doc: { provider?: string | null; storageKey?: string
 
 /* ---------------- service ---------------- */
 
-export async function uploadMedia(user: SessionUser | null, file: File, opts: { folder?: string; alt?: string; title?: string; privateFile?: boolean; documentsOnly?: boolean }) {
+export async function uploadMedia(user: SessionUser | null, file: File, opts: { folder?: string; alt?: string; title?: string; privateFile?: boolean; documentsOnly?: boolean; sourceUrl?: string }) {
   if (!file || typeof file.arrayBuffer !== "function") throw new HttpError(422, "No file received");
   const buf = Buffer.from(await file.arrayBuffer());
   const type = sniff(buf);
@@ -140,6 +140,7 @@ export async function uploadMedia(user: SessionUser | null, file: File, opts: { 
     alt: opts.alt?.slice(0, 300),
     title: (opts.title || file.name || "").slice(0, 200),
     folder,
+    sourceUrl: opts.sourceUrl?.slice(0, 600),
     private: Boolean(opts.privateFile),
     uploadedBy: user?.id,
   });

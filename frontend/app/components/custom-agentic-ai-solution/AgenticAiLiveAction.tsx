@@ -4,76 +4,18 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
-import { useCmsText } from "@/components/cms/SectionContent";
+import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
-/* =========================================================================
-   VECTOR LOGOS FOR "WORKS ACROSS YOUR CONNECTED SYSTEMS"
-   ========================================================================= */
-
-function SalesforceLogo() {
-  return (
-    <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M10.1 5.3a5.2 5.2 0 0 1 4.5 2.6 4.7 4.7 0 0 1 3.5 0 4.1 4.1 0 0 1 3 4 4.3 4.3 0 0 1-1.3 3.1 5.2 5.2 0 0 1-3.6 1.3H6.9a4.8 4.8 0 0 1-3.4-1.4A4.6 4.6 0 0 1 2.2 11a4.8 4.8 0 0 1 3.1-4.4 4.5 4.5 0 0 1 4.8-1.3z"
-        fill="#00A1E0"
-      />
-    </svg>
-  );
-}
-
-function GmailLogo() {
-  return (
-    <svg className="w-7 h-7" viewBox="0 0 24 24">
-      <path fill="#4285F4" d="M2 6.5V18a2 2 0 0 0 2 2h2V9.5L2 6.5z" />
-      <path fill="#34A853" d="M18 20h2a2 2 0 0 0 2-2V6.5l-4 3V20z" />
-      <path fill="#EA4335" d="M18 6.5l-6 4.5-6-4.5V5a1 1 0 0 1 1.6-.8L12 7.7l4.4-3.5A1 1 0 0 1 18 5v1.5z" />
-      <path fill="#FBBC05" d="M2 6.5l4 3V5L2 6.5z" />
-      <path fill="#C5221F" d="M18 5v4.5l4-3L18 5z" />
-    </svg>
-  );
-}
-
-function CalendarLogo() {
-  const $t = useCmsText();
-  return (
-    <svg className="w-7 h-7" viewBox="0 0 24 24">
-      <rect x="3" y="4" width="18" height="17" rx="3" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1" />
-      <path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3V7z" fill="#4285F4" />
-      <rect x="7" y="2" width="2" height="3.5" rx="1" fill="#EA4335" />
-      <rect x="15" y="2" width="2" height="3.5" rx="1" fill="#34A853" />
-      <text x="12" y="17.5" fill="#1e293b" fontSize="9.5" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">
-        {$t("AgenticAiLiveAction__t1", "31")}</text>
-    </svg>
-  );
-}
-
-function SlackLogo() {
-  return (
-    <svg className="w-7 h-7" viewBox="0 0 24 24">
-      <path d="M5.5 10.5a2 2 0 1 0-2-2v2h2z" fill="#E01E5A" />
-      <path d="M2 13a2 2 0 0 0 2 2h4.5a2 2 0 0 0 0-4H4a2 2 0 0 0-2 2z" fill="#E01E5A" />
-      <path d="M10.5 5.5a2 2 0 1 0-2-2h2v2z" fill="#36C5F0" />
-      <path d="M13 2a2 2 0 0 0-2 2v4.5a2 2 0 0 0 4 0V4a2 2 0 0 0-2-2z" fill="#36C5F0" />
-      <path d="M18.5 13.5a2 2 0 1 0 2 2v-2h-2z" fill="#2EB67D" />
-      <path d="M22 11a2 2 0 0 0-2-2h-4.5a2 2 0 0 0 0 4H20a2 2 0 0 0 2-2z" fill="#2EB67D" />
-      <path d="M13.5 18.5a2 2 0 1 0 2 2h-2v-2z" fill="#ECB22E" />
-      <path d="M11 22a2 2 0 0 0 2-2v-4.5a2 2 0 0 0-4 0V20a2 2 0 0 0 2 2z" fill="#ECB22E" />
-    </svg>
-  );
-}
-
-function DriveLogo() {
-  return (
-    <svg className="w-7 h-7" viewBox="0 0 24 24">
-      <path d="M8.2 4.5l5.6 0 7 12-5.6 0z" fill="#FFC107" />
-      <path d="M1.5 16.5l4-7 7 12-8 0z" fill="#0066DA" />
-      <path d="M8.2 4.5l5.6 0-5.6 9.8-5.6 0z" fill="#00AC47" />
-      <path d="M15.2 16.5l5.6 0-3.5 6-5.6 0z" fill="#2684FC" />
-      <path d="M1.5 16.5l5.6 0 3.5 6-5.6 0z" fill="#00832D" />
-    </svg>
-  );
-}
+/* "Works across your connected systems": each item's name and logo image are editable in admin. */
+const systems__cms = [
+  { name: "Salesforce", logo: "/agentic-logos/salesforce.svg" },
+  { name: "Gmail", logo: "/agentic-logos/gmail.svg" },
+  { name: "Calendar", logo: "/agentic-logos/calendar.svg" },
+  { name: "Slack", logo: "/agentic-logos/slack.svg" },
+  { name: "Drive", logo: "/agentic-logos/drive.svg" },
+  { name: "& More", logo: "/agentic-logos/more.svg" },
+];
 
 /* =========================================================================
    MAIN COMPONENT: AgenticAiLiveAction
@@ -81,6 +23,7 @@ function DriveLogo() {
 
 export default function AgenticAiLiveAction() {
   const $t = useCmsText();
+  const systems = useCmsData("AgenticAiLiveAction__systems", systems__cms);
   // Live simulation interactive state
   const [activeStep, setActiveStep] = useState(0); // 0: idle, 1: understand, 2: decide, 3: act, 4: complete
   const [isRunning, setIsRunning] = useState(false);
@@ -479,57 +422,25 @@ export default function AgenticAiLiveAction() {
           <div className="text-center text-[10.5px] font-extrabold tracking-[0.16em] text-slate-400 uppercase">
             {html($t("AgenticAiLiveAction__t36", "WORKS ACROSS YOUR CONNECTED SYSTEMS"))}</div>
 
-          {/* 6 Logos Row with Vertical Dividers */}
-          <div className="mt-5 grid grid-cols-2 sm:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 items-center">
-            
-            {/* 1. Salesforce */}
-            <div className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
-              <div className="transition-transform group-hover:scale-110 duration-200">
-                <SalesforceLogo />
+          {/* Logos row with vertical dividers */}
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-none sm:grid-flow-col sm:auto-cols-fr divide-y sm:divide-y-0 sm:divide-x divide-slate-100 items-center">
+            {systems.map((item, i) => (
+              <div key={`${item.name}-${i}`} className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
+                {item.logo ? (
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    width={32}
+                    height={32}
+                    unoptimized={/[.]svg([?#]|$)/i.test(item.logo)}
+                    className="h-8 w-8 object-contain transition-transform group-hover:scale-110 duration-200"
+                  />
+                ) : (
+                  <span className="h-8 w-8" aria-hidden />
+                )}
+                <span className="mt-1.5 text-xs font-bold text-slate-700">{item.name}</span>
               </div>
-              <span className="mt-1.5 text-xs font-bold text-slate-700">{html($t("AgenticAiLiveAction__t37", "Salesforce"))}</span>
-            </div>
-
-            {/* 2. Gmail */}
-            <div className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
-              <div className="transition-transform group-hover:scale-110 duration-200">
-                <GmailLogo />
-              </div>
-              <span className="mt-1.5 text-xs font-bold text-slate-700">{html($t("AgenticAiLiveAction__t38", "Gmail"))}</span>
-            </div>
-
-            {/* 3. Calendar */}
-            <div className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
-              <div className="transition-transform group-hover:scale-110 duration-200">
-                <CalendarLogo />
-              </div>
-              <span className="mt-1.5 text-xs font-bold text-slate-700">{html($t("AgenticAiLiveAction__t39", "Calendar"))}</span>
-            </div>
-
-            {/* 4. Slack */}
-            <div className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
-              <div className="transition-transform group-hover:scale-110 duration-200">
-                <SlackLogo />
-              </div>
-              <span className="mt-1.5 text-xs font-bold text-slate-700">{html($t("AgenticAiLiveAction__t40", "Slack"))}</span>
-            </div>
-
-            {/* 5. Drive */}
-            <div className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
-              <div className="transition-transform group-hover:scale-110 duration-200">
-                <DriveLogo />
-              </div>
-              <span className="mt-1.5 text-xs font-bold text-slate-700">{html($t("AgenticAiLiveAction__t41", "Drive"))}</span>
-            </div>
-
-            {/* 6. & More */}
-            <div className="flex flex-col items-center justify-center p-3 group cursor-pointer hover:bg-slate-50/60 rounded-xl transition-colors">
-              <div className="w-8 h-8 rounded-full border border-slate-200 bg-slate-50 flex items-center justify-center text-slate-500 font-bold text-base transition-transform group-hover:scale-110 duration-200 group-hover:border-sky-300 group-hover:text-sky-600">
-                +
-              </div>
-              <span className="mt-1.5 text-xs font-bold text-slate-700">{html($t("AgenticAiLiveAction__t42", "& More"))}</span>
-            </div>
-
+            ))}
           </div>
         </motion.div>
 

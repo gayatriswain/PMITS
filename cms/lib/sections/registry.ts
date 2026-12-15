@@ -47,6 +47,8 @@ const text = (name: string, label: string, max = 300, help?: string): Field => (
 const area = (name: string, label: string, max = 2000, help?: string): Field => ({ name, label, type: "textarea", max, help });
 const link = (name: string, label: string): Field => ({ name, label, type: "link" });
 const image = (name: string, label: string, help?: string): Field => ({ name, label, type: "image", help });
+/** Replaces a drawn icon on the website; left empty, the original stays. */
+const icon = (name: string, label: string): Field => ({ name, label, type: "icon" });
 
 /* ------------------------------------------------------------------ */
 /* Coded sections with editable content                                */
@@ -77,6 +79,8 @@ const CTA_DEFAULTS = {
   cardText: "Pick a time that works for you.",
   cardButton: { label: "Book a free call", href: "/contact" },
   availability: "Available for project",
+  personName: "Amanda",
+  youLabel: "You",
 };
 
 const TRUSTED_DEFAULTS = {
@@ -103,6 +107,8 @@ const CODED_WITH_FIELDS: SectionDef[] = [
       area("heading", "Heading", 200),
       area("intro", "Intro text", 400),
       { name: "items", label: "Questions", type: "list", maxItems: 30, fields: [text("question", "Question", 300), area("answer", "Answer", 2000)] },
+      icon("FAQSection__i1", "Icon beside the eyebrow"),
+      icon("FAQSection__i2", "Open / close icon"),
     ],
     defaults: FAQ_DEFAULTS,
   },
@@ -119,6 +125,11 @@ const CODED_WITH_FIELDS: SectionDef[] = [
       text("cardTitle", "Card title", 80),
       text("cardText", "Card text", 160),
       link("cardButton", "Card button"),
+      text("personName", "Name on the cursor tag", 40),
+      text("youLabel", "Second circle text", 20),
+      icon("CtaSection__i1", "Button arrow icon"),
+      icon("CtaSection__i2", "Cursor icon"),
+      icon("CtaSection__i3", "Plus icon"),
     ],
     defaults: CTA_DEFAULTS,
   },

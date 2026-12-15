@@ -13,23 +13,25 @@ import {
   type MotionValue,
 } from "framer-motion";
 import Container from "../shared/Container";
-import { ArrowRight, DotGrid, Emblem, EdgeChevrons, Eyebrow, Icon, IMG, display, ease, type IconName } from "../shared/MagentoShared";
+import { ArrowRight, DotGrid, Emblem, EdgeChevrons, Eyebrow, Icon, IMG, Lines, display, ease, flatLine, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { ArrowRight as ArrowRightIcon, CircleCheck, Code, Gauge, Headset, Link2, Puzzle, Shield, Store, Upload, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { rich } from "@/components/cms/rich";
 
-const needs__cms: { label: [string, string]; icon: IconName; blurb: string }[] = [
-  { label: ["New", "Magento Store"], icon: "store", blurb: "Launch a fast, conversion-ready store built on Magento 2 from day one." },
-  { label: ["Custom", "Development"], icon: "code", blurb: "Modules, checkout flows and business logic shaped around how you sell." },
-  { label: ["Upgrade /", "Migration"], icon: "upload", blurb: "Move to the latest Magento safely — data, SEO and integrations intact." },
-  { label: ["Performance", "Optimization"], icon: "gauge", blurb: "Core Web Vitals, caching and indexing tuned for faster page loads." },
-  { label: ["Ongoing", "Support"], icon: "headset", blurb: "Patches, monitoring and quick fixes from a team that knows your store." },
+const needs__cms: { label: string; icon: IconName; Icon: LucideIcon; blurb: string }[] = [
+  { label: "New\nMagento Store", icon: "store", Icon: Store, blurb: "Launch a fast, conversion-ready store built on Magento 2 from day one." },
+  { label: "Custom\nDevelopment", icon: "code", Icon: Code, blurb: "Modules, checkout flows and business logic shaped around how you sell." },
+  { label: "Upgrade /\nMigration", icon: "upload", Icon: Upload, blurb: "Move to the latest Magento safely — data, SEO and integrations intact." },
+  { label: "Performance\nOptimization", icon: "gauge", Icon: Gauge, blurb: "Core Web Vitals, caching and indexing tuned for faster page loads." },
+  { label: "Ongoing\nSupport", icon: "headset", Icon: Headset, blurb: "Patches, monitoring and quick fixes from a team that knows your store." },
 ];
 
-const features__cms: { title: [string, string]; text: [string, string]; icon: IconName; side: "l" | "r"; row: 0 | 1 }[] = [
-  { title: ["Custom", "Solutions"], text: ["Built around your", "business needs."], icon: "puzzle", side: "l", row: 0 },
-  { title: ["High", "Performance"], text: ["Faster stores.", "Better results."], icon: "gauge", side: "l", row: 1 },
-  { title: ["Seamless", "Integration"], text: ["Connect with the tools", "you already use."], icon: "link", side: "r", row: 0 },
-  { title: ["Secure &", "Reliable"], text: ["Secure, stable and", "built to scale."], icon: "shield", side: "r", row: 1 },
+const features__cms: { title: string; text: string; icon: IconName; Icon: LucideIcon; side: "l" | "r"; row: 0 | 1 }[] = [
+  { title: "Custom\nSolutions", text: "Built around your\nbusiness needs.", icon: "puzzle", Icon: Puzzle, side: "l", row: 0 },
+  { title: "High\nPerformance", text: "Faster stores.\nBetter results.", icon: "gauge", Icon: Gauge, side: "l", row: 1 },
+  { title: "Seamless\nIntegration", text: "Connect with the tools\nyou already use.", icon: "link", Icon: Link2, side: "r", row: 0 },
+  { title: "Secure &\nReliable", text: "Secure, stable and\nbuilt to scale.", icon: "shield", Icon: Shield, side: "r", row: 1 },
 ];
 
 const trust__cms = ["Vetted Developers", "Flexible Engagement", "Transparent Process", "On-time Delivery"];
@@ -84,9 +86,6 @@ export default function MagentoHero() {
     rawY.set(((e.clientY - r.top) / r.height - 0.5) * 2);
   };
 
-  const line1 = [$t("MagentoHero__t1", "NEED"), $t("MagentoHero__t2", "MAGENTO"), $t("MagentoHero__t3", "EXPERTISE?")];
-  const line2 = [$t("MagentoHero__t4", "LET’S"), $t("MagentoHero__t5", "BUILD"), $t("MagentoHero__t6", "IT"), $t("MagentoHero__t7", "RIGHT.")];
-
   return (
     <section
       onMouseMove={onMove}
@@ -111,34 +110,29 @@ export default function MagentoHero() {
           <Eyebrow className="text-sm sm:text-[15px] tracking-[0.12em]">{$t("MagentoHero__t8", "Hire Magento Developers")}</Eyebrow>
 
           <h1 className={`text-h1 ${display.className} mt-6 font-bold uppercase tracking-[0.005em] text-[#0c1e3d]`}>
-            <span className="block">
-              {line1.map((w, i) => (
-                <span key={w} className="inline-block overflow-hidden pr-[0.22em] align-bottom last:pr-0">
-                  <motion.span
-                    className="inline-block"
-                    initial={reduce ? false : { y: "105%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.1 + i * 0.08, ease }}
-                  >
-                    {w}
-                  </motion.span>
+            {$t("MagentoHero__t1m", "NEED MAGENTO EXPERTISE?\nLET’S BUILD IT RIGHT.")
+              .split(/<br\s*\/?>|\r?\n/i)
+              .slice(0, 2)
+              .map((lineText, li) => (
+                <span key={li} className="block">
+                  {lineText.trim().split(/\s+/).filter(Boolean).map((w, i) => (
+                    <span key={`${w}-${i}`} className="inline-block overflow-hidden pr-[0.22em] align-bottom last:pr-0">
+                      <motion.span
+                        className={
+                          li === 1
+                            ? "inline-block bg-[linear-gradient(100deg,#0d9488_0%,#0d9488_40%,#5eead4_50%,#0d9488_60%,#0d9488_100%)] bg-[length:200%_100%] bg-clip-text text-transparent [animation:magShine_6s_linear_infinite] motion-reduce:[animation:none]"
+                            : "inline-block"
+                        }
+                        initial={reduce ? false : { y: "105%" }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.8, delay: (li === 1 ? 0.38 : 0.1) + i * 0.08, ease }}
+                      >
+                        {w}
+                      </motion.span>
+                    </span>
+                  ))}
                 </span>
               ))}
-            </span>
-            <span className="block">
-              {line2.map((w, i) => (
-                <span key={w} className="inline-block overflow-hidden pr-[0.22em] align-bottom last:pr-0">
-                  <motion.span
-                    className="inline-block bg-[linear-gradient(100deg,#0d9488_0%,#0d9488_40%,#5eead4_50%,#0d9488_60%,#0d9488_100%)] bg-[length:200%_100%] bg-clip-text text-transparent [animation:magShine_6s_linear_infinite] motion-reduce:[animation:none]"
-                    initial={reduce ? false : { y: "105%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.38 + i * 0.08, ease }}
-                  >
-                    {w}
-                  </motion.span>
-                </span>
-              ))}
-            </span>
           </h1>
 
           <motion.p
@@ -159,13 +153,13 @@ export default function MagentoHero() {
               href={$t("MagentoHero__t10", "#magento-proposal")}
               className="group inline-flex w-full items-center justify-center gap-3 rounded-md bg-[#0c1e3d] px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white shadow-[0_12px_30px_-12px_rgba(12,30,61,0.7)] transition hover:-translate-y-0.5 hover:bg-[#13294f] sm:w-auto"
             >
-              {$t("MagentoHero__t11", "Hire Magento Developers")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {$t("MagentoHero__t11", "Hire Magento Developers")}<CmsIcon k="MagentoHero__i1" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon>
             </Link>
             <Link
               href={$t("MagentoHero__t12", "#magento-proposal")}
               className="group inline-flex w-full items-center justify-center gap-3 rounded-md border border-[#0d9488]/70 bg-white/70 px-7 py-4 text-sm font-semibold uppercase tracking-wide text-[#0c1e3d] backdrop-blur transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:bg-white sm:w-auto"
             >
-              {$t("MagentoHero__t13", "Tell us what you’re building")}<ArrowRight className="h-4 w-4 text-[#0d9488] transition-transform group-hover:translate-x-1" />
+              {$t("MagentoHero__t13", "Tell us what you’re building")}<CmsIcon k="MagentoHero__i2" icon={ArrowRightIcon} className="h-4 w-4 text-[#0d9488] transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 text-[#0d9488] transition-transform group-hover:translate-x-1" /></CmsIcon>
             </Link>
           </motion.div>
         </div>
@@ -180,12 +174,12 @@ export default function MagentoHero() {
           onMouseLeave={() => setPaused(false)}
         >
           <p className="text-small text-center font-semibold uppercase tracking-wide text-[#0c1e3d]">{rich($t("MagentoHero__t14", "What do you need help with?"))}</p>
-          <div role="tablist" aria-label="What do you need help with?" className="relative mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200/80 bg-white/90 p-2 shadow-[0_18px_40px_-24px_rgba(12,30,61,0.35)] backdrop-blur sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
+          <div role="tablist" aria-label={$t("MagentoHero__t14", "What do you need help with?")} className="relative mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200/80 bg-white/90 p-2 shadow-[0_18px_40px_-24px_rgba(12,30,61,0.35)] backdrop-blur sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
             {needs.map((n, i) => {
               const on = i === active;
               return (
                 <button
-                  key={n.label.join(" ")}
+                  key={flatLine(n.label)}
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActive(i)}
@@ -196,7 +190,7 @@ export default function MagentoHero() {
                   {on && (
                     <motion.span
                       layoutId="magNeed"
-                      className="absolute inset-0 rounded-xl bg-[#0d9488]/[0.07] ring-1 ring-[#0d9488]/30"
+                      className="absolute inset-0 rounded-xl bg-[#0d9488]/[0.07] ring-1 ring-[#0d9488]/30 lg:inset-x-2"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -205,12 +199,10 @@ export default function MagentoHero() {
                     transition={{ duration: 0.6 }}
                     className={`relative ${on ? "text-[#0d9488]" : "text-[#0d9488]/80"}`}
                   >
-                    <Icon name={n.icon} className="h-8 w-8" />
+                    <Icon name={n.icon} pick={n.Icon} className="h-8 w-8" />
                   </motion.span>
                   <span className={`relative font-medium ${on ? "text-[#0c1e3d]" : "text-slate-700"}`}>
-                    {n.label[0]}
-                    <br />
-                    {n.label[1]}
+                    <Lines text={n.label} />
                   </span>
                   {on && !reduce && !paused && (
                     <motion.span
@@ -308,7 +300,7 @@ export default function MagentoHero() {
             <span aria-hidden className="absolute bottom-[4%] left-1/2 h-[18%] w-[90%] -translate-x-1/2 rounded-[50%] bg-cyan-300/35 blur-2xl" />
             <Parallax mx={mx} my={my} depth={-5} className="absolute inset-x-0 bottom-0">
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.9, ease }}>
-                <Image src={IMG.platform.src} alt="" width={IMG.platform.w} height={IMG.platform.h} sizes="(min-width:1024px) 480px, 420px" className="h-auto w-full" priority />
+                <Image src={$t("MagentoHero__imgPlatform", "/magento/platform.webp")} alt="" width={IMG.platform.w} height={IMG.platform.h} sizes="(min-width:1024px) 480px, 420px" className="h-auto w-full" priority />
               </motion.div>
               {!reduce && (
                 <>
@@ -338,7 +330,7 @@ export default function MagentoHero() {
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:mt-0 xl:block">
             {features.map((f, i) => (
               <div
-                key={f.title.join(" ")}
+                key={flatLine(f.title)}
                 className={`xl:absolute xl:w-[19.52%] xl:-translate-y-1/2 ${f.side === "l" ? "xl:left-0" : "xl:right-0"} ${f.row === 0 ? "xl:top-[23%]" : "xl:top-[64%]"}`}
               >
                 <motion.div
@@ -349,18 +341,14 @@ export default function MagentoHero() {
                   className="group relative flex items-center gap-4 rounded-2xl border border-white bg-white/90 px-5 py-5 shadow-[0_18px_40px_-24px_rgba(12,30,61,0.45)] backdrop-blur transition-shadow hover:shadow-[0_24px_46px_-22px_rgba(13,148,136,0.5)] xl:px-6 xl:py-6"
                 >
                   <span className="shrink-0 text-[#0d9488] transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
-                    <Icon name={f.icon} className="h-10 w-10 xl:h-11 xl:w-11" />
+                    <Icon name={f.icon} pick={f.Icon} className="h-10 w-10 xl:h-11 xl:w-11" />
                   </span>
                   <span>
                     <span className="block text-[13px] font-bold uppercase leading-tight tracking-wide text-[#0c1e3d] xl:text-sm">
-                      {f.title[0]}
-                      <br />
-                      {f.title[1]}
+                      <Lines text={f.title} />
                     </span>
                     <span className="mt-1.5 block text-xs leading-snug text-slate-500 xl:text-[13px]">
-                      {f.text[0]}
-                      <br />
-                      {f.text[1]}
+                      <Lines text={f.text} />
                     </span>
                   </span>
                 </motion.div>
@@ -383,7 +371,7 @@ export default function MagentoHero() {
               variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { delay: 0.2 + i * 0.1 } } }}
               className={`flex items-center gap-2 ${i > 0 ? "sm:border-l sm:border-slate-200 sm:pl-6" : ""}`}
             >
-              <Icon name="check" className="h-5 w-5 text-[#0d9488]" />
+              <CmsIcon k="MagentoHero__i3" icon={CircleCheck} className="h-5 w-5 text-[#0d9488]"><Icon name="check" className="h-5 w-5 text-[#0d9488]" /></CmsIcon>
               {t}
             </motion.li>
           ))}

@@ -7,11 +7,12 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { CalendarDays, ChartColumn, FileText, Headset, Heart, Lock, MessageSquareMore, Rocket, Send, ShieldCheck, ArrowRight } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
 const INK = "#0f1a2e";
-const PEDESTAL = "/cakephp-pedestal-clean.webp";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -28,6 +29,7 @@ const ACTIONS__cms = [
     id: "discuss",
     title: "Discuss My Idea",
     sub: "Talk to our CakePHP expert",
+    Icon: MessageSquareMore,
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
@@ -39,6 +41,7 @@ const ACTIONS__cms = [
     id: "requirements",
     title: "Share Requirements",
     sub: "Upload your requirements",
+    Icon: FileText,
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -53,6 +56,7 @@ const ACTIONS__cms = [
     id: "call",
     title: "Schedule a Call",
     sub: "Pick a time that works for you",
+    Icon: CalendarDays,
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -67,6 +71,7 @@ const ACTIONS__cms = [
     id: "guidance",
     title: "Need Guidance?",
     sub: "Our experts are here to help",
+    Icon: Headset,
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 14v-2a8 8 0 0116 0v2" />
@@ -85,7 +90,7 @@ export default function HireCakePhpFinalStep() {
   const [selectedAction, setSelectedAction] = useState<string>("discuss");
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbfbfe_100%)] py-16 sm:py-24">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbfbfe_100%)] py-10 sm:py-14">
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ TOP 3-COLUMN MAIN STAGE ------------------------------ */}
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr_1.15fr] xl:gap-12">
@@ -97,7 +102,7 @@ export default function HireCakePhpFinalStep() {
             className="flex flex-col items-start"
           >
             <motion.div variants={fadeUp} custom={0} className="flex items-center gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
+              <span className="text-[14px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
                 {html($t("HireCakePhpFinalStep__t1", "FINAL STEP"))}</span>
               <span className="h-[1.5px] w-7 opacity-60" style={{ background: RED }} />
             </motion.div>
@@ -109,7 +114,7 @@ export default function HireCakePhpFinalStep() {
               style={{ color: INK }}
             >
               {$t("HireCakePhpFinalStep__t2", "Ready to build")}<br />
-              something
+              {html($t("HireCakePhpFinalStep__something", "something"))}
               <br />
               <span style={{ color: RED }}>{html($t("HireCakePhpFinalStep__t3", "extraordinary?"))}</span>
             </motion.h2>
@@ -117,7 +122,7 @@ export default function HireCakePhpFinalStep() {
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="text-small mt-4 max-w-[340px] text-slate-600"
+              className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] mt-4 max-w-[340px] text-slate-600"
             >
               {rich($t("HireCakePhpFinalStep__t4", "Share your idea with our CakePHP experts and let's turn it into a powerful solution."))}</motion.p>
 
@@ -196,7 +201,7 @@ export default function HireCakePhpFinalStep() {
                 transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Image
-                  src={PEDESTAL}
+                  src={$t("HireCakePhpFinalStep__pedestalImage", "/cakephp-pedestal-clean.webp")}
                   alt={$t("HireCakePhpFinalStep__t5", "CakePHP Architecture")}
                   width={210}
                   height={195}
@@ -216,14 +221,16 @@ export default function HireCakePhpFinalStep() {
               transition={{ duration: 0.6, delay: 0.25 }}
             >
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#fdeeee] text-[#d92b32]">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
+                <CmsIcon k="HireCakePhpFinalStep__secureIcon" icon={ShieldCheck} className="h-4 w-4">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </CmsIcon>
               </span>
               <div className="text-left">
-                <p className="text-[11px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t6", "Secure"))}</p>
-                <p className="text-[9.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t7", "by design"))}</p>
+                <p className="text-[14px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t6", "Secure"))}</p>
+                <p className="text-[12.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t7", "by design"))}</p>
               </div>
             </motion.div>
 
@@ -236,13 +243,15 @@ export default function HireCakePhpFinalStep() {
               transition={{ duration: 0.6, delay: 0.35 }}
             >
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#fdeeee] text-[#d92b32]">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z" />
-                  <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-3.05 11a22 22 0 01-3.95 2L12 15z" />
-                </svg>
+                <CmsIcon k="HireCakePhpFinalStep__performanceIcon" icon={Rocket} className="h-4 w-4">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z" />
+                    <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-3.05 11a22 22 0 01-3.95 2L12 15z" />
+                  </svg>
+                </CmsIcon>
               </span>
-              <p className="mt-1 text-[10.5px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t8", "Built for"))}</p>
-              <p className="text-[9.5px] leading-tight text-slate-500">performance</p>
+              <p className="mt-1 text-[13.5px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t8", "Built for"))}</p>
+              <p className="text-[12.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__performance", "performance"))}</p>
             </motion.div>
 
             {/* Badge 3: Bottom-Right "Developed to scale" */}
@@ -254,15 +263,17 @@ export default function HireCakePhpFinalStep() {
               transition={{ duration: 0.6, delay: 0.45 }}
             >
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#fdeeee] text-[#d92b32]">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="14" width="4" height="7" rx="1" />
-                  <rect x="10" y="8" width="4" height="13" rx="1" />
-                  <rect x="17" y="3" width="4" height="18" rx="1" />
-                </svg>
+                <CmsIcon k="HireCakePhpFinalStep__scaleIcon" icon={ChartColumn} className="h-4 w-4">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="14" width="4" height="7" rx="1" />
+                    <rect x="10" y="8" width="4" height="13" rx="1" />
+                    <rect x="17" y="3" width="4" height="18" rx="1" />
+                  </svg>
+                </CmsIcon>
               </span>
               <div className="text-left">
-                <p className="text-[11px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t9", "Developed"))}</p>
-                <p className="text-[9.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t10", "to scale"))}</p>
+                <p className="text-[14px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t9", "Developed"))}</p>
+                <p className="text-[12.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t10", "to scale"))}</p>
               </div>
             </motion.div>
           </div>
@@ -300,24 +311,24 @@ export default function HireCakePhpFinalStep() {
                             : "bg-slate-50 text-slate-500 group-hover:bg-[#fdeeee] group-hover:text-[#d92b32]"
                         }`}
                       >
-                        {act.icon}
+                        <ArtIcon icon={act.Icon} art={act.icon} className="h-5 w-5" />
                       </span>
                       <div className="text-left">
-                        <p className="text-small font-bold" style={{ color: INK }}>
+                        <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] font-bold" style={{ color: INK }}>
                           {act.title}
                         </p>
-                        <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+                        <p className="mt-0.5 text-[14px] leading-tight text-slate-500">
                           {act.sub}
                         </p>
                       </div>
                     </div>
 
                     <span
-                      className={`text-[13px] transition-transform duration-300 group-hover:translate-x-1 ${
+                      className={`text-[16px] transition-transform duration-300 group-hover:translate-x-1 ${
                         active ? "text-[#d92b32]" : "text-slate-400 group-hover:text-[#d92b32]"
                       }`}
                     >
-                      →
+                      <CmsIcon k="HireCakePhpFinalStep__actionArrowIcon" icon={ArrowRight} className="h-4 w-4">→</CmsIcon>
                     </span>
                   </Link>
                 );
@@ -325,11 +336,13 @@ export default function HireCakePhpFinalStep() {
             </div>
 
             {/* Security Guarantee Note */}
-            <div className="mt-4 flex items-center justify-center gap-1.5 pt-1 text-[11px] font-medium text-slate-400">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="4" y="11" width="16" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0110 0v4" />
-              </svg>
+            <div className="mt-4 flex items-center justify-center gap-1.5 pt-1 text-[14px] font-medium text-slate-400">
+              <CmsIcon k="HireCakePhpFinalStep__lockIcon" icon={Lock} className="h-3.5 w-3.5 text-slate-400">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="4" y="11" width="16" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0110 0v4" />
+                </svg>
+              </CmsIcon>
               <span>{html($t("HireCakePhpFinalStep__t14", "No spam. Just real conversations."))}</span>
             </div>
           </motion.div>
@@ -346,10 +359,12 @@ export default function HireCakePhpFinalStep() {
           {/* Left: Red Plane Button + Dashed Loop Trail + Text */}
           <div className="flex items-center gap-4">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#d92b32] text-white shadow-[0_8px_18px_-4px_rgba(217,43,50,0.55)]">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor" />
-              </svg>
+              <CmsIcon k="HireCakePhpFinalStep__sendIcon" icon={Send} className="h-5 w-5">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor" />
+                </svg>
+              </CmsIcon>
             </span>
 
             {/* Loop trail SVG */}
@@ -359,7 +374,7 @@ export default function HireCakePhpFinalStep() {
 
             <div>
               <p className="text-body font-playfair font-bold" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t15m", "Let's build it <span class=\"text-[#d92b32]\">the right way.</span>"))}</p>
-              <p className="mt-0.5 text-[11px] text-slate-500">
+              <p className="mt-0.5 text-[14px] text-slate-500">
                 {rich($t("HireCakePhpFinalStep__t17", "Simple conversation. Real solutions."))}</p>
             </div>
           </div>
@@ -394,15 +409,17 @@ export default function HireCakePhpFinalStep() {
               />
             </div>
 
-            <p className="text-caption font-medium text-slate-600">{rich($t("HireCakePhpFinalStep__t24m", "Your idea is safe<br class=\"hidden sm:inline\"> with us."))}</p>
+            <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] font-medium text-slate-600">{rich($t("HireCakePhpFinalStep__t24m", "Your idea is safe<br class=\"hidden sm:inline\"> with us."))}</p>
 
             {/* Red Heart with subtle ripple ring */}
             <div className="relative grid h-9 w-9 place-items-center">
               <span className="absolute inset-0 rounded-full border border-red-300/60 opacity-60 animate-ping" />
               <span className="grid h-8 w-8 place-items-center rounded-full bg-[#fdeeee] text-[#d92b32]">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
+                <CmsIcon k="HireCakePhpFinalStep__heartIcon" icon={Heart} className="h-4 w-4">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </CmsIcon>
               </span>
             </div>
           </div>

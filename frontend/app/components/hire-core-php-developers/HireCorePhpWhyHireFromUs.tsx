@@ -7,12 +7,15 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, CodeXml, Handshake, MessageCircle, Rocket, ShieldCheck, SlidersHorizontal, Target, TrendingUp, UserCheck, UserRoundCheck, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 interface WhatYouGetItem {
   id: string;
   title: string;
   desc: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const whatYouGet__cms: WhatYouGetItem[] = [
@@ -20,6 +23,7 @@ const whatYouGet__cms: WhatYouGetItem[] = [
     id: "goals",
     title: "Focus on Your Goals",
     desc: "We align with your business objectives, not just tasks.",
+    Icon: Target,
     icon: (
       // Target with Dart / Arrow in Center
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -33,6 +37,7 @@ const whatYouGet__cms: WhatYouGetItem[] = [
     id: "vetted",
     title: "Expertly Vetted Developers",
     desc: "Skilled Core PHP professionals with proven experience.",
+    Icon: UserCheck,
     icon: (
       // Person with Star / Check
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -46,6 +51,7 @@ const whatYouGet__cms: WhatYouGetItem[] = [
     id: "collab",
     title: "Seamless Collaboration",
     desc: "Clear communication and full transparency at every step.",
+    Icon: MessageCircle,
     icon: (
       // Speech Bubble with Dots
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -60,6 +66,7 @@ const whatYouGet__cms: WhatYouGetItem[] = [
     id: "scale",
     title: "Scalable & Flexible",
     desc: "Engage the best talent on your terms, and scale as you grow.",
+    Icon: TrendingUp,
     icon: (
       // Trending Chart with Arrow
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -78,6 +85,7 @@ interface ArcPod {
   desc: string;
   position: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const arcPods__cms: ArcPod[] = [
@@ -86,6 +94,7 @@ const arcPods__cms: ArcPod[] = [
     label: "SKILLED",
     desc: "Experienced Core PHP developers who build clean, efficient and scalable solutions.",
     position: "top-left",
+    Icon: CodeXml,
     icon: (
       // Code Window </>
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -101,6 +110,7 @@ const arcPods__cms: ArcPod[] = [
     label: "DEDICATED",
     desc: "Your project is our priority. We're with you, all the way.",
     position: "top-center",
+    Icon: UserRoundCheck,
     icon: (
       // Person with Star Badge
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -115,6 +125,7 @@ const arcPods__cms: ArcPod[] = [
     label: "SECURE",
     desc: "Security-first approach to protect your data and your users.",
     position: "top-right",
+    Icon: ShieldCheck,
     icon: (
       // Shield with Lock
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -129,6 +140,7 @@ const arcPods__cms: ArcPod[] = [
     label: "FLEXIBLE",
     desc: "Engage on your terms and scale your team as your needs evolve.",
     position: "middle-left",
+    Icon: SlidersHorizontal,
     icon: (
       // Sliders / Controls
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -149,6 +161,7 @@ const arcPods__cms: ArcPod[] = [
     label: "RELIABLE",
     desc: "Delivering quality code on time, every time. You can count on us.",
     position: "middle-right",
+    Icon: Handshake,
     icon: (
       // Handshake
       <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -253,7 +266,7 @@ function ArcPodView({ pod, index, hovered, setHovered }: { pod: ArcPod; index: n
         animate={{ y: [0, -4, 0] }}
         transition={{ duration: 3.8 + index * 0.3, repeat: Infinity, ease: "easeInOut", delay: index * 0.25 }}
       >
-        {pod.icon}
+        <ArtIcon icon={pod.Icon} art={pod.icon} className="w-5 h-5 text-[#0d9488]" />
       </motion.span>
       <div className={`mt-2.5 text-[12px] font-extrabold tracking-[0.12em] transition-colors ${active ? "text-[#0d9488]" : "text-[#0c1e3d]"}`}>{pod.label}</div>
       <p className="mt-1 text-[10.5px] leading-snug text-slate-500">{pod.desc}</p>
@@ -277,7 +290,7 @@ function WhatYouGetCard({ className = "" }: { className?: string }) {
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.2 + i * 0.12 }}
           >
-            <span className="w-9 h-9 rounded-full bg-[#e8f6f4] flex items-center justify-center shrink-0">{item.icon}</span>
+            <span className="w-9 h-9 rounded-full bg-[#e8f6f4] flex items-center justify-center shrink-0"><ArtIcon icon={item.Icon} art={item.icon} className="w-5 h-5 text-[#0d9488]" /></span>
             <div>
               <div className="text-[12.5px] font-bold text-[#0c1e3d] leading-tight">{item.title}</div>
               <div className="mt-1 text-[10.5px] text-slate-500 leading-snug">{item.desc}</div>
@@ -309,10 +322,12 @@ function CtaBanner({ className = "" }: { className?: string }) {
             animate={{ boxShadow: ["0 0 10px rgba(45,212,191,0.2)", "0 0 22px rgba(45,212,191,0.5)", "0 0 10px rgba(45,212,191,0.2)"] }}
             transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-            </svg>
+            <CmsIcon k="HireCorePhpWhyHireFromUs__bannerIcon" icon={Rocket} className="w-6 h-6">
+              <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+              </svg>
+            </CmsIcon>
           </motion.span>
           <div className="text-left text-[17px] font-bold leading-snug text-white">{rich($t("HireCorePhpWhyHireFromUs__t3m", "Built around your business.<br><span class=\"text-[#2fc6d3]\">Designed for real impact.</span>"))}</div>
         </div>
@@ -327,16 +342,18 @@ function CtaBanner({ className = "" }: { className?: string }) {
           href={$t("HireCorePhpWhyHireFromUs__t6", "#contact")}
           className="group inline-flex items-center justify-center gap-3 h-[46px] px-8 rounded-lg bg-[linear-gradient(90deg,#0f8a99,#1aa6a6)] text-white text-[13px] font-semibold shadow-[0_12px_24px_-10px_rgba(26,166,166,0.8)] hover:brightness-110 transition whitespace-nowrap"
         >
-          {$t("HireCorePhpWhyHireFromUs__t7", "Hire Core PHP Developers")}<svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          {$t("HireCorePhpWhyHireFromUs__t7", "Hire Core PHP Developers")}<CmsIcon k="HireCorePhpWhyHireFromUs__hireIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
-          </svg>
+          </svg></CmsIcon>
         </Link>
         <Link href={$t("HireCorePhpWhyHireFromUs__t8", "#contact")} aria-label="Chat with us" className="w-[46px] h-[46px] rounded-full bg-white text-[#0c1e3d] flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(15,35,80,0.35)] border border-slate-100 hover:scale-105 transition-transform shrink-0">
-          <svg viewBox="0 0 24 24" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z" />
-            <path d="M9 11h.01M12.5 11h.01M16 11h.01" />
-          </svg>
+          <CmsIcon k="HireCorePhpWhyHireFromUs__chatIcon" icon={MessageCircle} className="w-[19px] h-[19px]">
+            <svg viewBox="0 0 24 24" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z" />
+              <path d="M9 11h.01M12.5 11h.01M16 11h.01" />
+            </svg>
+          </CmsIcon>
         </Link>
       </div>
     </motion.div>
@@ -451,20 +468,20 @@ export default function HireCorePhpWhyHireFromUs() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden">
-          <div className="text-[11.5px] font-bold tracking-[0.24em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhyHireFromUs__t14", "Why hire from us —"))}</div>
-          <h2 className="text-h2 mt-3 font-black tracking-tight text-[#0c1e3d]">{rich($t("HireCorePhpWhyHireFromUs__t15m", "The Right Developer.<br><span class=\"text-[#0f8a83]\">The Right Impact.</span>"))}</h2>
+          <div className="text-[11.5px] font-bold tracking-[0.24em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhyHireFromUs__t9", "Why hire from us —"))}</div>
+          <h2 className="text-h2 mt-3 font-black tracking-tight text-[#0c1e3d]">{$t("HireCorePhpWhyHireFromUs__t10", "The Right Developer.")}<br /><span className="text-[#0f8a83]">{html($t("HireCorePhpWhyHireFromUs__t11", "The Right Impact."))}</span></h2>
           <p className="text-body mt-4 text-slate-600 max-w-md">{subtitle}</p>
           <div className="mt-5 w-11 h-[3px] rounded-full bg-[#0f8a83]" />
 
           <div className="relative mt-8 mx-auto max-w-[360px]">
             <div className="absolute inset-0 rounded-full bg-sky-100/70 blur-2xl" />
-            <Image src={$t("HireCorePhpWhyHireFromUs__t17", "/core-php3-dev.webp")} alt={$t("HireCorePhpWhyHireFromUs__t18", "Core PHP developer")} width={435} height={432} className="relative w-full h-auto" />
+            <Image src={$t("HireCorePhpWhyHireFromUs__t12", "/core-php3-dev.webp")} alt={$t("HireCorePhpWhyHireFromUs__t13", "Core PHP developer")} width={435} height={432} className="relative w-full h-auto" />
           </div>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {arcPods.map((pod) => (
               <div key={pod.id} className="flex items-start gap-3 rounded-2xl bg-white/90 border border-white shadow-[0_14px_30px_-16px_rgba(15,35,80,0.2)] p-3.5">
-                <span className="w-11 h-11 rounded-full bg-[#e8f6f4] flex items-center justify-center shrink-0">{pod.icon}</span>
+                <span className="w-11 h-11 rounded-full bg-[#e8f6f4] flex items-center justify-center shrink-0"><ArtIcon icon={pod.Icon} art={pod.icon} className="w-5 h-5 text-[#0d9488]" /></span>
                 <div>
                   <div className="text-[12px] font-extrabold tracking-[0.12em] text-[#0c1e3d]">{pod.label}</div>
                   <p className="mt-1 text-[11.5px] text-slate-500 leading-snug">{pod.desc}</p>

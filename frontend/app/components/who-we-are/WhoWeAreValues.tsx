@@ -3,8 +3,10 @@
 import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
-import { useCmsText } from "@/components/cms/SectionContent";
+import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { Award, ClipboardCheck, Flag, Gem, Handshake, Headset, Scale, type LucideIcon } from "lucide-react";
 
 const INK = "#0d1b33";
 const TEAL = "#0d9488";
@@ -87,17 +89,24 @@ const DiamondIcon = ({ size = 22, color = TEAL }: IconProps) => (
   </svg>
 );
 
-type Value = { Icon: (p: IconProps) => React.ReactElement; title: string; desc: string };
-const LEFT: Value[] = [
-  { Icon: LeaderIcon, title: "Leadership", desc: "Driving innovation with vision, integrity, and strategic foresight." },
-  { Icon: BadgeIcon, title: "Quality Assurance", desc: "Delivering consistent excellence through rigorous testing and standards." },
-  { Icon: ExpertIcon, title: "Industry Expertise", desc: "Bringing deep domain knowledge to every project we undertake." },
+type Value = { Icon: LucideIcon; Art: (p: IconProps) => React.ReactElement; title: string; desc: string };
+const LEFT_VALUES__cms: Value[] = [
+  { Icon: Flag, Art: LeaderIcon, title: "Leadership", desc: "Driving innovation with vision, integrity, and strategic foresight." },
+  { Icon: Award, Art: BadgeIcon, title: "Quality Assurance", desc: "Delivering consistent excellence through rigorous testing and standards." },
+  { Icon: Handshake, Art: ExpertIcon, title: "Industry Expertise", desc: "Bringing deep domain knowledge to every project we undertake." },
 ];
-const RIGHT: Value[] = [
-  { Icon: AccountIcon, title: "Accountability", desc: "Taking full ownership of outcomes to ensure client satisfaction." },
-  { Icon: ScalesIcon, title: "Work-life Balance", desc: "Fostering a healthy, productive environment for sustained performance." },
-  { Icon: SupportIcon, title: "End-user support", desc: "Providing responsive, solution-oriented assistance every step of the way." },
+const RIGHT_VALUES__cms: Value[] = [
+  { Icon: ClipboardCheck, Art: AccountIcon, title: "Accountability", desc: "Taking full ownership of outcomes to ensure client satisfaction." },
+  { Icon: Scale, Art: ScalesIcon, title: "Work-life Balance", desc: "Fostering a healthy, productive environment for sustained performance." },
+  { Icon: Headset, Art: SupportIcon, title: "End-user support", desc: "Providing responsive, solution-oriented assistance every step of the way." },
 ];
+
+/* The diagram has room for three values on each side. */
+function useValues() {
+  const left = useCmsData("WhoWeAreValues__LEFT_VALUES", LEFT_VALUES__cms).slice(0, 3);
+  const right = useCmsData("WhoWeAreValues__RIGHT_VALUES", RIGHT_VALUES__cms).slice(0, 3);
+  return { left, right };
+}
 
 /* ---------- Desktop: a fixed 1200×600 canvas, zoomed to fit, so the connectors meet the hub exactly ---------- */
 const CANVAS_W = 1200;
@@ -123,9 +132,8 @@ const titleWidth = (t: string) => t.length * 10.3;
 
 /* Pointer from the end of a value's title to the hub's dotted ring: level along the title's line, then a
    short bend onto the ring. The middle pair meet the ring at their own height, so they stay dead straight. */
-function connector(i: number, side: "left" | "right") {
+function connector(i: number, side: "left" | "right", title: string) {
   const icon = side === "left" ? LEFT_ICONS[i] : mirror(LEFT_ICONS[i]);
-  const title = (side === "left" ? LEFT : RIGHT)[i].title;
   const dir = side === "left" ? 1 : -1;
   const y = icon.y - 30;
   const startX = icon.x + dir * (ICON_D / 2 + 20 + titleWidth(title) + 14);
@@ -144,7 +152,7 @@ function connector(i: number, side: "left" | "right") {
 }
 
 /* Icon in a white disc, ringed by a faint circle with a thick teal arc that sweeps in */
-function IconDisc({ Icon, delay, side }: { Icon: Value["Icon"]; delay: number; side: "left" | "right" }) {
+function IconDisc({ v, delay, side }: { v: Value; delay: number; side: "left" | "right" }) {
   const r = ICON_D / 2 + 6;
   const c = 2 * Math.PI * r;
   return (
@@ -174,7 +182,7 @@ function IconDisc({ Icon, delay, side }: { Icon: Value["Icon"]; delay: number; s
         />
       </svg>
       <span className="flex h-full w-full items-center justify-center rounded-full bg-white shadow-[0_16px_34px_-18px_rgba(13,27,51,0.5)] ring-1 ring-slate-100 transition-transform duration-300 group-hover:scale-105">
-        <Icon size={46} color={INK} />
+        <ArtIcon icon={v.Icon} art={<v.Art size={46} color={INK} />} className="h-[46px] w-[46px]" color={INK} />
       </span>
     </span>
   );
@@ -195,7 +203,7 @@ function ValueItem({ v, i, side }: { v: Value; i: number; side: "left" | "right"
         ...(side === "left" ? { left: icon.x - ICON_D / 2 } : { right: CANVAS_W - icon.x - ICON_D / 2 }),
       }}
     >
-      <IconDisc Icon={v.Icon} delay={delay + 0.2} side={side} />
+      <IconDisc v={v} delay={delay + 0.2} side={side} />
       <div style={{ width: TEXT_W }} className="pt-1">
         <h3 className="text-h6 font-semibold" style={{ color: TEAL }}>
           {v.title}
@@ -242,7 +250,7 @@ function Hub() {
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             className="drop-shadow-[0_6px_10px_rgba(13,148,136,0.35)]"
           >
-            <DiamondIcon size={44} color={TEAL} />
+            <CmsIcon k="WhoWeAreValues__i1" icon={Gem} className="h-11 w-11" color={TEAL}><DiamondIcon size={44} color={TEAL} /></CmsIcon>
           </motion.span>
           <span className="mt-3 text-[18px] font-medium" style={{ color: INK }}>
             {html($t("WhoWeAreValues__t1", "Guided by"))}</span>
@@ -257,10 +265,11 @@ function Hub() {
 
 function ValuesDiagram() {
   const { ref, scale } = useFitScale(CANVAS_W);
-  const lines = [0, 1, 2].flatMap((i) => [
-    { ...connector(i, "left"), key: `l${i}`, i },
-    { ...connector(i, "right"), key: `r${i}`, i },
-  ]);
+  const { left, right } = useValues();
+  const lines = [
+    ...left.map((v, i) => ({ ...connector(i, "left", v.title), key: `l${i}`, i })),
+    ...right.map((v, i) => ({ ...connector(i, "right", v.title), key: `r${i}`, i })),
+  ];
   return (
     <div ref={ref} className="relative w-full" style={{ aspectRatio: `${CANVAS_W} / ${CANVAS_H}` }}>
       <div
@@ -310,11 +319,11 @@ function ValuesDiagram() {
             </g>
           ))}
         </svg>
-        {LEFT.map((v, i) => (
-          <ValueItem key={v.title} v={v} i={i} side="left" />
+        {left.map((v, i) => (
+          <ValueItem key={i} v={v} i={i} side="left" />
         ))}
-        {RIGHT.map((v, i) => (
-          <ValueItem key={v.title} v={v} i={i} side="right" />
+        {right.map((v, i) => (
+          <ValueItem key={i} v={v} i={i} side="right" />
         ))}
       </div>
     </div>
@@ -324,14 +333,15 @@ function ValuesDiagram() {
 /* ---------- Small screens: the hub, then the values as a simple list ---------- */
 function ValuesList() {
   const $t = useCmsText();
+  const { left, right } = useValues();
   return (
     <div>
       <div className="mx-auto flex h-[200px] w-[200px] flex-col items-center justify-center rounded-full bg-white shadow-[0_24px_50px_-20px_rgba(13,27,51,0.4),0_0_0_14px_rgba(255,255,255,0.7),0_0_0_15px_rgba(203,213,225,0.7)]">
-        <DiamondIcon size={36} color={TEAL} />
+        <CmsIcon k="WhoWeAreValues__i1" icon={Gem} className="h-9 w-9" color={TEAL}><DiamondIcon size={36} color={TEAL} /></CmsIcon>
         <span className="mt-2 text-[15px] font-medium" style={{ color: INK }}>
-          {html($t("WhoWeAreValues__t3", "Guided by"))}</span>
+          {html($t("WhoWeAreValues__t1", "Guided by"))}</span>
         <span className="text-[24px] font-bold leading-tight" style={{ color: TEAL }}>
-          {html($t("WhoWeAreValues__t4", "Principles"))}</span>
+          {html($t("WhoWeAreValues__t2", "Principles"))}</span>
       </div>
       <motion.ul
         variants={stagger}
@@ -340,10 +350,10 @@ function ValuesList() {
         viewport={{ once: true, amount: 0.1 }}
         className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2"
       >
-        {[...LEFT, ...RIGHT].map((v) => (
-          <motion.li key={v.title} variants={fadeUp} className="flex items-start gap-4">
+        {[...left, ...right].map((v, i) => (
+          <motion.li key={i} variants={fadeUp} className="flex items-start gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_12px_26px_-14px_rgba(13,27,51,0.5)] ring-4 ring-teal-50">
-              <v.Icon size={32} color={INK} />
+              <ArtIcon icon={v.Icon} art={<v.Art size={32} color={INK} />} className="h-8 w-8" color={INK} />
             </span>
             <span>
               <span className="block text-[17px] font-semibold" style={{ color: TEAL }}>

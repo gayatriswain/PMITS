@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ArrowDown, ArrowUp, ChevronDown, Copy, ImageIcon, Plus, Trash2, X } from "lucide-react";
 import { api, qs } from "@/lib/client/api";
@@ -8,7 +8,8 @@ import { MediaPicker, Thumb } from "./MediaPicker";
 import { Button } from "./ui";
 import { PasswordInput } from "./PasswordInput";
 import { SectionFields } from "./SectionFields";
-import { SECTION_LAYOUTS } from "./section-layouts";
+import { SECTION_LAYOUTS, type SectionLayout } from "./section-layouts";
+import { JoinedText } from "./JoinedText";
 
 const RichTextEditor = dynamic(() => import("./RichTextEditor").then((m) => m.RichTextEditor), {
   ssr: false,
@@ -44,6 +45,10 @@ export type FieldDef = {
   /** slug: field to derive from */
   from?: string;
   placeholder?: string;
+  /** One piece of a heading (or, with `text`, a sentence) split over several fields: pieces with the same id are edited in one box. */
+  heading?: { id: string; br?: boolean; accent?: "teal" | "gold"; text?: true };
+  /** generated section-wise form, on a coded section's first group */
+  layout?: SectionLayout;
   /** Show the field in a half-width column on wide screens. */
   half?: boolean;
   /** group: its fields read/write the parent object directly (presentational grouping only). */
@@ -206,23 +211,29 @@ function RelationField({ value, onChange, relation }: { value: string[] | string
 }
 
 /** First meaningful text of a list item (its "name"), and its link if it has one. */
-function itemTitle(item: Values, fallback: string) {
+function itemTitle(item: Values, fallback: string, fields: FieldDef[] = []) {
   const strings = Object.entries(item ?? {}).filter(([, x]) => typeof x === "string" && (x as string).trim()) as [string, string][];
   // a title kept as separate lines (plan cards)
-  const titleLines = Array.isArray(item?.title) ? (item.title as unknown[]).join(" ").trim() : "";
+  const lines = Array.isArray(item?.title) ? item.title : item?.label;
+  const titleLines = Array.isArray(lines) ? (lines as unknown[]).join(" ").trim() : "";
   const name =
     (titleLines ? (["title", titleLines] as [string, string]) : undefined) ??
     strings.find(([k]) => /^(title|heading|name)$/i.test(k)) ??
     strings.find(([k, x]) => !/^(href|url|link|image|icon|src)$/i.test(k) && !/^(\/|https?:|#|mailto:|tel:)/.test(x));
   const link = strings.find(([k, x]) => k !== "suffix" && (/^(href|url|link)$/i.test(k) || /^(\/|https?:|#|mailto:|tel:)/.test(x)));
-  return { name: name ? name[1].replace(/<[^>]+>/g, "").slice(0, 80) : fallback, link: link?.[1] };
+  // a sentence kept in several pieces is shown whole
+  const joined = name && fields.find((f) => f.name === name[0])?.heading?.id;
+  const text = joined ? fields.filter((f) => f.heading?.id === joined).map((f) => String(item?.[f.name] ?? "")).join(" ") : name?.[1];
+  return { name: text ? text.replace(/<[^>]+>/g, "").slice(0, 80) : fallback, link: link?.[1] };
 }
 
 function ListField({ field, value, onChange, errors, path }: { field: FieldDef; value: Values[]; onChange: (v: Values[]) => void; errors: Errors; path: string }) {
   const items = Array.isArray(value) ? value : [];
   const max = field.maxItems ?? 50;
-  // long lists start collapsed so the whole list fits on screen; short ones start open
-  const [open, setOpen] = useState<Set<number>>(() => new Set(items.length <= 3 && !field.collapsed ? items.map((_, i) => i) : []));
+  // long lists start collapsed so the whole list fits on screen; short ones start open,
+  // and so do image-only lists (logos), so every upload button is in view
+  const imagesOnly = !!field.fields?.length && field.fields.every((f) => f.type === "image") && items.length <= 8;
+  const [open, setOpen] = useState<Set<number>>(() => new Set(imagesOnly || (items.length <= 3 && !field.collapsed) ? items.map((_, i) => i) : []));
   const toggle = (i: number) => setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const move = (i: number, d: -1 | 1) => {
     const next = [...items];
@@ -237,7 +248,7 @@ function ListField({ field, value, onChange, errors, path }: { field: FieldDef; 
     const i = Number(fp.slice(pre.length).split(".")[0]);
     if (Number.isInteger(i) && !open.has(i)) setOpen(new Set(open).add(i));
   });
-  const singular = field.label.replace(/s$/, "").toLowerCase();
+  const singular = field.label.replace(/ies$/, "y").replace(/s$/, "").toLowerCase();
   const allOpen = items.length > 0 && open.size === items.length;
   return (
     <div className="space-y-2.5">
@@ -250,7 +261,7 @@ function ListField({ field, value, onChange, errors, path }: { field: FieldDef; 
       )}
       {items.map((item, i) => {
         const isOpen = open.has(i);
-        const { name, link } = itemTitle(item, `${field.label} #${i + 1}`);
+        const { name, link } = itemTitle(item, `${field.label} #${i + 1}`, field.fields);
         const hidden = item?.visible === false;
         return (
           <div key={i} className={`overflow-hidden rounded-2xl border transition ${isOpen ? "border-teal/40 bg-white shadow-[0_12px_30px_-22px_rgba(13,148,136,0.5)]" : "border-slate-200 bg-white hover:border-slate-300"} ${hidden ? "opacity-70" : ""}`}>
@@ -466,40 +477,71 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
   );
 }
 
-/** A titled, collapsible block whose fields live directly on the parent object (CMS section parts). */
-function FlatGroup({ field, values, defaults, onChange, errors, prefix, single }: { field: FieldDef; values: Values; defaults?: Values; onChange: (v: Values) => void; errors: Errors; prefix: string; single: boolean }) {
-  const [open, setOpen] = useState(single);
-  const all = field.fields ?? [];
-  useOnFocus((fp) => {
-    const names = (fs: FieldDef[]): string[] => fs.flatMap((f) => (f.type === "group" && f.flat ? names(f.fields ?? []) : [f.name]));
-    const first = (prefix && fp.startsWith(`${prefix}.`) ? fp.slice(prefix.length + 1) : fp).split(".")[0];
-    if (!open && names(all).includes(first)) setOpen(true);
-  });
-  const body = <SectionFields fields={all} values={values} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} layout={SECTION_LAYOUTS[field.name]} />;
-  // one part only: no extra box around it
-  if (single) return body;
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white sm:col-span-2">
-      <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition hover:bg-slate-50">
-        <span className="text-sm font-semibold text-slate-800">{field.label}</span>
-        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">{all.length} items {open ? "▲" : "▼"}</span>
-      </button>
-      {open && <div className="border-t border-slate-100 p-4">{body}</div>}
-    </div>
-  );
+/** The parts of a coded section whose fields live directly on the parent object, minus the ones that do nothing here. */
+function sectionParts(fields: FieldDef[]) {
+  const parts = fields.filter((x) => x.type === "group" && x.flat);
+  const dropped = new Set(parts.flatMap((x) => SECTION_LAYOUTS[x.name]?.dropGroups ?? []));
+  return parts.filter((x) => !dropped.has(x.name));
+}
+
+/** How many inputs a section really offers. */
+export function countSectionFields(fields: FieldDef[]): number {
+  const parts = sectionParts(fields);
+  return parts.length ? parts.reduce((n, p) => n + countSectionFields(p.fields ?? []), 0) : fields.filter((x) => !(x.type === "group" && x.flat)).length;
+}
+
+/** One layout for the section and its inner parts: their blocks follow each other, with no part boxes. */
+function mergeLayouts(parts: FieldDef[]): SectionLayout | undefined {
+  const layouts = parts.map((p) => SECTION_LAYOUTS[p.name]);
+  // no hand-written layout: use the one generated from the component's own structure
+  if (!layouts[0] && parts[0]?.layout) return parts[0].layout;
+  if (!layouts.some(Boolean)) return undefined;
+  const placed = new Set(layouts.flatMap((l) => l?.rows.flatMap((r) => r.cards.flatMap((c) => c.fields.flatMap((f) => ("join" in f ? f.join.map((j) => j.name) : [f.name])))) ?? []));
+  return {
+    rows: parts.flatMap((p, i) => {
+      const own = layouts[i];
+      if (own) return own.rows;
+      const rest = (p.fields ?? []).filter((f) => !placed.has(f.name));
+      return rest.length ? [{ cards: [{ title: p.label.replace(/\s*\(inner part\)$/i, ""), fields: rest.map((f) => ({ name: f.name })) }] }] : [];
+    }),
+    hidden: layouts.flatMap((l) => l?.hidden ?? []),
+  };
+}
+
+/** A coded section as a single editor: one list of fields, arranged like the section on the website. */
+function SectionEditor({ parts, values, defaults, onChange, errors, prefix }: { parts: FieldDef[]; values: Values; defaults?: Values; onChange: (v: Values) => void; errors: Errors; prefix: string }) {
+  const { all, layout } = useMemo(() => ({ all: parts.flatMap((p) => p.fields ?? []), layout: mergeLayouts(parts) }), [parts]);
+  return <SectionFields fields={all} values={values} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} layout={layout} />;
 }
 
 /** defaults: the website's original content (coded sections), used to mark and undo edits. */
 export function FieldGroup({ fields, values, onChange, errors = {}, prefix = "", defaults }: { fields: FieldDef[]; values: Values; onChange: (v: Values) => void; errors?: Errors; prefix?: string; defaults?: Values }) {
   const v = values ?? {};
-  const dropped = new Set(fields.flatMap((x) => (x.type === "group" && x.flat ? (SECTION_LAYOUTS[x.name]?.dropGroups ?? []) : [])));
-  const shown = dropped.size ? fields.filter((x) => !dropped.has(x.name)) : fields;
+  const parts = useMemo(() => sectionParts(fields), [fields]);
+  const shown = fields.filter((x) => !(x.type === "group" && x.flat));
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {shown.map((f) =>
-        f.type === "group" && f.flat ? (
-          <FlatGroup key={f.name} field={f} values={v} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} single={shown.filter((x) => x.type === "group" && x.flat).length === 1} />
-        ) : (
+      {parts.length > 0 && <SectionEditor parts={parts} values={v} defaults={defaults} onChange={onChange} errors={errors} prefix={prefix} />}
+      {shown.map((f) => {
+        // two halves of one title (list items): one box, at the first half
+        const halves = f.heading ? shown.filter((x) => x.heading?.id === f.heading?.id) : [];
+        if (halves.length > 1) {
+          if (halves[0] !== f) return null;
+          const values = halves.map((x) => String(v[x.name] ?? ""));
+          return (
+            <div key={f.name} className="sm:col-span-2">
+              <Label>{halves.every((x) => x.label.length === 1) ? "Text" : halves.map((x) => x.label).join(" + ")}</Label>
+              <JoinedText
+                label={f.label}
+                parts={halves.map((x) => ({ name: x.name, accent: x.heading?.accent, br: x.heading?.br }))}
+                values={values}
+                defaults={values}
+                onChange={(next) => onChange({ ...v, ...Object.fromEntries(halves.map((x, i) => [x.name, next[i]])) })}
+              />
+            </div>
+          );
+        }
+        return (
         <FieldInput
           key={f.name}
           field={f}
@@ -515,8 +557,8 @@ export function FieldGroup({ fields, values, onChange, errors = {}, prefix = "",
             onChange(next);
           }}
         />
-        ),
-      )}
+        );
+      })}
     </div>
   );
 }

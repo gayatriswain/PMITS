@@ -5,9 +5,12 @@ import Link from "next/link";
 import Container from "../shared/Container";
 import { useCmsData, useCmsSaved, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Briefcase, Building2, GraduationCap, HeartPulse, type LucideIcon } from "lucide-react";
 
 const stories__cms = [
   {
+    Icon: HeartPulse as LucideIcon,
     name: "CarePlus Hospital",
     badge: "Healthcare",
     service: "Website Design & SEO",
@@ -20,6 +23,7 @@ const stories__cms = [
     link: "/testimonials",
   },
   {
+    Icon: Building2 as LucideIcon,
     name: "Urban Space",
     badge: "Real Estate",
     service: "WordPress Development",
@@ -32,6 +36,7 @@ const stories__cms = [
     link: "/testimonials",
   },
   {
+    Icon: GraduationCap as LucideIcon,
     name: "EduBright Academy",
     badge: "Education",
     service: "Website Design & SEO",
@@ -48,6 +53,7 @@ const stories__cms = [
 type Story = (typeof stories__cms)[number];
 
 const BLANK: Story = {
+  Icon: Briefcase,
   name: "",
   badge: "",
   service: "",
@@ -131,11 +137,17 @@ function StoryCard({ story, index, viewText, active, smooth }: { story: Story; i
         {story.badge && (
           <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ${theme.badgeBg} ${fade} self-start mb-2`}>
             <span className={`${theme.badgeColor} ${fade}`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                {icon.map((d) => (
-                  <path key={d} d={d}></path>
-                ))}
-              </svg>
+              <ArtIcon
+                icon={story.Icon}
+                className="h-3.5 w-3.5"
+                art={
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    {icon.map((d) => (
+                      <path key={d} d={d}></path>
+                    ))}
+                  </svg>
+                }
+              />
             </span>
             <span className={`text-[10px] @min-[380px]:text-[9px] font-bold ${theme.textColor} ${fade}`}>{story.badge}</span>
           </div>
@@ -157,7 +169,7 @@ function StoryCard({ story, index, viewText, active, smooth }: { story: Story; i
         {story.link && (
           <Link href={story.link} className={`inline-flex items-center gap-1.5 text-xs @min-[380px]:text-[10px] xl:text-[11px] font-bold ${theme.textColor} ${fade} hover:opacity-70 mt-auto pb-1`}>
             {story.linkText || viewText}
-            <Arrow size={14} />
+            <CmsIcon k="RecentSuccessStories__i1" icon={ArrowRight} className="h-3.5 w-3.5"><Arrow size={14} /></CmsIcon>
           </Link>
         )}
       </div>
@@ -300,7 +312,7 @@ function StoryCarousel({ stories }: { stories: Story[] }) {
       {loop && (
         <div className="mt-8 flex items-center justify-center gap-4">
           <button type="button" onClick={previous} className={arrowClass} aria-label="Previous story">
-            <Arrow size={18} back />
+            <CmsIcon k="RecentSuccessStories__i2" icon={ArrowRight} className="h-[18px] w-[18px] rotate-180"><Arrow size={18} back /></CmsIcon>
           </button>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {stories.map((s, i) => (
@@ -315,7 +327,7 @@ function StoryCarousel({ stories }: { stories: Story[] }) {
             ))}
           </div>
           <button type="button" onClick={next} className={arrowClass} aria-label="Next story">
-            <Arrow size={18} />
+            <CmsIcon k="RecentSuccessStories__i3" icon={ArrowRight} className="h-[18px] w-[18px]"><Arrow size={18} /></CmsIcon>
           </button>
         </div>
       )}
@@ -330,7 +342,7 @@ export default function RecentSuccessStories() {
   // A card added in the admin shows only what was typed for it (never another client's numbers),
   // and stays hidden until it has a name or an image.
   const stories: Story[] = Array.isArray(saved)
-    ? saved.map((s) => ({ ...BLANK, ...(s as Partial<Story>) })).filter((s) => s.name.trim() || s.image.trim())
+    ? saved.map((s, i) => ({ ...BLANK, ...(s as Partial<Story>), Icon: coded[i]?.Icon ?? BLANK.Icon })).filter((s) => s.name.trim() || s.image.trim())
     : coded;
 
   return (
@@ -344,7 +356,7 @@ export default function RecentSuccessStories() {
             <div className="w-12 h-1 bg-[#0D9488] mt-6"></div>
           </div>
           <Link href={$t("RecentSuccessStories__t27", "/testimonials")} className="hidden md:inline-flex shrink-0 whitespace-nowrap items-center gap-2 font-bold text-[#0D9488] hover:text-teal-800 transition-colors mt-6 md:mt-0">
-            {$t("RecentSuccessStories__t28", "View All Case Studies")}<Arrow size={20} />
+            {$t("RecentSuccessStories__t28", "View All Case Studies")}<CmsIcon k="RecentSuccessStories__i4" icon={ArrowRight} className="h-5 w-5"><Arrow size={20} /></CmsIcon>
           </Link>
         </div>
 
@@ -352,8 +364,8 @@ export default function RecentSuccessStories() {
 
         {/* Mobile View All Link */}
         <div className="mt-5 flex justify-center md:hidden">
-           <Link href={$t("RecentSuccessStories__t31", "/testimonials")} className="inline-flex items-center gap-2 font-bold text-[#0D9488] hover:text-teal-800 transition-colors">
-            {$t("RecentSuccessStories__t32", "View All Case Studies")}<Arrow size={20} />
+           <Link href={$t("RecentSuccessStories__t27", "/testimonials")} className="inline-flex items-center gap-2 font-bold text-[#0D9488] hover:text-teal-800 transition-colors">
+            {$t("RecentSuccessStories__t28", "View All Case Studies")}<CmsIcon k="RecentSuccessStories__i4" icon={ArrowRight} className="h-5 w-5"><Arrow size={20} /></CmsIcon>
           </Link>
         </div>
       </Container>

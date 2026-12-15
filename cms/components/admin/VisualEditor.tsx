@@ -7,7 +7,7 @@ import {
   Monitor, MoreHorizontal, MousePointerClick, Plus, RotateCcw, Save, Search, Send, Settings2, Smartphone, Tablet, Trash2, Undo2,
 } from "lucide-react";
 import { Badge, Button } from "./ui";
-import { FieldFocus, FieldGroup, type FieldDef, type FieldFocusValue } from "./fields";
+import { countSectionFields, FieldFocus, FieldGroup, type FieldDef, type FieldFocusValue } from "./fields";
 
 export type SectionDef = { component: string; label: string; kind: "coded" | "builder"; description?: string; fields: FieldDef[]; defaults: Record<string, unknown>; generated?: boolean };
 export type Section = { _id?: string; key: string; component: string; label?: string; enabled: boolean; content: Record<string, unknown>; changed?: boolean };
@@ -465,7 +465,7 @@ export function VisualEditor(props: {
             {sections.map((s, i) => {
               const d = defs[s.component];
               const shared = !!sharedLinks[s.component];
-              const n = d?.fields.length ?? 0;
+              const n = d ? countSectionFields(d.fields) : 0;
               const active = s.key === selected;
               return (
                 <li key={s.key} className={`group rounded-xl border transition ${active ? "border-teal/40 bg-teal/[0.06] shadow-[0_8px_20px_-16px_rgba(13,148,136,0.7)]" : s.enabled ? "border-slate-200 bg-white hover:border-slate-300" : "border-dashed border-slate-300 bg-slate-50"}`}>

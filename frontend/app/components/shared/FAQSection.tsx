@@ -4,6 +4,8 @@ import { useState } from "react";
 import Container from "./Container";
 import { useInView } from "./useInView";
 import { ChatIcon, PlusIcon } from "./icons";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { MessageCircle, Plus } from "lucide-react";
 
 const INK = "#111827";
 
@@ -79,7 +81,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
           style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
           aria-hidden
         >
-          <PlusIcon className="h-4 w-4" />
+          <CmsIcon k="FAQSection__i2" icon={Plus} className="h-4 w-4"><PlusIcon className="h-4 w-4" /></CmsIcon>
         </span>
       </button>
       <div
@@ -115,7 +117,7 @@ export default function FAQSection({ content }: { content?: FAQContent } = {}) {
           <div className="lg:sticky lg:top-28">
             <span className="inline-flex items-center gap-2 text-xs font-medium" style={{ color: INK }}>
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#111827] text-white [&_svg]:h-3 [&_svg]:w-3">
-                <ChatIcon />
+                <CmsIcon k="FAQSection__i1" icon={MessageCircle} className="h-3 w-3"><ChatIcon /></CmsIcon>
               </span>
               {content?.eyebrow || "Frequently Asked Questions"}
             </span>

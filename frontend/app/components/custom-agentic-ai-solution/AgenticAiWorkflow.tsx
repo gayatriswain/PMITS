@@ -648,15 +648,15 @@ export default function AgenticAiWorkflow() {
           <div>
             <h2 className="text-h2 font-black tracking-tight text-[#0b1f4a]">{rich($t("AgenticAiWorkflow__t55m", "AI That Works <span class=\"bg-gradient-to-r from-[#1755a6] via-[#107ca3] to-[#4338ca] bg-clip-text text-transparent\">Your Way.</span>"))}</h2>
             <p className="text-small mt-3 text-slate-600">
-              {rich($t("AgenticAiWorkflow__t57", "Your business already has a way of working. We build intelligent agents that understand it, work within it, and take action where your team needs them most."))}</p>
+              {rich($t("AgenticAiWorkflow__t40", "Your business already has a way of working. We build intelligent agents that understand it, work within it, and take action where your team needs them most."))}</p>
           </div>
 
           {/* 3 Value Cards in Mobile */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
-              { title: $t("AgenticAiWorkflow__t58", "Save Time"), sub: $t("AgenticAiWorkflow__t59", "Automate repetitive tasks"), icon: <LightningIcon />, bg: "#e6fbf9", text: "text-[#0d9488]" },
-              { title: $t("AgenticAiWorkflow__t60", "Increase Efficiency"), sub: $t("AgenticAiWorkflow__t61", "Streamline workflows"), icon: <TrendIcon />, bg: "#f5efff", text: "text-[#8b5cf6]" },
-              { title: $t("AgenticAiWorkflow__t62", "Focus on Growth"), sub: $t("AgenticAiWorkflow__t63", "Works on what matters"), icon: <TargetIcon />, bg: "#eff6ff", text: "text-[#2563eb]" },
+              { title: $t("AgenticAiWorkflow__t41", "Save Time"), sub: $t("AgenticAiWorkflow__t59", "Automate repetitive tasks"), icon: <LightningIcon />, bg: "#e6fbf9", text: "text-[#0d9488]" },
+              { title: $t("AgenticAiWorkflow__t43", "Increase Efficiency"), sub: $t("AgenticAiWorkflow__t61", "Streamline workflows"), icon: <TrendIcon />, bg: "#f5efff", text: "text-[#8b5cf6]" },
+              { title: $t("AgenticAiWorkflow__t45", "Focus on Growth"), sub: $t("AgenticAiWorkflow__t63", "Works on what matters"), icon: <TargetIcon />, bg: "#eff6ff", text: "text-[#2563eb]" },
             ].map((v) => (
               <div key={v.title} className="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-100 shadow-xs">
                 <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${v.text}`} style={{ backgroundColor: v.bg }}>
@@ -677,7 +677,7 @@ export default function AgenticAiWorkflow() {
                 <path d="M12 2l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4 2.4-6.6z" />
               </svg>
             </div>
-            <div className="mt-3 text-sm font-black tracking-wide text-[#0b1f4a] uppercase">{html($t("AgenticAiWorkflow__t64", "CUSTOM AI AGENT"))}</div>
+            <div className="mt-3 text-sm font-black tracking-wide text-[#0b1f4a] uppercase">{html($t("AgenticAiWorkflow__t47", "CUSTOM AI AGENT"))}</div>
             <div className="text-xs text-slate-500">{rich($t("AgenticAiWorkflow__t65m", "Built by <span class=\"text-[#0284c7] font-semibold\">ProManage</span>"))}</div>
           </div>
 
@@ -720,13 +720,13 @@ export default function AgenticAiWorkflow() {
           {/* Business Moves Forward Card */}
           <div className="rounded-2xl bg-white border border-slate-100 p-5 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-black text-[#0f4a5a] uppercase">{html($t("AgenticAiWorkflow__t69", "BUSINESS MOVES FORWARD"))}</span>
+              <span className="text-xs font-black text-[#0f4a5a] uppercase">{html($t("AgenticAiWorkflow__t50", "BUSINESS MOVES FORWARD"))}</span>
               <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                 <CheckmarkIcon className="w-3 h-3 text-[#10b981]" />
               </span>
             </div>
             <div className="mt-3 space-y-2">
-              {[$t("AgenticAiWorkflow__t70", "Work gets done on time"), $t("AgenticAiWorkflow__t71", "Customers get faster responses"), $t("AgenticAiWorkflow__t72", "Teams stay aligned"), $t("AgenticAiWorkflow__t73", "Business keeps growing")].map((t) => (
+              {[$t("AgenticAiWorkflow__t51", "Work gets done on time"), $t("AgenticAiWorkflow__t52", "Customers get faster responses"), $t("AgenticAiWorkflow__t53", "Teams stay aligned"), $t("AgenticAiWorkflow__t54", "Business keeps growing")].map((t) => (
                 <div key={t} className="flex items-center gap-2 text-xs text-slate-700">
                   <span className="w-3.5 h-3.5 rounded-full bg-emerald-50 border border-emerald-500/30 flex items-center justify-center shrink-0">
                     <CheckmarkIcon className="w-2 h-2 text-[#059669]" />

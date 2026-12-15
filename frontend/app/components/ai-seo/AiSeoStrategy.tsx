@@ -3,9 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, FileSearch, Globe2, Lightbulb, LineChart, Mail, Search, Settings, ShieldCheck, Target, Waypoints } from "lucide-react";
-import CountUp from "../shared/CountUp";
-import { AI, FADE, ArrowRight, Pill, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
+import { CalendarDays, Globe2, Lightbulb, LineChart, Mail, Search, Settings, ShieldCheck, Target, SearchCheck, FileText } from "lucide-react";
+import { Figure, FADE, ArrowRight, Pill, ease, heading, Inner, Panel } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
@@ -13,6 +12,9 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** The laptop's outline inside the robot picture, as % of its size: a replacement picture must keep the laptop there. */
+const LAPTOP = "polygon(72.15% 58.77%, 72.54% 58.11%, 73.31% 57.70%, 97.13% 60.98%, 97.91% 61.39%, 98.14% 62.13%, 92.71% 89.34%, 92.24% 90.49%, 91.47% 91.07%, 91.16% 91.64%, 71.14% 96.97%, 69.59% 97.38%, 68.27% 97.13%, 45.77% 88.85%, 44.92% 88.36%, 44.84% 87.70%, 45.46% 87.30%, 65.71% 83.11%, 66.56% 82.95%, 66.56% 82.05%)";
 
 const ITEMS__cms = [
   { Icon: Target, title: "AI SEO Strategy", text: "Custom strategy aligned with your business goals." },
@@ -22,8 +24,8 @@ const ITEMS__cms = [
 ];
 
 const BLUEPRINT__cms = [
-  { Icon: FileSearch, title: "AI Visibility", text: "Get discovered across Google, AI Overviews, ChatGPT, Gemini & more." },
-  { Icon: Waypoints, title: "Content Strategy", text: "Topic clusters, content plan & high-intent targeting." },
+  { Icon: SearchCheck, title: "AI Visibility", text: "Get discovered across Google, AI Overviews, ChatGPT, Gemini & more." },
+  { Icon: FileText, title: "Content Strategy", text: "Topic clusters, content plan & high-intent targeting." },
   { Icon: Globe2, title: "GEO Optimization", text: "Optimize for generative engines and AI-driven search." },
   { Icon: Settings, title: "Technical SEO", text: "Crawlability, indexing, speed & technical excellence." },
   { Icon: ShieldCheck, title: "Entity Authority", text: "Build strong entities, signals & brand trust." },
@@ -39,7 +41,7 @@ function StrategyForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!EMAIL_RE.test(email.trim())) return setErr("Please enter a valid email.");
+    if (!EMAIL_RE.test(email.trim())) return setErr($t("AiSeoStrategy__errEmail", "Please enter a valid email."));
     if (status === "sending") return;
     setErr("");
     setStatus("sending");
@@ -52,12 +54,12 @@ function StrategyForm() {
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || "Something went wrong. Please try again.");
+        throw new Error(data.error || $t("AiSeoStrategy__errFailed", "Something went wrong. Please try again."));
       }
       setStatus("sent");
       goToThankYou("ai-seo");
     } catch (e2) {
-      setErr(e2 instanceof Error && e2.message !== "Failed to fetch" ? e2.message : "We couldn’t reach the server. Please try again.");
+      setErr(e2 instanceof Error && e2.message !== "Failed to fetch" ? e2.message : $t("AiSeoStrategy__errOffline", "We couldn’t reach the server. Please try again."));
       setStatus("idle");
     }
   };
@@ -90,12 +92,13 @@ function StrategyForm() {
 
 export default function AiSeoStrategy() {
   const $t = useCmsText();
+  const robot = $t("AiSeoStrategy__robot", "/ai-seo/robot-stand.webp");
   const ITEMS = useCmsData("AiSeoStrategy__ITEMS", ITEMS__cms);
   const BLUEPRINT = useCmsData("AiSeoStrategy__BLUEPRINT", BLUEPRINT__cms);
   const [open, setOpen] = useState(false);
   return (
     <Panel id="ai-seo-strategy">
-      <Inner className="!max-w-[1640px] py-14 sm:py-16 lg:py-20 2xl:py-24">
+      <Inner className="!max-w-[1640px] py-8 sm:py-10 lg:py-12 2xl:!px-12 2xl:py-14">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-6 2xl:grid-cols-[minmax(0,0.56fr)_minmax(0,1fr)]">
           {/* copy */}
           <div>
@@ -173,26 +176,25 @@ export default function AiSeoStrategy() {
             transition={{ duration: 0.9, ease }}
             className="relative mx-auto w-full max-w-[720px] lg:max-w-none 2xl:-mr-10"
           >
-            <div className="relative aspect-[1.057]">
-              <Image src={AI.robotStand} alt={$t("AiSeoStrategy__t14", "ProManage AI agent presenting an AI SEO blueprint")} fill sizes="(min-width:1024px) 680px, 95vw" className="object-contain mix-blend-multiply" style={FADE} />
+            <div className="@container relative aspect-[1.057]">
+              <Image src={robot} alt={$t("AiSeoStrategy__t14", "ProManage AI agent presenting an AI SEO blueprint")} fill sizes="(min-width:1024px) 680px, 95vw" className="object-contain mix-blend-multiply" style={FADE} />
 
-              {/* laptop screen text */}
-              <div className="pointer-events-none absolute left-[73%] top-[63%] w-[17%] -rotate-[4deg] text-center text-[1.6vw] leading-tight text-white/90 sm:text-[11px] lg:text-[10px] xl:text-[12px]">{rich($t("AiSeoStrategy__t15m", "Building Your<br> AI SEO Strategy…"))}</div>
-              <div className={`${heading.className} pointer-events-none absolute left-[78%] top-[82%] w-[8%] text-center text-[1.4vw] font-semibold text-teal-300 sm:text-[10px] xl:text-[11px]`}>
-                <CountUp to={87} suffix="%" duration={2.4} />
+              {/* glass blueprint standing on its base; sizes follow the picture (cqw) */}
+              <div aria-hidden className="absolute left-[33%] top-[76%] hidden h-[6%] w-[40%] sm:block">
+                <span className="absolute inset-0 translate-y-[0.9cqw] rounded-[50%] bg-teal-200/70 shadow-[0_0_3cqw_rgba(45,212,191,.55)]" />
+                <span className="absolute inset-0 rounded-[50%] border border-white bg-gradient-to-b from-white to-[#e6f7f8]" />
               </div>
-
-              {/* blueprint panel */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3, duration: 0.8, ease }}
-                className="absolute left-[38%] top-[3%] hidden w-[42%] sm:block [perspective:1100px]"
+                className="absolute left-[36%] top-[8%] hidden h-[71%] w-[51%] sm:block [perspective:1100px]"
               >
-                <div className="rounded-2xl border border-teal-200/70 bg-white/45 p-4 shadow-[0_0_40px_rgba(45,212,191,.25),inset_0_0_24px_rgba(255,255,255,.7)] backdrop-blur-[3px] [transform:rotateY(-14deg)] lg:p-5 2xl:p-8">
-                  <p className={`text-body ${heading.className} font-semibold tracking-wide text-[#0f766e]`}>{rich($t("AiSeoStrategy__t17", "AI SEO BLUEPRINT"))}</p>
-                  <ul className="mt-3 space-y-3 2xl:mt-5 2xl:space-y-5">
+                <div className="flex h-full flex-col rounded-[1.8cqw] border border-white bg-gradient-to-br from-white/85 via-white/60 to-white/40 px-[3.4cqw] py-[3.2cqw] shadow-[0_0_0_1px_rgba(94,234,212,.45),0_0_4cqw_rgba(45,212,191,.28),inset_0_0_3cqw_rgba(255,255,255,.9)] backdrop-blur-[3px] [transform:rotateY(-10deg)]">
+                  <p className={`${heading.className} text-[length:max(11px,2.6cqw)] font-bold leading-tight tracking-wide text-[#0f766e]`}>{rich($t("AiSeoStrategy__t17", "AI SEO BLUEPRINT"))}</p>
+                  <span aria-hidden className="mt-[1.3cqw] block h-[0.35cqw] w-[3cqw] shrink-0 rounded-full bg-[#14a39a]" />
+                  <ul className="mt-[2.6cqw] flex min-h-0 flex-1 flex-col justify-between">
                     {BLUEPRINT.map(({ Icon, title, text }, i) => (
                       <motion.li
                         key={title}
@@ -200,20 +202,30 @@ export default function AiSeoStrategy() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.5 + i * 0.12, duration: 0.5, ease }}
-                        className="flex gap-2.5"
+                        className="flex items-start gap-[2cqw]"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white text-[#0b1b33] shadow-sm 2xl:h-11 2xl:w-11">
-                          <Icon className="h-4 w-4" strokeWidth={1.8} />
+                        <span className="flex h-[5.8cqw] w-[5.8cqw] shrink-0 items-center justify-center rounded-[1.1cqw] border border-slate-200/80 bg-white text-[#12405a] shadow-[0_0.6cqw_1.4cqw_-0.6cqw_rgba(15,40,80,.35)]">
+                          <Icon className="h-[3.2cqw] w-[3.2cqw]" strokeWidth={1.7} />
                         </span>
-                        <span className="min-w-0">
-                          <span className="block text-[12px] font-semibold text-[#0b1b33] lg:text-[13px] 2xl:text-[16px]">{title}</span>
-                          <span className="block text-[10px] leading-snug text-slate-500 lg:text-[11px] 2xl:text-[13px]">{text}</span>
+                        {/* narrow enough to stay clear of the laptop in front */}
+                        <span className="min-w-0 max-w-[21cqw]">
+                          <span className="block text-[length:max(9px,1.8cqw)] font-bold leading-tight text-[#0b1b33]">{title}</span>
+                          <span className="mt-[0.5cqw] block text-[length:max(8px,1.4cqw)] leading-snug text-slate-500">{text}</span>
                         </span>
                       </motion.li>
                     ))}
                   </ul>
                 </div>
               </motion.div>
+
+              {/* the laptop again, cut out along its outline, so it stands in front of the panel */}
+              <Image src={robot} alt="" fill sizes="(min-width:1024px) 680px, 95vw" className="pointer-events-none hidden object-contain sm:block" style={{ clipPath: LAPTOP }} />
+
+              {/* laptop screen text */}
+              <div className="pointer-events-none absolute left-[73%] top-[63%] w-[19%] [transform:rotate(6deg)_skewX(-6deg)] text-center text-[length:max(7px,1.65cqw)] leading-tight text-white/90">{rich($t("AiSeoStrategy__t15m", "Building Your<br> AI SEO Strategy…"))}</div>
+              <div className={`${heading.className} pointer-events-none absolute left-[75.5%] top-[80.5%] w-[10%] [transform:rotate(6deg)_skewX(-6deg)] text-center text-[length:max(7px,1.5cqw)] font-semibold text-teal-300`}>
+                <Figure value={$t("AiSeoStrategy__figure", "87%")} duration={2.4} />
+              </div>
             </div>
           </motion.div>
         </div>
@@ -223,7 +235,7 @@ export default function AiSeoStrategy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
-          className={`${heading.className} mt-12 text-center text-lg font-semibold text-[#0b1b33] sm:text-2xl`}
+          className={`${heading.className} mt-8 text-center text-lg font-semibold text-[#0b1b33] sm:text-2xl`}
         >{rich($t("AiSeoStrategy__t18m", "The future of search is here. <span class=\"text-[#0f766e]\">Let's make sure you're leading it.</span>"))}</motion.p>
         <motion.span
           initial={{ scaleX: 0 }}

@@ -3,25 +3,24 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { BarChart3, Brain, Clock3, Crown, Globe2, Search, TrendingUp } from "lucide-react";
-import CountUp from "../shared/CountUp";
-import { AI, BrandIcon, CtaButton, Inner, Panel, Pill, ease, fadeUp, heading, oval, type Brand } from "../shared/AiSeoShared";
+import { Figure, Logo, CtaButton, Inner, Panel, Pill, ease, fadeUp, heading, oval } from "../shared/AiSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
-const AGENTS__cms: { brand: Brand; title: string; sub: string; pos: string; delay: number }[] = [
-  { brand: "chatgpt", title: "ChatGPT", sub: "Content Strategy & Optimization", pos: "left-[6%] top-[11%]", delay: 0.35 },
-  { brand: "claude", title: "Claude", sub: "Content Creation & Enhancement", pos: "left-[74%] top-[11%]", delay: 0.45 },
-  { brand: "gemini", title: "Google Gemini", sub: "Search Insights & Intelligence", pos: "left-[0%] top-[38%]", delay: 0.55 },
-  { brand: "google", title: "Google AI", sub: "Ranking Signals & Understanding", pos: "left-[80%] top-[38%]", delay: 0.65 },
-  { brand: "perplexity", title: "Perplexity", sub: "Research & Topic Discovery", pos: "left-[-3%] top-[67%]", delay: 0.75 },
-  { brand: "more", title: "And More…", sub: "New AI Models & Future Agents", pos: "left-[80%] top-[67%]", delay: 0.85 },
+const AGENTS__cms: { logo: string; title: string; sub: string; pos: string; delay: number }[] = [
+  { logo: "/ai-seo/brands/chatgpt.svg", title: "ChatGPT", sub: "Content Strategy & Optimization", pos: "left-[6%] top-[11%]", delay: 0.35 },
+  { logo: "/ai-seo/brands/claude.svg", title: "Claude", sub: "Content Creation & Enhancement", pos: "right-[1%] top-[11%]", delay: 0.45 },
+  { logo: "/ai-seo/brands/gemini.svg", title: "Google Gemini", sub: "Search Insights & Intelligence", pos: "left-[0%] top-[38%]", delay: 0.55 },
+  { logo: "/ai-seo/brands/google.svg", title: "Google AI", sub: "Ranking Signals & Understanding", pos: "right-[-2%] top-[38%]", delay: 0.65 },
+  { logo: "/ai-seo/brands/perplexity.svg", title: "Perplexity", sub: "Research & Topic Discovery", pos: "left-[-3%] top-[67%]", delay: 0.75 },
+  { logo: "/ai-seo/brands/more.svg", title: "And More…", sub: "New AI Models & Future Agents", pos: "right-[-2%] top-[67%]", delay: 0.85 },
 ];
 
 const STATS__cms = [
-  { Icon: TrendingUp, to: 180, suffix: "%", label: "Organic Traffic", arrow: true },
-  { Icon: BarChart3, to: 145, suffix: "%", label: "Keyword Rankings", arrow: true },
-  { Icon: Search, to: 200, suffix: "%", label: "AI Visibility", arrow: true },
-  { Icon: Crown, to: 3, suffix: "", label: "More Keywords", prefix: "Top " },
+  { Icon: TrendingUp, value: "180%", label: "Organic Traffic", arrow: true },
+  { Icon: BarChart3, value: "145%", label: "Keyword Rankings", arrow: true },
+  { Icon: Search, value: "200%", label: "AI Visibility", arrow: true },
+  { Icon: Crown, value: "Top 3", label: "More Keywords" },
 ];
 
 const FEATURES__cms = [
@@ -31,17 +30,17 @@ const FEATURES__cms = [
   { Icon: BarChart3, title: "Measurable Growth", text: "Real results that drive traffic, leads and revenue." },
 ];
 
-function AgentCard({ brand, title, sub, className = "" }: { brand: Brand; title: string; sub: string; className?: string }) {
+function AgentCard({ logo, title, sub, className = "" }: { logo: string; title: string; sub: string; className?: string }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl border border-white/80 bg-white/90 p-3 2xl:p-3.5 shadow-[0_18px_40px_-22px_rgba(15,40,80,.35)] backdrop-blur transition-transform duration-300 hover:-translate-y-1 ${className}`}
+      className={`flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 p-2.5 pr-3.5 2xl:gap-3 2xl:p-3.5 2xl:pr-5 shadow-[0_18px_40px_-22px_rgba(15,40,80,.35)] backdrop-blur transition-transform duration-300 hover:-translate-y-1 ${className}`}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 2xl:h-10 2xl:w-10">
-        <BrandIcon name={brand} className="h-6 w-6 2xl:h-7 2xl:w-7" />
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-50 2xl:h-10 2xl:w-10">
+        <Logo src={logo} className="h-6 w-6 2xl:h-7 2xl:w-7" />
       </span>
       <span className="min-w-0">
-        <span className="block whitespace-nowrap text-[13px] font-bold text-[#0b1b33] 2xl:text-[15px]">{title}</span>
-        <span className="block text-[10.5px] leading-snug text-slate-500 2xl:text-[11.5px]">{sub}</span>
+        <span className="block text-[13px] md:whitespace-nowrap font-bold text-[#0b1b33] 2xl:text-[15px]">{title}</span>
+        <span className="block text-[10.5px] leading-snug text-slate-500 md:max-w-[6.5rem] 2xl:max-w-[8.75rem] 2xl:text-[11.5px]">{sub}</span>
       </span>
     </div>
   );
@@ -62,7 +61,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
         className="pointer-events-none absolute inset-0 opacity-[.35] [background-image:linear-gradient(rgba(148,163,184,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.16)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]"
       />
 
-      <Inner className="pb-10 pt-10 sm:pt-14 lg:pb-14 lg:pt-16">
+      <Inner className="pb-8 pt-8 sm:pt-10 lg:pb-10 lg:pt-10">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.69fr)_minmax(0,1fr)] lg:gap-0">
           {/* copy */}
           <div className="relative z-10 text-center lg:text-left">
@@ -87,7 +86,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
               transition={{ duration: 0.7, delay: 0.25, ease }}
               className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start 2xl:gap-4"
             >
-              <CtaButton className="2xl:min-w-[280px] 2xl:py-4 2xl:text-[17px]">{$t("AiSeoHero__t9", "Get AI SEO Strategy")}</CtaButton>
+              <CtaButton href={$t("AiSeoHero__href1", "#ai-seo-strategy")} className="2xl:min-w-[280px] 2xl:py-4 2xl:text-[17px]">{$t("AiSeoHero__t9", "Get AI SEO Strategy")}</CtaButton>
               <CtaButton variant="ghost" href={$t("AiSeoHero__t10", "#how-it-works")} className="!border-slate-300 !text-[#0b1b33] 2xl:min-w-[240px] 2xl:py-4 2xl:text-[17px]">
                 {$t("AiSeoHero__t11", "See How It Works")}</CtaButton>
             </motion.div>
@@ -97,7 +96,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
               transition={{ duration: 0.7, delay: 0.4 }}
               className="mt-8 flex items-center justify-center gap-4 lg:justify-start"
             >
-              <Image src={AI.avatars} alt={$t("AiSeoHero__t12", "Happy ProManage clients")} width={200} height={66} className="h-12 w-auto 2xl:h-14" />
+              <Image src={$t("AiSeoHero__avatars", "/ai-seo/avatars.webp")} alt={$t("AiSeoHero__t12", "Happy ProManage clients")} width={200} height={66} className="h-12 w-auto 2xl:h-14" />
               <div className="text-left">
                 <div className="flex gap-0.5 text-amber-400">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -121,7 +120,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
             >
               <div className="absolute left-[-18%] top-[-2%] aspect-[1.697] w-[136%] md:top-[-4%]">
                 <Image
-                  src={AI.robotDesk}
+                  src={$t("AiSeoHero__robot", "/ai-seo/robot-desk.webp")}
                   alt={$t("AiSeoHero__t14", "AI SEO agent robot working on a laptop")}
                   fill
                   priority
@@ -159,10 +158,10 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
                   initial={{ opacity: 0, x: a.pos.includes("left") ? -24 : 24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: a.delay, duration: 0.6, ease }}
-                  className={`absolute hidden w-[20%] min-w-[150px] 2xl:min-w-[172px] md:block ${a.pos}`}
+                  className={`absolute hidden w-max md:block ${a.pos}`}
                 >
                   <div className="ai-float" style={{ animationDelay: `${i * 0.6}s`, animationDuration: `${5 + (i % 3)}s` }}>
-                    <AgentCard brand={a.brand} title={a.title} sub={a.sub} />
+                    <AgentCard logo={a.logo} title={a.title} sub={a.sub} />
                   </div>
                 </motion.div>
               ))}
@@ -171,7 +170,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
             {/* agent cards (mobile grid) */}
             <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
               {AGENTS.map((a) => (
-                <AgentCard key={a.title} brand={a.brand} title={a.title} sub={a.sub} className="!p-2.5" />
+                <AgentCard key={a.title} logo={a.logo} title={a.title} sub={a.sub} className="!p-2.5" />
               ))}
             </div>
 
@@ -180,18 +179,17 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.7, ease }}
-              className="relative z-10 mx-auto mt-4 grid grid-cols-2 gap-y-5 rounded-2xl border border-white bg-white/95 p-4 shadow-[0_24px_50px_-30px_rgba(15,40,80,.35)] sm:grid-cols-4 sm:p-5 lg:-ml-[11%] lg:mt-1 lg:w-[111%] 2xl:px-8 2xl:py-6"
+              className="relative z-10 mx-auto mt-4 grid grid-cols-2 gap-y-5 rounded-2xl border border-white bg-white/95 p-4 shadow-[0_24px_50px_-30px_rgba(15,40,80,.35)] sm:grid-cols-4 sm:p-5 lg:mt-1 2xl:-ml-[11%] 2xl:w-[111%] 2xl:px-8 2xl:py-6"
             >
-              {STATS.map(({ Icon, to, suffix, label, prefix, arrow }, i) => (
-                <div key={label} className={`flex items-center gap-3 px-2 ${i ? "sm:border-l sm:border-slate-100" : ""}`}>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0f766e] 2xl:h-14 2xl:w-14">
+              {STATS.map(({ Icon, value, label, arrow }, i) => (
+                <div key={label} className={`flex items-center gap-3 px-2 lg:justify-center lg:gap-2 lg:px-1 2xl:justify-start 2xl:gap-3 2xl:px-2 ${i ? "sm:border-l sm:border-slate-100" : ""}`}>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0f766e] lg:h-8 lg:w-8 2xl:h-14 2xl:w-14">
                     <Icon className="h-5 w-5 2xl:h-7 2xl:w-7" strokeWidth={2.2} />
                   </span>
                   <span>
                     <span className={`${heading.className} block text-lg font-bold leading-none text-[#0f766e] sm:text-xl 2xl:text-[27px]`}>
                       {arrow && "↑"}
-                      {prefix}
-                      {reduce ? `${to}${suffix}` : <CountUp to={to} suffix={suffix} />}
+                      <Figure value={value} />
                     </span>
                     <span className="mt-1 block whitespace-nowrap text-[11px] text-slate-500 sm:text-xs 2xl:text-[14px]">{label}</span>
                   </span>

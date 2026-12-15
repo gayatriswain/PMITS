@@ -6,6 +6,8 @@ import { motion, type Variants } from "framer-motion";
 import ProposalLink from "./ProposalLink";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { Eye, Gem, Lightbulb, Rocket, Target, TrendingUp, type LucideIcon } from "lucide-react";
 
 const caveat = { className: "font-caveat" }; // global font from app/layout.tsx
 
@@ -85,15 +87,15 @@ const HUB_D = 220;
 const RING_R = 300;
 
 // labelLift raises a label clear of the ring where the ring runs right past it
-type Node = { Icon: (p: IconProps) => React.ReactElement; label: string; angle: number; labelLift?: number };
+type Node = { Icon: LucideIcon; Art: (p: IconProps) => React.ReactElement; label: string; angle: number; labelLift?: number };
 // angles in degrees, clockwise from 3 o'clock (screen y points down)
 const NODES__cms: Node[] = [
-  { Icon: RocketIcon, label: "Action", angle: 160 },
-  { Icon: EyeIcon, label: "Vision", angle: -158 },
-  { Icon: KnightIcon, label: "Strategy", angle: -112, labelLift: 44 },
-  { Icon: ChartUpIcon, label: "Success", angle: -56 },
-  { Icon: DiamondIcon, label: "Values", angle: -6 },
-  { Icon: TargetIcon, label: "Goals", angle: 32 },
+  { Icon: Rocket, Art: RocketIcon, label: "Action", angle: 160 },
+  { Icon: Eye, Art: EyeIcon, label: "Vision", angle: -158 },
+  { Icon: Lightbulb, Art: KnightIcon, label: "Strategy", angle: -112, labelLift: 44 },
+  { Icon: TrendingUp, Art: ChartUpIcon, label: "Success", angle: -56 },
+  { Icon: Gem, Art: DiamondIcon, label: "Values", angle: -6 },
+  { Icon: Target, Art: TargetIcon, label: "Goals", angle: 32 },
 ];
 const NODE_D = 88;
 // little beads on the ring, halfway between neighbouring nodes
@@ -182,7 +184,7 @@ function MissionWheel() {
           className="flex h-full w-full flex-col items-center justify-center rounded-full bg-white shadow-[0_30px_60px_-24px_rgba(13,27,51,0.35),0_0_0_18px_rgba(204,240,235,0.55),0_0_0_19px_rgba(13,148,136,0.18),0_0_60px_18px_rgba(94,234,212,0.35)]"
         >
           <span className="absolute inset-[8px] rounded-full border-2" style={{ borderColor: `${TEAL}33` }} />
-          <TargetIcon size={62} color={TEAL} />
+          <CmsIcon k="WhoWeAreMission__i1" icon={Target} className="h-[62px] w-[62px]" color={TEAL}><TargetIcon size={62} color={TEAL} /></CmsIcon>
           <span className="mt-2 text-[34px] font-semibold tracking-[0.1em]" style={{ color: INK }}>
             {html($t("WhoWeAreMission__t1", "MISSION"))}</span>
           <span className="mt-3 h-[3px] w-12 rounded-full" style={{ backgroundColor: TEAL }} />
@@ -203,7 +205,7 @@ function MissionWheel() {
             style={{ left: p.x - NODE_D / 2, top: p.y - NODE_D / 2, width: NODE_D, height: NODE_D }}
           >
             <span className="flex h-full w-full items-center justify-center rounded-full bg-white shadow-[0_18px_36px_-16px_rgba(13,27,51,0.4),0_0_0_8px_rgba(255,255,255,0.55),0_0_24px_4px_rgba(94,234,212,0.25)] ring-1 ring-teal-100">
-              <n.Icon size={44} color={TEAL} />
+              <ArtIcon icon={n.Icon} art={<n.Art size={44} color={TEAL} />} className="h-11 w-11" color={TEAL} />
             </span>
             {/* label off to the right, with three fading dots under it */}
             <span className="absolute left-[calc(100%+16px)] top-[42%] -translate-y-1/2 whitespace-nowrap" style={{ marginTop: -(n.labelLift ?? 0) }}>

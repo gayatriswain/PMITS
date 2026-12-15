@@ -209,7 +209,7 @@ export default function PortfolioDetailView({
       </div>
 
       {/* Main 3-Column Case Study Reading Experience */}
-      <Container className="py-8 sm:py-12">
+      <Container className="py-5 sm:py-7">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[164px_1fr_280px] xl:grid-cols-[192px_1fr_310px] xl:gap-10">
           {/* Left Sticky Gallery Strip with counter, View As Gallery pill, larger previews & scroll-synced numbers */}
           <aside className="hidden lg:block">
@@ -307,7 +307,7 @@ export default function PortfolioDetailView({
             {sections.map((sec, i) => {
               const number = sec.title ? String(++sectionNumber).padStart(2, "0") : "";
               return (
-                <section key={i} className={sec.title ? `border-t border-slate-100 ${i === 0 ? "mt-8 pt-7" : "mt-12 pt-8"}` : "mt-8"}>
+                <section key={i} className={sec.title ? `border-t border-slate-100 ${i === 0 ? "mt-5 pt-5" : "mt-6 pt-5 sm:mt-7 sm:pt-6"}` : "mt-5"}>
                   {sec.title && (
                     <>
                       <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
@@ -468,7 +468,7 @@ export default function PortfolioDetailView({
 
         {/* Related Projects & Case Studies Bottom Row */}
         {related.length > 0 && (
-          <section className="mt-16 border-t border-slate-100 pt-12">
+          <section className="mt-8 border-t border-slate-100 pt-6 sm:mt-10 sm:pt-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2

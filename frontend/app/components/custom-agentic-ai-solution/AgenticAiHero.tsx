@@ -198,7 +198,7 @@ function MeetingCard() {
           </span>
           <span className="text-[10.5px] font-bold">{html($t("AgenticAiHero__t14", "Upcoming Meeting"))}</span>
         </div>
-        <span className="text-[8.5px] text-slate-400">{html($t("AgenticAiHero__t15", "11:30 AM"))}</span>
+        <span className="text-[8.5px] text-slate-400">{html($t("AgenticAiHero__t9", "11:30 AM"))}</span>
       </div>
       <div className="mt-2 text-[10px] font-bold">{html($t("AgenticAiHero__t16", "Strategy Sync"))}</div>
       <div className="text-[9px] text-slate-500">{html($t("AgenticAiHero__t17", "30 min • Google Meet"))}</div>
@@ -642,12 +642,12 @@ export default function AgenticAiHero() {
             <span className="text-[#2f9bf5]">
               <Sparkle className="w-3 h-3" />
             </span>
-            {html($t("AgenticAiHero__t52", "Custom Agentic AI Solution"))}</span>
+            {html($t("AgenticAiHero__t48", "Custom Agentic AI Solution"))}</span>
           <div className="mt-5 text-4xl sm:text-5xl leading-[1.15]" style={{ color: NAVY }}>
             <Heading />
           </div>
           <p className="text-body mt-4 text-slate-600 max-w-md mx-auto">
-            {rich($t("AgenticAiHero__t53", "Intelligent AI agents that understand your business, make decisions, and take action—automatically."))}</p>
+            {rich($t("AgenticAiHero__t49", "Intelligent AI agents that understand your business, make decisions, and take action—automatically."))}</p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm [&>a]:h-11 [&>a]:w-full sm:[&>a]:w-52">
             <Buttons />
           </div>
@@ -655,8 +655,8 @@ export default function AgenticAiHero() {
           <div className="relative mt-10 sm:mt-12 max-w-sm mx-auto">
             <div className="absolute inset-0 -m-6 rounded-full bg-sky-200/50 blur-3xl" />
             <Image
-              src={$t("AgenticAiHero__t54", "/AI.webp")}
-              alt={$t("AgenticAiHero__t55", "AI assistant")}
+              src={$t("AgenticAiHero__t50", "/AI.webp")}
+              alt={$t("AgenticAiHero__t51", "AI assistant")}
               width={1411}
               height={1115}
               priority
@@ -682,16 +682,16 @@ export default function AgenticAiHero() {
                 <Sparkle className="w-5 h-5" />
               </span>
               <div>
-                <div className="text-sm font-bold text-[#0b1f4a]">{html($t("AgenticAiHero__t56", "What should your AI agent handle today?"))}</div>
-                <div className="text-xs text-slate-500">{html($t("AgenticAiHero__t57", "Describe a task or workflow..."))}</div>
+                <div className="text-sm font-bold text-[#0b1f4a]">{html($t("AgenticAiHero__t34", "What should your AI agent handle today?"))}</div>
+                <div className="text-xs text-slate-500">{html($t("AgenticAiHero__t35", "Describe a task or workflow..."))}</div>
               </div>
             </div>
             <Link
-              href={$t("AgenticAiHero__u2", "/contact")}
+              href={$t("AgenticAiHero__u1", "/contact")}
               className="mt-4 w-full inline-flex items-center justify-center gap-2 h-11 rounded-lg bg-[linear-gradient(90deg,#0b3b5a_0%,#0f6f78_100%)] text-white text-sm font-semibold"
             >
               <Sparkle className="w-3 h-3" />
-              {$t("AgenticAiHero__t58", "Create AI Agent")}<Icon d={D.arrow} className="w-4 h-4" />
+              {$t("AgenticAiHero__t39", "Create AI Agent")}<Icon d={D.arrow} className="w-4 h-4" />
             </Link>
           </div>
         </div>

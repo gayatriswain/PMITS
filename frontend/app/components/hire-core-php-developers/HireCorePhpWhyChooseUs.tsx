@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, Award, ChevronRight, CodeXml, MessageCircle, Rocket, Settings, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 interface OrbitFeature {
   id: string;
@@ -14,6 +16,7 @@ interface OrbitFeature {
   desc: string;
   position: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const features__cms: OrbitFeature[] = [
@@ -22,6 +25,7 @@ const features__cms: OrbitFeature[] = [
     title: "Secure & Reliable",
     desc: "Security-first approach to protect your data and users.",
     position: "top",
+    Icon: ShieldCheck,
     icon: (
       // Shield with Checkmark
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -35,6 +39,7 @@ const features__cms: OrbitFeature[] = [
     title: "Performance Driven",
     desc: "Optimized code and architecture for speed and efficiency.",
     position: "top-right",
+    Icon: Rocket,
     icon: (
       // Rocket
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -50,6 +55,7 @@ const features__cms: OrbitFeature[] = [
     title: "Long-Term Support",
     desc: "Ongoing maintenance and support to keep your application ahead.",
     position: "bottom-right",
+    Icon: Settings,
     icon: (
       // Gear / Cog
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -63,6 +69,7 @@ const features__cms: OrbitFeature[] = [
     title: "Client Focused",
     desc: "Transparent communication and a partnership you can trust.",
     position: "bottom-left",
+    Icon: Users,
     icon: (
       // Three People / Team
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -78,6 +85,7 @@ const features__cms: OrbitFeature[] = [
     title: "Proven Expertise",
     desc: "Deep Core PHP experience delivering robust and scalable solutions.",
     position: "top-left",
+    Icon: Award,
     icon: (
       // Award Ribbon Badge with Star
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -153,7 +161,7 @@ function OrbitCard({ f, index, hovered, setHovered }: { f: OrbitFeature; index: 
         animate={{ y: [0, -3, 0] }}
         transition={{ duration: 3.6 + index * 0.3, repeat: Infinity, ease: "easeInOut", delay: index * 0.3 }}
       >
-        {f.icon}
+        <ArtIcon icon={f.Icon} art={f.icon} className="w-[38px] h-[38px]" />
       </motion.span>
       <h3 className={`mt-3 text-[13px] font-bold leading-tight transition-colors ${active ? "text-[#0d9488]" : "text-[#0c1e3d]"}`}>{f.title}</h3>
       <p className="mt-2 text-[10.5px] text-slate-500 leading-snug">{f.desc}</p>
@@ -179,9 +187,11 @@ function PartnerBanner({ className = "" }: { className?: string }) {
             animate={{ boxShadow: ["0 0 8px rgba(45,212,191,0.2)", "0 0 20px rgba(45,212,191,0.5)", "0 0 8px rgba(45,212,191,0.2)"] }}
             transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m9 6 6 6-6 6" />
-            </svg>
+            <CmsIcon k="HireCorePhpWhyChooseUs__bannerIcon" icon={ChevronRight} className="w-5 h-5">
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </CmsIcon>
           </motion.span>
           <div className="text-left text-[17px] font-semibold leading-snug text-white">{rich($t("HireCorePhpWhyChooseUs__t1m", "The Right Partner for Your<br><span class=\"text-[#3fd6cf]\">Core PHP Projects.</span>"))}</div>
         </div>
@@ -193,19 +203,21 @@ function PartnerBanner({ className = "" }: { className?: string }) {
             href={$t("HireCorePhpWhyChooseUs__t3", "#contact")}
             className="group inline-flex items-center justify-center gap-2.5 h-[46px] px-7 rounded-lg bg-[linear-gradient(90deg,#0f8a99,#1aa6a6)] text-white text-[13px] font-semibold shadow-[0_12px_24px_-10px_rgba(26,166,166,0.8)] hover:brightness-110 transition whitespace-nowrap"
           >
-            {$t("HireCorePhpWhyChooseUs__t4", "Hire Core PHP Developers")}<svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            {$t("HireCorePhpWhyChooseUs__t4", "Hire Core PHP Developers")}<CmsIcon k="HireCorePhpWhyChooseUs__hireIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
-            </svg>
+            </svg></CmsIcon>
           </Link>
           <Link
             href={$t("HireCorePhpWhyChooseUs__t5", "#contact")}
             className="inline-flex items-center justify-center gap-2.5 h-[46px] px-6 rounded-lg border border-white/30 text-white text-[13px] font-medium hover:bg-white/10 transition whitespace-nowrap"
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z" />
-              <path d="M9 11h.01M12.5 11h.01M16 11h.01" />
-            </svg>
+            <CmsIcon k="HireCorePhpWhyChooseUs__talkIcon" icon={MessageCircle} className="w-4 h-4">
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z" />
+                <path d="M9 11h.01M12.5 11h.01M16 11h.01" />
+              </svg>
+            </CmsIcon>
             {$t("HireCorePhpWhyChooseUs__t6", "Talk to an Expert")}</Link>
         </div>
       </div>
@@ -220,9 +232,11 @@ function HubCircle({ className = "" }: { className?: string }) {
       <span className="w-9 h-[2px] rounded-full bg-[#0f8a83]" />
       <div className="mt-2.5 text-[15px] font-extrabold tracking-wide text-[#0c1e3d] leading-none">{html($t("HireCorePhpWhyChooseUs__t7", "CORE PHP"))}</div>
       <div className="mt-1.5 text-[15px] font-extrabold tracking-wide text-[#0f8a83] leading-none">{html($t("HireCorePhpWhyChooseUs__t8", "EXCELLENCE"))}</div>
-      <svg viewBox="0 0 24 24" className="mt-2.5 w-6 h-6 text-[#0f8a83]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
-      </svg>
+      <CmsIcon k="HireCorePhpWhyChooseUs__hubIcon" icon={CodeXml} className="mt-2.5 w-6 h-6 text-[#0f8a83]">
+        <svg viewBox="0 0 24 24" className="mt-2.5 w-6 h-6 text-[#0f8a83]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+        </svg>
+      </CmsIcon>
     </div>
   );
 }
@@ -356,15 +370,15 @@ export default function HireCorePhpWhyChooseUs() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden">
-          <div className="text-[11.5px] font-bold tracking-[0.22em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhyChooseUs__t14", "Why businesses choose us"))}</div>
-          <h2 className="text-h2 mt-3 font-black tracking-tight text-[#0c1e3d]">{rich($t("HireCorePhpWhyChooseUs__t15m", "Experience That<br><span class=\"text-[#0f8a83]\">Delivers Confidence.</span>"))}</h2>
+          <div className="text-[11.5px] font-bold tracking-[0.22em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhyChooseUs__t9", "Why businesses choose us"))}</div>
+          <h2 className="text-h2 mt-3 font-black tracking-tight text-[#0c1e3d]">{$t("HireCorePhpWhyChooseUs__t10", "Experience That")}<br /><span className="text-[#0f8a83]">{html($t("HireCorePhpWhyChooseUs__t11", "Delivers Confidence."))}</span></h2>
           <p className="text-body mt-4 text-slate-600 max-w-md">{subtitle}</p>
           <div className="mt-5 w-10 h-[3px] rounded-full bg-[#0f8a83]" />
 
           <div className="mt-8 -mx-2">
             <Image
-              src={$t("HireCorePhpWhyChooseUs__t17", "/core-php3.webp")}
-              alt={$t("HireCorePhpWhyChooseUs__t18", "Expert PHP developer delivering confidence")}
+              src={$t("HireCorePhpWhyChooseUs__t12", "/core-php3.webp")}
+              alt={$t("HireCorePhpWhyChooseUs__t13", "Expert PHP developer delivering confidence")}
               width={1237}
               height={693}
               className="w-full h-auto mix-blend-multiply"
@@ -377,7 +391,7 @@ export default function HireCorePhpWhyChooseUs() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
             {features.map((f) => (
               <div key={f.id} className="rounded-2xl bg-white/90 border border-white shadow-[0_18px_36px_-20px_rgba(15,35,80,0.3)] p-3 sm:p-5 text-center flex flex-col items-center [&:last-child:nth-child(odd)]:max-sm:col-span-2">
-                <span className="text-[#0f7f8f] [&_svg]:w-9 [&_svg]:h-9">{f.icon}</span>
+                <span className="text-[#0f7f8f] [&_svg]:w-9 [&_svg]:h-9"><ArtIcon icon={f.Icon} art={f.icon} className="w-9 h-9" /></span>
                 <h3 className="mt-3 text-[14px] font-bold text-[#0c1e3d]">{f.title}</h3>
                 <p className="text-caption mt-1.5 text-slate-500">{f.desc}</p>
               </div>

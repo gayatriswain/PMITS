@@ -68,6 +68,12 @@ function Swoosh({ d, className = "" }: { d: string; className?: string }) {
   );
 }
 
+/** "500+" counts up to 500 and keeps whatever is written around the number. */
+function Stat({ value }: { value: string }) {
+  const m = value.match(/^(\D*)(\d[\d,]*)(.*)$/);
+  return m ? <CountUp to={Number(m[2].replace(/,/g, ""))} prefix={m[1]} suffix={m[3]} /> : <>{value}</>;
+}
+
 export default function HireShopifySolutions() {
   const $t = useCmsText();
   const FEATURES = useCmsData("HireShopifySolutions__FEATURES", FEATURES__cms);
@@ -146,7 +152,7 @@ export default function HireShopifySolutions() {
               style={{ color: DEEP }}
             >
               {html($t("HireShopifySolutions__t11", "Ideas"))}<br />
-              <span className="ml-3 inline-block">into</span>
+              <span className="ml-3 inline-block">{html($t("HireShopifySolutions__into", "into"))}</span>
               <br />
               <span className="ml-5 inline-block">{html($t("HireShopifySolutions__t12", "Impact"))}</span>
               <Swoosh d="M2 10C30 14 70 10 100 3" className="mt-0.5 h-3 w-[100px]" />
@@ -190,7 +196,7 @@ export default function HireShopifySolutions() {
               >
                 <motion.div animate={reduce ? undefined : { y: [0, -4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}>
                   <p className={`${display.className} text-[26px] font-extrabold leading-none`} style={{ color: INK }}>
-                    <CountUp to={500} suffix="+" />
+                    <Stat value={$t("HireShopifySolutions__t24", "500+")} />
                   </p>
                   <p className="text-caption mt-1 font-semibold" style={{ color: DEEP }}>{rich($t("HireShopifySolutions__t15", "Stores Built"))}</p>
                   <p className="text-[10.5px] text-slate-500">{rich($t("HireShopifySolutions__t16", "Helping brands grow with Shopify"))}</p>

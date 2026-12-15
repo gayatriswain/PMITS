@@ -59,7 +59,7 @@ export default function WhyChooseUsProposalForm() {
   };
 
   return (
-    <section className="py-12 sm:py-20 lg:py-24 bg-[#f6f7f8] overflow-hidden relative">
+    <section className="py-9 sm:py-12 lg:py-14 bg-[#f6f7f8] overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="flex flex-col lg:flex-row items-stretch gap-12 lg:gap-8">
@@ -71,7 +71,7 @@ export default function WhyChooseUsProposalForm() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal-100 bg-white mb-8 shadow-sm">
                 <CmsIcon k="WhyChooseUsProposalForm__i1" icon={Rocket} size={14} style={{ color: TEAL }} />
-                <span className="text-[10px] font-extrabold tracking-widest uppercase" style={{ color: TEAL }}>
+                <span className="text-[13px] font-extrabold tracking-widest uppercase" style={{ color: TEAL }}>
                   {html($t("WhyChooseUsProposalForm__t1", "LET'S TURN YOUR IDEA INTO REALITY"))}</span>
               </div>
 
@@ -99,8 +99,8 @@ export default function WhyChooseUsProposalForm() {
                     <CmsIcon k="WhyChooseUsProposalForm__i2" icon={Target} size={20} className="text-teal-600" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t6", "Tailored for You"))}</h4>
-                    <p className="text-caption text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t7", "A custom strategy aligned with your goals."))}</p>
+                    <h4 className="text-[18px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t6", "Tailored for You"))}</h4>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t7", "A custom strategy aligned with your goals."))}</p>
                   </div>
                 </div>
 
@@ -110,8 +110,8 @@ export default function WhyChooseUsProposalForm() {
                     <CmsIcon k="WhyChooseUsProposalForm__i3" icon={Rocket} size={20} className="text-purple-600" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t8", "Actionable & Clear"))}</h4>
-                    <p className="text-caption text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t9", "No fluff, just a clear plan that delivers results."))}</p>
+                    <h4 className="text-[18px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t8", "Actionable & Clear"))}</h4>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t9", "No fluff, just a clear plan that delivers results."))}</p>
                   </div>
                 </div>
 
@@ -121,8 +121,8 @@ export default function WhyChooseUsProposalForm() {
                     <CmsIcon k="WhyChooseUsProposalForm__i4" icon={ShieldCheck} size={20} className="text-amber-600" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t10", "100% Confidential"))}</h4>
-                    <p className="text-caption text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t11", "Your information is safe with us."))}</p>
+                    <h4 className="text-[18px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t10", "100% Confidential"))}</h4>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t11", "Your information is safe with us."))}</p>
                   </div>
                 </div>
 
@@ -132,8 +132,8 @@ export default function WhyChooseUsProposalForm() {
                     <CmsIcon k="WhyChooseUsProposalForm__i5" icon={Clock} size={20} className="text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="text-[15px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t12", "Fast Response"))}</h4>
-                    <p className="text-caption text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t13", "We'll get back to you within 24 hours."))}</p>
+                    <h4 className="text-[18px] font-bold text-[#0b1220] mb-1">{html($t("WhyChooseUsProposalForm__t12", "Fast Response"))}</h4>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-500 font-medium">{rich($t("WhyChooseUsProposalForm__t13", "We'll get back to you within 24 hours."))}</p>
                   </div>
                 </div>
 
@@ -157,9 +157,9 @@ export default function WhyChooseUsProposalForm() {
                   <UsersIcon className="text-teal-600" />
                 </div>
                 <div>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{rich($t("WhyChooseUsProposalForm__t16", "Trusted by"))}</p>
+                  <p className="text-[12px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{rich($t("WhyChooseUsProposalForm__t16", "Trusted by"))}</p>
                   <h4 className="text-lg font-black text-[#0f2333] leading-none mb-1">{html($t("WhyChooseUsProposalForm__t17", "100+"))}</h4>
-                  <p className="text-[10px] text-slate-500 font-semibold">{rich($t("WhyChooseUsProposalForm__t18", "Businesses Worldwide"))}</p>
+                  <p className="text-[13px] text-slate-500 font-semibold">{rich($t("WhyChooseUsProposalForm__t18", "Businesses Worldwide"))}</p>
                 </div>
                 <div className="ml-2 w-8 h-8 rounded bg-teal-50 flex items-end justify-between p-1">
                   <div className="w-1.5 h-3 bg-teal-300 rounded-sm"></div>
@@ -213,7 +213,7 @@ export default function WhyChooseUsProposalForm() {
                 <div className="rounded-2xl border border-[#113a34] bg-[#061815] px-6 py-12 text-center">
                   <div className="mx-auto w-12 h-12 rounded-full bg-[#0d9488]/20 text-[#2dd4bf] flex items-center justify-center text-xl font-bold">✓</div>
                   <h4 className="mt-4 text-lg font-bold text-white">{html($t("WhyChooseUsProposalForm__t21", "Thank you! Your proposal request is in."))}</h4>
-                  <p className="text-small mt-1.5 text-slate-400">{rich($t("WhyChooseUsProposalForm__t22", "Our team will get back to you within 24 hours."))}</p>
+                  <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal mt-1.5 text-slate-400">{rich($t("WhyChooseUsProposalForm__t22", "Our team will get back to you within 24 hours."))}</p>
                 </div>
               ) : (
               <form className="relative flex flex-col gap-5" onSubmit={handleSubmit}>
@@ -228,7 +228,7 @@ export default function WhyChooseUsProposalForm() {
                       name="firstName"
                       placeholder={$t("WhyChooseUsProposalForm__t23", "First Name*")} 
                       required
-                      className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[14px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
+                      className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[17px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
                     />
                   </div>
                   <div className="relative w-full">
@@ -238,7 +238,7 @@ export default function WhyChooseUsProposalForm() {
                       name="lastName"
                       placeholder={$t("WhyChooseUsProposalForm__t24", "Last Name*")} 
                       required
-                      className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[14px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
+                      className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[17px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
                     />
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export default function WhyChooseUsProposalForm() {
                       name="email"
                       placeholder={$t("WhyChooseUsProposalForm__t25", "Business Email*")} 
                       required
-                      className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[14px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
+                      className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[17px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
                     />
                   </div>
                   <div className="relative w-full">
@@ -263,11 +263,11 @@ export default function WhyChooseUsProposalForm() {
                       placeholder=" "
                       aria-label={`${$t("WhyChooseUsProposalForm__t26", "Phone Number*")} ${$t("WhyChooseUsProposalForm__t33", "(with country code)")}`}
                       required
-                      className="peer w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[14px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
+                      className="peer w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[17px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
                     />
-                    <span aria-hidden className="pointer-events-none absolute left-12 top-1/2 -translate-y-1/2 text-[14px] leading-tight text-white/75 peer-[:not(:placeholder-shown)]:hidden">
+                    <span aria-hidden className="pointer-events-none absolute left-12 top-1/2 -translate-y-1/2 text-[17px] leading-tight text-white/75 peer-[:not(:placeholder-shown)]:hidden">
                       {html($t("WhyChooseUsProposalForm__t26", "Phone Number*"))}
-                      <span className="block text-[12px] text-white/55">{html($t("WhyChooseUsProposalForm__t33", "(with country code)"))}</span>
+                      <span className="block text-[15px] text-white/55">{html($t("WhyChooseUsProposalForm__t33", "(with country code)"))}</span>
                     </span>
                   </div>
                 </div>
@@ -280,7 +280,7 @@ export default function WhyChooseUsProposalForm() {
                     name="location"
                       placeholder={$t("WhyChooseUsProposalForm__t27", "Your Location*")} 
                     required
-                    className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[14px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
+                    className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[17px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors"
                   />
                 </div>
 
@@ -293,7 +293,7 @@ export default function WhyChooseUsProposalForm() {
                     placeholder={$t("WhyChooseUsProposalForm__t28", "What's your biggest challenge right now? What's not working with your current digital presence?")} 
                     required
                     rows={4}
-                    className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[14px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors resize-none"
+                    className="w-full bg-white/[0.04] border border-white/20 rounded-xl py-[18px] pl-12 pr-4 text-[17px] text-white placeholder:text-white/75 hover:border-white/30 focus:outline-none focus:border-[#5fd4bd] focus:bg-white/[0.07] transition-colors resize-none"
                   ></textarea>
                 </div>
 
@@ -306,7 +306,7 @@ export default function WhyChooseUsProposalForm() {
                   <span aria-hidden className="h-px flex-1 border-t border-dashed border-white/25" />
                 </div>
 
-                {error && <p role="alert" className="text-caption font-semibold text-rose-300">{error}</p>}
+                {error && <p role="alert" className="text-[length:calc(var(--fs-caption)+3px)] leading-normal font-semibold text-rose-300">{error}</p>}
 
                 {/* Submit Button */}
                 <button 
@@ -327,7 +327,7 @@ export default function WhyChooseUsProposalForm() {
                 {/* Privacy Text */}
                 <div className="flex items-center justify-center gap-2 mt-2">
                   <CmsIcon k="WhyChooseUsProposalForm__i15" icon={Lock} size={13} className="text-white/70" />
-                  <p className="text-[12.5px] text-white/75">
+                  <p className="text-[15.5px] text-white/75">
                     {rich($t("WhyChooseUsProposalForm__t32", "We respect your privacy. Your information is safe with us."))}</p>
                 </div>
 

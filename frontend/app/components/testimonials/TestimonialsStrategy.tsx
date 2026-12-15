@@ -6,6 +6,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Building2, Check, ChevronDown, Clock, Lock, Mail, Phone, Send, ShieldCheck, Target, TrendingUp, User, Users } from "lucide-react";
 import { goToThankYou } from "@/lib/forms";
 
 const INK = "#0d1b33";
@@ -124,10 +126,10 @@ const ChevronIcon = ({ size = 16, color = "#94a3b8" }: IconProps) => (
 );
 
 const BENEFITS__cms = [
-  { Icon: UsersIcon, title: "More Traffic", desc: "Attract the right audience with smart strategies." },
-  { Icon: TargetIcon, title: "Better Conversion", desc: "Optimized experiences that turn visitors into leads." },
-  { Icon: TrendIcon, title: "Real Growth", desc: "Data-driven solutions that scale your business." },
-  { Icon: ShieldIcon, title: "Long-Term Impact", desc: "Reliable support and strategies for sustainable success." },
+  { Icon: Users, Art: UsersIcon, title: "More Traffic", desc: "Attract the right audience with smart strategies." },
+  { Icon: Target, Art: TargetIcon, title: "Better Conversion", desc: "Optimized experiences that turn visitors into leads." },
+  { Icon: TrendingUp, Art: TrendIcon, title: "Real Growth", desc: "Data-driven solutions that scale your business." },
+  { Icon: ShieldCheck, Art: ShieldIcon, title: "Long-Term Impact", desc: "Reliable support and strategies for sustainable success." },
 ];
 
 const NUMBERS__cms = [
@@ -252,7 +254,7 @@ function StrategyForm() {
     <div className="relative rounded-[22px] bg-white p-6 shadow-[0_30px_70px_-30px_rgba(13,27,51,0.45)] ring-1 ring-slate-100 sm:p-8">
       <span className="inline-flex items-center gap-2 rounded-full bg-teal-50 py-1 pl-1 pr-3 text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: DEEP_TEAL }}>
         <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: TEAL }}>
-          <PlaneIcon size={13} />
+          <CmsIcon k="TestimonialsStrategy__i1" icon={Send} className="h-[13px] w-[13px]" color="#fff"><PlaneIcon size={13} /></CmsIcon>
         </span>
         {html($t("TestimonialsStrategy__t1", "Take the next step"))}</span>
       <h3 className="text-h4 mt-4 font-bold" style={{ color: INK }}>{rich($t("TestimonialsStrategy__t2m", "Book Your <span class=\"italic text-[#0d9488]\">Free</span><br>Strategy Session"))}</h3>
@@ -267,7 +269,7 @@ function StrategyForm() {
           role="status"
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow">
-            <CheckIcon size={28} />
+            <CmsIcon k="TestimonialsStrategy__i2" icon={Check} className="h-7 w-7" color={TEAL}><CheckIcon size={28} /></CmsIcon>
           </span>
           <p className="text-body font-bold" style={{ color: INK }}>
             {rich($t("TestimonialsStrategy__t6", "Thank you! Your request is in."))}</p>
@@ -279,20 +281,20 @@ function StrategyForm() {
         <form id={FORM_ID} data-form-id={FORM_ID} onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-3">
           <input type="text" name="pm_trap_field" tabIndex={-1} autoComplete="new-password" className="hidden" aria-hidden />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field id="tss-name" icon={<UserIcon />} error={show("name")}>
+            <Field id="tss-name" icon={<CmsIcon k="TestimonialsStrategy__i3" icon={User} className="h-4 w-4" color="#94a3b8"><UserIcon /></CmsIcon>} error={show("name")}>
               <input {...bind("name")} autoComplete="name" placeholder={$t("TestimonialsStrategy__t9", "Your Name*")} className={input} />
             </Field>
-            <Field id="tss-email" icon={<MailIcon />} error={show("email")}>
+            <Field id="tss-email" icon={<CmsIcon k="TestimonialsStrategy__i4" icon={Mail} className="h-4 w-4" color="#94a3b8"><MailIcon /></CmsIcon>} error={show("email")}>
               <input {...bind("email")} type="email" autoComplete="email" placeholder={$t("TestimonialsStrategy__t10", "Your Email*")} className={input} />
             </Field>
           </div>
-          <Field id="tss-phone" icon={<PhoneIcon />} error={show("phone")}>
+          <Field id="tss-phone" icon={<CmsIcon k="TestimonialsStrategy__i5" icon={Phone} className="h-4 w-4" color="#94a3b8"><PhoneIcon /></CmsIcon>} error={show("phone")}>
             <input {...bind("phone")} type="tel" autoComplete="tel" placeholder={$t("TestimonialsStrategy__t11", "Your Phone Number*")} className={input} />
           </Field>
-          <Field id="tss-company" icon={<BuildingIcon />} error={show("company")}>
+          <Field id="tss-company" icon={<CmsIcon k="TestimonialsStrategy__i6" icon={Building2} className="h-4 w-4" color="#94a3b8"><BuildingIcon /></CmsIcon>} error={show("company")}>
             <input {...bind("company")} autoComplete="organization" placeholder={$t("TestimonialsStrategy__t12", "Your Company*")} className={input} />
           </Field>
-          <Field id="tss-service" icon={<TargetIcon size={16} color="#94a3b8" />}>
+          <Field id="tss-service" icon={<CmsIcon k="TestimonialsStrategy__i7" icon={Target} className="h-4 w-4" color="#94a3b8"><TargetIcon size={16} color="#94a3b8" /></CmsIcon>}>
             <select {...bind("service")} className={`${input} appearance-none ${values.service ? "" : "text-slate-400"}`}>
               <option value="">{$t("TestimonialsStrategy__t13", "What are you looking for?")}</option>
               {SERVICES.map((sv) => (
@@ -301,7 +303,7 @@ function StrategyForm() {
                 </option>
               ))}
             </select>
-            <ChevronIcon />
+            <CmsIcon k="TestimonialsStrategy__i8" icon={ChevronDown} className="h-4 w-4" color="#94a3b8"><ChevronIcon /></CmsIcon>
           </Field>
           <div>
             <textarea
@@ -322,14 +324,24 @@ function StrategyForm() {
 
           <ul className="mt-1 grid grid-cols-3 gap-2 text-[11px] leading-tight">
             {[
-              { Icon: CheckIcon, t: $t("TestimonialsStrategy__t15", "No Obligation"), d: "100% free consultation" },
-              { Icon: ClockIcon, t: $t("TestimonialsStrategy__t16", "Quick Response"), d: "Within 24 hours" },
-              { Icon: LockIcon, t: $t("TestimonialsStrategy__t17", "Secure & Private"), d: "Your data is safe with us" },
-            ].map(({ Icon, t, d }) => (
-              <li key={t} className="flex items-start gap-1.5">
-                <span className="mt-0.5 shrink-0">
-                  <Icon size={14} />
-                </span>
+              {
+                icon: <CmsIcon k="TestimonialsStrategy__i9" icon={Check} className="h-3.5 w-3.5" color={TEAL}><CheckIcon size={14} /></CmsIcon>,
+                t: $t("TestimonialsStrategy__t15", "No Obligation"),
+                d: $t("TestimonialsStrategy__t33", "100% free consultation"),
+              },
+              {
+                icon: <CmsIcon k="TestimonialsStrategy__i10" icon={Clock} className="h-3.5 w-3.5" color={TEAL}><ClockIcon size={14} /></CmsIcon>,
+                t: $t("TestimonialsStrategy__t16", "Quick Response"),
+                d: $t("TestimonialsStrategy__t34", "Within 24 hours"),
+              },
+              {
+                icon: <CmsIcon k="TestimonialsStrategy__i11" icon={Lock} className="h-3.5 w-3.5" color={TEAL}><LockIcon size={14} /></CmsIcon>,
+                t: $t("TestimonialsStrategy__t17", "Secure & Private"),
+                d: $t("TestimonialsStrategy__t35", "Your data is safe with us"),
+              },
+            ].map(({ icon, t, d }, i) => (
+              <li key={i} className="flex items-start gap-1.5">
+                <span className="mt-0.5 shrink-0">{icon}</span>
                 <span>
                   <span className="block font-semibold" style={{ color: INK }}>
                     {t}
@@ -360,13 +372,13 @@ function StrategyForm() {
             ) : (
               <>
                 {$t("TestimonialsStrategy__t19", "Get My Free Strategy Session")}<span className="transition-transform group-hover:translate-x-1">
-                  <ArrowIcon />
+                  <CmsIcon k="TestimonialsStrategy__i12" icon={ArrowRight} className="h-[18px] w-[18px]" color="#fff"><ArrowIcon /></CmsIcon>
                 </span>
               </>
             )}
           </button>
           <p className="text-caption mt-1 flex items-center justify-center gap-2 text-slate-500">
-            <PhoneIcon size={14} color={TEAL} />
+            <CmsIcon k="TestimonialsStrategy__i13" icon={Phone} className="h-3.5 w-3.5" color={TEAL}><PhoneIcon size={14} color={TEAL} /></CmsIcon>
             {rich($t("TestimonialsStrategy__t20", "Prefer to talk?"))}{" "}
             <a href={$t("TestimonialsStrategy__t21", "tel:+919999988888")} className="font-semibold underline underline-offset-2" style={{ color: TEAL }}>
               {html($t("TestimonialsStrategy__t22", "Schedule a Call"))}</a>
@@ -451,7 +463,7 @@ export default function TestimonialsStrategy() {
               viewport={{ once: true, amount: 0.4 }}
               className="relative z-10 mt-8 grid grid-cols-2 gap-y-8 sm:grid-cols-4 xl:max-w-[640px]"
             >
-              {BENEFITS.map(({ Icon, title, desc }, i) => (
+              {BENEFITS.map(({ Icon, Art, title, desc }, i) => (
                 <motion.li
                   key={title}
                   variants={fadeUp}
@@ -460,7 +472,7 @@ export default function TestimonialsStrategy() {
                   {/* icon in a white disc with a soft teal halo */}
                   <span className="mx-auto flex h-[66px] w-[66px] items-center justify-center rounded-full bg-white shadow-[0_14px_28px_-14px_rgba(13,148,136,0.55),0_0_0_6px_rgba(204,240,235,0.6)] ring-1 ring-teal-100">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-teal-50 to-cyan-50">
-                      <Icon size={26} color={TEAL} />
+                      <ArtIcon icon={Icon} art={<Art size={26} color={TEAL} />} className="h-[26px] w-[26px]" color={TEAL} />
                     </span>
                   </span>
                   <p className="text-small mt-4 font-bold" style={{ color: INK }}>

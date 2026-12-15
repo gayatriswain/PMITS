@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, CodeXml, MessageCircle, Rocket, Search, TrendingUp, UserRound, UserRoundCheck, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 /* =========================================================================
    SCALE BOX: lays children out at a fixed design size and scales them to the available width
@@ -51,6 +53,7 @@ interface Step {
   title: string;
   desc: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
   /* card position + number badge position in the 1100 x 700 canvas */
   x: number;
   y: number;
@@ -62,6 +65,7 @@ const steps__cms: Step[] = [
     n: "01",
     title: "DISCOVER",
     desc: "We understand your requirements and goals.",
+    Icon: Search,
     icon: (
       <>
         <circle cx="11" cy="11" r="7" />
@@ -76,6 +80,7 @@ const steps__cms: Step[] = [
     n: "02",
     title: "MATCH",
     desc: "We assign the right Core PHP developer.",
+    Icon: UserRoundCheck,
     icon: (
       <>
         <path d="M16 20v-1.500a3.500 3.500 0 0 0-3.500-3.500h-5A3.500 3.500 0 0 0 4 18.500V20" />
@@ -91,6 +96,7 @@ const steps__cms: Step[] = [
     n: "03",
     title: "BUILD",
     desc: "We develop, test and refine with clarity.",
+    Icon: CodeXml,
     icon: <path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16" />,
     x: 840,
     y: 297,
@@ -100,6 +106,7 @@ const steps__cms: Step[] = [
     n: "04",
     title: "GROW",
     desc: "We support and scale as you grow.",
+    Icon: TrendingUp,
     icon: <path d="M4 20V10M10 20V4M16 20v-8M22 20H2M5 7l5-4 5 6 6-5" />,
     x: 678,
     y: 404,
@@ -222,9 +229,11 @@ function ExpertsCard({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center gap-4 rounded-2xl bg-white/85 backdrop-blur border border-white shadow-[0_16px_34px_-18px_rgba(15,35,80,0.25)] px-5 py-4 ${className}`}>
       <span className="w-12 h-12 rounded-xl bg-[#eaf6f6] border border-white shadow-[inset_0_0_0_1px_rgba(13,148,136,0.15)] text-[#0f8a83] flex items-center justify-center shrink-0">
-        <Icon className="w-6 h-6">
-          <path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16" />
-        </Icon>
+        <CmsIcon k="HireCorePhpNextStep__expertsIcon" icon={CodeXml} className="w-6 h-6">
+          <Icon className="w-6 h-6">
+            <path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16" />
+          </Icon>
+        </CmsIcon>
       </span>
       <div className="text-left">
         <div className="text-[14px] font-bold text-[#0c1e3d]">{html($t("HireCorePhpNextStep__t1", "Core PHP Experts"))}</div>
@@ -257,10 +266,12 @@ function TalkBanner({ className = "" }: { className?: string }) {
             animate={{ boxShadow: ["0 0 0 0 rgba(45,212,191,0)", "0 0 18px 3px rgba(45,212,191,0.35)", "0 0 0 0 rgba(45,212,191,0)"] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
-            <Icon className="w-6 h-6">
-              <path d="M21 12a8 8 0 0 1-11.500 7.200L4 21l1.800-5.500A8 8 0 1 1 21 12Z" />
-              <path d="M9 11h.01M12.500 11h.01M16 11h.01" />
-            </Icon>
+            <CmsIcon k="HireCorePhpNextStep__bannerIcon" icon={MessageCircle} className="w-6 h-6">
+              <Icon className="w-6 h-6">
+                <path d="M21 12a8 8 0 0 1-11.500 7.200L4 21l1.800-5.500A8 8 0 1 1 21 12Z" />
+                <path d="M9 11h.01M12.500 11h.01M16 11h.01" />
+              </Icon>
+            </CmsIcon>
           </motion.span>
           <div className="text-left text-[18px] font-semibold leading-snug text-white">{rich($t("HireCorePhpNextStep__t4m", "Have a PHP project in mind?<br><span class=\"text-[#3fd6cf] font-bold\">Let's talk about it.</span>"))}</div>
         </div>
@@ -269,10 +280,10 @@ function TalkBanner({ className = "" }: { className?: string }) {
           href={$t("HireCorePhpNextStep__t6", "#contact")}
           className="group inline-flex items-center justify-center gap-3 h-[46px] px-9 rounded-lg bg-[linear-gradient(90deg,#0f8a99,#1aa6a6)] text-white text-[13.5px] font-semibold shadow-[0_12px_24px_-10px_rgba(26,166,166,0.8)] hover:brightness-110 transition whitespace-nowrap"
         >
-          {$t("HireCorePhpNextStep__t7", "Let's Talk")}<svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          {$t("HireCorePhpNextStep__t7", "Let's Talk")}<CmsIcon k="HireCorePhpNextStep__talkIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
-          </svg>
+          </svg></CmsIcon>
         </Link>
       </div>
     </motion.div>
@@ -290,7 +301,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
     >
       <div className="rounded-2xl bg-white/95 backdrop-blur border border-white shadow-[0_18px_36px_-18px_rgba(15,35,80,0.28)] px-4 py-4 min-h-[80px] flex items-center gap-3.5">
         <span className="text-[#0f7f8f] shrink-0 [&_svg]:w-[32px] [&_svg]:h-[32px] [&_svg]:stroke-[1.5]">
-          <Icon>{step.icon}</Icon>
+          <ArtIcon icon={step.Icon} art={<Icon>{step.icon}</Icon>} className="w-8 h-8" />
         </span>
         <div className="text-left">
           <div className="text-[14px] font-extrabold tracking-[0.06em] text-[#0c1e3d] leading-none">{step.title}</div>
@@ -415,10 +426,12 @@ export default function HireCorePhpNextStep() {
                 <div className="absolute inset-[22px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#17406b,#0a2038_65%,#071a31)] border border-sky-300/40 shadow-[0_26px_44px_-14px_rgba(7,22,43,0.7)] flex flex-col items-center justify-center text-center">
                   <div className="text-[9.5px] font-bold tracking-[0.18em] text-sky-200/80">{html($t("HireCorePhpNextStep__t13", "YOUR REQUIREMENT"))}</div>
                   <span className="mt-2 w-11 h-11 rounded-full border border-sky-300/50 text-sky-100 flex items-center justify-center">
-                    <Icon className="w-6 h-6">
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
-                    </Icon>
+                    <CmsIcon k="HireCorePhpNextStep__requirementIcon" icon={UserRound} className="w-6 h-6">
+                      <Icon className="w-6 h-6">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                      </Icon>
+                    </CmsIcon>
                   </span>
                   <div className="mt-2.5 text-[12px] font-semibold text-white leading-snug">{rich($t("HireCorePhpNextStep__t14m", "We start<br>with your goals."))}</div>
                 </div>
@@ -441,10 +454,12 @@ export default function HireCorePhpNextStep() {
                     />
                   ))}
                   <div className="relative flex flex-col items-center">
-                    <Icon className="w-5 h-5 text-[#0f8a83]">
-                      <path d="M4.500 16.500c-1.500 1.260-2 5-2 5s3.740-.5 5-2c.710-.840.700-2.130-.090-2.910a2.180 2.180 0 0 0-2.910-.090z" />
-                      <path d="m12 15-3-3a22 22 0 0 1 2-3.950A12.880 12.880 0 0 1 22 2c0 2.720-.780 7.500-6 11a22.350 22.350 0 0 1-4 2z" />
-                    </Icon>
+                    <CmsIcon k="HireCorePhpNextStep__productIcon" icon={Rocket} className="w-5 h-5 text-[#0f8a83]">
+                      <Icon className="w-5 h-5 text-[#0f8a83]">
+                        <path d="M4.500 16.500c-1.500 1.260-2 5-2 5s3.740-.5 5-2c.710-.840.700-2.130-.090-2.910a2.180 2.180 0 0 0-2.910-.090z" />
+                        <path d="m12 15-3-3a22 22 0 0 1 2-3.950A12.880 12.880 0 0 1 22 2c0 2.720-.780 7.500-6 11a22.350 22.350 0 0 1-4 2z" />
+                      </Icon>
+                    </CmsIcon>
                     <span className="mt-1 text-[10px] font-bold tracking-[0.18em] text-[#0f6f78]">{html($t("HireCorePhpNextStep__t16", "YOUR PRODUCT"))}</span>
                   </div>
                 </div>
@@ -457,8 +472,8 @@ export default function HireCorePhpNextStep() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden">
-          <div className="text-[11.5px] font-bold tracking-[0.24em] text-[#0f8a83] uppercase">{html($t("HireCorePhpNextStep__t17", "Your next step"))}</div>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight leading-[1.08] text-[#0c1e3d]">{rich($t("HireCorePhpNextStep__t18m", "From First Call.<br><span class=\"text-[#0f8a83]\">To First Commit.</span>"))}</h2>
+          <div className="text-[11.5px] font-bold tracking-[0.24em] text-[#0f8a83] uppercase">{html($t("HireCorePhpNextStep__t10", "Your next step"))}</div>
+          <h2 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight leading-[1.08] text-[#0c1e3d]">{$t("HireCorePhpNextStep__t11", "From First Call.")}<br /><span className="text-[#0f8a83]">{html($t("HireCorePhpNextStep__t12", "To First Commit."))}</span></h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600">{subtitle}</p>
 
           <ExpertsCard className="mt-6" />
@@ -468,14 +483,16 @@ export default function HireCorePhpNextStep() {
           </div>
 
           <div className="mt-10 mx-auto w-[190px] h-[190px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#17406b,#0a2038_65%,#071a31)] border border-sky-300/40 shadow-[0_26px_44px_-14px_rgba(7,22,43,0.7)] flex flex-col items-center justify-center text-center">
-            <div className="text-[9.5px] font-bold tracking-[0.18em] text-sky-200/80">{html($t("HireCorePhpNextStep__t20", "YOUR REQUIREMENT"))}</div>
+            <div className="text-[9.5px] font-bold tracking-[0.18em] text-sky-200/80">{html($t("HireCorePhpNextStep__t13", "YOUR REQUIREMENT"))}</div>
             <span className="mt-2 w-11 h-11 rounded-full border border-sky-300/50 text-sky-100 flex items-center justify-center">
-              <Icon className="w-6 h-6">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
-              </Icon>
+              <CmsIcon k="HireCorePhpNextStep__requirementIcon" icon={UserRound} className="w-6 h-6">
+                <Icon className="w-6 h-6">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                </Icon>
+              </CmsIcon>
             </span>
-            <div className="mt-2.5 text-[12px] font-semibold text-white leading-snug">{rich($t("HireCorePhpNextStep__t21m", "We start<br>with your goals."))}</div>
+            <div className="mt-2.5 text-[12px] font-semibold text-white leading-snug">{rich($t("HireCorePhpNextStep__t14m", "We start<br>with your goals."))}</div>
           </div>
 
           <div className="mt-8 space-y-4 max-w-md mx-auto">

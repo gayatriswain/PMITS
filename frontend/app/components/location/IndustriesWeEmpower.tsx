@@ -3,6 +3,8 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ChevronLeft, ChevronRight, Factory, GraduationCap, HeartPulse, Hotel, Monitor, ShoppingCart } from "lucide-react";
 
 const RealEstateIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -62,32 +64,38 @@ const industries__cms = [
   {
     title: "Real Estate",
     description: "High-performing websites that generate quality leads and close more deals.",
-    icon: RealEstateIcon,
+    Icon: Hotel,
+    Art: RealEstateIcon,
   },
   {
     title: "Education",
     description: "Digital experiences that attract & engage students and parents.",
-    icon: EducationIcon,
+    Icon: GraduationCap,
+    Art: EducationIcon,
   },
   {
     title: "Healthcare",
     description: "Patient-centric websites that build trust and improve engagement.",
-    icon: HealthcareIcon,
+    Icon: HeartPulse,
+    Art: HealthcareIcon,
   },
   {
     title: "Manufacturing",
     description: "Industrial websites that drive B2B inquiries and global growth.",
-    icon: ManufacturingIcon,
+    Icon: Factory,
+    Art: ManufacturingIcon,
   },
   {
     title: "IT & Technology",
     description: "Solutions for tech brands that scale globally and stand out online.",
-    icon: ITTechIcon,
+    Icon: Monitor,
+    Art: ITTechIcon,
   },
   {
     title: "Retail & E-commerce",
     description: "Online stores built to sell more, every day.",
-    icon: RetailIcon,
+    Icon: ShoppingCart,
+    Art: RetailIcon,
   },
 ];
 
@@ -156,9 +164,11 @@ export default function IndustriesWeEmpower() {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
+              <CmsIcon k="IndustriesWeEmpower__i1" icon={ChevronLeft} className="h-5 w-5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </CmsIcon>
             </button>
             <button 
               onClick={handleNext} 
@@ -166,9 +176,11 @@ export default function IndustriesWeEmpower() {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
+              <CmsIcon k="IndustriesWeEmpower__i2" icon={ChevronRight} className="h-5 w-5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </CmsIcon>
             </button>
           </div>
         </div>
@@ -188,7 +200,7 @@ export default function IndustriesWeEmpower() {
             >
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 shrink-0 rounded-lg bg-[#F4F8F9] flex items-center justify-center text-[#0D9488]">
-                  <item.icon />
+                  <ArtIcon icon={item.Icon} art={<item.Art />} className="h-6 w-6" />
                 </div>
                 <h3 className="text-lg font-bold text-[#0F172A]">{item.title}</h3>
               </div>
@@ -200,11 +212,11 @@ export default function IndustriesWeEmpower() {
           ))}
         </div>
       </div>
-      <style dangerouslySetInnerHTML={{__html: $t("IndustriesWeEmpower__t6", `
+      <style dangerouslySetInnerHTML={{__html: `
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
         }
-      `)}} />
+      `}} />
     </section>
   );
 }

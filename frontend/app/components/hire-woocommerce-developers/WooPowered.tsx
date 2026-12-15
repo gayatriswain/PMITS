@@ -4,6 +4,8 @@ import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
+import { Globe, Package, Rocket, ShieldCheck, ShoppingCart, TrendingUp, Users } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -84,10 +86,10 @@ const Star = () => (
 );
 
 const FEATURES__cms = [
-  { Icon: BoxIcon, title: "Scalable Stores", desc: "Grow Without Limits" },
-  { Icon: RocketIcon, title: "Higher Sales", desc: "Smart Shopping Experience" },
-  { Icon: UsersIcon, title: "Happy Customers", desc: "Trust & Loyalty" },
-  { Icon: ShieldIcon, title: "Secure & Reliable", desc: "Built for Business" },
+  { Icon: Package, Art: BoxIcon, title: "Scalable Stores", desc: "Grow Without Limits" },
+  { Icon: Rocket, Art: RocketIcon, title: "Higher Sales", desc: "Smart Shopping Experience" },
+  { Icon: Users, Art: UsersIcon, title: "Happy Customers", desc: "Trust & Loyalty" },
+  { Icon: ShieldCheck, Art: ShieldIcon, title: "Secure & Reliable", desc: "Built for Business" },
 ];
 
 /* ---------- Product illustrations for the store mockup ---------- */
@@ -182,13 +184,13 @@ function PoweredVisual() {
           className="absolute left-[14px] top-[96px] flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3 py-2.5 shadow-[0_18px_35px_-18px_rgba(30,20,60,0.4)]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ backgroundColor: PURPLE_SOFT }}>
-            <CartIcon />
+            <CmsIcon k="WooPowered__salesIcon" icon={ShoppingCart} className="h-[18px] w-[18px]" color="#7f54b3"><CartIcon /></CmsIcon>
           </span>
           <div className="leading-tight">
             <p className="text-caption font-bold" style={{ color: NAVY }}>{rich($t("WooPowered__t3", "More Sales"))}</p>
             <p className="text-[9.5px] text-slate-500">{rich($t("WooPowered__t4", "Higher Conversions"))}</p>
           </div>
-          <TrendIcon />
+          <CmsIcon k="WooPowered__trendIcon" icon={TrendingUp} className="h-[30px] w-[30px]" color="#0d9488"><TrendIcon /></CmsIcon>
         </motion.div>
 
         {/* Happy Customers card */}
@@ -200,7 +202,7 @@ function PoweredVisual() {
           className="absolute left-[30px] top-[214px] flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3 py-2.5 shadow-[0_18px_35px_-18px_rgba(30,20,60,0.4)]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ backgroundColor: PURPLE_SOFT }}>
-            <UsersIcon />
+            <CmsIcon k="WooPowered__customersIcon" icon={Users} className="h-[18px] w-[18px]" color="#7f54b3"><UsersIcon /></CmsIcon>
           </span>
           <div className="leading-tight">
             <p className="text-caption font-bold" style={{ color: NAVY }}>{rich($t("WooPowered__t5m", "Happy<br>Customers"))}</p>
@@ -237,7 +239,7 @@ export default function WooPowered() {
               style={{ backgroundColor: PURPLE_SOFT, color: PURPLE_DARK }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE }}>
-                <WpIcon size={14} />
+                <CmsIcon k="WooPowered__badgeIcon" icon={Globe} className="h-[14px] w-[14px]" color="#fff"><WpIcon size={14} /></CmsIcon>
               </span>
               {html($t("WooPowered__t7", "WooCommerce Powered"))}</motion.span>
 
@@ -247,7 +249,7 @@ export default function WooPowered() {
               style={{ color: NAVY }}
             >
               {$t("WooPowered__t8", "Build Powerful Online Stores")}<br />
-              with{" "}
+              {html($t("WooPowered__with", "with"))}{" "}
               <span className="relative inline-block" style={{ color: PURPLE }}>
                 {html($t("WooPowered__t9", "WooCommerce"))}<svg className="pointer-events-none absolute -bottom-2.5 left-0 h-3 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden>
                   <path d="M3 9C60 3 140 2 197 6" fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" />
@@ -268,7 +270,7 @@ export default function WooPowered() {
                   className="flex items-center gap-2.5 rounded-xl border border-purple-100/70 bg-white/80 px-3 py-3 shadow-[0_12px_25px_-20px_rgba(91,58,140,0.5)] transition hover:-translate-y-0.5 hover:border-purple-200"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: PURPLE_SOFT }}>
-                    <f.Icon />
+                    <ArtIcon icon={f.Icon} art={<f.Art />} className="h-[22px] w-[22px]" color={PURPLE} />
                   </span>
                   <span className="min-w-0 leading-tight">
                     <span className="block text-[12.5px] font-bold" style={{ color: NAVY }}>{f.title}</span>

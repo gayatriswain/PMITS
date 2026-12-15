@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronDown, Crown, Download, Eye, LayoutGrid, Inbox, KeyRound, Mail, Palette, PanelBottom, PanelTop, Pencil, PenLine, Phone, Plus, Save, Search, Share2, ShieldCheck, Trash2, UserPlus } from "lucide-react";
+import { ChevronDown, Code2, Crown, Download, Eye, LayoutGrid, Inbox, KeyRound, Mail, Palette, PanelBottom, PanelTop, Pencil, PenLine, Phone, Plus, Save, Search, Share2, ShieldCheck, Trash2, UserPlus } from "lucide-react";
 import { api, ApiError, qs } from "@/lib/client/api";
 import { ROLE_LABELS, type Role } from "@/lib/permissions";
 import { Avatar, Badge, Button, Card, EmptyState, Modal, PageHeader, Pagination, PerPage, SearchInput, Select, Spinner, fmtDate, useConfirm, usePerPage, useToast, useUnsavedWarning } from "./ui";
@@ -312,6 +312,7 @@ export function SettingsEditor() {
   };
   const tabs = [
     ...SETTINGS_GROUPS.map((g) => ({ id: g.title, ...SETTINGS_TABS[g.title] })),
+    { id: "Additional CSS", icon: Code2, short: "Additional CSS", help: "Your own CSS for the whole website. Use any class name or id, e.g. .my-class { … } or #hero { … }." },
     { id: "Notifications", icon: Mail, short: "Notifications", help: "Who gets emailed about new enquiries." },
     { id: "Integrations", icon: KeyRound, short: "Integrations", help: "API keys of outside services used by the website (saved on their own, encrypted)." },
   ];
@@ -382,6 +383,25 @@ export function SettingsEditor() {
           );
         })}
         {current.id === "Integrations" && <IntegrationsSettings />}
+        {current.id === "Additional CSS" && (
+          <Card>
+            <label htmlFor="custom-css" className="mb-1.5 block text-sm font-semibold text-slate-700">Custom CSS</label>
+            <textarea
+              id="custom-css"
+              value={(v.customCss as string) ?? ""}
+              onChange={(e) => setV({ ...v, customCss: e.target.value })}
+              rows={22}
+              spellCheck={false}
+              placeholder={"/* Applies to every page of the website */\n.my-class {\n  color: #0f766e;\n}\n\n#all-articles h2 {\n  font-size: 32px;\n}"}
+              className="block w-full resize-y rounded-lg border border-slate-200 bg-white px-4 py-3 font-mono text-xs leading-relaxed text-slate-700 outline-none focus:border-teal focus:ring-2 focus:ring-teal/15"
+            />
+            {errors.customCss && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.customCss}</p>}
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <span>Saved CSS is added at the end of every page, so it overrides the built-in styles. Use <code className="rounded bg-slate-100 px-1">!important</code> if a rule does not apply.</span>
+              <span>{((v.customCss as string) ?? "").length.toLocaleString()} characters</span>
+            </div>
+          </Card>
+        )}
         {current.id === "Notifications" && (
         <Card>
           <p className="text-sm text-slate-600">

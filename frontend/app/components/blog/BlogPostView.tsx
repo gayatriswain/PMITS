@@ -254,7 +254,7 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
             </div>
           )}
 
-          <Link href="/blog" className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#0f766e] transition-colors hover:border-[#0f766e]">
+          <Link href={$t("BlogPostView__href1", "/blog")} className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#0f766e] transition-colors hover:border-[#0f766e]">
             <ArrowLeft className="h-4 w-4" /> {$t("BlogPostView__t12", "Back to all articles")}
           </Link>
         </article>
@@ -288,7 +288,7 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
           <div className="mx-auto max-w-[1200px] px-5">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-h4 font-playfair font-bold text-[#0f2333]">{$t("BlogPostView__t13", "Related articles")}</h2>
-              <Link href="/blog" className="shrink-0 text-sm font-semibold text-[#0f766e] hover:text-[#0b3b35]">{$t("BlogPostView__t14", "View all")}</Link>
+              <Link href={$t("BlogPostView__href2", "/blog")} className="shrink-0 text-sm font-semibold text-[#0f766e] hover:text-[#0b3b35]">{$t("BlogPostView__t14", "View all")}</Link>
             </div>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {post.related.map((r) => (

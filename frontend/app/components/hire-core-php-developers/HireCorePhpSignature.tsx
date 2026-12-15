@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, CircleCheck, CodeXml, Package, Rocket, ShieldCheck, UserRoundCheck } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 /* =========================================================================
    SCALE BOX: lays children out at a fixed design size and scales them to the available width
@@ -50,6 +52,7 @@ const steps__cms = [
     n: "01",
     title: "BUILD",
     desc: "Clean. Scalable. Future-ready code.",
+    Icon: CodeXml,
     icon: <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />,
     x: 468,
     y: 238,
@@ -58,6 +61,7 @@ const steps__cms = [
     n: "02",
     title: "TEST",
     desc: "Rigorous testing for performance & security.",
+    Icon: CircleCheck,
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -71,6 +75,7 @@ const steps__cms = [
     n: "03",
     title: "DEPLOY",
     desc: "Smooth deployment. Continuous support.",
+    Icon: Rocket,
     icon: (
       <>
         <path d="M4.500 16.500c-1.500 1.260-2 5-2 5s3.740-.5 5-2c.710-.840.700-2.130-.090-2.910a2.180 2.180 0 0 0-2.910-.090z" />
@@ -86,6 +91,7 @@ const perks__cms = [
   {
     title: "Expert Guidance",
     desc: "Work with experienced PHP professionals.",
+    Icon: UserRoundCheck,
     icon: (
       <>
         <circle cx="9" cy="8" r="3.500" />
@@ -97,6 +103,7 @@ const perks__cms = [
   {
     title: "Flexible Engagement",
     desc: "Choose the model that fits your project.",
+    Icon: Package,
     icon: (
       <>
         <path d="m12 3 8 4.500v9L12 21l-8-4.500v-9Z" />
@@ -107,6 +114,7 @@ const perks__cms = [
   {
     title: "Confidential Discussion",
     desc: "Your ideas are safe with us.",
+    Icon: ShieldCheck,
     icon: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
@@ -237,10 +245,10 @@ function CtaCard({ className = "" }: { className?: string }) {
         href={$t("HireCorePhpSignature__t3", "#contact")}
         className="group mt-4 flex items-center justify-center gap-3 h-[46px] rounded-lg bg-[linear-gradient(90deg,#0f8a99,#1aa6a6)] text-white text-[13.5px] font-semibold shadow-[0_12px_24px_-10px_rgba(26,166,166,0.8)] hover:brightness-110 transition"
       >
-        {$t("HireCorePhpSignature__t4", "Talk to a Core PHP Expert")}{arrow}
+        {$t("HireCorePhpSignature__t4", "Talk to a Core PHP Expert")}<CmsIcon k="HireCorePhpSignature__talkIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform">{arrow}</CmsIcon>
       </Link>
       <Link href={$t("HireCorePhpSignature__t5", "#what-you-can-build")} className="group mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-[#0c1e3d] hover:text-[#0f8a83] transition-colors">
-        {$t("HireCorePhpSignature__t6", "Explore Our Expertise")}<span className="text-[#0f8a83]">{arrow}</span>
+        {$t("HireCorePhpSignature__t6", "Explore Our Expertise")}<span className="text-[#0f8a83]"><CmsIcon k="HireCorePhpSignature__exploreIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform">{arrow}</CmsIcon></span>
       </Link>
     </div>
   );
@@ -259,7 +267,7 @@ function PerksBar({ className = "" }: { className?: string }) {
       {perks.map((p) => (
         <div key={p.title} className="flex items-center gap-4 sm:px-6 first:sm:pl-0">
           <span className="w-12 h-12 rounded-full bg-[#e8f4f6] text-[#0f7f8f] flex items-center justify-center shrink-0 [&_svg]:w-6 [&_svg]:h-6">
-            <Icon>{p.icon}</Icon>
+            <ArtIcon icon={p.Icon} art={<Icon>{p.icon}</Icon>} className="w-6 h-6" />
           </span>
           <div className="text-left">
             <div className="text-[14px] font-bold text-[#0c1e3d]">{p.title}</div>
@@ -364,7 +372,7 @@ export default function HireCorePhpSignature() {
                     animate={{ y: [0, -3, 0] }}
                     transition={{ duration: 3.6 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
                   >
-                    <Icon>{st.icon}</Icon>
+                    <ArtIcon icon={st.Icon} art={<Icon>{st.icon}</Icon>} className="w-6 h-6" />
                   </motion.span>
                   <div className="text-left w-[120px]">
                     <div className="text-[11px] font-bold text-[#0f8a83]">{st.n}</div>
@@ -383,7 +391,7 @@ export default function HireCorePhpSignature() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden">
-          <div className="text-[11.5px] font-bold tracking-[0.22em] text-[#0f6f8f] uppercase">{html($t("HireCorePhpSignature__t12", "The ProManage Signature"))}</div>
+          <div className="text-[11.5px] font-bold tracking-[0.22em] text-[#0f6f8f] uppercase">{html($t("HireCorePhpSignature__t9", "The ProManage Signature"))}</div>
           <div className="mt-3 w-9 h-[2px] rounded-full bg-[#0f8a83]" />
           <h2 className="text-h2 mt-5 font-black tracking-tight">{rich($t("HireCorePhpSignature__t13m", "<span class=\"text-[#0c1e3d]\">BUILT TO MOVE</span><br><span class=\"text-[#0f6f8f]\">BUSINESS FORWARD.</span>"))}</h2>
           <p className="text-body mt-4 text-slate-600">{subtitle}</p>
@@ -394,7 +402,7 @@ export default function HireCorePhpSignature() {
             {steps.map((st) => (
               <div key={st.n} className="flex items-center gap-4">
                 <span className="w-14 h-14 rounded-full bg-white shadow-[0_12px_22px_-10px_rgba(15,35,80,0.3)] text-[#0f7f8f] flex items-center justify-center shrink-0">
-                  <Icon className="w-6 h-6">{st.icon}</Icon>
+                  <ArtIcon icon={st.Icon} art={<Icon className="w-6 h-6">{st.icon}</Icon>} className="w-6 h-6" />
                 </span>
                 <div>
                   <div className="text-[11px] font-bold text-[#0f8a83]">{st.n}</div>

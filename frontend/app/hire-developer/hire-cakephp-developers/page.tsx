@@ -10,7 +10,8 @@ import HireCakePhpEngagement from "@/app/components/hire-cakephp-developers/Hire
 import HireCakePhpFinalStep from "@/app/components/hire-cakephp-developers/HireCakePhpFinalStep";
 import HireCakePhpStartProject from "@/app/components/hire-cakephp-developers/HireCakePhpStartProject";
 import { cmsMetadata } from "../../../lib/seo";
-import CmsSections from "../../../components/cms/CmsSections";
+import CmsSections, { GlobalSlot } from "../../../components/cms/CmsSections";
+import TrustedBar from "@/app/components/shared/TrustedBar";
 import JsonLd from "../../../components/cms/JsonLd";
 
 const staticMetadata: Metadata = {
@@ -35,7 +36,7 @@ export default function HireCakePhpPage() {
           ["expertise", <HireCakePhpExpertise key="expertise" />],
           ["hire-options", <HireCakePhpHireOptions key="hire-options" />],
           ["process", <HireCakePhpProcess key="process" />],
-          ["results", <HireCakePhpResults key="results" />],
+          ["results", <HireCakePhpResults key="results" trusted={<GlobalSlot><TrustedBar /></GlobalSlot>} />],
           ["work", <HireCakePhpWork key="work" />],
           ["why", <HireCakePhpWhy key="why" />],
           ["engagement", <HireCakePhpEngagement key="engagement" />],

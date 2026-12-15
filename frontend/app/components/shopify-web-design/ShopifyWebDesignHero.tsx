@@ -360,11 +360,11 @@ export default function ShopifyWebDesignHero() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded">
-                      <Image src={$t("ShopifyWebDesignHero__t32", "/case-luxera.webp")} alt="" fill sizes="28px" className="object-cover" />
+                      <Image src={$t("ShopifyWebDesignHero__t21", "/case-luxera.webp")} alt="" fill sizes="28px" className="object-cover" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[8px] font-semibold truncate" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t33", "Linen Wrap Dress"))}</p>
-                      <p className="text-[7.5px] text-slate-400">{rich($t("ShopifyWebDesignHero__t34", "$89.00"))}</p>
+                      <p className="text-[8px] font-semibold truncate" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t22", "Linen Wrap Dress"))}</p>
+                      <p className="text-[7.5px] text-slate-400">{rich($t("ShopifyWebDesignHero__t23", "$89.00"))}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">

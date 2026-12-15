@@ -692,14 +692,14 @@
       "$oid": "6b043e9cdb56916197bb6f19"
     },
     "__v": 0,
-    "component": "AgenticAiFeatures",
+    "component": "CustomCrmSmartTools",
     "content": {},
     "createdAt": {
       "$date": "2026-11-23T13:24:44.167Z"
     },
     "enabled": true,
     "hasUnpublishedChanges": false,
-    "label": "Agentic Ai Features",
+    "label": "Custom Crm Smart Tools",
     "order": 3,
     "updatedAt": {
       "$date": "2026-12-08T09:22:38.941Z"

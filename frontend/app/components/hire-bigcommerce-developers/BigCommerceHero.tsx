@@ -8,6 +8,8 @@ import Container from "../shared/Container";
 import { ArrowRight, BC, Eyebrow, Icon, QUOTE_HREF, ease, heading, type IconName } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight as ArrowRightIcon, Briefcase, ChartColumn, Headset, Lock, Puzzle, Rocket, Send, Shield, ShieldCheck, SlidersHorizontal, Smartphone, Store, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 /* Stage geometry (1560×590) taken from the design mock. Card rows are centred on these y values. */
 const SW = 1560, SH = 590;
@@ -19,7 +21,7 @@ const CONN_L: [number, number, number, number][] = [[435, 100, 592, 200], [435, 
 const CONN_R: [number, number, number, number][] = [[1125, 100, 948, 200], [1125, 235, 1000, 285], [1128, 368, 1005, 362], [1132, 500, 1000, 435]];
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-type CardDef = { title: string; text: string; icon: IconName; mini: React.ReactNode };
+type CardDef = { title: string; text: string; icon: React.ReactNode; mini: React.ReactNode };
 
 function MiniStorefront() {
   const $t = useCmsText();
@@ -145,7 +147,7 @@ function MiniLock() {
         transition={{ duration: 2, repeat: Infinity }}
         className="relative text-[#0b1a4a]"
       >
-        <Icon name="lock" className="h-7 w-7" />
+        <CmsIcon k="BigCommerceHero__i9" icon={Lock} className="h-7 w-7"><Icon name="lock" className="h-7 w-7" /></CmsIcon>
       </motion.span>
       <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#0d8f9a] text-white shadow">
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg>
@@ -200,7 +202,7 @@ function FeatureCard({ c, side, i }: { c: CardDef; side: "l" | "r"; i: number })
       }`}
     >
       <span className="absolute -left-5 top-1/2 flex h-[66px] w-[66px] -translate-y-1/2 items-center justify-center rounded-2xl border border-white bg-white text-[#0b1a4a] shadow-[0_14px_28px_-14px_rgba(11,26,74,0.45)] transition-colors duration-300 group-hover:text-[#0d8f9a]">
-        <Icon name={c.icon} className="h-8 w-8" />
+        {c.icon}
       </span>
       <div className="min-w-0 flex-1">
         <h3 className={`${heading.className} whitespace-nowrap text-[12px] font-bold uppercase tracking-wide text-[#0b1a4a]`}>{c.title}</h3>
@@ -212,11 +214,11 @@ function FeatureCard({ c, side, i }: { c: CardDef; side: "l" | "r"; i: number })
   );
 }
 
-const trust__cms: { label: [string, string]; icon: IconName }[] = [
-  { label: ["Expert BigCommerce", "Developers"], icon: "users" },
-  { label: ["Agile & Scalable", "Solutions"], icon: "rocket" },
-  { label: ["Transparent &", "Reliable"], icon: "shield" },
-  { label: ["Ongoing", "Support"], icon: "headset" },
+const trust__cms: { label: [string, string]; icon: IconName; Icon: LucideIcon }[] = [
+  { label: ["Expert BigCommerce", "Developers"], icon: "users", Icon: Users },
+  { label: ["Agile & Scalable", "Solutions"], icon: "rocket", Icon: Rocket },
+  { label: ["Transparent &", "Reliable"], icon: "shield", Icon: Shield },
+  { label: ["Ongoing", "Support"], icon: "headset", Icon: Headset },
 ];
 
 export default function BigCommerceHero() {
@@ -231,24 +233,24 @@ export default function BigCommerceHero() {
 
 
   const left: CardDef[] = [
-    { title: $t("BigCommerceHero__t16", "Custom Storefronts"), text: $t("BigCommerceHero__t17", "Unique storefronts that convert and engage."), icon: "store", mini: <MiniStorefront /> },
-    { title: $t("BigCommerceHero__t18", "Apps & Integrations"), text: $t("BigCommerceHero__t19", "Connect with the tools your business relies on."), icon: "puzzle", mini: <MiniApps /> },
-    { title: $t("BigCommerceHero__t20", "Payments & Checkout"), text: $t("BigCommerceHero__t21", "Secure, seamless, and high-converting checkout experiences."), icon: "briefcase", mini: <MiniPay /> },
-    { title: $t("BigCommerceHero__t22", "Mobile Optimized"), text: $t("BigCommerceHero__t23", "Smooth shopping experience across all devices."), icon: "phone", mini: <MiniPhone /> },
+    { title: $t("BigCommerceHero__t16", "Custom Storefronts"), text: $t("BigCommerceHero__t17", "Unique storefronts that convert and engage."), icon: <CmsIcon k="BigCommerceHero__i1" icon={Store} className="h-8 w-8"><Icon name="store" className="h-8 w-8" /></CmsIcon>, mini: <MiniStorefront /> },
+    { title: $t("BigCommerceHero__t18", "Apps & Integrations"), text: $t("BigCommerceHero__t19", "Connect with the tools your business relies on."), icon: <CmsIcon k="BigCommerceHero__i2" icon={Puzzle} className="h-8 w-8"><Icon name="puzzle" className="h-8 w-8" /></CmsIcon>, mini: <MiniApps /> },
+    { title: $t("BigCommerceHero__t20", "Payments & Checkout"), text: $t("BigCommerceHero__t21", "Secure, seamless, and high-converting checkout experiences."), icon: <CmsIcon k="BigCommerceHero__i3" icon={Briefcase} className="h-8 w-8"><Icon name="briefcase" className="h-8 w-8" /></CmsIcon>, mini: <MiniPay /> },
+    { title: $t("BigCommerceHero__t22", "Mobile Optimized"), text: $t("BigCommerceHero__t23", "Smooth shopping experience across all devices."), icon: <CmsIcon k="BigCommerceHero__i4" icon={Smartphone} className="h-8 w-8"><Icon name="phone" className="h-8 w-8" /></CmsIcon>, mini: <MiniPhone /> },
   ];
   const right: CardDef[] = [
-    { title: $t("BigCommerceHero__t24", "Theme Customization"), text: $t("BigCommerceHero__t25", "Tailored themes built for your brand and goals."), icon: "sliders", mini: <MiniTheme /> },
-    { title: $t("BigCommerceHero__t26", "Performance Optimization"), text: $t("BigCommerceHero__t27", "Faster stores. Happier customers. Higher sales."), icon: "chart", mini: <MiniGauge start /> },
-    { title: $t("BigCommerceHero__t28", "Security & Reliability"), text: $t("BigCommerceHero__t29", "Enterprise-grade security you can count on."), icon: "shieldCheck", mini: <MiniLock /> },
-    { title: $t("BigCommerceHero__t30", "Analytics & Insights"), text: $t("BigCommerceHero__t31", "Data-driven decisions that fuel growth."), icon: "trend", mini: <MiniChart /> },
+    { title: $t("BigCommerceHero__t24", "Theme Customization"), text: $t("BigCommerceHero__t25", "Tailored themes built for your brand and goals."), icon: <CmsIcon k="BigCommerceHero__i5" icon={SlidersHorizontal} className="h-8 w-8"><Icon name="sliders" className="h-8 w-8" /></CmsIcon>, mini: <MiniTheme /> },
+    { title: $t("BigCommerceHero__t26", "Performance Optimization"), text: $t("BigCommerceHero__t27", "Faster stores. Happier customers. Higher sales."), icon: <CmsIcon k="BigCommerceHero__i6" icon={ChartColumn} className="h-8 w-8"><Icon name="chart" className="h-8 w-8" /></CmsIcon>, mini: <MiniGauge start /> },
+    { title: $t("BigCommerceHero__t28", "Security & Reliability"), text: $t("BigCommerceHero__t29", "Enterprise-grade security you can count on."), icon: <CmsIcon k="BigCommerceHero__i7" icon={ShieldCheck} className="h-8 w-8"><Icon name="shieldCheck" className="h-8 w-8" /></CmsIcon>, mini: <MiniLock /> },
+    { title: $t("BigCommerceHero__t30", "Analytics & Insights"), text: $t("BigCommerceHero__t31", "Data-driven decisions that fuel growth."), icon: <CmsIcon k="BigCommerceHero__i8" icon={TrendingUp} className="h-8 w-8"><Icon name="trend" className="h-8 w-8" /></CmsIcon>, mini: <MiniChart /> },
   ];
 
-  const words1 = [$t("BigCommerceHero__t32", "Build"), $t("BigCommerceHero__t33", "Commerce.")];
-  const words2 = [$t("BigCommerceHero__t34", "Scale"), $t("BigCommerceHero__t35", "Success.")];
+  const words1 = $t("BigCommerceHero__heading1", "Build Commerce.").split(/\s+/).filter(Boolean);
+  const words2 = $t("BigCommerceHero__heading2", "Scale Success.").split(/\s+/).filter(Boolean);
 
   return (
     <section
-      className="relative overflow-hidden bg-gradient-to-b from-[#f4f7fb] via-[#f6f9fc] to-[#eef4f8] pb-10 pt-12 sm:pt-16"
+      className="relative overflow-hidden bg-gradient-to-b from-[#f4f7fb] via-[#f6f9fc] to-[#eef4f8] pb-7 pt-10 sm:pb-10 sm:pt-16"
       onMouseMove={(e) => {
         if (reduce) return;
         const r = e.currentTarget.getBoundingClientRect();
@@ -266,9 +268,9 @@ export default function BigCommerceHero() {
             {[words1, words2].map((line, li) => (
               <span key={li} className="block">
                 {line.map((w, i) => (
-                  <span key={w} className="inline-block overflow-hidden pb-[0.08em] pr-[0.22em] align-bottom last:pr-0">
+                  <span key={i} className="inline-block overflow-hidden pb-[0.08em] pr-[0.22em] align-bottom last:pr-0">
                     <motion.span
-                      className={`inline-block ${li === 1 && i === 1 ? "bg-gradient-to-r from-[#0d8f9a] to-[#14b1b8] bg-clip-text text-transparent" : ""}`}
+                      className={`inline-block ${li === 1 && i === line.length - 1 ? "bg-gradient-to-r from-[#0d8f9a] to-[#14b1b8] bg-clip-text text-transparent" : ""}`}
                       initial={reduce ? false : { y: "105%" }}
                       animate={{ y: 0 }}
                       transition={{ duration: 0.8, delay: 0.1 + (li * 2 + i) * 0.1, ease }}
@@ -400,15 +402,15 @@ export default function BigCommerceHero() {
           className="mt-8 flex flex-col items-center gap-4"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
-            <Link href={QUOTE_HREF} className="group inline-flex items-center justify-center gap-6 rounded-md bg-[#0d8f9a] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(13,143,154,0.9)] transition hover:-translate-y-0.5 hover:bg-[#0b7c86]">
-              {$t("BigCommerceHero__t46", "Start Your Project")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Link href={$t("BigCommerceHero__href1", "#bigcommerce-quote")} className="group inline-flex items-center justify-center gap-6 rounded-md bg-[#0d8f9a] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(13,143,154,0.9)] transition hover:-translate-y-0.5 hover:bg-[#0b7c86]">
+              {$t("BigCommerceHero__t46", "Start Your Project")}<CmsIcon k="BigCommerceHero__i10" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon>
             </Link>
-            <Link href={QUOTE_HREF} className="group inline-flex items-center justify-center gap-6 rounded-md border border-[#0d8f9a]/70 bg-white/70 px-7 py-3.5 text-[15px] font-semibold text-[#0b1a4a] transition hover:-translate-y-0.5 hover:bg-white">
-              {$t("BigCommerceHero__t47", "View Our Work")}<ArrowRight className="h-4 w-4 text-[#0d8f9a] transition-transform group-hover:translate-x-1" />
+            <Link href={$t("BigCommerceHero__href2", "#bigcommerce-quote")} className="group inline-flex items-center justify-center gap-6 rounded-md border border-[#0d8f9a]/70 bg-white/70 px-7 py-3.5 text-[15px] font-semibold text-[#0b1a4a] transition hover:-translate-y-0.5 hover:bg-white">
+              {$t("BigCommerceHero__t47", "View Our Work")}<CmsIcon k="BigCommerceHero__i11" icon={ArrowRightIcon} className="h-4 w-4 text-[#0d8f9a] transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 text-[#0d8f9a] transition-transform group-hover:translate-x-1" /></CmsIcon>
             </Link>
           </div>
           <p className="text-small flex items-center gap-2 text-slate-500">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#0d8f9a]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" /></svg>
+            <CmsIcon k="BigCommerceHero__i12" icon={Send} className="h-4 w-4 text-[#0d8f9a]"><svg viewBox="0 0 24 24" className="h-4 w-4 text-[#0d8f9a]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" /></svg></CmsIcon>
             {rich($t("BigCommerceHero__t48", "Let’s build something amazing together."))}</p>
         </motion.div>
 
@@ -417,16 +419,16 @@ export default function BigCommerceHero() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="mx-auto mt-8 grid max-w-[880px] grid-cols-2 gap-4 rounded-2xl border border-white bg-white/80 px-5 py-5 shadow-[0_20px_44px_-30px_rgba(11,26,74,0.4)] backdrop-blur md:grid-cols-4 md:gap-0"
+          className="mx-auto mt-7 grid max-w-[880px] grid-cols-2 gap-2.5 rounded-2xl border border-white bg-white/85 p-3 shadow-[0_20px_44px_-30px_rgba(11,26,74,0.4)] backdrop-blur sm:mt-8 sm:gap-4 sm:p-5 md:grid-cols-4 md:gap-0 md:px-5 md:py-5"
         >
           {trust.map((t, i) => (
             <motion.li
               key={t.label[0]}
               variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { delay: 0.2 + i * 0.1 } } }}
-              className={`group flex items-center justify-center gap-3 ${i > 0 ? "md:border-l md:border-slate-200" : ""}`}
+              className={`group flex flex-col items-center justify-center gap-2 rounded-xl bg-slate-50/80 px-2.5 py-3 text-center md:flex-row md:gap-3 md:rounded-none md:bg-transparent md:px-2 md:py-0 md:text-left ${i > 0 ? "md:border-l md:border-slate-200" : ""}`}
             >
-              <Icon name={t.icon} className="h-7 w-7 text-[#0b1a4a] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0d8f9a]" />
-              <span className="text-[11.5px] font-semibold uppercase leading-tight tracking-wide text-[#0b1a4a]">
+              <Icon name={t.icon} pick={t.Icon} className="h-6 w-6 shrink-0 text-[#0b1a4a] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0d8f9a] md:h-7 md:w-7" />
+              <span className="text-[11px] font-semibold uppercase leading-snug tracking-wide text-[#0b1a4a] md:text-[11.5px] md:leading-tight">
                 {t.label[0]}
                 <br />
                 {t.label[1]}

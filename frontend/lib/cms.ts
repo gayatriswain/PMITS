@@ -50,6 +50,8 @@ export type CmsSettings = {
   clientLogos?: { name?: string; image?: string }[];
   defaultSeo?: { title?: string; titleTemplate?: string; description?: string; ogImage?: string };
   analytics?: { googleAnalyticsId?: string; googleTagManagerId?: string; metaPixelId?: string };
+  /** Settings -> Additional CSS */
+  customCss?: string;
 };
 
 async function isPreview() {
@@ -77,6 +79,8 @@ async function get<T>(path: string, tags: string[]): Promise<T | null> {
 }
 
 export const getCmsPage = (path: string) => get<CmsPage>(`/api/public/page?path=${encodeURIComponent(path)}`, [`page:${path}`, "pages"]);
+/** An old address of a blog post (e.g. from the previous WordPress site) -> the post's slug, to redirect there. */
+export const getBlogRedirect = (path: string) => get<{ slug: string }>(`/api/public/blog-redirect?path=${encodeURIComponent(path)}`, ["col:blogs"]);
 export const getNavigation = (key: string) => get<CmsNavigation>(`/api/public/navigation/${key}`, [`nav:${key}`]);
 export const getSettings = () => get<CmsSettings>("/api/public/settings", ["settings"]);
 /** { image url: alt text } from the CMS Media library (applied to matching images site-wide). */

@@ -9,12 +9,13 @@ import Container from "../shared/Container";
 import WORLD_DOT_MAP from "../shared/worldDotMap";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, BadgeDollarSign, Briefcase, Building2, ChevronDown, CircleCheck, Clock, CodeXml, Eye, Gauge, Lock, Mail, MessagesSquare, Phone, Rocket, ShieldCheck, User, UserRound, Users, Zap } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { goToThankYou } from "@/lib/forms";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const RED = "#d92b32";
 const INK = "#0f1a2e";
-const CAKE = "/Red Velvet Layer Cake Cutaway.webp";
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -56,6 +57,7 @@ const Tick = () => (
 const PERKS__cms = [
   {
     label: "No Hidden Costs",
+    Icon: BadgeDollarSign,
     icon: (
       <svg {...I} className="h-4 w-4">
         <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" />
@@ -65,6 +67,7 @@ const PERKS__cms = [
   },
   {
     label: "Quick Onboarding",
+    Icon: Zap,
     icon: (
       <svg {...I} className="h-4 w-4">
         <rect x="4" y="5" width="16" height="15" rx="2" />
@@ -74,6 +77,7 @@ const PERKS__cms = [
   },
   {
     label: "Risk-Free Start",
+    Icon: ShieldCheck,
     icon: (
       <svg {...I} className="h-4 w-4">
         <circle cx="12" cy="12" r="8.5" />
@@ -88,24 +92,28 @@ const CHIPS__cms = [
     label: "CakePHP\nExperts",
     pos: "left-[4%] top-[8%]",
     d: "M 118 64 C 150 64, 160 100, 200 112",
+    Icon: CodeXml,
     icon: (<svg {...I}><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 5.5l-3 13" /></svg>),
   },
   {
     label: "Secure\nCode",
     pos: "left-[4%] top-[58%]",
     d: "M 118 214 C 150 214, 160 170, 205 150",
+    Icon: Lock,
     icon: (<svg {...I}><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5M12 14.5v2" /></svg>),
   },
   {
     label: "Scalable\nSolutions",
     pos: "right-[4%] top-[2%]",
     d: "M 522 56 C 490 60, 480 96, 440 112",
+    Icon: Rocket,
     icon: (<svg {...I}><path d="M12 3c3.5 2 5 5.5 4.5 9.5L12 17l-4.5-4.5C7 8.5 8.5 5 12 3z" /><circle cx="12" cy="9.5" r="1.6" /><path d="M7.5 14.5L5 17l3-.5M16.5 14.5L19 17l-3-.5" /></svg>),
   },
   {
     label: "High\nPerformance",
     pos: "right-[0%] top-[52%]",
     d: "M 540 196 C 500 196, 485 160, 440 148",
+    Icon: Gauge,
     icon: (<svg {...I}><path d="M4.5 16.5a8 8 0 1115 0" /><path d="M12 14l4-4.5" /><circle cx="12" cy="14" r="1.2" /></svg>),
   },
 ];
@@ -118,6 +126,7 @@ const MODELS__cms = [
     checks: ["Full-time resources", "Flexible monthly terms", "Direct communication", "Complete control"],
     cta: "Learn More",
     popular: false,
+    Icon: User,
     icon: (
       <svg {...I} className="h-7 w-7">
         <circle cx="10" cy="8.5" r="3.6" />
@@ -133,6 +142,7 @@ const MODELS__cms = [
     checks: ["Cross-functional team", "Agile delivery", "Scalable resources", "Transparent workflow"],
     cta: "Discuss This Model",
     popular: true,
+    Icon: Users,
     icon: (
       <svg {...I} className="h-7 w-7">
         <circle cx="9" cy="8.5" r="3" />
@@ -149,6 +159,7 @@ const MODELS__cms = [
     checks: ["Fixed price & timeline", "Quality assurance", "Milestone-based delivery", "On-time delivery"],
     cta: "Learn More",
     popular: false,
+    Icon: Briefcase,
     icon: (
       <svg {...I} className="h-7 w-7">
         <path d="M5 4.5h8l5 5v10a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 014 19.5v-14A1 1 0 015 4.5z" />
@@ -159,9 +170,9 @@ const MODELS__cms = [
 ];
 
 const PROMISES__cms = [
-  { t: "No obligation, just expert advice", icon: (<svg {...I} className="h-4 w-4"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></svg>) },
-  { t: "Strictly confidential information", icon: (<svg {...I} className="h-4 w-4"><circle cx="12" cy="12" r="3" /><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /></svg>) },
-  { t: "We respect your time", icon: (<svg {...I} className="h-4 w-4"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>) },
+  { t: "No obligation, just expert advice", Icon: ShieldCheck, icon: (<svg {...I} className="h-4 w-4"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></svg>) },
+  { t: "Strictly confidential information", Icon: Eye, icon: (<svg {...I} className="h-4 w-4"><circle cx="12" cy="12" r="3" /><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /></svg>) },
+  { t: "We respect your time", Icon: Clock, icon: (<svg {...I} className="h-4 w-4"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>) },
 ];
 
 const SELECT__cms = ["Dedicated Developer", "Dedicated Team", "Project-Based", "Not sure yet"];
@@ -179,7 +190,7 @@ function Field({ icon, children }: { icon: React.ReactNode; children: React.Reac
 }
 
 const inputCls =
-  "w-full rounded-md border border-[#eddcdc] bg-white py-2.5 pl-9 pr-3 text-[12.5px] text-slate-700 outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-[#d92b32] focus:shadow-[0_0_0_3px_rgba(217,43,50,0.12)]";
+  "w-full rounded-md border border-[#eddcdc] bg-white py-2.5 pl-9 pr-3 text-[15.5px] text-slate-700 outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-[#d92b32] focus:shadow-[0_0_0_3px_rgba(217,43,50,0.12)]";
 
 function ContactForm() {
   const $t = useCmsText();
@@ -248,28 +259,30 @@ function ContactForm() {
 
       <div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field icon={<svg {...I} className="h-4 w-4"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5" /></svg>}>
+          <Field icon={<CmsIcon k="HireCakePhpEngagement__nameIcon" icon={UserRound} className="h-4 w-4"><svg {...I} className="h-4 w-4"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.5-3.5 3.3-5.5 7-5.5s6.5 2 7 5.5" /></svg></CmsIcon>}>
             <input name="name" placeholder={$t("HireCakePhpEngagement__t1", "Full Name")} autoComplete="name" className={inputCls} />
           </Field>
-          <Field icon={<svg {...I} className="h-4 w-4"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></svg>}>
+          <Field icon={<CmsIcon k="HireCakePhpEngagement__emailIcon" icon={Mail} className="h-4 w-4"><svg {...I} className="h-4 w-4"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" /></svg></CmsIcon>}>
             <input name="email" type="email" placeholder={$t("HireCakePhpEngagement__t2", "Work Email")} autoComplete="email" className={inputCls} />
           </Field>
-          <Field icon={<svg {...I} className="h-4 w-4"><rect x="4.5" y="4" width="15" height="16.5" rx="1.5" /><path d="M8.5 8h2M13.5 8h2M8.5 12h2M13.5 12h2M10 20.5v-3h4v3" /></svg>}>
+          <Field icon={<CmsIcon k="HireCakePhpEngagement__companyIcon" icon={Building2} className="h-4 w-4"><svg {...I} className="h-4 w-4"><rect x="4.5" y="4" width="15" height="16.5" rx="1.5" /><path d="M8.5 8h2M13.5 8h2M8.5 12h2M13.5 12h2M10 20.5v-3h4v3" /></svg></CmsIcon>}>
             <input name="company" placeholder={$t("HireCakePhpEngagement__t3", "Company Name")} autoComplete="organization" className={inputCls} />
           </Field>
-          <Field icon={<svg {...I} className="h-4 w-4"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 005.7 5.7L16 13l4 1.5v3a2 2 0 01-2.2 2A15 15 0 014.5 6.2 2 2 0 016.5 4z" /></svg>}>
+          <Field icon={<CmsIcon k="HireCakePhpEngagement__phoneIcon" icon={Phone} className="h-4 w-4"><svg {...I} className="h-4 w-4"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 005.7 5.7L16 13l4 1.5v3a2 2 0 01-2.2 2A15 15 0 014.5 6.2 2 2 0 016.5 4z" /></svg></CmsIcon>}>
             <input name="phone" type="tel" placeholder={$t("HireCakePhpEngagement__t4", "Phone Number")} autoComplete="tel" className={inputCls} />
           </Field>
         </div>
         <div className="mt-3">
-          <Field icon={<svg {...I} className="h-4 w-4"><circle cx="12" cy="12" r="8.5" /><path d="M12 8v4l2.5 1.5" /></svg>}>
+          <Field icon={<CmsIcon k="HireCakePhpEngagement__hireForIcon" icon={Clock} className="h-4 w-4"><svg {...I} className="h-4 w-4"><circle cx="12" cy="12" r="8.5" /><path d="M12 8v4l2.5 1.5" /></svg></CmsIcon>}>
             <select name="hire" defaultValue="" className={`${inputCls} appearance-none text-slate-500`}>
               <option value="" disabled>{$t("HireCakePhpEngagement__t5", "I want to hire for")}</option>
               {SELECT.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
             </select>
-            <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            <CmsIcon k="HireCakePhpEngagement__selectIcon" icon={ChevronDown} className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400">
+              <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </CmsIcon>
           </Field>
         </div>
         <textarea
@@ -277,9 +290,9 @@ function ContactForm() {
           rows={3}
           maxLength={300}
           placeholder={$t("HireCakePhpEngagement__t6", "Tell us about your project...")}
-          className="mt-3 w-full resize-none rounded-md border border-[#eddcdc] bg-white px-3.5 py-2.5 text-[12.5px] text-slate-700 outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-[#d92b32] focus:shadow-[0_0_0_3px_rgba(217,43,50,0.12)]"
+          className="mt-3 w-full resize-none rounded-md border border-[#eddcdc] bg-white px-3.5 py-2.5 text-[15.5px] text-slate-700 outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-[#d92b32] focus:shadow-[0_0_0_3px_rgba(217,43,50,0.12)]"
         />
-        <p role="status" aria-live="polite" className={`mt-2 min-h-[1.25rem] text-[12px] font-medium ${status === "error" ? "text-[#d92b32]" : "text-emerald-600"}`}>
+        <p role="status" aria-live="polite" className={`mt-2 min-h-[1.25rem] text-[15px] font-medium ${status === "error" ? "text-[#d92b32]" : "text-emerald-600"}`}>
           {status === "success" ? $t("HireCakePhpEngagement__t7", "Thank you! We'll get back to you within 24 hours.") : message}
         </p>
       </div>
@@ -292,13 +305,13 @@ function ContactForm() {
           {PROMISES.map((p, i) => (
             <motion.li
               key={p.t}
-              className="flex items-center gap-2.5 text-[12px] font-medium text-slate-700"
+              className="flex items-center gap-2.5 text-[15px] font-medium text-slate-700"
               initial={{ opacity: 0, x: 14 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 + i * 0.12 }}
             >
-              <span className="text-[#d92b32]">{p.icon}</span>
+              <span className="text-[#d92b32]"><ArtIcon icon={p.Icon} art=<ArtIcon icon={p.Icon} art={p.icon} className="h-5 w-5" /> className="h-4 w-4" /></span>
               {p.t}
             </motion.li>
           ))}
@@ -314,12 +327,12 @@ function SubmitButton({ sending }: { sending: boolean }) {
     <button
       type="submit"
       disabled={sending}
-      className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-md px-7 py-3 text-[13px] font-semibold text-white shadow-[0_14px_26px_-10px_rgba(217,43,50,0.85)] transition-transform hover:-translate-y-0.5 active:scale-95 disabled:opacity-70"
+      className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-md px-7 py-3 text-[16px] font-semibold text-white shadow-[0_14px_26px_-10px_rgba(217,43,50,0.85)] transition-transform hover:-translate-y-0.5 active:scale-95 disabled:opacity-70"
       style={{ background: RED }}
     >
       <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       <span className="relative">{sending ? $t("HireCakePhpEngagement__t8", "Sending…") : $t("HireCakePhpEngagement__t9", "Get Free Consultation")}</span>
-      <span className="relative transition-transform duration-300 group-hover:translate-x-1"><Arrow /></span>
+      <span className="relative transition-transform duration-300 group-hover:translate-x-1"><CmsIcon k="HireCakePhpEngagement__submitIcon" icon={ArrowRight} className="h-4 w-4"><Arrow /></CmsIcon></span>
     </button>
   );
 }
@@ -333,7 +346,7 @@ export default function HireCakePhpEngagement() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="cakephp-contact" className="relative overflow-hidden bg-[linear-gradient(180deg,#fff_0%,#fdf8f8_100%)] py-14 sm:py-20">
+    <section id="cakephp-contact" className="relative overflow-hidden bg-[linear-gradient(180deg,#fff_0%,#fdf8f8_100%)] py-10 sm:py-12">
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ top ------------------------------ */}
         <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
@@ -341,7 +354,7 @@ export default function HireCakePhpEngagement() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em]"
+              className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               {html($t("HireCakePhpEngagement__t10", "Engagement Models"))}<i aria-hidden className="h-px w-9" style={{ background: RED, opacity: 0.45 }} />
@@ -353,12 +366,12 @@ export default function HireCakePhpEngagement() {
               style={{ color: INK }}
             >
               {$t("HireCakePhpEngagement__t11", "Hire the way")}<br />
-              your <span style={{ color: RED }}>project</span> {$t("HireCakePhpEngagement__t12", "needs.")}</motion.h2>
-            <motion.p variants={fadeUp} custom={2} className="text-small mt-4 max-w-sm text-slate-600">
+              {html($t("HireCakePhpEngagement__your", "your"))} <span style={{ color: RED }}>{html($t("HireCakePhpEngagement__project", "project"))}</span> {$t("HireCakePhpEngagement__t12", "needs.")}</motion.h2>
+            <motion.p variants={fadeUp} custom={2} className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] mt-4 max-w-sm text-slate-600">
               {rich($t("HireCakePhpEngagement__t13", "Flexible engagement models to match your goals, timeline and budget."))}</motion.p>
             <motion.ul variants={fadeUp} custom={3} className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
               {PERKS.map((p) => (
-                <li key={p.label} className="flex items-center gap-2 text-[12px] font-medium text-slate-700">
+                <li key={p.label} className="flex items-center gap-2 text-[15px] font-medium text-slate-700">
                   <span className="text-[#d92b32]">{p.icon}</span>
                   {p.label}
                 </li>
@@ -414,7 +427,7 @@ export default function HireCakePhpEngagement() {
               transition={{ duration: 1, ease: EASE }}
             >
               <motion.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-                <Image src={CAKE} alt="" width={1351} height={1164} sizes="220px" className="h-auto w-full select-none drop-shadow-[0_26px_30px_rgba(120,40,40,0.22)]" />
+                <Image src={$t("HireCakePhpEngagement__cakeImage", "/Red Velvet Layer Cake Cutaway.webp")} alt="" width={1351} height={1164} sizes="220px" className="h-auto w-full select-none drop-shadow-[0_26px_30px_rgba(120,40,40,0.22)]" />
               </motion.div>
             </motion.div>
 
@@ -433,8 +446,8 @@ export default function HireCakePhpEngagement() {
                   transition={{ duration: 4.5 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
                   whileHover={{ scale: 1.07 }}
                 >
-                  {c.icon}
-                  <span className="whitespace-pre-line text-[9px] font-semibold leading-tight text-slate-700">{c.label}</span>
+                  <ArtIcon icon={c.Icon} art={c.icon} className="h-5 w-5" />
+                  <span className="whitespace-pre-line text-[12px] font-semibold leading-tight text-slate-700">{c.label}</span>
                 </motion.div>
               </motion.div>
             ))}
@@ -458,7 +471,7 @@ export default function HireCakePhpEngagement() {
             >
               {m.popular && (
                 <motion.span
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-md px-4 py-1 text-[11px] font-semibold text-white"
+                  className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-md px-4 py-1 text-[14px] font-semibold text-white"
                   style={{ background: RED }}
                   animate={reduce ? undefined : { y: [0, -2, 0] }}
                   transition={{ duration: 2.4, repeat: Infinity }}
@@ -467,33 +480,33 @@ export default function HireCakePhpEngagement() {
               )}
               <div className="flex gap-5">
                 <span className="grid h-[64px] w-[64px] shrink-0 place-items-center rounded-full border border-[#f3d3d5] bg-[#fff4f4] text-[#d92b32] transition-colors duration-300 group-hover:bg-[#d92b32] group-hover:text-white">
-                  {m.icon}
+                  <ArtIcon icon={m.Icon} art={m.icon} className="h-7 w-7" />
                 </span>
                 <div>
                   <span className="text-[26px] font-light leading-none text-slate-300 transition-colors group-hover:text-[#e9a3a6]" style={m.popular ? { color: RED } : undefined}>
                     {m.num}
                   </span>
                   <h3 className="text-h6 mt-1 font-playfair font-bold" style={{ color: INK }}>{m.title}</h3>
-                  <p className="text-caption mt-2 text-slate-500">{m.text}</p>
+                  <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-2 text-slate-500">{m.text}</p>
                 </div>
               </div>
               <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5">
                 {m.checks.map((c) => (
-                  <li key={c} className="flex items-center gap-1.5 text-[11px] text-slate-600">
-                    <Tick />
+                  <li key={c} className="flex items-center gap-1.5 text-[14px] text-slate-600">
+                    <CmsIcon k="HireCakePhpEngagement__checkIcon" icon={CircleCheck} className="h-3.5 w-3.5 shrink-0 text-[#d92b32]"><Tick /></CmsIcon>
                     {c}
                   </li>
                 ))}
               </ul>
-              <Link href={$t("HireCakePhpEngagement__t15", "#cakephp-form")} className="group/l mt-auto inline-flex items-center gap-2 pt-6 text-[12.5px] font-semibold" style={{ color: RED }}>
+              <Link href={$t("HireCakePhpEngagement__t15", "#cakephp-form")} className="group/l mt-auto inline-flex items-center gap-2 pt-6 text-[15.5px] font-semibold" style={{ color: RED }}>
                 {m.cta}
-                <span className="transition-transform duration-300 group-hover/l:translate-x-1.5"><Arrow cls="h-3.5 w-3.5" /></span>
+                <span className="transition-transform duration-300 group-hover/l:translate-x-1.5"><CmsIcon k="HireCakePhpEngagement__modelLinkIcon" icon={ArrowRight} className="h-3.5 w-3.5"><Arrow cls="h-3.5 w-3.5" /></CmsIcon></span>
               </Link>
 
               {/* connector arrows between cards (desktop) */}
               {i < MODELS.length - 1 && (
                 <span aria-hidden className="absolute -right-[1.15rem] top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-[#f3d3d5] bg-white text-[#d92b32] shadow-md md:grid lg:-right-[1.35rem]">
-                  <Arrow cls="h-3.5 w-3.5" />
+                  <CmsIcon k="HireCakePhpEngagement__modelButtonIcon" icon={ArrowRight} className="h-3.5 w-3.5"><Arrow cls="h-3.5 w-3.5" /></CmsIcon>
                 </span>
               )}
             </motion.li>
@@ -524,19 +537,19 @@ export default function HireCakePhpEngagement() {
           <div className="relative grid gap-8 lg:grid-cols-[0.8fr_1.25fr_0.85fr] lg:gap-10">
             <div>
               <h3 className="text-h5 font-playfair font-bold" style={{ color: INK }}>{rich($t("HireCakePhpEngagement__t16m", "Ready to build something<br>amazing with <span class=\"text-[#d92b32]\">CakePHP?</span>"))}</h3>
-              <p className="text-caption mt-3 max-w-[260px] text-slate-500">
+              <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-3 max-w-[260px] text-slate-500">
                 {rich($t("HireCakePhpEngagement__t19", "Let's discuss your idea and create a solution that drives real impact."))}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {[
-                  { t: $t("HireCakePhpEngagement__t20", "Response within"), b: $t("HireCakePhpEngagement__t21", "24 Hours"), icon: (<svg {...I}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>) },
-                  { t: $t("HireCakePhpEngagement__t22", "Free Consultation"), b: $t("HireCakePhpEngagement__t23", "& Project Estimate"), icon: (<svg {...I}><path d="M4 6.5a2 2 0 012-2h8a2 2 0 012 2V11a2 2 0 01-2 2H9l-3 2.5V13a2 2 0 01-2-2V6.5z" /><path d="M17 9h1a2 2 0 012 2v4a2 2 0 01-2 2h-.5v2.5L14.5 17H11" /></svg>) },
+                  { t: $t("HireCakePhpEngagement__t20", "Response within"), b: $t("HireCakePhpEngagement__t21", "24 Hours"), icon: (<CmsIcon k="HireCakePhpEngagement__responseIcon" icon={Clock} className="h-5 w-5"><svg {...I}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg></CmsIcon>) },
+                  { t: $t("HireCakePhpEngagement__t22", "Free Consultation"), b: $t("HireCakePhpEngagement__t23", "& Project Estimate"), icon: (<CmsIcon k="HireCakePhpEngagement__consultIcon" icon={MessagesSquare} className="h-5 w-5"><svg {...I}><path d="M4 6.5a2 2 0 012-2h8a2 2 0 012 2V11a2 2 0 01-2 2H9l-3 2.5V13a2 2 0 01-2-2V6.5z" /><path d="M17 9h1a2 2 0 012 2v4a2 2 0 01-2 2h-.5v2.5L14.5 17H11" /></svg></CmsIcon>) },
                 ].map((c) => (
                   <div key={c.t} className="flex items-center gap-2.5 rounded-lg bg-white/80 px-3 py-2 ring-1 ring-[#f3dcdc]">
                     <span className="grid h-8 w-8 place-items-center rounded-full bg-[#fdeeee] text-[#d92b32]">{c.icon}</span>
-                    <p className="text-[10.5px] leading-tight text-slate-500">
+                    <p className="text-[13.5px] leading-tight text-slate-500">
                       {c.t}
                       <br />
-                      <b className="text-[11px] text-slate-700">{c.b}</b>
+                      <b className="text-[14px] text-slate-700">{c.b}</b>
                     </p>
                   </div>
                 ))}

@@ -14,7 +14,7 @@ export default function GoogleAdsCta() {
       <div className="flex flex-col lg:flex-row min-h-[750px]">
         
         {/* Left Side - Content */}
-        <div className="w-full lg:w-[45%] flex flex-col justify-center px-6 lg:pl-[max(1.25rem,calc((100vw-1640px)/2+1.25rem))] lg:pr-16 py-10 sm:py-20 relative z-20">
+        <div className="w-full lg:w-[45%] flex flex-col justify-center px-6 lg:pl-[max(1.25rem,calc((100vw-1640px)/2+1.25rem))] lg:pr-16 py-10 sm:py-20 relative z-20 sm:max-lg:items-center sm:max-lg:py-14 sm:max-lg:text-center">
           
           <div className="mb-4 flex items-center gap-2">
             <span className="text-[#00897b] text-xl leading-none">✦</span>
@@ -40,7 +40,7 @@ export default function GoogleAdsCta() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:max-lg:text-left">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-[#132a43] flex items-center justify-center text-white shrink-0 mt-1">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -75,13 +75,14 @@ export default function GoogleAdsCta() {
         </div>
 
         {/* Right Side - Image & Overlay */}
-        <div className="w-full lg:w-[55%] relative min-h-[420px] sm:min-h-[500px] lg:min-h-full">
+        <div className="w-full lg:w-[55%] relative lg:min-h-full">
+         <div className="relative min-h-[400px] sm:min-h-[460px] lg:absolute lg:inset-0 lg:min-h-0">
           <img 
             src={$t("GoogleAdsCta__t14", "/growth_doorway.webp")} 
             alt={$t("GoogleAdsCta__t15", "Growth Doorway")} 
-            className="absolute inset-0 w-full h-full object-cover rounded-l-3xl"
+            className="absolute inset-0 w-full h-full object-cover lg:rounded-l-3xl"
           />
-          <div className="absolute inset-0 rounded-l-3xl bg-black/40"></div>
+          <div className="absolute inset-0 lg:rounded-l-3xl bg-black/40"></div>
           
           {/* Left Overlay Text */}
           <div className="absolute left-5 sm:left-8 lg:left-12 top-6 sm:top-1/2 sm:-translate-y-1/2 max-w-[150px] lg:max-w-[180px]">
@@ -102,16 +103,17 @@ export default function GoogleAdsCta() {
             </div>
             <p className="text-small text-white font-bold">{rich($t("GoogleAdsCta__t19m", "More leads.<br>Lower costs.<br>Better ROI."))}</p>
           </div>
+         </div>
           {/* Floating Results Bar */}
-          <div className="absolute bottom-5 sm:bottom-8 right-6 lg:right-[max(1.25rem,calc((100vw-1640px)/2+1.25rem))] left-6 lg:left-12 bg-white/95 backdrop-blur-xl rounded-3xl p-5 lg:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.2)] border border-white/50 z-30">
+          <div className="relative -mt-12 mx-4 mb-8 sm:mx-6 lg:absolute lg:m-0 lg:bottom-8 lg:right-[max(1.25rem,calc((100vw-1640px)/2+1.25rem))] lg:left-12 bg-white/95 backdrop-blur-xl rounded-3xl p-4 sm:p-5 lg:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.2)] border border-white/50 z-30">
             
-            <div className="text-center mb-5">
+            <div className="text-center mb-4 lg:mb-5">
               <p className="text-[#004e48] text-[9px] lg:text-[10px] font-bold tracking-widest uppercase">{rich($t("GoogleAdsCta__t22", "Average Results Our Clients Achieve"))}</p>
             </div>
 
-            <div className="flex flex-wrap lg:flex-nowrap xl:flex-nowrap items-center justify-between gap-4 px-2 lg:px-4">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-4 lg:px-4">
               
-              <div className="flex items-center gap-3 w-[45%] md:w-auto">
+              <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#f4f9f8] px-2 py-3.5 text-center lg:flex-row lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
                 <div className="w-10 h-10 lg:w-12 lg:h-12 bg-[#e0f2f1] rounded-xl lg:rounded-2xl flex items-center justify-center text-[#00897b] shrink-0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
@@ -121,9 +123,9 @@ export default function GoogleAdsCta() {
                 </div>
               </div>
 
-              <div className="hidden md:block w-px h-8 bg-slate-200"></div>
+              <div className="hidden lg:block w-px h-8 bg-slate-200"></div>
 
-              <div className="flex items-center gap-3 w-[45%] md:w-auto">
+              <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#f4f9f8] px-2 py-3.5 text-center lg:flex-row lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
                 <div className="w-10 h-10 lg:w-12 lg:h-12 bg-slate-100 rounded-xl lg:rounded-2xl flex items-center justify-center text-slate-500 border border-slate-200 shrink-0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                 </div>
@@ -133,9 +135,9 @@ export default function GoogleAdsCta() {
                 </div>
               </div>
 
-              <div className="hidden md:block w-px h-8 bg-slate-200"></div>
+              <div className="hidden lg:block w-px h-8 bg-slate-200"></div>
 
-              <div className="flex items-center gap-3 w-[45%] md:w-auto mt-4 md:mt-0">
+              <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#f4f9f8] px-2 py-3.5 text-center lg:flex-row lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
                 <div className="w-10 h-10 lg:w-12 lg:h-12 bg-[#e0f2f1] rounded-xl lg:rounded-2xl flex items-center justify-center text-[#00897b] shrink-0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
                 </div>
@@ -145,9 +147,9 @@ export default function GoogleAdsCta() {
                 </div>
               </div>
 
-              <div className="hidden md:block w-px h-8 bg-slate-200"></div>
+              <div className="hidden lg:block w-px h-8 bg-slate-200"></div>
 
-              <div className="flex items-center gap-3 w-[45%] md:w-auto mt-4 md:mt-0">
+              <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#f4f9f8] px-2 py-3.5 text-center lg:flex-row lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
                 <div className="w-10 h-10 lg:w-12 lg:h-12 bg-slate-100 rounded-xl lg:rounded-2xl flex items-center justify-center text-slate-600 border border-slate-200 shrink-0">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </div>

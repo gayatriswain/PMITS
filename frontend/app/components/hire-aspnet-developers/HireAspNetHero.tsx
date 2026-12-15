@@ -7,6 +7,8 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
+import { ArrowRight, Clock, Code2, Rocket, ShieldCheck, Star, Users } from "lucide-react";
 
 const display = { className: "font-heading" }; // global font from app/layout.tsx
 
@@ -24,76 +26,12 @@ const wordV: Variants = {
   show: (i: number) => ({ y: "0%", opacity: 1, transition: { duration: 0.8, delay: 0.15 + i * 0.12, ease: EASE } }),
 };
 
-/* ------------------------------------------------------------------ */
-/*  Tech icons (right cards)                                           */
-/* ------------------------------------------------------------------ */
-function CsIcon() {
-  const $t = useCmsText();
-  return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden>
-      <defs>
-        <linearGradient id="csG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5a6fe0" />
-          <stop offset="1" stopColor="#27358f" />
-        </linearGradient>
-      </defs>
-      <path d="M24 3l17.5 10v22L24 45 6.5 35V13z" fill="url(#csG)" />
-      <path d="M24 3l17.5 10L24 23 6.5 13z" fill="#fff" opacity="0.18" />
-      <text x="24" y="31" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff" fontFamily="Inter, Arial, sans-serif">{$t("HireAspNetHero__t1", "C#")}</text>
-    </svg>
-  );
-}
-function CoreIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11" fill="none" aria-hidden>
-      <defs>
-        <linearGradient id="coreG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3aa6d6" />
-          <stop offset="1" stopColor="#1a3f9a" />
-        </linearGradient>
-      </defs>
-      <path d={"M 9 41 L 9 15 C 9 9, 16 8, 19 13 L 30 33 C 33 38, 39 37, 39 31 L 39 8"} stroke="url(#coreG)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function SqlIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11" fill="none" aria-hidden>
-      <defs>
-        <linearGradient id="sqlG" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#5c6f86" />
-          <stop offset="0.5" stopColor="#b3c1d1" />
-          <stop offset="1" stopColor="#5c6f86" />
-        </linearGradient>
-      </defs>
-      <path d="M8 12v24c0 3.3 7.2 6 16 6s16-2.7 16-6V12" fill="url(#sqlG)" />
-      <ellipse cx="24" cy="12" rx="16" ry="6" fill="#dfe8f1" stroke="#7a8da3" strokeWidth="1" />
-      <path d="M8 21c0 3.3 7.2 6 16 6s16-2.7 16-6M8 30c0 3.3 7.2 6 16 6s16-2.7 16-6" stroke="#eef3f8" strokeWidth="1.6" opacity="0.9" />
-      <path d="M12 12c3 1.8 7 2.6 12 2.6s9-.8 12-2.6" stroke="#2f7fd3" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-function AzureIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden>
-      <defs>
-        <linearGradient id="azG1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4fb3ff" />
-          <stop offset="1" stopColor="#1763d6" />
-        </linearGradient>
-      </defs>
-      <path d="M17 6h10L10 42H2z" fill="url(#azG1)" />
-      <path d="M27 6l17 36H17.5l6-10.5 8 5z" fill="#2a7de8" />
-      <path d="M27 6l-9 20 9.5 8.5z" fill="#fff" opacity="0.18" />
-    </svg>
-  );
-}
-
+/* Floating tech cards: each logo is an image that can be replaced in the CMS. */
 const CARDS__cms = [
-  { label: "C#", icon: <CsIcon />, pos: { top: 0, left: 62 }, tilt: { rotateY: -24, rotateX: 9, rotateZ: 3 } },
-  { label: "ASP.NET\nCore", icon: <CoreIcon />, pos: { top: 132, left: 10 }, tilt: { rotateY: -20, rotateX: 8, rotateZ: -3 } },
-  { label: "SQL Server", icon: <SqlIcon />, pos: { top: 256, left: 70 }, tilt: { rotateY: -26, rotateX: 9, rotateZ: 4 } },
-  { label: "Azure", icon: <AzureIcon />, pos: { top: 382, left: 16 }, tilt: { rotateY: -20, rotateX: 8, rotateZ: -4 } },
+  { label: "C#", logo: "/aspnet/tech/csharp-blue.svg", pos: { top: 0, left: 62 }, tilt: { rotateY: -24, rotateX: 9, rotateZ: 3 } },
+  { label: "ASP.NET\nCore", logo: "/aspnet/tech/aspnet-core.svg", pos: { top: 132, left: 10 }, tilt: { rotateY: -20, rotateX: 8, rotateZ: -3 } },
+  { label: "SQL Server", logo: "/aspnet/tech/sql-database.svg", pos: { top: 256, left: 70 }, tilt: { rotateY: -26, rotateX: 9, rotateZ: 4 } },
+  { label: "Azure", logo: "/aspnet/tech/azure.svg", pos: { top: 382, left: 16 }, tilt: { rotateY: -20, rotateX: 8, rotateZ: -4 } },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -199,10 +137,10 @@ function Podium({ reduce }: { reduce: boolean }) {
 const fi = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className: "h-[22px] w-[22px]" };
 
 const FEATURES__cms = [
-  { a: "Secure & Reliable", b: "Applications", icon: (<svg {...fi}><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></svg>) },
-  { a: "Scalable for", b: "Growth", icon: (<svg {...fi}><path d="M12 3c3.5 2 5 5.5 4.5 9.5L12 17l-4.5-4.5C7 8.5 8.5 5 12 3z" /><circle cx="12" cy="9.5" r="1.6" /><path d="M7.5 14.5L5 17l3-.5M16.5 14.5L19 17l-3-.5M10.5 19.5L12 22l1.5-2.5" /></svg>) },
-  { a: "On-Time", b: "Delivery", icon: (<svg {...fi}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>) },
-  { a: "Flexible", b: "Engagement", icon: (<svg {...fi}><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19.5c.3-3 2.7-4.8 5.5-4.8s5.2 1.8 5.5 4.8" /><circle cx="17" cy="9.5" r="2.4" /><path d="M16 14.8c2.4-.2 4.2 1.3 4.5 4" /></svg>) },
+  { a: "Secure & Reliable", b: "Applications", Icon: ShieldCheck, icon: (<svg {...fi}><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></svg>) },
+  { a: "Scalable for", b: "Growth", Icon: Rocket, icon: (<svg {...fi}><path d="M12 3c3.5 2 5 5.5 4.5 9.5L12 17l-4.5-4.5C7 8.5 8.5 5 12 3z" /><circle cx="12" cy="9.5" r="1.6" /><path d="M7.5 14.5L5 17l3-.5M16.5 14.5L19 17l-3-.5M10.5 19.5L12 22l1.5-2.5" /></svg>) },
+  { a: "On-Time", b: "Delivery", Icon: Clock, icon: (<svg {...fi}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>) },
+  { a: "Flexible", b: "Engagement", Icon: Users, icon: (<svg {...fi}><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19.5c.3-3 2.7-4.8 5.5-4.8s5.2 1.8 5.5 4.8" /><circle cx="17" cy="9.5" r="2.4" /><path d="M16 14.8c2.4-.2 4.2 1.3 4.5 4" /></svg>) },
 ];
 
 // deterministic sparkles (avoid hydration mismatch from Math.random)
@@ -243,6 +181,8 @@ export default function HireAspNetHero() {
       </motion.div>
       {/* keeps the headline area bright and readable */}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_60%_at_50%_34%,rgba(255,255,255,0.72),rgba(255,255,255,0)_72%)]" />
+      {/* phones: the ribbon sits right behind the text, so wash it out */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.86)_0%,rgba(255,255,255,0.82)_62%,rgba(255,255,255,0.35)_100%)] md:hidden" />
       {/* light that sweeps over the ribbon */}
       {!reduce && (
         <motion.span
@@ -284,8 +224,8 @@ export default function HireAspNetHero() {
               >
                 <GlassTile tilt={c.tilt}>
                   <span className="flex flex-col items-center gap-2">
-                    <span className="scale-[1.25]">{c.icon}</span>
-                    <span className="mt-1 whitespace-pre-line text-[12px] font-semibold leading-tight" style={{ color: NAVY }}>
+                    <span className="scale-[1.25]">{c.logo ? <img src={c.logo} alt="" className="h-11 w-11 object-contain" /> : null}</span>
+                    <span className="mt-1 whitespace-pre-line text-[15px] font-semibold leading-tight" style={{ color: NAVY }}>
                       {c.label}
                     </span>
                   </span>
@@ -298,9 +238,9 @@ export default function HireAspNetHero() {
         <div className="mx-auto flex max-w-[880px] flex-col items-center text-center">
           <motion.div initial="hidden" animate="show" className="flex items-center gap-3">
             <motion.i variants={fadeUp} custom={0} aria-hidden className="h-px w-8 bg-[#0d8a91]/50 sm:w-14" />
-            <motion.span variants={fadeUp} custom={0} className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.26em] sm:text-[12px]" style={{ color: NAVY }}>
-              <span style={{ color: TEAL }} className="font-mono text-[13px] font-black tracking-tighter">
-                &lt;/&gt;
+            <motion.span variants={fadeUp} custom={0} className="inline-flex items-center gap-2.5 text-[14px] font-bold uppercase tracking-[0.14em] sm:text-[15px] sm:tracking-[0.26em]" style={{ color: NAVY }}>
+              <span style={{ color: TEAL }} className="font-mono text-[16px] font-black tracking-tighter">
+                <CmsIcon k="HireAspNetHero__badgeIcon" icon={Code2} className="h-4 w-4">&lt;/&gt;</CmsIcon>
               </span>
               {html($t("HireAspNetHero__t5", "ASP.NET Development"))}</motion.span>
             <motion.i variants={fadeUp} custom={0} aria-hidden className="h-px w-8 bg-[#0d8a91]/50 sm:w-14" />
@@ -333,32 +273,36 @@ export default function HireAspNetHero() {
             animate="show"
             variants={fadeUp}
             custom={5}
-            className="text-body mt-5 max-w-[600px] text-slate-600"
+            className="text-body mt-5 max-w-[600px] text-slate-700 md:text-slate-600"
           >
             {rich($t("HireAspNetHero__t9", "Skilled ASP.NET developers to build secure, scalable and high-performance web applications that drive your business forward."))}</motion.p>
 
           <motion.div initial="hidden" animate="show" variants={fadeUp} custom={6} className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href={$t("HireAspNetHero__t10", "#aspnet-contact")}
-              className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-lg px-7 text-[14px] font-semibold text-white shadow-[0_16px_30px_-12px_rgba(13,138,145,0.8)] transition-all hover:-translate-y-0.5 active:scale-95"
+              className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-lg px-6 text-[14px] font-semibold sm:px-7 sm:text-[17px] text-white shadow-[0_16px_30px_-12px_rgba(13,138,145,0.8)] transition-all hover:-translate-y-0.5 active:scale-95"
               style={{ background: "linear-gradient(180deg,#139aa1,#0c7f87)" }}
             >
               <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               <span className="relative">{html($t("HireAspNetHero__t11", "Hire ASP.NET Developers"))}</span>
-              <svg viewBox="0 0 24 24" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <CmsIcon k="HireAspNetHero__primaryIcon" icon={ArrowRight} className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+                <svg viewBox="0 0 24 24" className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <line x1="4" y1="12" x2="20" y2="12" />
                 <polyline points="14 6 20 12 14 18" />
               </svg>
+              </CmsIcon>
             </Link>
             <Link
               href={$t("HireAspNetHero__t12", "/contact")}
-              className="group inline-flex h-12 items-center gap-3 rounded-lg border bg-white/60 px-7 text-[14px] font-semibold backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white active:scale-95"
+              className="group inline-flex h-12 items-center gap-3 rounded-lg border bg-white/60 px-6 text-[14px] font-semibold sm:px-7 sm:text-[17px] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white active:scale-95"
               style={{ borderColor: "#5fc0c4", color: TEAL }}
             >
-              {$t("HireAspNetHero__t13", "Talk to an Expert")}<svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              {$t("HireAspNetHero__t13", "Talk to an Expert")}<CmsIcon k="HireAspNetHero__expertIcon" icon={ArrowRight} className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <line x1="4" y1="12" x2="20" y2="12" />
                 <polyline points="14 6 20 12 14 18" />
               </svg>
+              </CmsIcon>
             </Link>
           </motion.div>
 
@@ -370,9 +314,9 @@ export default function HireAspNetHero() {
                   animate={reduce ? undefined : { y: [0, -2, 0] }}
                   transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
                 >
-                  {f.icon}
+                  <ArtIcon icon={f.Icon} art={f.icon} className="h-[22px] w-[22px]" />
                 </motion.span>
-                <span className="text-[11px] leading-tight text-slate-600">
+                <span className="text-[14px] leading-tight text-slate-600">
                   {f.a}
                   <br />
                   {f.b}
@@ -392,17 +336,20 @@ export default function HireAspNetHero() {
           animate="show"
           variants={fadeUp}
           custom={9}
-          className="text-caption mt-1 flex items-center justify-center gap-3 text-slate-600"
+          className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-1 flex items-center justify-center gap-3 text-slate-600"
         >
           <span aria-hidden className="hidden h-px w-20 bg-gradient-to-r from-transparent to-[#0d8a91]/50 sm:block" />
-          <span className="flex gap-0.5 text-[11px]" style={{ color: TEAL }} aria-hidden>
+          <span className="flex gap-0.5 text-[14px]" style={{ color: TEAL }} aria-hidden>
             {[0, 1, 2, 3, 4].map((i) => (
               <motion.span key={i} animate={reduce ? undefined : { opacity: [0.5, 1, 0.5], scale: [1, 1.25, 1] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.25 }}>
-                ★
+                <CmsIcon k="HireAspNetHero__starIcon" icon={Star} className="h-3 w-3">★</CmsIcon>
               </motion.span>
             ))}
           </span>
-          {rich($t("HireAspNetHero__t14", "Trusted by "))}<strong className="font-semibold" style={{ color: NAVY }}>{html($t("HireAspNetHero__t15", "200+"))}</strong> {rich($t("HireAspNetHero__t16", "Businesses Worldwide"))}<span aria-hidden className="hidden h-px w-20 bg-gradient-to-l from-transparent to-[#0d8a91]/50 sm:block" />
+          <span>
+          {rich($t("HireAspNetHero__t14", "Trusted by "))}<strong className="font-semibold" style={{ color: NAVY }}>{html($t("HireAspNetHero__t15", "200+"))}</strong> {rich($t("HireAspNetHero__t16", "Businesses Worldwide"))}
+          </span>
+          <span aria-hidden className="hidden h-px w-20 bg-gradient-to-l from-transparent to-[#0d8a91]/50 sm:block" />
         </motion.p>
       </Container>
 

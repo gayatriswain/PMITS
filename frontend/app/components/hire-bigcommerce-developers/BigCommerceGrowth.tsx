@@ -4,22 +4,24 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
-import { BC, CtaStrip, Eyebrow, Icon, Icon3D, ScreenOverlay, Sneaker, ease, fadeUp, heading, useSeen, useWidth, type Glyph3D } from "./BigCommerceShared";
+import { BC, CartArt, CtaStrip, Eyebrow, Icon, Icon3D, ScreenOverlay, Sneaker, ease, fadeUp, heading, useSeen, useWidth, type Glyph3D } from "./BigCommerceShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { Briefcase, ChartColumn, Clock, Globe, Headset, Puzzle, Rocket, ShieldCheck, ShoppingCart, Users, Zap, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 const LAP_QUAD: [[number, number], [number, number], [number, number], [number, number]] = [[498, 250], [1072, 132], [1042, 692], [460, 700]];
 const IW = BC.laptop.w, IH = BC.laptop.h;
 
-const leftF__cms: { title: string; text: string; g: Glyph3D }[] = [
-  { title: "Launch Faster", text: "Get your store up and running quickly with built-in features and ready-to-go tools.", g: "rocket" },
-  { title: "Sell More", text: "Powerful marketing, SEO, and conversion tools help you attract more customers and boost sales.", g: "chart" },
-  { title: "Scale Without Limits", text: "Handle more traffic, more orders, and more growth — without slowing down.", g: "globe" },
+const leftF__cms: { title: string; text: string; g: Glyph3D; Icon: LucideIcon }[] = [
+  { title: "Launch Faster", text: "Get your store up and running quickly with built-in features and ready-to-go tools.", g: "rocket", Icon: Rocket },
+  { title: "Sell More", text: "Powerful marketing, SEO, and conversion tools help you attract more customers and boost sales.", g: "chart", Icon: ChartColumn },
+  { title: "Scale Without Limits", text: "Handle more traffic, more orders, and more growth — without slowing down.", g: "globe", Icon: Globe },
 ];
-const rightF__cms: { title: string; text: string; g: Glyph3D }[] = [
-  { title: "Enterprise Security", text: "Keep your business and customer data safe with industry-leading security and compliance.", g: "shield" },
-  { title: "Work Your Way", text: "Flexible APIs and integrations let you connect the tools that work for you.", g: "puzzle" },
-  { title: "Support You Can Rely On", text: "24/7 expert support from a team that’s here to help you succeed, every step of the way.", g: "headset" },
+const rightF__cms: { title: string; text: string; g: Glyph3D; Icon: LucideIcon }[] = [
+  { title: "Enterprise Security", text: "Keep your business and customer data safe with industry-leading security and compliance.", g: "shield", Icon: ShieldCheck },
+  { title: "Work Your Way", text: "Flexible APIs and integrations let you connect the tools that work for you.", g: "puzzle", Icon: Puzzle },
+  { title: "Support You Can Rely On", text: "24/7 expert support from a team that’s here to help you succeed, every step of the way.", g: "headset", Icon: Headset },
 ];
 
 function Storefront() {
@@ -31,7 +33,7 @@ function Storefront() {
         <p className={`text-body ${heading.className} font-bold tracking-tight text-[#0d1b45]`}>{rich($t("BigCommerceGrowth__t1m", "<span class=\"font-extrabold\">BIG</span>COMMERCE"))}</p>
         <div className="flex items-center gap-6 text-[15px] text-slate-600">
           <span>{html($t("BigCommerceGrowth__t3", "Shop"))}</span><span>{html($t("BigCommerceGrowth__t4", "New in"))}</span><span>{html($t("BigCommerceGrowth__t5", "Best Sellers"))}</span>
-          <Icon name="cart" className="h-6 w-6 text-[#0d1b45]" />
+          <CmsIcon k="BigCommerceGrowth__i1" icon={ShoppingCart} className="h-6 w-6 text-[#0d1b45]"><Icon name="cart" className="h-6 w-6 text-[#0d1b45]" /></CmsIcon>
         </div>
       </div>
       <div className="mt-12 flex items-center">
@@ -58,7 +60,7 @@ function FeatureItem({ f, i, side }: { f: (typeof leftF__cms)[number]; i: number
       className="group relative flex items-start gap-5"
     >
       <span className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
-        <Icon3D g={f.g} size={84} />
+        <Icon3D g={f.g} pick={f.Icon} size={84} />
       </span>
       <span className="pt-2">
         <span className={`${heading.className} block text-[17px] font-semibold text-[#0b1a4a]`}>{f.title}</span>
@@ -195,8 +197,8 @@ export default function BigCommerceGrowth() {
 
               {/* small floating bubbles */}
               {[
-                { cls: "left-[18%] top-[10%]", icon: "chart" as const, d: 0 },
-                { cls: "right-[14%] top-[13%]", icon: "users" as const, d: 0.8 },
+                { cls: "left-[18%] top-[10%]", icon: <CmsIcon k="BigCommerceGrowth__i2" icon={ChartColumn} className="h-1/2 w-1/2"><Icon name="chart" className="h-1/2 w-1/2" /></CmsIcon>, d: 0 },
+                { cls: "right-[14%] top-[13%]", icon: <CmsIcon k="BigCommerceGrowth__i3" icon={Users} className="h-1/2 w-1/2"><Icon name="users" className="h-1/2 w-1/2" /></CmsIcon>, d: 0.8 },
               ].map((b) => (
                 <motion.span
                   key={b.cls}
@@ -204,7 +206,7 @@ export default function BigCommerceGrowth() {
                   animate={reduce ? undefined : { y: [0, -8, 0] }}
                   transition={{ duration: 3, repeat: Infinity, delay: b.d }}
                 >
-                  <Icon name={b.icon} className="h-1/2 w-1/2" />
+                  {b.icon}
                 </motion.span>
               ))}
             </div>
@@ -219,12 +221,13 @@ export default function BigCommerceGrowth() {
           <CtaStrip
             tile="square"
             title={$t("BigCommerceGrowth__t20", "Ready to Take Your Business to the")}
-            accent="Next Level?"
+            accent={$t("BigCommerceGrowth__accent", "Next Level?")}
+            tileIcon={<CmsIcon k="BigCommerceGrowth__i7" icon={ShoppingCart} className="h-12 w-12 text-white"><CartArt id="cta2" className="h-12 w-12" /></CmsIcon>}
             text={$t("BigCommerceGrowth__t21", "Join thousands of successful brands building their future with BigCommerce.")}
             checks={[
-              { icon: "briefcase", label: $t("BigCommerceGrowth__t22", "No credit card required") },
-              { icon: "bolt", label: $t("BigCommerceGrowth__t23", "Setup in minutes") },
-              { icon: "clock", label: $t("BigCommerceGrowth__t24", "Cancel anytime") },
+              { icon: <CmsIcon k="BigCommerceGrowth__i4" icon={Briefcase} className="h-4 w-4"><Icon name="briefcase" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceGrowth__t22", "No credit card required") },
+              { icon: <CmsIcon k="BigCommerceGrowth__i5" icon={Zap} className="h-4 w-4"><Icon name="bolt" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceGrowth__t23", "Setup in minutes") },
+              { icon: <CmsIcon k="BigCommerceGrowth__i6" icon={Clock} className="h-4 w-4"><Icon name="clock" className="h-4 w-4" /></CmsIcon>, label: $t("BigCommerceGrowth__t24", "Cancel anytime") },
             ]}
           />
         </div>

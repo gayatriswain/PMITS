@@ -22,25 +22,22 @@ const fadeUp: Variants = {
 /* ------------------------------------------------------------------ */
 /*  Mock illustrations (built in code, no images)                      */
 /* ------------------------------------------------------------------ */
+/** Colours one line of the snippet typed in the CMS like a code editor does. */
+function paint(line: string) {
+  return line.split(/(\b(?:public|private|protected|static|class|void|var|new|return|using|namespace|async|await) |(?<=class )\w+|\b[A-Z]\w*(?=\())/).map((t, i) => {
+    const color = !(i % 2) ? "#cbd5e1" : t.endsWith(" ") ? "#7aa7ff" : /class \w*$/.test(line) ? "#7ee0d0" : "#f2c879";
+    return <span key={i} style={{ color }}>{t}</span>;
+  });
+}
+
 function BuildMock({ reduce }: { reduce: boolean }) {
   const $t = useCmsText();
-  const code = [
-    [[$t("HireAspNetBuild__t1", "public class "), "#7aa7ff"], [$t("HireAspNetBuild__t2", "Startup"), "#7ee0d0"]],
-    [["{", "#cbd5e1"]],
-    [[$t("HireAspNetBuild__t3", "  public void "), "#7aa7ff"], [$t("HireAspNetBuild__t4", "Configure"), "#f2c879"], ["(", "#cbd5e1"]],
-    [[$t("HireAspNetBuild__t5", "    IApplicationBuilder app"), "#cbd5e1"], [")", "#cbd5e1"]],
-    [["  {", "#cbd5e1"]],
-    [[$t("HireAspNetBuild__t6", "    app."), "#cbd5e1"], [$t("HireAspNetBuild__t7", "MapControllers"), "#f2c879"], ["();", "#cbd5e1"]],
-    [[$t("HireAspNetBuild__t8", "    app."), "#cbd5e1"], [$t("HireAspNetBuild__t9", "Run"), "#f2c879"], ["();", "#cbd5e1"]],
-    [["  }", "#cbd5e1"]],
-    [["}", "#cbd5e1"]],
-  ] as [string, string][][];
-
+  const code = $t("HireAspNetBuild__code", "public class Startup\n{\n  public void Configure(\n    IApplicationBuilder app)\n  {\n    app.MapControllers();\n    app.Run();\n  }\n}").split("\n");
   return (
     <div className="relative h-full w-full">
       {/* dark editor */}
       <motion.div
-        className="absolute right-2 top-0 w-[62%] rounded-xl bg-[#0f1b33] p-3 shadow-[0_24px_40px_-18px_rgba(15,27,51,0.7)]"
+        className="absolute right-0 top-0 w-[80%] rounded-xl bg-[#0f1b33] p-3 shadow-[0_24px_40px_-18px_rgba(15,27,51,0.7)]"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -52,9 +49,9 @@ function BuildMock({ reduce }: { reduce: boolean }) {
             <i className="h-1.5 w-1.5 rounded-full bg-[#ffbd2e]" />
             <i className="h-1.5 w-1.5 rounded-full bg-[#27c93f]" />
           </span>
-          <span className="text-[8px] text-slate-500">{html($t("HireAspNetBuild__t10", "C#"))}</span>
+          <span className="text-[11px] text-slate-500">{html($t("HireAspNetBuild__t10", "C#"))}</span>
         </div>
-        <pre className="font-mono text-[8.5px] leading-[1.55]">
+        <pre className="font-mono text-[11.5px] leading-[1.38]">
           {code.map((line, i) => (
             <motion.div
               key={i}
@@ -64,9 +61,7 @@ function BuildMock({ reduce }: { reduce: boolean }) {
               transition={{ duration: 0.3, delay: 0.7 + i * 0.1 }}
             >
               <span className="mr-2 select-none text-slate-600">{i + 1}</span>
-              {line.map(([t, c], k) => (
-                <span key={k} style={{ color: c }}>{t}</span>
-              ))}
+              {paint(line)}
             </motion.div>
           ))}
           {!reduce && (
@@ -89,13 +84,13 @@ function BuildMock({ reduce }: { reduce: boolean }) {
             <i className="h-1.5 w-1.5 rounded-full bg-[#ffbd2e]" />
             <i className="h-1.5 w-1.5 rounded-full bg-[#27c93f]" />
           </div>
-          <p className="text-[8px] text-slate-400">{rich($t("HireAspNetBuild__t11", "New Project"))}</p>
-          <p className="mt-1 text-[10px] font-bold" style={{ color: NAVY }}>{rich($t("HireAspNetBuild__t12", "ASP.NET Core"))}</p>
+          <p className="text-[11px] text-slate-400">{rich($t("HireAspNetBuild__t11", "New Project"))}</p>
+          <p className="mt-1 text-[13px] font-bold" style={{ color: NAVY }}>{rich($t("HireAspNetBuild__t12", "ASP.NET Core"))}</p>
           <div className="mt-2 grid grid-cols-2 gap-1.5">
-            <i className="h-8 rounded bg-slate-100" />
-            <i className="h-8 rounded bg-slate-100" />
+            <i className="h-4 rounded bg-slate-100" />
+            <i className="h-4 rounded bg-slate-100" />
           </div>
-          <span className="ml-auto mt-2 block w-fit rounded px-2 py-1 text-[8px] font-semibold text-white" style={{ background: TEAL }}>{html($t("HireAspNetBuild__t13", "Launch"))}</span>
+          <span className="ml-auto mt-2 block w-fit rounded px-2 py-1 text-[11px] font-semibold text-white" style={{ background: TEAL }}>{html($t("HireAspNetBuild__t13", "Launch"))}</span>
         </motion.div>
       </motion.div>
 
@@ -108,11 +103,11 @@ function BuildMock({ reduce }: { reduce: boolean }) {
         transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.9 }}
       >
         <motion.span
-          className="grid h-[58px] w-[58px] place-items-center rounded-xl bg-gradient-to-br from-[#6b5ce7] to-[#4a3bb8] text-[15px] font-extrabold tracking-tight text-white"
+          className="grid h-[58px] w-[58px] place-items-center overflow-hidden rounded-xl"
           animate={reduce ? undefined : { y: [0, -5, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          {html($t("HireAspNetBuild__t14", ".NET"))}</motion.span>
+          <img src={$t("HireAspNetBuild__netLogo", "/aspnet/tech/dotnet-tile.svg")} alt=".NET" className="h-full w-full object-contain" /></motion.span>
       </motion.div>
     </div>
   );
@@ -125,7 +120,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
     <div className="relative h-full w-full">
       {/* dashboard window */}
       <motion.div
-        className="absolute left-[4%] right-[2%] top-3 h-[150px] rounded-xl border border-slate-200 bg-white p-3 shadow-[0_22px_38px_-20px_rgba(22,38,77,0.45)]"
+        className="absolute left-[4%] right-[2%] top-3 h-[215px] rounded-xl border border-slate-200 bg-white p-3 shadow-[0_22px_38px_-20px_rgba(22,38,77,0.45)]"
         initial={{ opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -137,15 +132,15 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
           <i className="h-1.5 w-1.5 rounded-full bg-slate-300" />
           <i className="ml-2 h-1.5 w-20 rounded bg-slate-200" />
         </div>
-        <p className="text-[10px] font-bold" style={{ color: NAVY }}>{rich($t("HireAspNetBuild__t15", "Product Dashboard"))}</p>
+        <p className="text-[13px] font-bold" style={{ color: NAVY }}>{rich($t("HireAspNetBuild__t15", "Product Dashboard"))}</p>
         <div className="relative mt-1.5 flex gap-1.5">
           {/* y-axis */}
-          <div className="flex h-[78px] flex-col justify-between pt-0.5 text-[6.5px] leading-none text-slate-300">
+          <div className="flex h-[140px] flex-col justify-between pt-0.5 text-[9.5px] leading-none text-slate-300">
             {[100, 80, 60, 40, 20].map((n) => (
               <span key={n}>{n}</span>
             ))}
           </div>
-          <svg viewBox="0 0 220 70" className="h-[78px] flex-1" fill="none" preserveAspectRatio="none" aria-hidden>
+          <svg viewBox="0 0 220 70" className="h-[140px] flex-1" fill="none" preserveAspectRatio="none" aria-hidden>
             <defs>
               <linearGradient id="extArea2" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor={TEAL} stopOpacity="0.22" />
@@ -179,7 +174,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
 
       {/* + Add Feature, hanging off the top-right corner */}
       <motion.span
-        className="absolute -top-1 right-[-4px] flex items-center gap-1 rounded-md px-3 py-2 text-[9.5px] font-semibold text-white shadow-[0_12px_22px_-8px_rgba(13,138,145,0.7)]"
+        className="absolute -top-1 right-[-4px] flex items-center gap-1 rounded-md px-3 py-2 text-[12.5px] font-semibold text-white shadow-[0_12px_22px_-8px_rgba(13,138,145,0.7)]"
         style={{ background: TEAL }}
         initial={{ opacity: 0, x: 12 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -190,7 +185,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
 
       {/* chips sit on the lower part of the dashboard */}
       <motion.div
-        className="absolute bottom-[26px] left-[10%] flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 shadow-[0_16px_28px_-14px_rgba(22,38,77,0.5)]"
+        className="absolute bottom-[30px] left-[1%] flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 shadow-[0_16px_28px_-14px_rgba(22,38,77,0.5)]"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -198,11 +193,11 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
       >
         <motion.span className="flex items-center gap-2.5" animate={reduce ? undefined : { y: [0, -4, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
           <CmsIcon k="HireAspNetBuild__i2" icon={Braces} className="h-5 w-5" style={{ color: TEAL }} />
-          <span className="text-[8.5px] leading-tight text-slate-500">{rich($t("HireAspNetBuild__t17m", "<b class=\"block text-[9.5px] text-[#16264d]\">New Module</b>Integration"))}</span>
+          <span className="text-[11.5px] leading-tight text-slate-500">{rich($t("HireAspNetBuild__t17m", "<b class=\"block text-[9.5px] text-[#16264d]\">New Module</b>Integration"))}</span>
         </motion.span>
       </motion.div>
       <motion.div
-        className="absolute bottom-[14px] left-[50%] flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 shadow-[0_16px_28px_-14px_rgba(22,38,77,0.5)]"
+        className="absolute bottom-[8px] left-[42%] flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 shadow-[0_16px_28px_-14px_rgba(22,38,77,0.5)]"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -210,7 +205,7 @@ function ExtendMock({ reduce }: { reduce: boolean }) {
       >
         <motion.span className="flex items-center gap-2.5" animate={reduce ? undefined : { y: [0, 4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
           <CmsIcon k="HireAspNetBuild__i3" icon={Database} className="h-5 w-5" style={{ color: TEAL }} />
-          <span className="text-[8.5px] leading-tight text-slate-500">{rich($t("HireAspNetBuild__t19m", "<b class=\"block text-[9.5px] text-[#16264d]\">API</b>Connection"))}</span>
+          <span className="text-[11.5px] leading-tight text-slate-500">{rich($t("HireAspNetBuild__t19m", "<b class=\"block text-[9.5px] text-[#16264d]\">API</b>Connection"))}</span>
         </motion.span>
       </motion.div>
 
@@ -250,14 +245,14 @@ function ModernizeMock({ reduce }: { reduce: boolean }) {
       </svg>
 
       <motion.div
-        className="absolute left-0 top-0 w-[60%] rounded-lg bg-[#0f1a30] p-3.5 text-white shadow-[0_24px_40px_-18px_rgba(15,27,51,0.8)]"
+        className="absolute left-0 top-0 z-10 w-[60%] rounded-lg bg-[#0f1a30] p-3.5 text-white shadow-[0_24px_40px_-18px_rgba(15,27,51,0.8)]"
         initial={{ opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
       >
-        <p className="text-[11px] font-semibold">{rich($t("HireAspNetBuild__t21", "Legacy System"))}</p>
-        <p className="mt-2 text-[9px] text-slate-300">{rich($t("HireAspNetBuild__t22", ".NET Framework"))}</p>
+        <p className="text-[14px] font-semibold">{rich($t("HireAspNetBuild__t21", "Legacy System"))}</p>
+        <p className="mt-2 text-[12px] text-slate-300">{rich($t("HireAspNetBuild__t22", ".NET Framework"))}</p>
         <span className="mt-2 block h-[5px] overflow-hidden rounded-full bg-white/15">
           <motion.span
             className="block h-full rounded-full bg-gradient-to-r from-[#3d9be0] to-[#5fd0e6]"
@@ -267,7 +262,9 @@ function ModernizeMock({ reduce }: { reduce: boolean }) {
             transition={{ duration: 1.4, delay: 0.8, ease: EASE }}
           />
         </span>
-        <p className="mt-2 flex justify-between text-[7.5px] text-slate-400">{rich($t("HireAspNetBuild__t23m", "<span>Slow</span><span>Heavy</span><span class=\"text-right leading-tight\">Hard to<br>Scale</span>"))}</p>
+        <p className="mt-2 flex justify-between text-[10.5px] text-slate-400">{$t("HireAspNetBuild__legacyWords", "Slow\nHeavy\nHard to Scale").split("\n").map((w, i, all) => (
+            <span key={i} className={i && i === all.length - 1 ? "max-w-[42px] text-right leading-tight" : ""}>{w}</span>
+          ))}</p>
       </motion.div>
 
       <motion.div
@@ -278,8 +275,8 @@ function ModernizeMock({ reduce }: { reduce: boolean }) {
         transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
       >
         <motion.div animate={reduce ? undefined : { y: [0, -4, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}>
-          <p className="text-[9.5px] text-slate-500">{rich($t("HireAspNetBuild__t27", "Modernized with"))}</p>
-          <p className="text-small font-extrabold" style={{ color: NAVY }}>{rich($t("HireAspNetBuild__t28", "ASP.NET Core"))}</p>
+          <p className="text-[12.5px] text-slate-500">{rich($t("HireAspNetBuild__t27", "Modernized with"))}</p>
+          <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] font-extrabold" style={{ color: NAVY }}>{rich($t("HireAspNetBuild__t28", "ASP.NET Core"))}</p>
           <motion.span
             className="relative mx-auto mt-3 grid h-11 w-11 place-items-center rounded-full text-white"
             style={{ background: "linear-gradient(145deg,#0f9aa0,#0b6f78)" }}
@@ -291,7 +288,7 @@ function ModernizeMock({ reduce }: { reduce: boolean }) {
             {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full opacity-25" style={{ background: TEAL }} />}
             <CmsIcon k="HireAspNetBuild__i5" icon={Check} className="relative h-6 w-6" strokeWidth={3} />
           </motion.span>
-          <p className="mt-3 text-[9px] text-slate-500">{rich($t("HireAspNetBuild__t29", "Faster. Secure. Scalable."))}</p>
+          <p className="mt-3 text-[12px] text-slate-500">{rich($t("HireAspNetBuild__t29", "Faster. Secure. Scalable."))}</p>
         </motion.div>
       </motion.div>
     </div>
@@ -351,7 +348,7 @@ export default function HireAspNetBuild() {
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ header ------------------------------ */}
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mx-auto max-w-[720px] text-center">
-          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
+          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[14px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
             <i aria-hidden className="h-px w-8 bg-[#0d8a91]/45 sm:w-14" />
             {rich($t("HireAspNetBuild__t30", "Built around your goals"))}<i aria-hidden className="h-px w-8 bg-[#0d8a91]/45 sm:w-14" />
           </motion.p>
@@ -373,7 +370,7 @@ export default function HireAspNetBuild() {
         </motion.div>
 
         {/* ------------------------------ cards ------------------------------ */}
-        <ul className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-12">
+        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-12 xl:grid-cols-3">
           {CARDS.map((c, i) => {
             const Icon = c.icon;
             return (
@@ -383,13 +380,13 @@ export default function HireAspNetBuild() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.8, delay: 0.12 * i, ease: EASE }}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white bg-white/80 p-6 shadow-[0_26px_50px_-34px_rgba(22,38,77,0.45)] backdrop-blur-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[0_34px_60px_-30px_rgba(13,138,145,0.5)]"
+                className="group relative flex flex-col overflow-hidden md:max-xl:last:col-span-2 md:max-xl:last:items-center md:max-xl:last:text-center rounded-2xl border border-white bg-white/80 p-6 shadow-[0_26px_50px_-34px_rgba(22,38,77,0.45)] backdrop-blur-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[0_34px_60px_-30px_rgba(13,138,145,0.5)]"
               >
                 {/* dotted accent */}
                 <span aria-hidden className="pointer-events-none absolute bottom-24 left-4 h-24 w-12 opacity-50 [background-image:radial-gradient(#9ed6da_1.1px,transparent_1.3px)] [background-size:11px_11px]" />
 
                 <div className="flex items-center gap-3.5">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#bfe3e6] bg-white text-[13px] font-semibold text-[#0d8a91] transition-colors duration-300 group-hover:bg-[#0d8a91] group-hover:text-white">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#bfe3e6] bg-white text-[16px] font-semibold text-[#0d8a91] transition-colors duration-300 group-hover:bg-[#0d8a91] group-hover:text-white">
                     {c.num}
                   </span>
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-[#16264d] shadow-[0_10px_22px_-10px_rgba(22,38,77,0.4)] ring-1 ring-slate-100 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-3">
@@ -398,10 +395,10 @@ export default function HireAspNetBuild() {
                   <h3 className={`text-h5 ${display.className} font-bold tracking-[-0.01em]`} style={{ color: NAVY }}>{c.title}</h3>
                 </div>
 
-                <p className="text-small mt-5 font-semibold" style={{ color: TEAL }}>{c.q}</p>
-                <p className="text-caption mt-2 max-w-[300px] text-slate-600">{c.text}</p>
+                <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] mt-5 font-semibold" style={{ color: TEAL }}>{c.q}</p>
+                <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-2 max-w-[300px] text-slate-600">{c.text}</p>
 
-                <div className="relative mt-5 h-[220px] sm:h-[230px]">
+                <div className="relative mt-5 mx-auto h-[300px] w-full max-w-[420px]">
                   <c.Mock reduce={reduce} />
                 </div>
               </motion.li>
@@ -415,7 +412,7 @@ export default function HireAspNetBuild() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-30px" }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="mt-6 grid items-center gap-5 rounded-2xl border border-white bg-white/90 p-5 shadow-[0_22px_50px_-34px_rgba(22,38,77,0.4)] lg:grid-cols-[1.1fr_1.6fr] lg:gap-8 lg:px-7"
+          className="mt-6 grid items-center gap-5 rounded-2xl border border-white bg-white/90 p-5 shadow-[0_22px_50px_-34px_rgba(22,38,77,0.4)] xl:grid-cols-[1.1fr_1.6fr] xl:gap-8 xl:px-7"
         >
           <div className="flex items-center gap-4">
             <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#e2f2f3]" style={{ color: TEAL }}>
@@ -423,13 +420,13 @@ export default function HireAspNetBuild() {
               <CmsIcon k="HireAspNetBuild__i6" icon={Target} className="relative h-7 w-7" strokeWidth={1.6} />
             </span>
             <div>
-              <h3 className="text-[15px] font-bold" style={{ color: NAVY }}>{html($t("HireAspNetBuild__t34", "Focused on your success"))}</h3>
-              <p className="text-caption mt-1 max-w-[300px] text-slate-500">
+              <h3 className="text-[18px] font-bold" style={{ color: NAVY }}>{html($t("HireAspNetBuild__t34", "Focused on your success"))}</h3>
+              <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-1 max-w-[300px] text-slate-500">
                 {rich($t("HireAspNetBuild__t35", "We align the right ASP.NET expertise with your business goals to deliver measurable impact, faster."))}</p>
             </div>
           </div>
 
-          <ul className="grid grid-cols-2 gap-4 border-slate-200 sm:grid-cols-4 lg:border-l lg:pl-8">
+          <ul className="grid grid-cols-2 gap-4 border-slate-200 sm:grid-cols-4 xl:border-l xl:pl-8">
             {PROMISES.map((p, i) => {
               const Icon = p.icon;
               return (
@@ -444,8 +441,8 @@ export default function HireAspNetBuild() {
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e2f2f3] text-[#0d8a91] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0d8a91] group-hover:text-white">
                     <Icon className="h-5 w-5" strokeWidth={1.7} />
                   </span>
-                  <span className="text-[12px] leading-tight text-slate-500">
-                    <b className="block text-[13px] font-bold" style={{ color: NAVY }}>{p.a}</b>
+                  <span className="text-[15px] leading-tight text-slate-500">
+                    <b className="block text-[16px] font-bold" style={{ color: NAVY }}>{p.a}</b>
                     {p.b}
                   </span>
                 </motion.li>

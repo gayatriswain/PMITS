@@ -1,4 +1,6 @@
 "use client";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { ChevronLeft, ChevronRight, Search, ShoppingCart, ArrowRight, Headphones, X, Check, ArrowUp, ChartLine, Trophy, Calendar, Handshake } from "lucide-react";
 import React, { useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
@@ -166,7 +168,7 @@ export default function EcommerceSeoResults() {
   } satisfies ChartConfig;
 
   return (
-    <section className="pt-8 pb-10 sm:pb-24 bg-slate-50 relative overflow-hidden">
+    <section className="pt-8 pb-8 sm:pb-14 bg-slate-50 relative overflow-hidden">
       <div className="max-w-[1640px] mx-auto relative z-10 px-5">
         
         {/* Header */}
@@ -174,7 +176,7 @@ export default function EcommerceSeoResults() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-4xl mx-auto mb-8 sm:mb-16"
+          className="text-center max-w-4xl mx-auto mb-8 sm:mb-10"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px bg-slate-300 w-12"></div>
@@ -191,10 +193,10 @@ export default function EcommerceSeoResults() {
         <div className="relative">
           {/* Navigation Arrows */}
           <div onClick={prevSlide} className="absolute top-1/2 -left-6 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg border border-slate-100 flex items-center justify-center z-20 cursor-pointer hover:bg-slate-50 transition-colors hidden xl:flex">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#132a43" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <CmsIcon k="EcommerceSeoResults__ic1" icon={ChevronLeft} size={24} strokeWidth={2} color="#132a43" />
           </div>
           <div onClick={nextSlide} className="absolute top-1/2 -right-6 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg border border-slate-100 flex items-center justify-center z-20 cursor-pointer hover:bg-slate-50 transition-colors hidden xl:flex">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#132a43" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            <CmsIcon k="EcommerceSeoResults__ic2" icon={ChevronRight} size={24} strokeWidth={2} color="#132a43" />
           </div>
 
           <motion.div 
@@ -227,8 +229,8 @@ export default function EcommerceSeoResults() {
                         <span className="hover:text-white cursor-pointer transition-colors">{html($t("EcommerceSeoResults__t11", "Support"))}</span>
                       </div>
                       <div className="flex gap-3 text-slate-400 shrink-0">
-                        <svg className="cursor-pointer hover:text-white transition-colors" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <svg className="cursor-pointer hover:text-white transition-colors" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic3" icon={Search} size={16} className="cursor-pointer hover:text-white transition-colors" strokeWidth={2} />
+                        <CmsIcon k="EcommerceSeoResults__ic4" icon={ShoppingCart} size={16} className="cursor-pointer hover:text-white transition-colors" strokeWidth={2} />
                       </div>
                     </div>
                     
@@ -236,13 +238,13 @@ export default function EcommerceSeoResults() {
                       <h3 className="text-h4 font-bold mb-4" dangerouslySetInnerHTML={{ __html: currentData.headline.replace('.', '.<br/>') }}></h3>
                       <p className="text-small text-slate-400 mb-6">{currentData.subHeadline}</p>
                       <button className="bg-white text-black px-6 py-2.5 rounded-full text-[13px] font-bold flex items-center gap-2 hover:bg-slate-200 transition-colors">
-                        {html($t("EcommerceSeoResults__t12", "SHOP NOW "))}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        {html($t("EcommerceSeoResults__t12", "SHOP NOW "))}<CmsIcon k="EcommerceSeoResults__ic5" icon={ArrowRight} size={14} strokeWidth={2} />
                       </button>
                     </div>
 
                     <div className="absolute bottom-6 left-6 z-10">
                       <div className="bg-white text-black px-3 py-1.5 rounded flex items-center gap-2 text-[11px] font-bold tracking-wider">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic6" icon={Headphones} size={14} strokeWidth={2.5} />
                         {currentData.tag}
                       </div>
                     </div>
@@ -266,7 +268,7 @@ export default function EcommerceSeoResults() {
                   <div className="space-y-6">
                     <div className="flex gap-4 items-start">
                       <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dc2626" strokeWidth="3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic7" icon={X} size={12} strokeWidth={3} color="#dc2626" />
                       </div>
                       <div>
                         <h4 className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t13", "The Challenge"))}</h4>
@@ -275,7 +277,7 @@ export default function EcommerceSeoResults() {
                     </div>
                     <div className="flex gap-4 items-start">
                       <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic8" icon={Check} size={14} strokeWidth={3} color="#059669" />
                       </div>
                       <div>
                         <h4 className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t14", "Our Approach"))}</h4>
@@ -284,7 +286,7 @@ export default function EcommerceSeoResults() {
                     </div>
                     <div className="flex gap-4 items-start">
                       <div className="w-6 h-6 rounded-full bg-teal-100 flex items-center justify-center shrink-0 mt-0.5">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="3"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic9" icon={ArrowUp} size={14} strokeWidth={3} color="#0d9488" />
                       </div>
                       <div>
                         <h4 className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t15", "The Outcome"))}</h4>
@@ -305,7 +307,7 @@ export default function EcommerceSeoResults() {
                       <div className="text-[12px] text-slate-400">{html($t("EcommerceSeoResults__t18", "visits / month"))}</div>
                     </div>
                     <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full border border-slate-200 flex items-center justify-center">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                      <CmsIcon k="EcommerceSeoResults__ic10" icon={ArrowRight} size={18} strokeWidth={2} />
                     </div>
                     <div>
                       <div className="text-[11px] font-semibold text-teal-600 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t19", "After SEO"))}</div>
@@ -390,7 +392,7 @@ export default function EcommerceSeoResults() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 xl:gap-3">
                     <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
                       <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic11" icon={ChartLine} size={18} strokeWidth={2} color="#0f766e" />
                       </div>
                       <div className="text-left">
                         <div className="font-bold text-[#0f766e] text-[18px] xl:text-[20px] leading-none mb-1">{currentData.revIncrease}</div>
@@ -399,7 +401,7 @@ export default function EcommerceSeoResults() {
                     </div>
                     <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
                       <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic12" icon={ShoppingCart} size={18} strokeWidth={2} color="#0f766e" />
                       </div>
                       <div className="text-left">
                         <div className="font-bold text-[#0f766e] text-[18px] xl:text-[20px] leading-none mb-1">{currentData.transIncrease}</div>
@@ -408,7 +410,7 @@ export default function EcommerceSeoResults() {
                     </div>
                     <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
                       <div className="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        <CmsIcon k="EcommerceSeoResults__ic13" icon={Trophy} size={18} strokeWidth={2} color="#0f766e" />
                       </div>
                       <div className="text-left">
                         <div className="font-bold text-[#0f766e] text-[18px] xl:text-[20px] leading-none mb-1">{currentData.rankIncrease}</div>
@@ -450,7 +452,7 @@ export default function EcommerceSeoResults() {
                 {/* Duration */}
                 <div className="flex items-center gap-3 lg:px-8 shrink-0">
                   <div className="w-10 h-10 rounded-full bg-[#ecfdf5] flex items-center justify-center shrink-0">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                    <CmsIcon k="EcommerceSeoResults__ic14" icon={Calendar} size={18} strokeWidth={2} color="#0f766e" />
                   </div>
                   <div>
                     <div className="text-[9px] font-bold text-[#0f766e] uppercase tracking-widest mb-1">{html($t("EcommerceSeoResults__t31", "Duration"))}</div>
@@ -464,7 +466,7 @@ export default function EcommerceSeoResults() {
                 {/* Industry */}
                 <div className="flex items-center gap-3 lg:pl-8 shrink-0">
                   <div className="w-10 h-10 rounded-full bg-[#ecfdf5] flex items-center justify-center shrink-0">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2"><path d="m15 5 4 4"/><path d="M13 14 8.5 9.5a2.12 2.12 0 0 0-3 0l-1 1a2.12 2.12 0 0 0 0 3l4.5 4.5a2.12 2.12 0 0 0 3 0l1-1a2.12 2.12 0 0 0 0-3Z"/><path d="M17.5 15 15 17.5a2.12 2.12 0 0 1-3 0l-6-6"/><path d="M17.5 15 22 10.5a2.12 2.12 0 0 0 0-3l-1-1a2.12 2.12 0 0 0-3 0L13.5 11"/></svg>
+                    <CmsIcon k="EcommerceSeoResults__ic15" icon={Handshake} size={18} strokeWidth={2} color="#0f766e" />
                   </div>
                   <div>
                     <div className="text-[9px] font-bold text-[#0f766e] uppercase tracking-widest mb-1">{html($t("EcommerceSeoResults__t32", "Industry"))}</div>
@@ -508,7 +510,7 @@ export default function EcommerceSeoResults() {
           
           <div className="flex items-center gap-4 sm:gap-6 relative z-10">
             <div className="w-14 h-14 rounded-full border border-teal-500/50 flex items-center justify-center shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <CmsIcon k="EcommerceSeoResults__ic16" icon={ChartLine} size={24} strokeWidth={2} />
             </div>
             <div>
               <h4 className="text-h6 text-white font-bold mb-1">{html($t("EcommerceSeoResults__t39", "Your store can be next."))}</h4>
@@ -517,7 +519,7 @@ export default function EcommerceSeoResults() {
           </div>
           
           <Link href={$t("EcommerceSeoResults__u1", "/contact")} className="mt-5 md:mt-0 w-full justify-center sm:w-auto relative z-10 bg-white text-teal-900 px-5 sm:px-8 py-3.5 rounded-xl font-bold text-sm flex items-center gap-3 hover:bg-slate-50 transition-colors shadow-sm">
-            {$t("EcommerceSeoResults__t41", "Get My Free SEO Strategy ")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            {$t("EcommerceSeoResults__t41", "Get My Free SEO Strategy ")}<CmsIcon k="EcommerceSeoResults__ic17" icon={ArrowRight} size={16} strokeWidth={2} />
           </Link>
         </motion.div>
 

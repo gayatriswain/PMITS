@@ -6,12 +6,15 @@ import { motion } from "framer-motion";
 import Container from "../shared/Container";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
+import { ArrowRight, ArrowUpRight, Gauge, Headset, MessageSquare, Move, Puzzle, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 
 interface FeatureCard {
   id: string;
   title: string;
   desc: string;
   icon: React.ReactNode;
+  Icon: LucideIcon;
 }
 
 const features__cms: FeatureCard[] = [
@@ -19,6 +22,7 @@ const features__cms: FeatureCard[] = [
     id: "secure",
     title: "Secure",
     desc: "Security-first applications built to protect your data and your users.",
+    Icon: ShieldCheck,
     icon: (
       // Shield with Checkmark
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -31,6 +35,7 @@ const features__cms: FeatureCard[] = [
     id: "performance",
     title: "High Performance",
     desc: "Optimized code and architecture for speed, stability and scale.",
+    Icon: Gauge,
     icon: (
       // Speedometer Gauge
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -44,6 +49,7 @@ const features__cms: FeatureCard[] = [
     id: "custom",
     title: "Custom Built",
     desc: "Tailored solutions built around your business goals and workflows.",
+    Icon: Puzzle,
     icon: (
       // Puzzle Piece
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -55,6 +61,7 @@ const features__cms: FeatureCard[] = [
     id: "scalable",
     title: "Scalable",
     desc: "Built to grow with your business without limits or rework.",
+    Icon: Move,
     icon: (
       // 4-Way Expand Arrows
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -69,6 +76,7 @@ const features__cms: FeatureCard[] = [
     id: "support",
     title: "Reliable Support",
     desc: "Ongoing maintenance and support whenever you need us.",
+    Icon: Headset,
     icon: (
       // Headset / Customer Support Agent
       <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -129,7 +137,7 @@ export default function HireCorePhpWhyItMatters() {
                   animate={{ y: [0, -2.5, 0] }}
                   transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
                 >
-                  {f.icon}
+                  <ArtIcon icon={f.Icon} art={f.icon} className="w-7 h-7 text-[#0f6f78]" />
                 </motion.span>
               </div>
 
@@ -170,10 +178,12 @@ export default function HireCorePhpWhyItMatters() {
               animate={{ boxShadow: ["0 0 14px rgba(45,212,191,0.35)", "0 0 28px rgba(45,212,191,0.6)", "0 0 14px rgba(45,212,191,0.35)"] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              <CmsIcon k="HireCorePhpWhyItMatters__bannerIcon" icon={ArrowRight} className="w-5 h-5">
+                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </CmsIcon>
             </motion.span>
             <div className="text-left text-[19px] font-semibold leading-snug text-white">{rich($t("HireCorePhpWhyItMatters__t6m", "Let's build something<br><span class=\"text-[#3fd6cf]\">powerful</span> together."))}</div>
           </div>
@@ -183,20 +193,22 @@ export default function HireCorePhpWhyItMatters() {
               href={$t("HireCorePhpWhyItMatters__t8", "#contact")}
               className="group inline-flex items-center justify-center gap-3 h-[48px] px-8 rounded-lg bg-white text-[#0f6f78] text-[13.5px] font-semibold shadow-lg hover:shadow-xl transition whitespace-nowrap"
             >
-              {$t("HireCorePhpWhyItMatters__t9", "Hire Core PHP Developers")}<svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              {$t("HireCorePhpWhyItMatters__t9", "Hire Core PHP Developers")}<CmsIcon k="HireCorePhpWhyItMatters__hireIcon" icon={ArrowUpRight} className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
+              </svg></CmsIcon>
             </Link>
             <Link
               href={$t("HireCorePhpWhyItMatters__t10", "#contact")}
               className="inline-flex items-center justify-center gap-2.5 h-[48px] px-7 rounded-lg border border-white/25 text-white text-[13.5px] font-medium hover:bg-white/10 transition whitespace-nowrap"
             >
-              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-              {$t("HireCorePhpWhyItMatters__t11", "Talk to an Expert")}<svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <CmsIcon k="HireCorePhpWhyItMatters__talkIcon" icon={ArrowUpRight} className="w-4 h-4">
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </CmsIcon>
+              {$t("HireCorePhpWhyItMatters__t11", "Talk to an Expert")}<CmsIcon k="HireCorePhpWhyItMatters__talkChatIcon" icon={MessageSquare} className="w-4 h-4"><svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
+              </svg></CmsIcon>
             </Link>
           </div>
         </motion.div>

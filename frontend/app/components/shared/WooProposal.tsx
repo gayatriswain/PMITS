@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import Container from "./Container";
 import { Plant } from "./WooWhyHire";
+import { ChevronRight, CircleCheck, Clock, FileText, Lock, Mail, MapPin, PenLine, Phone, Rocket, Send, SendHorizontal, ShieldCheck, Target, User, Users } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
@@ -137,10 +139,10 @@ const CheckCircleIcon = ({ size = 52, color = "#5eead4" }: IconProps) => (
 );
 
 const BENEFITS__cms = [
-  { Icon: TargetIcon, bg: "#e6f6f4", title: "Tailored for You", desc: "A custom strategy aligned with your goals." },
-  { Icon: RocketIcon, bg: "#f1ebfa", title: "Actionable & Clear", desc: "No fluff, just a clear plan that delivers results." },
-  { Icon: ShieldIcon, bg: "#fdf3e3", title: "100% Confidential", desc: "Your information is safe with us." },
-  { Icon: ClockIcon, bg: "#e8f0fe", title: "Fast Response", desc: "We'll get back to you within 24 hours." },
+  { Icon: Target, Art: TargetIcon, bg: "#e6f6f4", color: "#0d9488", title: "Tailored for You", desc: "A custom strategy aligned with your goals." },
+  { Icon: Rocket, Art: RocketIcon, bg: "#f1ebfa", color: "#7f54b3", title: "Actionable & Clear", desc: "No fluff, just a clear plan that delivers results." },
+  { Icon: ShieldCheck, Art: ShieldIcon, bg: "#fdf3e3", color: "#d97706", title: "100% Confidential", desc: "Your information is safe with us." },
+  { Icon: Clock, Art: ClockIcon, bg: "#e8f0fe", color: "#2563eb", title: "Fast Response", desc: "We'll get back to you within 24 hours." },
 ];
 
 /* ---------- Left illustration: clipboard, envelope, plant, plane, trusted card ---------- */
@@ -211,7 +213,7 @@ function ProposalIllustration() {
         transition={{ duration: 0.6, ease: EASE, delay: 0.5 }}
         className="absolute bottom-[10px] left-[212px] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_22px_40px_-18px_rgba(15,40,60,0.45)] ring-1 ring-slate-100"
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50"><PeopleIcon /></span>
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50"><CmsIcon k="WooProposal__trustedIcon" icon={Users} className="h-[20px] w-[20px]" color="#0d9488"><PeopleIcon /></CmsIcon></span>
         <div className="leading-tight">
           <p className="text-[10.5px] text-slate-500">{rich($t("WooProposal__t2", "Trusted by"))}</p>
           <p className="text-body font-extrabold" style={{ color: NAVY }}>{rich($t("WooProposal__t3", "100+"))}</p>
@@ -339,7 +341,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
 
       <div className="text-center">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-teal-300/30 bg-teal-300/10">
-          <DocIcon />
+          <CmsIcon k="WooProposal__formIcon" icon={FileText} className="h-[22px] w-[22px]" color="#5eead4"><DocIcon /></CmsIcon>
         </span>
         <h3 className="text-h4 mt-4 font-bold text-white">{html($t("WooProposal__t5", "Let's Build Something"))}</h3>
         <p className={`${caveat.className} relative mx-auto -mt-1 inline-block text-[36px] sm:text-[42px] font-bold leading-tight text-teal-300`}>
@@ -357,7 +359,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
           className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-teal-300/20 bg-white/[0.04] px-6 py-12 text-center"
           role="status"
         >
-          <CheckCircleIcon />
+          <CmsIcon k="WooProposal__successIcon" icon={CircleCheck} className="h-[52px] w-[52px]" color="#5eead4"><CheckCircleIcon /></CmsIcon>
           <p className="text-body font-bold text-white">{rich($t("WooProposal__t7", "Thank you! Your request is in."))}</p>
           <p className="text-small max-w-sm text-slate-300">
             {rich($t("WooProposal__t8", "Our experts will review your details and send your free proposal within 24 hours."))}</p>
@@ -369,16 +371,16 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
           <input type="text" name="pm_trap_field" tabIndex={-1} autoComplete="new-password" className="hidden" aria-hidden />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
-            <Field id={`${fieldPrefix}-firstName`} icon={<UserIcon />} error={show("firstName")}>
+            <Field id={`${fieldPrefix}-firstName`} icon={<CmsIcon k="WooProposal__firstNameIcon" icon={User} className="h-4 w-4" color="#9fb9b6"><UserIcon /></CmsIcon>} error={show("firstName")}>
               <input {...bind("firstName")} autoComplete="given-name" placeholder={$t("WooProposal__t10", "First Name*")} className={input} />
             </Field>
-            <Field id={`${fieldPrefix}-lastName`} icon={<UserIcon />} error={show("lastName")}>
+            <Field id={`${fieldPrefix}-lastName`} icon={<CmsIcon k="WooProposal__lastNameIcon" icon={User} className="h-4 w-4" color="#9fb9b6"><UserIcon /></CmsIcon>} error={show("lastName")}>
               <input {...bind("lastName")} autoComplete="family-name" placeholder={$t("WooProposal__t11", "Last Name*")} className={input} />
             </Field>
-            <Field id={`${fieldPrefix}-email`} icon={<MailIcon />} error={show("email")}>
+            <Field id={`${fieldPrefix}-email`} icon={<CmsIcon k="WooProposal__emailIcon" icon={Mail} className="h-[16px] w-[16px]" color="#9fb9b6"><MailIcon /></CmsIcon>} error={show("email")}>
               <input {...bind("email")} type="email" autoComplete="email" placeholder={$t("WooProposal__t12", "Business Email*")} className={input} />
             </Field>
-            <Field id={`${fieldPrefix}-phone`} icon={<PhoneIcon />} error={show("phone")}>
+            <Field id={`${fieldPrefix}-phone`} icon={<CmsIcon k="WooProposal__phoneIcon" icon={Phone} className="h-[16px] w-[16px]" color="#9fb9b6"><PhoneIcon /></CmsIcon>} error={show("phone")}>
               <span className="relative block w-full">
                 <input {...bind("phone")} type="tel" autoComplete="tel" aria-label="Phone Number (with country code)" className={`${input} peer`} />
                 {/* two-line placeholder (a native one can't wrap), hidden once there's a value */}
@@ -388,7 +390,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
               </span>
             </Field>
             <div className="sm:col-span-2">
-              <Field id={`${fieldPrefix}-location`} icon={<PinIcon />} error={show("location")}>
+              <Field id={`${fieldPrefix}-location`} icon={<CmsIcon k="WooProposal__locationIcon" icon={MapPin} className="h-[16px] w-[16px]" color="#9fb9b6"><PinIcon /></CmsIcon>} error={show("location")}>
                 <input {...bind("location")} autoComplete="address-level2" placeholder={$t("WooProposal__t15", "Your Location*")} className={input} />
               </Field>
             </div>
@@ -398,7 +400,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
                   show("message") ? "border-red-400/80" : "border-white/15 focus-within:border-teal-300/70"
                 }`}
               >
-                <span className="shrink-0 pt-0.5"><PenIcon /></span>
+                <span className="shrink-0 pt-0.5"><CmsIcon k="WooProposal__messageIcon" icon={PenLine} className="h-[16px] w-[16px]" color="#9fb9b6"><PenIcon /></CmsIcon></span>
                 <textarea
                   {...bind("message")}
                   rows={4}
@@ -435,16 +437,16 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
                 {$t("WooProposal__t18", "Sending...")}</>
             ) : (
               <>
-                <SendIcon />
+                <CmsIcon k="WooProposal__sendIcon" icon={SendHorizontal} className="h-[20px] w-[20px]" color="#fff"><SendIcon /></CmsIcon>
                 {$t("WooProposal__t19", "Send My Free Proposal")}</>
             )}
             <span className="absolute right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#0b2a2a] transition-transform group-hover:translate-x-0.5">
-              <ChevronIcon />
+              <CmsIcon k="WooProposal__sendArrowIcon" icon={ChevronRight} className="h-[16px] w-[16px]" color="#fff"><ChevronIcon /></CmsIcon>
             </span>
           </button>
 
           <p className="text-caption mt-4 flex items-center justify-center gap-2 text-slate-300">
-            <LockIcon /> {rich($t("WooProposal__t20", "We respect your privacy. Your information is safe with us."))}</p>
+            <CmsIcon k="WooProposal__privacyIcon" icon={Lock} className="h-[13px] w-[13px]" color="#9fb9b6"><LockIcon /></CmsIcon> {rich($t("WooProposal__t20", "We respect your privacy. Your information is safe with us."))}</p>
         </form>
       )}
     </div>
@@ -474,7 +476,7 @@ export default function WooProposal({
               className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] shadow-sm"
               style={{ color: DEEP_TEAL }}
             >
-              <PlaneIcon /> {html($t("WooProposal__t21", "Let's turn your idea into reality"))}</motion.span>
+              <CmsIcon k="WooProposal__badgeIcon" icon={Send} className="h-[14px] w-[14px]" color="#0d9488"><PlaneIcon /></CmsIcon> {html($t("WooProposal__t21", "Let's turn your idea into reality"))}</motion.span>
             <motion.h2
               variants={fadeUp}
               className="text-h2 mt-5 font-extrabold tracking-tight"
@@ -495,7 +497,7 @@ export default function WooProposal({
               {BENEFITS.map((b) => (
                 <motion.li key={b.title} variants={fadeUp} className="flex items-center gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: b.bg }}>
-                    <b.Icon />
+                    <ArtIcon icon={b.Icon} art={<b.Art />} className="h-5 w-5" color={b.color} />
                   </span>
                   <div>
                     <p className="text-small font-bold" style={{ color: NAVY }}>{b.title}</p>

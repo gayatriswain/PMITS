@@ -4,6 +4,8 @@ import { motion, type Variants } from "framer-motion";
 import Container from "../shared/Container";
 import { useFitScale } from "../shared/useFitScale";
 import { WooBadge } from "./WooHireHero";
+import { AppWindow, ArrowRightLeft, Check, CreditCard, FileImage, Headset, Palette, Plug, Rocket, ShieldCheck, TrendingUp, Truck } from "lucide-react";
+import { ArtIcon, CmsIcon } from "@/components/cms/CmsIcon";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
@@ -134,21 +136,21 @@ const HeadsetIcon = ({ size = 34, color = DEEP_TEAL }: IconProps) => (
 );
 
 const SERVICES__cms = [
-  { Icon: MigrateIcon, title: ["Swift migration to", "WooCommerce platform"] },
-  { Icon: ThemeIcon, title: ["Theme development for", "WooCommerce platform"] },
-  { Icon: SupportIcon, title: ["Full support and maintenance", "on WooCommerce platform"] },
-  { Icon: WebAppIcon, title: ["Web application", "development"] },
-  { Icon: PsdIcon, title: ["PSD files converted to a", "fabulous WooCommerce website"] },
-  { Icon: PluginIcon, title: ["Customized plugin", "development"] },
-  { Icon: PaymentIcon, title: ["Integration of payment", "gateway into your website"] },
-  { Icon: ShippingIcon, title: ["Development of", "shipping methods"] },
+  { Icon: ArrowRightLeft, Art: MigrateIcon, title: ["Swift migration to", "WooCommerce platform"] },
+  { Icon: Palette, Art: ThemeIcon, title: ["Theme development for", "WooCommerce platform"] },
+  { Icon: Headset, Art: SupportIcon, title: ["Full support and maintenance", "on WooCommerce platform"] },
+  { Icon: AppWindow, Art: WebAppIcon, title: ["Web application", "development"] },
+  { Icon: FileImage, Art: PsdIcon, title: ["PSD files converted to a", "fabulous WooCommerce website"] },
+  { Icon: Plug, Art: PluginIcon, title: ["Customized plugin", "development"] },
+  { Icon: CreditCard, Art: PaymentIcon, title: ["Integration of payment", "gateway into your website"] },
+  { Icon: Truck, Art: ShippingIcon, title: ["Development of", "shipping methods"] },
 ];
 
 const PROMISES__cms = [
-  { Icon: ShieldIcon, title: "Secure & Reliable", desc: "Your store is in safe hands." },
-  { Icon: RocketIcon, title: "High Performance", desc: "Built for speed and growth." },
-  { Icon: GrowthIcon, title: "Scalable for Business Growth", desc: "Solutions that grow with your business." },
-  { Icon: HeadsetIcon, title: "Always Here to Support", desc: "We're here anytime you need us." },
+  { Icon: ShieldCheck, Art: ShieldIcon, title: "Secure & Reliable", desc: "Your store is in safe hands." },
+  { Icon: Rocket, Art: RocketIcon, title: "High Performance", desc: "Built for speed and growth." },
+  { Icon: TrendingUp, Art: GrowthIcon, title: "Scalable for Business Growth", desc: "Solutions that grow with your business." },
+  { Icon: Headset, Art: HeadsetIcon, title: "Always Here to Support", desc: "We're here anytime you need us." },
 ];
 
 /* ---------- Desktop diagram: 1200×540 canvas ---------- */
@@ -213,7 +215,7 @@ function ServiceItem({ i }: { i: number }) {
     <div className="flex items-center gap-4">
       <span className="group relative flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-full bg-white shadow-[0_14px_30px_-16px_rgba(15,40,60,0.4)] ring-1 ring-slate-100 transition-transform duration-300 hover:scale-105">
         <span className="absolute inset-[6px] rounded-full border border-dashed border-teal-100" />
-        <s.Icon />
+        <ArtIcon icon={s.Icon} art={<s.Art />} className="h-[30px] w-[30px]" color={DEEP_TEAL} />
       </span>
       <div>
         <p className="text-body font-extrabold" style={{ color: TEAL }}>{String(i + 1).padStart(2, "0")}</p>
@@ -319,7 +321,7 @@ function Hub() {
         className="absolute left-[72px] top-[256px] flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-[0_14px_22px_-8px_rgba(13,94,86,0.6)]"
         style={{ backgroundColor: TEAL }}
       >
-        <svg {...base(24, "#fff", 2.6)}><path d="m5 12 4.5 4.5L19 7" /></svg>
+        <CmsIcon k="WooExpertise__checkIcon" icon={Check} className="h-[24px] w-[24px]" color="#fff"><svg {...base(24, "#fff", 2.6)}><path d="m5 12 4.5 4.5L19 7" /></svg></CmsIcon>
       </motion.span>
 
       {/* stars pill */}
@@ -520,7 +522,7 @@ export default function WooExpertise() {
               variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
               className={`flex items-center gap-4 px-5 py-5 ${i > 0 ? "lg:border-l lg:border-slate-100" : ""}`}
             >
-              <p.Icon />
+              <ArtIcon icon={p.Icon} art={<p.Art />} className="h-[34px] w-[34px] shrink-0" color={DEEP_TEAL} strokeWidth={1.5} />
               <div>
                 <p className="text-small font-bold" style={{ color: DEEP_TEAL }}>{p.title}</p>
                 <p className="text-caption mt-0.5 text-slate-500">{p.desc}</p>

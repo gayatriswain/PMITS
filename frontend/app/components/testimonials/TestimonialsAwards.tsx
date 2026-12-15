@@ -157,7 +157,8 @@ export default function TestimonialsAwards() {
               alt={$t("TestimonialsAwards__t7", "A glass star trophy on a podium, with award icons round it")}
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover [mask-image:radial-gradient(ellipse_at_center,#000_55%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,#000_55%,transparent_75%)]"
+              // the oval fade, trimmed by a short soft strip on each side so no straight edge of the photo shows
+              className="object-cover [mask-composite:intersect] [mask-image:radial-gradient(ellipse_at_center,#000_64%,transparent_81%),linear-gradient(to_right,transparent,#000_9%,#000_91%,transparent),linear-gradient(to_bottom,transparent,#000_7%,#000_91%,transparent)]"
             />
             <p
               className={`${caveat.className} absolute right-[2%] top-[14%] -rotate-6 text-right text-[26px] leading-[1.05] sm:text-[32px]`}

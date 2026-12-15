@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { submitEnquiry } from '@/lib/forms';
 import Honeypot from '@/components/cms/Honeypot';
 import { motion } from 'framer-motion';
-import { Rocket, Clock, ShieldCheck, Lock, ArrowRight } from 'lucide-react';
+import { Rocket, Clock, ShieldCheck, Lock, ArrowRight, Check } from 'lucide-react';
 import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
@@ -40,7 +40,7 @@ export default function LeadFormSection() {
   };
 
   return (
-    <section className="pt-8 pb-10 sm:pb-24 bg-white relative font-sans">
+    <section className="pt-6 pb-8 sm:pb-14 bg-white relative font-sans">
       <style>{`
       `}</style>
       
@@ -127,7 +127,7 @@ export default function LeadFormSection() {
             >
               {sent ? (
                 <div className="py-10 text-center">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-[#e6f4f1] text-[#0f766e] flex items-center justify-center text-xl font-bold">✓</div>
+                  <div className="mx-auto w-12 h-12 rounded-full bg-[#e6f4f1] text-[#0f766e] flex items-center justify-center text-xl font-bold"><CmsIcon k="LeadFormSection__art1" icon={Check} size={22}>✓</CmsIcon></div>
                   <h4 className="mt-4 text-lg font-bold text-[#0f2923]">{html($t("LeadFormSection__t15", "Thank you! Your request is in."))}</h4>
                   <p className="text-small mt-1.5 text-slate-500">{rich($t("LeadFormSection__t16", "Our SEO team will review your store and get back to you within 24 hours."))}</p>
                 </div>

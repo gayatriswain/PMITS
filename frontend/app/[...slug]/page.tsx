@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getCmsPage } from "@/lib/cms";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getBlogRedirect, getCmsPage } from "@/lib/cms";
 import { cmsMetadata } from "@/lib/seo";
 import BuilderSections from "@/components/cms/BuilderSections";
 import JsonLd from "@/components/cms/JsonLd";
@@ -35,7 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BuilderPage({ params }: Props) {
   const { slug } = await params;
   const page = await load(slug);
-  if (!page) notFound();
+  if (!page) {
+    // an old address of a blog post (imported from the previous site) goes to the post
+    const path = toPath(slug);
+    const post = path ? await getBlogRedirect(path) : null;
+    if (post) permanentRedirect(`/blog/${post.slug}`);
+    notFound();
+  }
   return (
     <main className="min-h-screen bg-[#fafdfc] font-sans">
       <JsonLd path={page.path} />

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BarChart3, Clock3, Globe2, Mail, MapPinned, PhoneCall, ShieldCheck, Target, TrendingUp, User, Users } from "lucide-react";
-import { Inner, LPill, LS, Panel, Stars, ease, heading } from "./LocalSeoShared";
+import { Inner, LPill, Panel, Stars, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
@@ -31,8 +31,8 @@ function LeadForm() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const n: typeof err = {};
-    if (name.trim().length < 2) n.name = "Please enter your name.";
-    if (!EMAIL_RE.test(email.trim())) n.email = "Please enter a valid email.";
+    if (name.trim().length < 2) n.name = $t("LocalSeoContact__errName", "Please enter your name.");
+    if (!EMAIL_RE.test(email.trim())) n.email = $t("LocalSeoContact__errEmail", "Please enter a valid email.");
     setErr(n);
     if (Object.keys(n).length || status === "sending") return;
     setStatus("sending");
@@ -46,7 +46,7 @@ function LeadForm() {
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || "Something went wrong. Please try again.");
+        throw new Error(data.error || $t("LocalSeoContact__errFailed", "Something went wrong. Please try again."));
       }
       setStatus("sent");
       goToThankYou("local-seo");
@@ -54,7 +54,7 @@ function LeadForm() {
       setEmail("");
       setSite("");
     } catch (e2) {
-      setErr({ server: e2 instanceof Error && e2.message !== "Failed to fetch" ? e2.message : "We couldn’t reach the server. Please try again." });
+      setErr({ server: e2 instanceof Error && e2.message !== "Failed to fetch" ? e2.message : $t("LocalSeoContact__errOffline", "We couldn’t reach the server. Please try again.") });
       setStatus("idle");
     }
   };
@@ -124,7 +124,7 @@ export default function LocalSeoContact() {
       <Inner className="!max-w-[1500px] py-14 sm:py-16 lg:py-20 2xl:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] xl:grid-cols-[minmax(0,0.95fr)_minmax(0,0.55fr)_minmax(0,0.85fr)] xl:gap-4">
           {/* copy */}
-          <div className="relative z-10">
+          <div className="relative z-10 max-lg:text-center">
             <LPill soft className="!normal-case !tracking-normal">{$t("LocalSeoContact__t10", "Let's Get You Found Locally")}</LPill>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -135,9 +135,9 @@ export default function LocalSeoContact() {
             >
               {$t("LocalSeoContact__t11", "Your Customers")}<br /> {$t("LocalSeoContact__t12", "Are Searching.")}<span className="mt-2 block text-[0.72em] text-[#0f766e]">{html($t("LocalSeoContact__t13", "Let's Make Sure They Find You."))}</span>
             </motion.h2>
-            <p className="text-body mt-5 max-w-[520px] text-slate-600">
+            <p className="text-body mt-5 max-w-[520px] text-slate-600 max-lg:mx-auto">
               {rich($t("LocalSeoContact__t14", "We help local businesses stand out in their neighborhood, get more calls, more visits, and more customers."))}</p>
-            <div className="mt-7 grid max-w-[460px] grid-cols-3 gap-4">
+            <div className="mt-7 grid max-w-[460px] grid-cols-3 gap-4 max-lg:mx-auto">
               {POINTS.map(({ Icon, label }, i) => (
                 <motion.div
                   key={label}
@@ -147,7 +147,7 @@ export default function LocalSeoContact() {
                   transition={{ delay: 0.1 + i * 0.08, duration: 0.5, ease }}
                   className="group"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-[#0f766e] transition-transform duration-300 group-hover:-translate-y-1">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-[#0f766e] transition-transform duration-300 group-hover:-translate-y-1 max-lg:mx-auto">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="mt-2 block text-[14px] font-semibold leading-snug text-[#0b1b33]">{label}</span>
@@ -159,9 +159,9 @@ export default function LocalSeoContact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.6, ease }}
-              className="mt-7 inline-flex items-center gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-[0_18px_40px_-28px_rgba(15,40,80,.5)]"
+              className="mt-7 inline-flex items-center gap-3 text-left sm:gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-[0_18px_40px_-28px_rgba(15,40,80,.5)]"
             >
-              <Image src={LS.avatars} alt={$t("LocalSeoContact__t15", "Local business owners")} width={135} height={45} className="h-10 w-auto" />
+              <Image src={$t("LocalSeoContact__avatars", "/local-seo/avatars.webp")} alt={$t("LocalSeoContact__t15", "Local business owners")} width={135} height={45} className="h-8 w-auto sm:h-10" />
               <span>
                 <span className="block text-[13px] text-slate-600">{html($t("LocalSeoContact__t16", "500+ Local Businesses Trust Us"))}</span>
                 <span className="flex items-center gap-1.5 text-[13px] text-slate-700">
@@ -178,7 +178,7 @@ export default function LocalSeoContact() {
             transition={{ duration: 0.9, ease }}
             className="relative z-0 mx-auto hidden aspect-[1.156] w-full xl:-ml-[50%] xl:block xl:w-[150%] xl:max-w-none"
           >
-            <Image src={LS.contactMap} alt={$t("LocalSeoContact__t19", "Map pin over a local shop")} fill sizes="520px" className="object-contain [mask-image:radial-gradient(65%_65%_at_62%_55%,#000_60%,transparent)]" />
+            <Image src={$t("LocalSeoContact__map", "/local-seo/contact-shop-pin.webp")} alt={$t("LocalSeoContact__t19", "Map pin over a local shop")} fill sizes="520px" className="object-contain [mask-image:radial-gradient(65%_65%_at_62%_55%,#000_60%,transparent)]" />
             <span className="ai-anim absolute left-[67%] top-[44%] h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#14a39a]/40" style={{ animation: "aiPing 2.6s ease-out infinite" }} />
             {[
               { Icon: cmsIcon("LocalSeoContact__i5", BarChart3), a: $t("LocalSeoContact__t20", "More Visibility"), b: $t("LocalSeoContact__t21", "in Local Searches"), pos: "left-[66%] top-[12%]" },
@@ -210,7 +210,7 @@ export default function LocalSeoContact() {
             </div>
             <div className="mt-6 grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 pt-5 text-center">
               {[
-                { I: cmsIcon("LocalSeoContact__i7", ShieldCheck), v: "100%", l: $t("LocalSeoContact__t26", "Confidential") },
+                { I: cmsIcon("LocalSeoContact__i7", ShieldCheck), v: $t("LocalSeoContact__privacyValue", "100%"), l: $t("LocalSeoContact__t26", "Confidential") },
                 { I: cmsIcon("LocalSeoContact__i8", Clock3), v: $t("LocalSeoContact__t27", "24–48 hrs"), l: $t("LocalSeoContact__t28", "Strategy Delivery") },
                 { I: cmsIcon("LocalSeoContact__i9", Target), v: $t("LocalSeoContact__t29", "Tailored"), l: $t("LocalSeoContact__t30", "For Your Business") },
               ].map(({ I, v, l }) => (

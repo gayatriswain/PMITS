@@ -255,8 +255,8 @@
       },
       {
         "key": "features",
-        "component": "AgenticAiFeatures",
-        "label": "Agentic Ai Features"
+        "component": "CustomCrmSmartTools",
+        "label": "Custom Crm Smart Tools"
       },
       {
         "key": "platform",

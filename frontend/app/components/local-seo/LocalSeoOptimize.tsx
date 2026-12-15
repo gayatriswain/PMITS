@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Eye, FileText, Gauge, MapPin, Megaphone, MapPinned, Network, Search, Star, Store, Target, TrendingUp, Users } from "lucide-react";
-import { Inner, LH2, LS, Panel, T, ease, heading } from "./LocalSeoShared";
+import { Inner, LH2, Panel, T, ease, heading } from "./LocalSeoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { rich } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
@@ -34,7 +34,7 @@ export default function LocalSeoOptimize() {
     <Panel inner="!bg-[#f6f8fa]">
       <Inner className="!max-w-[1360px] py-14 sm:py-16 lg:py-20 2xl:py-24">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div>
+          <div className="max-lg:text-center">
             <LH2 size="text-[clamp(32px,3.3vw,64px)]">
               {$t("LocalSeoOptimize__t1", "What We ")}<T>{$t("LocalSeoOptimize__t2", "Optimize.")}</T>
             </LH2>
@@ -43,9 +43,9 @@ export default function LocalSeoOptimize() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.8, ease }}
-              className="mt-4 block h-[3px] w-20 origin-left rounded-full bg-[#0f766e]"
+              className="mt-4 block h-[3px] w-20 origin-left rounded-full bg-[#0f766e] max-lg:mx-auto"
             />
-            <p className="text-body mt-5 max-w-[520px] text-slate-600">{rich($t("LocalSeoOptimize__t3m", "Let's top-end Local SEO that improves <b class=\"font-semibold text-[#0f766e]\">visibility</b>, <b class=\"font-semibold text-[#0f766e]\">trust</b> and <b class=\"font-semibold text-[#0f766e]\">foot traffic.</b>"))}</p>
+            <p className="text-body mt-5 max-w-[520px] text-slate-600 max-lg:mx-auto">{rich($t("LocalSeoOptimize__t3m", "Let's top-end Local SEO that improves <b class=\"font-semibold text-[#0f766e]\">visibility</b>, <b class=\"font-semibold text-[#0f766e]\">trust</b> and <b class=\"font-semibold text-[#0f766e]\">foot traffic.</b>"))}</p>
           </div>
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -54,11 +54,11 @@ export default function LocalSeoOptimize() {
             transition={{ duration: 0.8, ease }}
             className="relative aspect-[2.78] w-full"
           >
-            <Image src={LS.routeScene} alt={$t("LocalSeoOptimize__t5", "Route leading to a local shop on a map")} fill sizes="(min-width:1024px) 680px, 95vw" className="object-contain [mask-image:radial-gradient(60%_70%_at_50%_50%,#000_60%,transparent)]" />
+            <Image src={$t("LocalSeoOptimize__image", "/local-seo/route-map.webp")} alt={$t("LocalSeoOptimize__t5", "Route leading to a local shop on a map")} fill sizes="(min-width:1024px) 680px, 95vw" className="object-contain [mask-image:radial-gradient(60%_70%_at_50%_50%,#000_60%,transparent)]" />
           </motion.div>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 2xl:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 2xl:gap-6">
           {SERVICES.map(({ Icon, title, text }, i) => (
             <motion.div
               key={title}
@@ -66,9 +66,9 @@ export default function LocalSeoOptimize() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: (i % 4) * 0.08, duration: 0.6, ease }}
-              className="group flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 pb-7 pt-7 text-center shadow-[0_18px_40px_-30px_rgba(15,40,80,.5)] transition duration-300 hover:-translate-y-1.5 hover:border-teal-100 hover:shadow-[0_26px_46px_-26px_rgba(15,118,110,.45)]"
+              className="group flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-3 pb-5 pt-5 sm:px-6 sm:pb-7 sm:pt-7 text-center shadow-[0_18px_40px_-30px_rgba(15,40,80,.5)] transition duration-300 hover:-translate-y-1.5 hover:border-teal-100 hover:shadow-[0_26px_46px_-26px_rgba(15,118,110,.45)]"
             >
-              <span className="relative flex h-[88px] w-[88px] items-center justify-center 2xl:h-[112px] 2xl:w-[112px]">
+              <span className="relative flex h-[68px] w-[68px] sm:h-[88px] sm:w-[88px] items-center justify-center 2xl:h-[112px] 2xl:w-[112px]">
                 <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90 transition-transform duration-700 group-hover:rotate-[90deg]" aria-hidden>
                   <circle cx="50" cy="50" r="46" fill="none" stroke="#e2f2f0" strokeWidth="2" />
                   <motion.circle
@@ -85,12 +85,12 @@ export default function LocalSeoOptimize() {
                     transition={{ delay: 0.3 + i * 0.05, duration: 1 }}
                   />
                 </svg>
-                <span className="flex h-[70px] w-[70px] 2xl:h-[90px] 2xl:w-[90px] items-center justify-center rounded-full bg-gradient-to-b from-teal-50 to-white text-[#0f766e] shadow-[0_8px_20px_-10px_rgba(15,118,110,.5)]">
-                  <Icon className="h-8 w-8 2xl:h-10 2xl:w-10" strokeWidth={1.7} />
+                <span className="flex h-[54px] w-[54px] sm:h-[70px] sm:w-[70px] 2xl:h-[90px] 2xl:w-[90px] items-center justify-center rounded-full bg-gradient-to-b from-teal-50 to-white text-[#0f766e] shadow-[0_8px_20px_-10px_rgba(15,118,110,.5)]">
+                  <Icon className="h-6 w-6 sm:h-8 sm:w-8 2xl:h-10 2xl:w-10" strokeWidth={1.7} />
                 </span>
               </span>
-              <h3 className={`${heading.className} mt-5 min-h-[2.6em] text-[17px] font-semibold leading-snug text-[#0b1b33] 2xl:text-[19px]`}>{title}</h3>
-              <p className="text-small mt-2 text-slate-600">{text}</p>
+              <h3 className={`${heading.className} mt-3 min-h-[2.6em] text-[13.5px] sm:mt-5 sm:text-[17px] font-semibold leading-snug text-[#0b1b33] 2xl:text-[19px]`}>{title}</h3>
+              <p className="text-small mt-2 text-slate-600 max-sm:!text-[12px]">{text}</p>
             </motion.div>
           ))}
         </div>

@@ -55,12 +55,12 @@ export default function WhyChooseUsFutureReady() {
   const $t = useCmsText();
   const FEATURES = useCmsData("WhyChooseUsFutureReady__FEATURES", FEATURES__cms);
   return (
-    <section className="py-12 sm:py-24 bg-white overflow-hidden relative">
+    <section className="py-9 sm:py-12 lg:py-14 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
-          <p className="text-[11px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
+          <p className="text-[14px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
             <span className="w-8 h-px bg-current opacity-50"></span>
             {rich($t("WhyChooseUsFutureReady__t1", "BUILT FOR TODAY. READY FOR TOMORROW."))}<span className="w-8 h-px bg-current opacity-50"></span>
           </p>
@@ -97,14 +97,14 @@ export default function WhyChooseUsFutureReady() {
                 </div>
 
                 {/* Text */}
-                <h3 className="text-[14px] font-extrabold mb-2 leading-snug relative z-10" style={{ color: NAVY }}>
+                <h3 className="text-[17px] font-extrabold mb-2 leading-snug relative z-10" style={{ color: NAVY }}>
                   {feat.title}
                 </h3>
                 
                 {/* Small Divider Line */}
                 <div className="w-6 h-[2px] mx-auto mb-3 relative z-10" style={{ backgroundColor: "#7dd3fc" }}></div>
                 
-                <p className="text-caption text-slate-500 font-medium relative z-10">
+                <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-500 font-medium relative z-10">
                   {feat.desc}
                 </p>
               </motion.div>
@@ -117,7 +117,7 @@ export default function WhyChooseUsFutureReady() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="w-full xl:w-5/12 relative min-h-[400px] lg:min-h-[460px] xl:mr-4 xl:mb-4"
+            className="w-full xl:w-5/12 relative min-h-[560px] sm:min-h-[400px] lg:min-h-[460px] xl:mr-4 xl:mb-4"
           >
             {/* Background Image Container */}
             <div className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl border border-slate-100">
@@ -139,7 +139,7 @@ export default function WhyChooseUsFutureReady() {
             </div>
 
             {/* Bottom Right Stats Box (protruding slightly) */}
-            <div className="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 bg-gradient-to-br from-[#0a1f2c] to-[#04111a] rounded-[1.25rem] p-6 shadow-[0_20px_50px_rgba(10,31,44,0.5)] border border-[#1e3a5f]/40 z-20 w-[240px] lg:w-[260px]">
+            <div className="absolute max-sm:!bottom-3 max-sm:!right-3 -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 bg-gradient-to-br from-[#0a1f2c] to-[#04111a] rounded-[1.25rem] p-6 shadow-[0_20px_50px_rgba(10,31,44,0.5)] border border-[#1e3a5f]/40 z-20 w-[240px] lg:w-[260px]">
               <div className="flex flex-col">
                 
                 {/* Stat 1 */}
@@ -149,7 +149,7 @@ export default function WhyChooseUsFutureReady() {
                   </div>
                   <div>
                     <h4 className="text-h5 text-white font-bold mb-1">{html($t("WhyChooseUsFutureReady__t10", "200+"))}</h4>
-                    <p className="text-caption text-slate-300 font-medium">{rich($t("WhyChooseUsFutureReady__t11", "Projects Delivered"))}</p>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-300 font-medium">{rich($t("WhyChooseUsFutureReady__t11", "Projects Delivered"))}</p>
                   </div>
                 </div>
                 
@@ -162,7 +162,7 @@ export default function WhyChooseUsFutureReady() {
                   </div>
                   <div>
                     <h4 className="text-h5 text-white font-bold mb-1">98%</h4>
-                    <p className="text-caption text-slate-300 font-medium">{rich($t("WhyChooseUsFutureReady__t12", "Client Satisfaction"))}</p>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-300 font-medium">{rich($t("WhyChooseUsFutureReady__t12", "Client Satisfaction"))}</p>
                   </div>
                 </div>
 
@@ -175,7 +175,7 @@ export default function WhyChooseUsFutureReady() {
                   </div>
                   <div>
                     <h4 className="text-h5 text-white font-bold mb-1">{html($t("WhyChooseUsFutureReady__t13", "5+"))}</h4>
-                    <p className="text-caption text-slate-300 font-medium">{rich($t("WhyChooseUsFutureReady__t14", "Years of Impact"))}</p>
+                    <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal text-slate-300 font-medium">{rich($t("WhyChooseUsFutureReady__t14", "Years of Impact"))}</p>
                   </div>
                 </div>
 
@@ -202,17 +202,17 @@ export default function WhyChooseUsFutureReady() {
             </div>
             <div>
               <h3 className="text-h6 font-bold mb-1" style={{ color: NAVY }}>{rich($t("WhyChooseUsFutureReady__t15m", "Ready to build <span class=\"text-[#0d9488]\">what's next?</span>"))}</h3>
-              <p className="text-small text-slate-500 font-medium">
+              <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal text-slate-500 font-medium">
                 {rich($t("WhyChooseUsFutureReady__t17", "Let's create future-ready solutions that drive real results."))}</p>
             </div>
           </div>
 
           {/* Right: Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full md:w-auto justify-center md:justify-end mt-2 md:mt-0">
-            <Link href={$t("WhyChooseUsFutureReady__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white text-[13px] font-bold transition-transform hover:scale-105 shadow-md whitespace-nowrap" style={{ backgroundColor: "#0f4c5c" }}>
+            <Link href={$t("WhyChooseUsFutureReady__u2", "/contact")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white text-[16px] font-bold transition-transform hover:scale-105 shadow-md whitespace-nowrap" style={{ backgroundColor: "#0f4c5c" }}>
               {$t("WhyChooseUsFutureReady__t18", "Talk to an Expert")}<CmsIcon k="WhyChooseUsFutureReady__i6" icon={ArrowRight} size={16} />
             </Link>
-            <Link href={$t("WhyChooseUsFutureReady__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-[13px] font-bold transition-colors hover:bg-slate-50 border-[1.5px] whitespace-nowrap" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
+            <Link href={$t("WhyChooseUsFutureReady__u1", "/portfolio")} className="flex items-center justify-center gap-2 px-6 py-3 rounded-md text-[16px] font-bold transition-colors hover:bg-slate-50 border-[1.5px] whitespace-nowrap" style={{ color: NAVY, borderColor: "#cbd5e1" }}>
               {$t("WhyChooseUsFutureReady__t19", "View Our Work")}<CmsIcon k="WhyChooseUsFutureReady__i7" icon={ArrowRight} size={16} />
             </Link>
           </div>

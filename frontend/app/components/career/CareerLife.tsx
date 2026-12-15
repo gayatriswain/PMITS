@@ -199,7 +199,7 @@ export default function CareerLife() {
           <motion.p variants={fadeUp} className="text-body mx-auto mt-6 max-w-[560px] text-slate-600">{rich($t("CareerLife__t4m", "At ProManage, we believe great work happens in an environment where people feel <span class=\"font-medium text-[#0d9488]\">valued</span>, <span class=\"font-medium text-[#0d9488]\">inspired</span>, and <span class=\"font-medium text-[#0d9488]\">empowered</span> to <span class=\"font-medium text-[#0d9488]\">grow together</span>."))}</motion.p>
         </motion.div>
 
-        <div className="relative mt-14">
+        <div className="relative mt-10">
           <Wave />
           <ul className="relative grid grid-cols-2 gap-x-4 gap-y-14 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-2">
             {MOMENTS.map((m, i) => (
@@ -213,7 +213,7 @@ export default function CareerLife() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
-          className="mt-16 flex flex-col items-center text-center"
+          className="mt-10 flex flex-col items-center text-center"
         >
           <motion.span animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
             <HeartIcon size={26} color={TEAL} />

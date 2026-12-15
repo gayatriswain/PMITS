@@ -5,14 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
-import { ArrowRight, DotGrid, Emblem, EdgeChevrons, Eyebrow, Icon, IMG, ease, fadeUp, heading, useSeen, type IconName } from "../shared/MagentoShared";
+import { ArrowRight, DotGrid, Emblem, EdgeChevrons, Eyebrow, Icon, IMG, Lines, ease, fadeUp, flatLine, heading, useSeen, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { ArrowRight as ArrowRightIcon, Code, Gauge, LayoutTemplate, Network, Puzzle, SquareArrowUp, Store, type LucideIcon } from "lucide-react";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 import { html, rich } from "@/components/cms/rich";
 
 type Svc = {
   n: string;
-  title: [string, string];
+  title: string;
   icon: IconName;
+  Icon: LucideIcon;
   x: number;
   y: number;
   label: "l" | "r" | "t";
@@ -25,13 +28,13 @@ type Svc = {
    Bulb: 270 wide centred on x=715, top y=150. Tablet: 615 wide centred on x=722, top y=470. Nodes are 120 across. */
 const SW = 1440, SH = 700, NODE = 120;
 const services__cms: Svc[] = [
-  { n: "01", title: ["Magento Store", "Development"], icon: "store", x: 340, y: 298, label: "l", spoke: [430, 297, 556, 297], text: "End-to-end store builds — catalog, checkout, payments and shipping set up right." },
-  { n: "02", title: ["Theme & Frontend", "Development"], icon: "layout", x: 490, y: 128, label: "l", spoke: [547, 177, 588, 205], text: "Pixel-perfect, mobile-first themes (Luma, Hyvä or custom) that load fast." },
-  { n: "03", title: ["Custom", "Development"], icon: "code", x: 700, y: 67, label: "t", spoke: [703, 133, 705, 162], text: "Custom modules and business logic built to Magento coding standards." },
-  { n: "04", title: ["Extension", "Development"], icon: "puzzle", x: 990, y: 128, label: "r", spoke: [920, 172, 858, 207], text: "Marketplace-grade extensions, or fixes and tweaks to the ones you already use." },
-  { n: "05", title: ["Magento", "Integrations"], icon: "network", x: 1070, y: 298, label: "r", spoke: [980, 297, 872, 297], text: "ERP, CRM, PIM, payment and shipping integrations that keep data in sync." },
-  { n: "06", title: ["Upgrade &", "Migration"], icon: "arrowUpBox", x: 430, y: 463, label: "l", spoke: [515, 434, 586, 392], text: "Magento 1 → 2 migrations and version upgrades without losing data or SEO." },
-  { n: "07", title: ["Performance", "Optimization"], icon: "gauge", x: 1000, y: 463, label: "r", spoke: [912, 434, 845, 392], text: "Caching, indexing, image and query tuning for faster pages and better CWV." },
+  { n: "01", title: "Magento Store\nDevelopment", icon: "store", Icon: Store, x: 340, y: 298, label: "l", spoke: [430, 297, 556, 297], text: "End-to-end store builds — catalog, checkout, payments and shipping set up right." },
+  { n: "02", title: "Theme & Frontend\nDevelopment", icon: "layout", Icon: LayoutTemplate, x: 490, y: 128, label: "l", spoke: [547, 177, 588, 205], text: "Pixel-perfect, mobile-first themes (Luma, Hyvä or custom) that load fast." },
+  { n: "03", title: "Custom\nDevelopment", icon: "code", Icon: Code, x: 700, y: 67, label: "t", spoke: [703, 133, 705, 162], text: "Custom modules and business logic built to Magento coding standards." },
+  { n: "04", title: "Extension\nDevelopment", icon: "puzzle", Icon: Puzzle, x: 990, y: 128, label: "r", spoke: [920, 172, 858, 207], text: "Marketplace-grade extensions, or fixes and tweaks to the ones you already use." },
+  { n: "05", title: "Magento\nIntegrations", icon: "network", Icon: Network, x: 1070, y: 298, label: "r", spoke: [980, 297, 872, 297], text: "ERP, CRM, PIM, payment and shipping integrations that keep data in sync." },
+  { n: "06", title: "Upgrade &\nMigration", icon: "arrowUpBox", Icon: SquareArrowUp, x: 430, y: 463, label: "l", spoke: [515, 434, 586, 392], text: "Magento 1 → 2 migrations and version upgrades without losing data or SEO." },
+  { n: "07", title: "Performance\nOptimization", icon: "gauge", Icon: Gauge, x: 1000, y: 463, label: "r", spoke: [912, 434, 845, 392], text: "Caching, indexing, image and query tuning for faster pages and better CWV." },
 ];
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -68,9 +71,8 @@ export default function MagentoServices() {
             viewport={{ once: true }}
             className={`text-h2 ${heading.className} mt-5 font-bold uppercase tracking-tight text-[#0c1e3d]`}
           >
-            {$t("MagentoServices__t2", "7 ")}<span className="text-[#0d9488]">{html($t("MagentoServices__t3", "Services."))}</span>
-            <br />
-            {$t("MagentoServices__t4", "One Solution.")}</motion.h2>
+            {rich($t("MagentoServices__t2m", "7 <span class=\"text-[#0d9488]\">Services.</span><br>One Solution."))}
+          </motion.h2>
           <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mt-4 text-slate-600">
             {rich($t("MagentoServices__t5", "Everything your store needs. Handled by Magento experts."))}</motion.p>
         </div>
@@ -101,7 +103,7 @@ export default function MagentoServices() {
             style={{ left: pct(722 - 307, SW), top: pct(436, SH), width: pct(615, SW) }}
           >
             <motion.div animate={reduce ? undefined : { opacity: [0.85, 1, 0.85] }} transition={{ duration: 2.4, repeat: Infinity }}>
-              <Image src={IMG.tablet.src} alt="" width={IMG.tablet.w} height={IMG.tablet.h} sizes="560px" className="h-auto w-full" />
+              <Image src={$t("MagentoServices__imgTablet", "/magento/tablet-base.webp")} alt="" width={IMG.tablet.w} height={IMG.tablet.h} sizes="560px" className="h-auto w-full" />
             </motion.div>
           </motion.div>
 
@@ -123,7 +125,7 @@ export default function MagentoServices() {
             style={{ left: pct(715 - 135, SW), top: pct(150, SH), width: pct(270, SW) }}
           >
             <motion.div animate={reduce ? undefined : { y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
-              <Image src={IMG.bulb.src} alt={$t("MagentoServices__t6", "Magento ideas light bulb")} width={IMG.bulb.w} height={IMG.bulb.h} sizes="240px" className="h-auto w-full drop-shadow-[0_0_28px_rgba(249,115,22,0.35)]" />
+              <Image src={$t("MagentoServices__imgBulb", "/magento/bulb.webp")} alt={$t("MagentoServices__t6", "Magento ideas light bulb")} width={IMG.bulb.w} height={IMG.bulb.h} sizes="240px" className="h-auto w-full drop-shadow-[0_0_28px_rgba(249,115,22,0.35)]" />
             </motion.div>
           </motion.div>
 
@@ -181,7 +183,7 @@ export default function MagentoServices() {
                 className="absolute aspect-square"
                 style={{ left: pct(s.x - NODE / 2, SW), top: pct(s.y - NODE / 2, SH), width: pct(NODE, SW) }}
                 aria-pressed={on}
-                aria-label={`${s.n} ${s.title.join(" ")}`}
+                aria-label={`${s.n} ${flatLine(s.title)}`}
               >
                 <motion.span
                   animate={{ scale: on ? 1.08 : 1 }}
@@ -198,16 +200,14 @@ export default function MagentoServices() {
                       transition={{ duration: 1.4, repeat: Infinity }}
                     />
                   )}
-                  <Icon name={s.icon} className="h-[46%] w-[46%]" />
+                  <Icon name={s.icon} pick={s.Icon} className="h-[46%] w-[46%]" />
                 </motion.span>
                 <span
                   className={`absolute ${s.label === "t" ? "bottom-[calc(100%+14px)] left-1/2 w-[220px] -translate-x-1/2 text-center" : `top-1/2 w-[170px] -translate-y-1/2 text-left ${s.label === "l" ? "right-[calc(100%+22px)]" : "left-[calc(100%+20px)]"}`}`}
                 >
                   <span className={`block text-[22px] font-bold leading-none transition-colors ${on ? "text-[#0d9488]" : "text-[#0d9488]/85"}`}>{s.n}</span>
                   <span className="mt-1.5 block text-[15px] font-medium leading-snug text-[#0c1e3d]">
-                    {s.title[0]}
-                    {s.label === "t" ? " " : <br />}
-                    {s.title[1]}
+                    {s.label === "t" ? flatLine(s.title) : <Lines text={s.title} />}
                   </span>
                 </span>
               </motion.button>
@@ -238,9 +238,9 @@ export default function MagentoServices() {
         <div className="mt-8 xl:hidden">
           <div className="relative mx-auto w-[220px]">
             <motion.div animate={reduce ? undefined : { y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity }} className="relative z-10 mx-auto w-[120px]">
-              <Image src={IMG.bulb.src} alt={$t("MagentoServices__t7", "Magento ideas light bulb")} width={IMG.bulb.w} height={IMG.bulb.h} sizes="120px" className="h-auto w-full" />
+              <Image src={$t("MagentoServices__imgBulb", "/magento/bulb.webp")} alt={$t("MagentoServices__t6", "Magento ideas light bulb")} width={IMG.bulb.w} height={IMG.bulb.h} sizes="120px" className="h-auto w-full" />
             </motion.div>
-            <Image src={IMG.tablet.src} alt="" width={IMG.tablet.w} height={IMG.tablet.h} sizes="220px" className="-mt-10 h-auto w-full" />
+            <Image src={$t("MagentoServices__imgTablet", "/magento/tablet-base.webp")} alt="" width={IMG.tablet.w} height={IMG.tablet.h} sizes="220px" className="-mt-10 h-auto w-full" />
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {services.map((s, i) => (
@@ -254,11 +254,11 @@ export default function MagentoServices() {
                 className="flex items-start gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0d9488]/10 text-[#0d9488]">
-                  <Icon name={s.icon} className="h-6 w-6" />
+                  <Icon name={s.icon} pick={s.Icon} className="h-6 w-6" />
                 </span>
                 <span>
                   <span className="text-sm font-bold text-[#0d9488]">{s.n}</span>{" "}
-                  <span className="text-sm font-semibold text-[#0c1e3d]">{s.title.join(" ")}</span>
+                  <span className="text-sm font-semibold text-[#0c1e3d]">{flatLine(s.title)}</span>
                   <span className="mt-1 block text-xs leading-relaxed text-slate-500">{s.text}</span>
                 </span>
               </motion.div>
@@ -285,7 +285,7 @@ export default function MagentoServices() {
                 transition={{ duration: 3, delay: r * 0.4, repeat: Infinity }}
               />
             ))}
-            <Image src={IMG.podium.src} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="180px" className="absolute bottom-[-18px] left-0 h-auto w-full" />
+            <Image src={$t("MagentoServices__imgPodium", "/magento/podium-warm.webp")} alt="" width={IMG.podium.w} height={IMG.podium.h} sizes="180px" className="absolute bottom-[-18px] left-0 h-auto w-full" />
             <motion.div
               className="absolute bottom-[34px] left-1/2 w-[62px] -translate-x-1/2"
               animate={reduce ? undefined : { y: [0, -6, 0] }}
@@ -304,7 +304,7 @@ export default function MagentoServices() {
             className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-md bg-[#0c1e3d] px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition hover:-translate-y-0.5"
           >
             <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/20 transition-[left] duration-700 group-hover:left-[120%]" />
-            {$t("MagentoServices__t12", "Tell us your requirement")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            {$t("MagentoServices__t12", "Tell us your requirement")}<CmsIcon k="MagentoServices__i1" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon>
           </Link>
         </motion.div>
       </Container>
