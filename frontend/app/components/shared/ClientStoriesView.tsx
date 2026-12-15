@@ -7,6 +7,7 @@ import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
 import { html } from "@/components/cms/rich";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 import { Play, Quote, User, X } from "lucide-react";
+import { parseVideo } from "@/lib/video";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
@@ -82,6 +83,8 @@ type VideoStory = {
   role: string;
   gradient: string;
   videoSrc: string;
+  /** cover picture of the card (optional) */
+  thumbnail?: string;
 };
 
 const videoStories__cms: VideoStory[] = [
@@ -90,12 +93,14 @@ const videoStories__cms: VideoStory[] = [
     role: "Owner, Norther & Co.",
     gradient: "linear-gradient(135deg, #132a43, #1e293b)",
     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    thumbnail: "",
   },
   {
     name: "Aisha Coleman",
     role: "Founder, Verdant Studio",
     gradient: "linear-gradient(135deg, #0b3b35, #0d9488)",
     videoSrc: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    thumbnail: "",
   },
 ];
 
@@ -105,7 +110,7 @@ const CARD_START_MS = 200;
 const CARD_STEP_MS = 100;
 
 /** Published testimonials from the CMS "Testimonials" module (mapped by ./ClientStories.tsx). */
-export type CmsTestimonial = { name: string; role: string; quote: string; videoUrl?: string };
+export type CmsTestimonial = { name: string; role: string; quote: string; videoUrl?: string; videoThumbnail?: string; createdAt?: string };
 
 const initialsOf = (name: string) =>
   name
@@ -116,13 +121,18 @@ const initialsOf = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
+/** maxWritten / maxVideos: at most that many cards (the Testimonials page shows everything). */
+export default function ClientStoriesView({ cms, maxWritten = Infinity, maxVideos = Infinity }: { cms?: CmsTestimonial[]; maxWritten?: number; maxVideos?: number }) {
   const $t = useCmsText();
   const sectionTestimonials = useCmsData("ClientStories__testimonials", testimonials__cms);
   const sectionVideos = useCmsData("ClientStories__videoStories", videoStories__cms);
   // The Testimonials module wins when it has published entries; otherwise this section's own content.
-  const written = (cms ?? []).filter((t) => t.quote);
-  const videos = (cms ?? []).filter((t) => t.videoUrl);
+  const written = (cms ?? []).filter((t) => t.quote).slice(0, maxWritten);
+  // videos: the newest ones first
+  const videos = (cms ?? [])
+    .filter((t) => t.videoUrl)
+    .sort((a, b) => (Date.parse(b.createdAt ?? "") || 0) - (Date.parse(a.createdAt ?? "") || 0))
+    .slice(0, maxVideos);
   const testimonials: Testimonial[] = written.length
     ? written.map((t, i) => ({
         ...testimonials__cms[i % testimonials__cms.length],
@@ -132,10 +142,10 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
         brand: (t.role.split(",").pop() ?? "").trim().toUpperCase(),
         initials: initialsOf(t.name),
       }))
-    : sectionTestimonials;
+    : sectionTestimonials.slice(0, maxWritten);
   const videoStories: VideoStory[] = videos.length
-    ? videos.map((t, i) => ({ ...videoStories__cms[i % videoStories__cms.length], name: t.name, role: t.role, videoSrc: t.videoUrl! }))
-    : sectionVideos;
+    ? videos.map((t, i) => ({ ...videoStories__cms[i % videoStories__cms.length], name: t.name, role: t.role, videoSrc: t.videoUrl!, thumbnail: t.videoThumbnail || "" }))
+    : sectionVideos.slice(0, maxVideos);
   const avatarStack = testimonials.slice(0, 4);
   const [openVideo, setOpenVideo] = useState<number | null>(null);
 
@@ -246,6 +256,7 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
                 >
                   <div className="relative h-56 w-full shrink-0">
                     <div className="absolute inset-0" style={{ backgroundImage: v.gradient }} />
+                    {(v.thumbnail || parseVideo(v.videoSrc).thumb) && <img src={v.thumbnail || parseVideo(v.videoSrc).thumb} alt={`${v.name} video testimonial`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
                     <div
                       className="pointer-events-none absolute inset-0 opacity-[0.12]"
                       style={{
@@ -298,13 +309,22 @@ export default function ClientStoriesView({ cms }: { cms?: CmsTestimonial[] }) {
             >
               <CmsIcon k="ClientStories__i4" icon={X} className="h-5 w-5"><CloseIcon /></CmsIcon>
             </button>
-            <video
-              key={videoStories[openVideo].videoSrc}
-              src={videoStories[openVideo].videoSrc}
-              controls
-              autoPlay
-              className="aspect-video w-full"
-            />
+            {(() => {
+              const story = videoStories[openVideo];
+              const media = parseVideo(story.videoSrc);
+              return media.kind === "file" ? (
+                <video key={media.src} src={media.src} poster={story.thumbnail || undefined} controls autoPlay playsInline className="aspect-video w-full" />
+              ) : (
+                <iframe
+                  key={media.embed}
+                  src={media.embed}
+                  title={`${story.name} video testimonial`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  className="aspect-video w-full border-0"
+                />
+              );
+            })()}
             <div className="p-4">
               <p className="text-small font-bold text-white">{videoStories[openVideo].name}</p>
               <p className="text-[11px] uppercase tracking-wide text-white/60">

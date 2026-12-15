@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FileText, ImageIcon, Upload } from "lucide-react";
+import { FileText, Film, ImageIcon, Upload } from "lucide-react";
 import { api, ApiError, qs } from "@/lib/client/api";
 import { Button, EmptyState, Modal, Pagination, SearchInput, Select, Spinner, useToast } from "./ui";
 
@@ -27,6 +27,15 @@ export function mediaSrc(url: string) {
 }
 
 export function Thumb({ item, className = "" }: { item: Pick<MediaItem, "url" | "mimeType" | "alt">; className?: string }) {
+  if (item.mimeType.startsWith("video/")) {
+    // first frame of the video as its picture
+    return (
+      <div className={`relative flex items-center justify-center overflow-hidden bg-slate-900 ${className}`}>
+        {item.mimeType !== "video/*" && <video src={`${mediaSrc(item.url)}#t=0.5`} preload="metadata" muted playsInline className="absolute inset-0 h-full w-full object-cover" />}
+        <Film className="relative h-6 w-6 text-white/80 drop-shadow" />
+      </div>
+    );
+  }
   if (!item.mimeType.startsWith("image/")) {
     return (
       <div className={`flex items-center justify-center bg-slate-100 text-slate-400 ${className}`}>
@@ -36,6 +45,57 @@ export function Thumb({ item, className = "" }: { item: Pick<MediaItem, "url" | 
   }
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={mediaSrc(item.url)} alt={item.alt || ""} loading="lazy" className={`object-contain ${className}`} />;
+}
+
+/**
+ * Videos are too big for the server's request limit, so the browser sends them straight to Cloudinary
+ * (a signed upload) and the CMS only records the result in the Media library.
+ */
+export function useVideoUpload() {
+  const toast = useToast();
+  const [progress, setProgress] = useState<number | null>(null);
+  const upload = useCallback(
+    async (file: File): Promise<MediaItem | null> => {
+      try {
+        if (!/^video\//.test(file.type) && !/\.(mp4|webm|mov)$/i.test(file.name)) throw new Error("Choose an MP4, WebM or MOV video.");
+        setProgress(0);
+        const sig = await api<{ uploadUrl: string; apiKey: string; timestamp: number; folder: string; signature: string; maxMb: number }>("/api/admin/media/video-sign", { method: "POST", json: {} });
+        if (file.size > sig.maxMb * 1024 * 1024) throw new Error(`Videos must be ${sig.maxMb} MB or smaller. For longer videos paste a YouTube or Vimeo link instead.`);
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("api_key", sig.apiKey);
+        fd.append("timestamp", String(sig.timestamp));
+        fd.append("folder", sig.folder);
+        fd.append("signature", sig.signature);
+        const result = await new Promise<Record<string, unknown>>((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", sig.uploadUrl);
+          xhr.upload.onprogress = (e) => e.lengthComputable && setProgress(Math.round((e.loaded / e.total) * 100));
+          xhr.onload = () => {
+            let body: Record<string, unknown> = {};
+            try { body = JSON.parse(xhr.responseText); } catch { /* not JSON */ }
+            if (xhr.status >= 200 && xhr.status < 300) resolve(body);
+            else reject(new Error((body.error as { message?: string } | undefined)?.message ?? "Upload to Cloudinary failed"));
+          };
+          xhr.onerror = () => reject(new Error("Upload failed - check your connection."));
+          xhr.send(fd);
+        });
+        const item = await api<MediaItem>("/api/admin/media/video-register", {
+          method: "POST",
+          json: { url: result.secure_url, publicId: result.public_id, format: result.format, bytes: result.bytes, originalName: file.name },
+        });
+        toast("success", "Video uploaded");
+        return item;
+      } catch (e) {
+        toast("error", (e as Error).message);
+        return null;
+      } finally {
+        setProgress(null);
+      }
+    },
+    [toast],
+  );
+  return { upload, progress };
 }
 
 export function useUpload() {
@@ -68,13 +128,14 @@ export function useUpload() {
 }
 
 /** Browse / search / upload, then pick one file. */
-export function MediaPicker({ onClose, onSelect, type = "image" }: { onClose: () => void; onSelect: (m: MediaItem) => void; type?: "image" | "document" | "" }) {
+export function MediaPicker({ onClose, onSelect, type = "image" }: { onClose: () => void; onSelect: (m: MediaItem) => void; type?: "image" | "document" | "video" | "" }) {
   const [q, setQ] = useState("");
   const [source, setSource] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<{ items: MediaItem[]; total: number; pages: number } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const { upload, busy } = useUpload();
+  const { upload: uploadVideo, progress } = useVideoUpload();
 
   const load = useCallback(async () => {
     setData(null);
@@ -91,21 +152,28 @@ export function MediaPicker({ onClose, onSelect, type = "image" }: { onClose: ()
         <SearchInput value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder="Search by name, title or alt text" />
         <Select value={source} onChange={(v) => { setSource(v); setPage(1); }} label="Source" options={[{ value: "", label: "All files" }, { value: "uploads", label: "Uploaded in CMS" }, { value: "website", label: "Website images" }]} />
         <div className="sm:ml-auto">
-          <input ref={fileRef} type="file" multiple hidden accept={type === "document" ? ".pdf,.docx" : "image/*"} onChange={async (e) => {
-            const added = e.target.files ? await upload(e.target.files) : [];
+          <input ref={fileRef} type="file" multiple={type !== "video"} hidden accept={type === "document" ? ".pdf,.docx" : type === "video" ? "video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" : "image/*"} onChange={async (e) => {
+            const files = e.target.files;
+            if (type === "video") {
+              const one = files?.[0] ? await uploadVideo(files[0]) : null;
+              e.target.value = "";
+              if (one) onSelect(one);
+              return;
+            }
+            const added = files ? await upload(files) : [];
             e.target.value = "";
             if (added.length === 1) onSelect(added[0]);
             else if (added.length) load();
           }} />
-          <Button onClick={() => fileRef.current?.click()} loading={busy}>
-            <Upload className="h-4 w-4" /> Upload
+          <Button onClick={() => fileRef.current?.click()} loading={busy || progress !== null}>
+            <Upload className="h-4 w-4" /> {progress !== null ? `Uploading ${progress}%` : type === "video" ? "Upload video" : "Upload"}
           </Button>
         </div>
       </div>
       {!data ? (
         <Spinner />
       ) : data.items.length === 0 ? (
-        <EmptyState icon={<ImageIcon className="h-6 w-6" />} title="No files found" text="Upload a file or change the search." />
+        <EmptyState icon={type === "video" ? <Film className="h-6 w-6" /> : <ImageIcon className="h-6 w-6" />} title={type === "video" ? "No videos yet" : "No files found"} text={type === "video" ? "Upload a video, or close this and paste a YouTube / Vimeo link." : "Upload a file or change the search."} />
       ) : (
         <>
           <div className="grid max-h-[55vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-4 lg:grid-cols-6">

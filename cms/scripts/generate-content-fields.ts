@@ -27,6 +27,8 @@ type Field = {
   type: "text" | "textarea" | "richinline" | "image" | "href" | "number" | "list" | "textlist" | "group" | "icon";
   max?: number;
   help?: string;
+  /** image slot that holds a video (YouTube / Vimeo link or uploaded MP4/WebM) */
+  video?: boolean;
   fields?: Field[];
   maxItems?: number;
   flat?: boolean;
@@ -44,6 +46,8 @@ const IMAGE_KEYS = /^(image|img|src|photo|avatar|logo|thumbnail|thumb|poster|pic
 const EMPTY_IMAGE_KEYS = /^(image|img|logo|photo|picture|thumbnail)$/i;
 const HREF_KEYS = /^(href|link|url|to|path|ctaHref|buttonHref|linkHref)$/i;
 const VIDEO_EXT = /\.(mp4|webm|mov)(\?.*)?$/i;
+/** Keys that hold a video: they get the video picker (YouTube / Vimeo link or uploaded file). */
+const VIDEO_KEYS = /^video(Src|Url)?$/i;
 const LOOKS_URL = /^(\/(?![\s])|#|https?:\/\/|mailto:|tel:)\S*$/;
 // site path or URL; spaces are allowed ("/Futuristic Lavender Archway Atrium.webp" is a real file name in /public)
 const LOOKS_MEDIA = /^(\/|https?:\/\/)[^\r\n]+$/;
@@ -144,11 +148,14 @@ function stringField(name: string, label: string, value: string, hint?: { attr?:
   let type: Field["type"] = "text";
   if ((attr === "src" || attr === "poster" || IMAGE_KEYS.test(key) || IMAGE_EXT.test(value) || VIDEO_EXT.test(value)) && LOOKS_MEDIA.test(value)) type = "image";
   // An intentionally empty default (e.g. `logo: ""`) under an image-like key is still an image slot in the admin.
-  else if (value === "" && EMPTY_IMAGE_KEYS.test(key)) type = "image";
+  else if (value === "" && (EMPTY_IMAGE_KEYS.test(key) || VIDEO_KEYS.test(key))) type = "image";
   else if ((attr === "href" || HREF_KEYS.test(key)) && LOOKS_URL.test(value)) type = "href";
   else if (value.length > 90 || value.includes("\n")) type = "textarea";
   const f: Field = { name, label, type, max: type === "textarea" ? 5000 : 1000 };
-  if (type === "image" && VIDEO_EXT.test(value)) f.help = "Video file URL (MP4/WebM)";
+  if (type === "image" && (VIDEO_EXT.test(value) || VIDEO_KEYS.test(key))) {
+    f.video = true;
+    f.help = "Choose or upload a video (MP4, WebM).";
+  }
   return f;
 }
 
@@ -573,5 +580,13 @@ for (const comp of [...components].sort()) {
     out[comp] = { fields: groups, defaults };
   }
 }
+// Sections whose player also embeds YouTube / Vimeo links (see frontend/lib/video.ts)
+const EMBED_VIDEO = new Set(["ClientStories"]);
+const markEmbeds = (fields: Field[]) => fields.forEach((f) => {
+  if (f.video) f.help = "Paste a YouTube or Vimeo link, or choose / upload a video (MP4, WebM).";
+  if (f.fields) markEmbeds(f.fields);
+});
+for (const comp of EMBED_VIDEO) if (out[comp]) markEmbeds(out[comp].fields);
+
 writeFileSync(OUT, JSON.stringify(out));
 console.log(`Wrote editable fields for ${Object.keys(out).length} section components (${totalFields} fields) -> ${path.relative(process.cwd(), OUT)}`);

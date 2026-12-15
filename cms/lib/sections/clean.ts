@@ -82,7 +82,7 @@ function cleanValue(field: Field, value: unknown, path: string): unknown {
     case "image": {
       const s = relativizeUpload(String(value).trim().slice(0, 500));
       if (!SAFE_IMG.test(s)) throw new HttpError(422, `Image for ${path} must be a /path or https:// URL`);
-      if (!imageHostAllowed(s)) throw new HttpError(422, `Image for ${path}: pick or upload it in the Media library (images from other websites can't be used).`);
+      if (!field.video && !imageHostAllowed(s)) throw new HttpError(422, `Image for ${path}: pick or upload it in the Media library (images from other websites can't be used).`);
       return s;
     }
     case "link": {

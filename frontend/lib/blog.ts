@@ -1,6 +1,6 @@
 import type { BlogCard, BlogChip } from "@/app/components/blog/BlogGrid";
 import "server-only";
-import { absoluteUrl, getCollection } from "./cms";
+import { displayUrl, getCollection } from "./cms";
 import { categorySlug } from "./blog-slug";
 
 export { categorySlug, categoryHref } from "./blog-slug";
@@ -24,11 +24,11 @@ export async function cmsPosts(): Promise<BlogCard[]> {
     id: p._id,
     href: `/blog/${p.slug}`,
     category: p.categories?.[0]?.name ?? "Insights",
-    image: absoluteUrl(p.featuredImage) ?? "/blog-vector.webp",
+    image: displayUrl(p.featuredImage) ?? "/blog-vector.webp",
     date: p.publishedAt ?? new Date().toISOString(),
     readTime: `${p.readingTime || 1} min read`,
     title: p.title,
-    author: { name: p.author || "ProManage Team", role: "ProManage", avatar: absoluteUrl(p.authorImage) ?? "" },
+    author: { name: p.author || "ProManage Team", role: "ProManage", avatar: displayUrl(p.authorImage) ?? "" },
   }));
 }
 

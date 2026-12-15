@@ -26,6 +26,8 @@ export type Field = {
   /** For type "list": shape of one item. */
   fields?: Field[];
   maxItems?: number;
+  /** image: the value is a video (YouTube / Vimeo link or an uploaded MP4/WebM). */
+  video?: boolean;
   /** group: fields are stored on the parent object (presentational grouping). */
   flat?: boolean;
   /** richinline: span classes of the coloured words, offered as accent buttons in the editor. */

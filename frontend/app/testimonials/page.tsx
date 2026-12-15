@@ -26,7 +26,7 @@ export default function TestimonialsPage() {
         sections={[
           ["hero", <TestimonialsHero key="hero" />],
           ["awards", <TestimonialsAwards key="awards" />],
-          ["client-stories", <ClientStories key="client-stories" />],
+          ["client-stories", <ClientStories key="client-stories" all />],
           ["platforms", <TestimonialsPlatforms key="platforms" />],
           ["strategy", <TestimonialsStrategy key="strategy" />],
         ]}

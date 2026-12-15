@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { ArrowDown, ArrowUp, ChevronDown, Copy, ImageIcon, Plus, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Copy, Film, ImageIcon, Plus, Trash2, X } from "lucide-react";
 import { api, qs } from "@/lib/client/api";
 import { MediaPicker, Thumb } from "./MediaPicker";
 import { Button } from "./ui";
@@ -57,6 +57,8 @@ export type FieldDef = {
   collapsed?: boolean;
   /** image: keep the preview small even in a narrow column (logos). */
   smallPreview?: boolean;
+  /** image: the value is a video - pick / upload a video or paste a YouTube / Vimeo link. */
+  video?: boolean;
   /** richinline: span classes of the coloured words in the design (accent buttons in the editor). */
   accents?: string[];
 };
@@ -100,21 +102,36 @@ export function Label({ children, htmlFor, required, help }: { children: ReactNo
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 120);
 
-function ImageField({ value, onChange, small }: { value: string; onChange: (v: string) => void; small?: boolean }) {
+/** Preview picture for a pasted video link (YouTube has one; Vimeo and files are shown with a play icon). */
+function youtubeThumb(url: string) {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? `https://img.youtube.com/vi/${m[1]}/mqdefault.jpg` : null;
+}
+
+function ImageField({ value, onChange, small, video: isVideoField }: { value: string; onChange: (v: string) => void; small?: boolean; video?: boolean }) {
   const [open, setOpen] = useState(false);
+  // a field that already holds a video file / YouTube / Vimeo link is a video field too
+  const video = isVideoField || /\.(mp4|webm|mov)(\?.*)?$/i.test(value) || /(youtube\.com|youtu\.be|vimeo\.com)\//i.test(value);
   return (
     <>
       {/* narrow column: big preview on top; wide: small preview beside the controls */}
       <div className="@container">
         <div className={`flex gap-3 ${small ? "items-start" : "flex-col @sm:flex-row @sm:items-start"}`}>
           <div className={`flex shrink-0 items-center justify-center overflow-hidden border border-dashed border-slate-300 bg-slate-50 ${small ? "h-[74px] w-20 rounded-lg" : "h-36 w-full rounded-xl @sm:h-20 @sm:w-28 @sm:rounded-lg"}`}>
-            {value ? <Thumb item={{ url: value, mimeType: /\.(mp4|webm|mov)(\?.*)?$/i.test(value) ? "video/*" : "image/*" }} className="h-full w-full" /> : <ImageIcon className="h-6 w-6 text-slate-300" />}
+            {value ? (
+              video && youtubeThumb(value) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={youtubeThumb(value)!} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <Thumb item={{ url: value, mimeType: video || /\.(mp4|webm|mov)(\?.*)?$/i.test(value) ? "video/*" : "image/*" }} className="h-full w-full" />
+              )
+            ) : video ? <Film className="h-6 w-6 text-slate-300" /> : <ImageIcon className="h-6 w-6 text-slate-300" />}
           </div>
           <div className="min-w-0 flex-1 space-y-2">
-            <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder="/images/photo.webp or https://…" />
+            <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder={video ? "Paste a YouTube / Vimeo link or an MP4 link" : "/images/photo.webp or https://…"} />
             <div className="flex flex-wrap gap-2">
               <Button type="button" variant="secondary" size="sm" className={`whitespace-nowrap ${small ? "" : "flex-1 @sm:flex-none"}`} onClick={() => setOpen(true)}>
-                Choose from library
+                {video ? "Choose / upload video" : "Choose from library"}
               </Button>
               {value && (
                 <Button type="button" variant="ghost" size="sm" onClick={() => onChange("")}>
@@ -127,6 +144,7 @@ function ImageField({ value, onChange, small }: { value: string; onChange: (v: s
       </div>
       {open && (
         <MediaPicker
+          type={video ? "video" : "image"}
           onClose={() => setOpen(false)}
           onSelect={(m) => {
             onChange(m.url);
@@ -388,7 +406,7 @@ export function FieldInput({ field, value, onChange, errors, path, hideLabel = f
       );
       break;
     case "image":
-      control = <ImageField value={str} onChange={onChange} small={field.smallPreview} />;
+      control = <ImageField value={str} onChange={onChange} small={field.smallPreview} video={field.video} />;
       break;
     case "icon":
       control = <IconField value={value} onChange={onChange} />;

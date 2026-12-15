@@ -96,6 +96,15 @@ export function getItem<T = Record<string, unknown>>(name: string, slug: string)
   return get<T>(`/api/public/collections/${name}/${encodeURIComponent(slug)}`, [`col:${name}`, `col:${name}:${slug}`]);
 }
 
+/**
+ * URL to put in a visible <img>: a site-relative path (/uploads/…) stays relative, so it follows whatever domain
+ * the site is opened on (vercel.app today, the real domain tomorrow). Use absoluteUrl() only for SEO (og:image, JSON-LD).
+ */
+export function displayUrl(path?: string | null) {
+  if (!path) return undefined;
+  return /^(https?:)?\/\//.test(path) || path.startsWith("/") ? path : `/${path}`;
+}
+
 /** Absolute URL for an image path coming from the CMS (CMS uploads are absolute already). */
 export function absoluteUrl(path?: string | null) {
   if (!path) return undefined;

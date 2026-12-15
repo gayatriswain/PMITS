@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+// The site's own address (canonical links, sitemap, image URLs). Normally NEXT_PUBLIC_SITE_URL; on Vercel it falls
+// back to the project's production domain, so a forgotten variable can never leave "localhost:3000" in the pages.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
+
 const nextConfig: NextConfig = {
+  env: siteUrl ? { NEXT_PUBLIC_SITE_URL: siteUrl } : {},
   // Service pages live under their mega-menu column (web-software, design-innovation,
   // marketing-growth, hire-developer). Old URLs keep working through permanent redirects.
   async redirects() {

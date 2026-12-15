@@ -4,68 +4,22 @@ import Link from "next/link";
 import Image from "next/image";
 import Container from "../shared/Container";
 import { ArrowIcon } from "../shared/icons";
-import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
 const NAVY = "#132a43";
 const TEAL = "#0d9488";
 const GREEN = "#0be881";
 
-type Project = {
+/** One card, built from a published project in Admin -> Portfolio (see OurWorkSection). */
+export type Project = {
   name: string;
   href?: string;
-  year: string;
-  category: string;
-  image: string;
+  year?: string;
+  category?: string;
+  image?: string;
+  unoptimized?: boolean;
 };
-
-const leftProjects__cms: Project[] = [
-  {
-    name: "NovaTech Website",
-    href: "/portfolio",
-    year: "2025",
-    category: "Web Design",
-    image: "/project1.webp",
-  },
-  {
-    name: "Bloom Cosmetics",
-    href: "/portfolio",
-    year: "2025",
-    category: "Branding",
-    image: "/project2.webp",
-  },
-  {
-    name: "Horizon App UI",
-    href: "/portfolio",
-    year: "2025",
-    category: "UI/UX Design",
-    image: "/project3.webp",
-  },
-];
-
-const rightProjects__cms: Project[] = [
-  {
-    name: "Pulse Creative Studio",
-    href: "/portfolio",
-    year: "2024",
-    category: "Branding",
-    image: "/project4.webp",
-  },
-  {
-    name: "Vertex Analytics",
-    href: "/portfolio",
-    year: "2024",
-    category: "Creative Development",
-    image: "/project5.webp",
-  },
-  {
-    name: "Arclight Interior",
-    href: "/portfolio",
-    year: "2024",
-    category: "Web Design",
-    image: "/project6.webp",
-  },
-];
 
 const CARD_START_MS = 150;
 const CARD_STEP_MS = 90;
@@ -82,7 +36,7 @@ function ArrowBadge() {
 
 function ProjectCard({ project, delay }: { project: Project; delay: number }) {
   const $t = useCmsText();
-  const { name, year, category, image, href } = project;
+  const { name, year, category, image, href, unoptimized } = project;
   return (
     <div className="animate-fade-up group cursor-pointer" style={{ animationDelay: `${delay}ms` }}>
       <Link
@@ -91,13 +45,18 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
         className="relative block w-full overflow-hidden rounded-2xl"
         style={{ aspectRatio: "595 / 580" }}
       >
-        <Image
-          src={image}
-          alt={`${name} project preview`}
-          fill
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-          sizes="(min-width: 1024px) 45vw, (min-width: 640px) 48vw, 92vw"
-        />
+        {image ? (
+          <Image
+            src={image}
+            alt={`${name} project preview`}
+            fill
+            unoptimized={unoptimized}
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+            sizes="(min-width: 1024px) 45vw, (min-width: 640px) 48vw, 92vw"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-slate-100" />
+        )}
         <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/20" />
 
         <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
@@ -113,7 +72,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
         <p className="text-small font-bold" style={{ color: NAVY }}>
           {name}
         </p>
-        <span className="text-xs text-slate-400">{year}</span>
+        {year && <span className="text-xs text-slate-400">{year}</span>}
       </div>
       <div className="mt-1 flex items-center justify-between">
         <p className="text-caption text-slate-400">{category}</p>
@@ -162,9 +121,10 @@ function ViewAll() {
   );
 }
 
-export default function OurWork() {
-  const leftProjects = useCmsData("OurWork__leftProjects", leftProjects__cms);
-  const rightProjects = useCmsData("OurWork__rightProjects", rightProjects__cms);
+/** The projects come from Admin -> Portfolio; only the texts around them are edited in the page. */
+export default function OurWork({ projects = [] }: { projects?: Project[] }) {
+  const leftProjects = projects.slice(0, 3);
+  const rightProjects = projects.slice(3, 6);
   return (
     <section className="bg-white py-8 sm:py-16 lg:py-20">
       <Container>

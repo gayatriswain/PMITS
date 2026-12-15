@@ -201,6 +201,8 @@ const TestimonialSchema = new Schema(
     content: { type: String, required: true, trim: true, maxlength: 3000 },
     rating: { type: Number, min: 1, max: 5, default: 5 },
     videoUrl: { type: String, trim: true, maxlength: 500 },
+    /** cover picture of the video card (Client stories) */
+    videoThumbnail: String,
     service: { type: String, trim: true, maxlength: 120 },
     order: { type: Number, default: 0 },
     featured: { type: Boolean, default: false, index: true },

@@ -7,7 +7,7 @@ import JsonLd from "../../components/cms/JsonLd";
 import OurServicesHero from "../components/our-services/OurServicesHero";
 import CoreExpertise from "../components/home/CoreExpertise";
 import OurServicesList from "../components/our-services/OurServicesList";
-import OurWork from "../components/home/OurWork";
+import OurWork from "../components/home/OurWorkSection";
 import WhyChooseUs from "../components/shared/WhyChooseUs";
 import FAQSection from "../components/shared/FAQSection";
 import { getNavigation } from "../../lib/cms";

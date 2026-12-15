@@ -138,6 +138,7 @@ export const testimonialSchema = z.object({
   content: trimmed(3000).min(1, "Testimonial is required"),
   rating: z.coerce.number().int().min(1).max(5).default(5),
   videoUrl: url.optional(),
+  videoThumbnail: url.optional(),
   service: opt(120),
   order: z.coerce.number().int().min(0).max(10000).default(0),
   featured: z.boolean().default(false),

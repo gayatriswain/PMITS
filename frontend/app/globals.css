@@ -444,3 +444,13 @@
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
   mask-composite: intersect;
 }
+
+/* Home page only: a tighter gap between the sections (the same sections keep their padding on other pages). */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .home-tight > section[class*="sm:py-16"] { padding-block: 3rem; }
+  .home-tight > section[class*="sm:pb-16"] { padding-bottom: 3rem; }
+}
+@media (min-width: 1024px) {
+  .home-tight > section[class*="lg:py-2"] { padding-block: 3.5rem; }
+  .home-tight > section[class*="lg:pb-20"] { padding-bottom: 3.5rem; }
+}

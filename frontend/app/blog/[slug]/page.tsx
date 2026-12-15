@@ -46,6 +46,8 @@ async function load(slug: string) {
 
 /** CMS uploads and known CDNs go through next/image; any other host is shown as-is. */
 function img(src?: string) {
+  // site-relative uploads stay relative (they work on any domain); the site serves them as-is
+  if (src && src.startsWith("/") && !src.startsWith("//")) return { url: src, unoptimized: true };
   const url = absoluteUrl(src);
   if (!url) return null;
   let optimize = false;

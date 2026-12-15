@@ -5,7 +5,7 @@ import TrustedBar from "./components/shared/TrustedBar";
 import WhyChooseUs from "./components/shared/WhyChooseUs";
 import ServicesShowcase from "./components/home/ServicesShowcase";
 import ClientStories from "./components/shared/ClientStories";
-import OurWork from "./components/home/OurWork";
+import OurWork from "./components/home/OurWorkSection";
 import AboutBento from "./components/home/AboutBento";
 import FAQSection from "./components/shared/FAQSection";
 import CtaSection from "./components/shared/CtaSection";
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Home() {
   return (
-    <div className="bg-slate-50">
+    <div className="home-tight bg-slate-50">
       <JsonLd path="/" />
       <CmsSlot path="/" k="hero"><HomeHero /></CmsSlot>
 

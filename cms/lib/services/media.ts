@@ -108,6 +108,55 @@ async function removeStored(doc: { provider?: string | null; storageKey?: string
   }
 }
 
+/* ---------------- videos (uploaded by the browser straight to Cloudinary) ---------------- */
+
+const VIDEO_MAX_MB = 100;
+const VIDEO_FOLDER = "promanage/videos";
+
+/** Signed parameters for one browser -> Cloudinary video upload. */
+export function signVideoUpload() {
+  const { cloudName, apiKey, apiSecret } = env.cloudinary;
+  if (env.mediaProvider !== "cloudinary" || !cloudName || !apiKey || !apiSecret) {
+    throw new HttpError(422, "Video upload needs Cloudinary (set MEDIA_STORAGE_PROVIDER=cloudinary and the CLOUDINARY_* variables). You can paste a YouTube or Vimeo link instead.");
+  }
+  const timestamp = Math.floor(Date.now() / 1000);
+  const signature = createHash("sha1").update(`folder=${VIDEO_FOLDER}&timestamp=${timestamp}${apiSecret}`).digest("hex");
+  return { uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/video/upload`, apiKey, timestamp, folder: VIDEO_FOLDER, signature, maxMb: VIDEO_MAX_MB };
+}
+
+const VIDEO_MIME: Record<string, string> = { mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", m4v: "video/mp4" };
+
+/** Record a video the browser already uploaded to our Cloudinary account in the Media library. */
+export async function registerVideo(user: SessionUser, body: { url?: unknown; publicId?: unknown; format?: unknown; bytes?: unknown; originalName?: unknown }) {
+  const { cloudName } = env.cloudinary;
+  const url = String(body.url ?? "");
+  const publicId = String(body.publicId ?? "");
+  // only files that really are in this Cloudinary account's video folder
+  if (!cloudName || !url.startsWith(`https://res.cloudinary.com/${cloudName}/video/upload/`) || !publicId.startsWith(`${VIDEO_FOLDER}/`) || publicId.length > 200) {
+    throw new HttpError(422, "This is not a video uploaded to the Media library.");
+  }
+  const format = String(body.format ?? "mp4").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8);
+  const mimeType = VIDEO_MIME[format] ?? "video/mp4";
+  await connectDB();
+  const existing = await Media.findOne({ url }).lean();
+  if (existing) return existing;
+  const originalName = String(body.originalName ?? "video").slice(0, 200);
+  const doc = await Media.create({
+    filename: publicId.split("/").pop() || "video",
+    originalName,
+    url,
+    provider: "cloudinary",
+    storageKey: `video:${publicId}`,
+    mimeType,
+    size: Math.max(0, Number(body.bytes) || 0),
+    title: originalName,
+    folder: "videos",
+    uploadedBy: user.id,
+  });
+  logActivity(user, "upload", "media", String(doc._id), `Uploaded video ${originalName}`);
+  return doc.toObject();
+}
+
 /* ---------------- service ---------------- */
 
 export async function uploadMedia(user: SessionUser | null, file: File, opts: { folder?: string; alt?: string; title?: string; privateFile?: boolean; documentsOnly?: boolean; sourceUrl?: string }) {
@@ -155,7 +204,8 @@ export async function listMedia(url: URL) {
   if (q) filter.$or = ["filename", "originalName", "title", "alt", "url"].map((f) => ({ [f]: { $regex: escapeRegex(q), $options: "i" } }));
   const type = url.searchParams.get("type");
   if (type === "image") filter.mimeType = { $regex: "^image/" };
-  if (type === "document") filter.mimeType = { $not: { $regex: "^image/" } };
+  if (type === "video") filter.mimeType = { $regex: "^video/" };
+  if (type === "document") filter.mimeType = { $not: { $regex: "^(image|video)/" } };
   const folder = url.searchParams.get("folder");
   if (folder && /^[a-z0-9-]{1,40}$/i.test(folder)) filter.folder = folder;
   const source = url.searchParams.get("source");

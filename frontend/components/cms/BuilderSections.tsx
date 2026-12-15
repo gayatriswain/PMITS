@@ -23,6 +23,8 @@ const NAVY = "#0f2333";
 const OPTIMIZED = ["images.unsplash.com", "res.cloudinary.com"];
 
 function Img({ src, alt, sizes, className, priority }: { src: string; alt: string; sizes: string; className?: string; priority?: boolean }) {
+  // CMS uploads (/uploads/…) stay site-relative so they work on any domain; the site serves them as-is
+  if (src.startsWith("/uploads/")) return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} unoptimized className={className} />;
   const url = absoluteUrl(src);
   if (!url) return null;
   let unoptimized = true;
