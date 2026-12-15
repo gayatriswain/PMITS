@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ["mongoose", "bcryptjs", "sanitize-html", "nodemailer"],
+  serverExternalPackages: ["mongoose", "bcryptjs", "nodemailer"],
   experimental: {
     // Media uploads go through route handlers; keep request bodies bounded.
     serverActions: { bodySizeLimit: "2mb" },
