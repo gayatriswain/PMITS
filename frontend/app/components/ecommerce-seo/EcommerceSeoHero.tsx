@@ -28,13 +28,13 @@ export default function EcommerceSeoHero() {
               {rich($t("EcommerceSeoHero__t4", "E-commerce SEO that gets your products found by the right shoppers and turns searches into sales."))}</p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 mb-12">
-              <Link href={$t("EcommerceSeoHero__u2", "/contact")} className="w-full sm:w-auto bg-[#004e48] hover:bg-[#003d38] text-white pl-5 pr-3 py-2.5 rounded-full font-bold text-[11px] transition-all shadow-[0_10px_20px_rgba(0,78,72,0.2)] flex items-center justify-between gap-3 group">
+              <Link href={$t("EcommerceSeoHero__u2", "/contact")} className="w-full sm:w-auto bg-[#004e48] hover:bg-[#003d38] text-white pl-5 pr-3 py-2.5 rounded-full font-bold text-[14px] transition-all shadow-[0_10px_20px_rgba(0,78,72,0.2)] flex items-center justify-between gap-3 group">
                 {$t("EcommerceSeoHero__t5", "Get My Ecommerce SEO Strategy")}<div className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#004e48] transition-colors">
                   <CmsIcon k="EcommerceSeoHero__ic2" icon={ArrowRight} size={14} strokeWidth={2.5} />
                 </div>
               </Link>
               
-              <Link href={$t("EcommerceSeoHero__u1", "/testimonials")} className="w-full sm:w-auto bg-white hover:bg-slate-50 text-[#132a43] px-5 py-2.5 rounded-full font-bold text-[11px] transition-all shadow-[0_8px_16px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center gap-2 group">
+              <Link href={$t("EcommerceSeoHero__u1", "/testimonials")} className="w-full sm:w-auto bg-white hover:bg-slate-50 text-[#132a43] px-5 py-2.5 rounded-full font-bold text-[14px] transition-all shadow-[0_8px_16px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center gap-2 group">
                 <CmsIcon k="EcommerceSeoHero__ic3" icon={ChartNoAxesColumnIncreasing} size={20} strokeWidth={2.5} color="#00897b" />
                 {$t("EcommerceSeoHero__t6", "See Our Results")}</Link>
             </div>
@@ -60,7 +60,7 @@ export default function EcommerceSeoHero() {
             
             {/* Top Flow */}
             <div className="relative mx-auto w-full max-w-[680px] hidden md:flex flex-col items-center z-10">
-              <p className="text-[10px] font-bold text-slate-500 tracking-widest uppercase mb-4 text-center">{rich($t("EcommerceSeoHero__t11", "We optimize. You rank. They buy."))}</p>
+              <p className="text-[14px] font-bold text-slate-500 tracking-widest uppercase mb-4 text-center">{rich($t("EcommerceSeoHero__t11", "We optimize. You rank. They buy."))}</p>
               <div className="w-full flex items-center justify-between text-center relative">
                 <div className="absolute top-8 left-8 right-8 h-[2px] z-0 flex items-center justify-between px-10">
                   <svg className="w-full h-full text-[#00897b]/40" preserveAspectRatio="none"><line x1="0" y1="1" x2="100%" y2="1" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4"/><polygon points="100%,1 95%,-4 95%,6" fill="currentColor" /></svg>
@@ -72,7 +72,7 @@ export default function EcommerceSeoHero() {
                 </div>
                 <div>
                   <h4 className="text-[#132a43] font-bold text-sm">{html($t("EcommerceSeoHero__t12", "Optimize"))}</h4>
-                  <p className="text-[10px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t13", "We optimize your store and product pages"))}</p>
+                  <p className="text-[14px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t13", "We optimize your store and product pages"))}</p>
                 </div>
               </div>
 
@@ -82,7 +82,7 @@ export default function EcommerceSeoHero() {
                 </div>
                 <div>
                   <h4 className="text-[#132a43] font-bold text-sm">{html($t("EcommerceSeoHero__t14", "Rank"))}</h4>
-                  <p className="text-[10px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t15", "Your products rank higher in search"))}</p>
+                  <p className="text-[14px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t15", "Your products rank higher in search"))}</p>
                 </div>
               </div>
 
@@ -92,7 +92,7 @@ export default function EcommerceSeoHero() {
                 </div>
                 <div>
                   <h4 className="text-[#132a43] font-bold text-sm">{html($t("EcommerceSeoHero__t16", "Attract"))}</h4>
-                  <p className="text-[10px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t17", "High-intent shoppers find your products"))}</p>
+                  <p className="text-[14px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t17", "High-intent shoppers find your products"))}</p>
                 </div>
               </div>
 
@@ -102,7 +102,7 @@ export default function EcommerceSeoHero() {
                 </div>
                 <div>
                   <h4 className="text-[#132a43] font-bold text-sm">{html($t("EcommerceSeoHero__t18", "Convert"))}</h4>
-                  <p className="text-[10px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t19m", "More clicks.<br>More sales."))}</p>
+                  <p className="text-[14px] text-slate-500 max-w-[100px] leading-tight">{rich($t("EcommerceSeoHero__t19m", "More clicks.<br>More sales."))}</p>
                 </div>
               </div>
               </div>
@@ -113,8 +113,8 @@ export default function EcommerceSeoHero() {
               
               {/* Before SEO Wireframe */}
               <div className="hidden md:flex w-[200px] bg-white rounded-2xl shadow-lg border border-slate-100 flex-col p-4 scale-95 shrink-0 origin-right relative z-10">
-                <p className="text-[10.5px] font-bold text-slate-500 mb-1">{rich($t("EcommerceSeoHero__t21", "BEFORE SEO"))}</p>
-                <p className="text-[9.5px] text-slate-500 mb-4">{rich($t("EcommerceSeoHero__t22", "Page 5 of results"))}</p>
+                <p className="text-[14px] font-bold text-slate-500 mb-1">{rich($t("EcommerceSeoHero__t21", "BEFORE SEO"))}</p>
+                <p className="text-[14px] text-slate-500 mb-4">{rich($t("EcommerceSeoHero__t22", "Page 5 of results"))}</p>
                 {[
                   $t("EcommerceSeoHero__t23", "/red-jacket.webp"),
                   $t("EcommerceSeoHero__t24", "/furnisher.webp"),
@@ -136,7 +136,7 @@ export default function EcommerceSeoHero() {
                 ))}
                 <div className="mt-auto flex justify-center gap-3 pt-2">
                   {[1, 2, 3, 4, 5].map(page => (
-                    <div key={page} className={`text-[10px] font-bold flex items-center justify-center ${
+                    <div key={page} className={`text-[14px] font-bold flex items-center justify-center ${
                       page === 5 ? 'w-[18px] h-[18px] bg-slate-500 rounded-full text-white' : 
                       page === 1 ? 'w-[18px] h-[18px] border border-slate-200 rounded-full text-slate-600' : 
                       'text-slate-600 w-[18px] h-[18px]'
@@ -157,10 +157,10 @@ export default function EcommerceSeoHero() {
               {/* After SEO Google Shopping Card */}
               <div className="w-full max-w-[420px] bg-white rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.12)] border border-slate-100 p-4 sm:p-6 relative z-30">
                 <div className="mb-4">
-                  <p className="text-[#00897b] text-[10px] font-bold tracking-wider uppercase mb-1">{rich($t("EcommerceSeoHero__t28", "AFTER SEO"))}</p>
+                  <p className="text-[#00897b] text-[14px] font-bold tracking-wider uppercase mb-1">{rich($t("EcommerceSeoHero__t28", "AFTER SEO"))}</p>
                   <div className="flex items-center gap-2">
                     <span className="text-[#00897b] font-bold text-xl">{html($t("EcommerceSeoHero__t29", "Top Result"))}</span>
-                    <div className="bg-[#00897b] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md">{html($t("EcommerceSeoHero__t30", "#1"))}</div>
+                    <div className="bg-[#00897b] text-white text-[14px] font-bold px-1.5 py-0.5 rounded-md">{html($t("EcommerceSeoHero__t30", "#1"))}</div>
                   </div>
                 </div>
 
@@ -169,7 +169,7 @@ export default function EcommerceSeoHero() {
                     <img src={$t("EcommerceSeoHero__t31", "/Google_2015_logo.svg.webp")} alt={$t("EcommerceSeoHero__t32", "Google")} className="h-5 sm:h-6 w-auto object-contain" />
                   </div>
                   <div className="flex-1 min-w-0 gap-2 bg-white border border-slate-200 rounded-full h-10 px-3 sm:px-4 flex items-center justify-between shadow-sm">
-                    <span className="min-w-0 truncate text-[12.5px] sm:text-sm text-[#132a43] font-medium">{html($t("EcommerceSeoHero__t33", "women's running jacket"))}</span>
+                    <span className="min-w-0 truncate text-[15.5px] sm:text-sm text-[#132a43] font-medium">{html($t("EcommerceSeoHero__t33", "women's running jacket"))}</span>
                     <div className="flex shrink-0 gap-2 sm:gap-3 items-center">
                       <svg width="12" height="16" viewBox="0 0 24 24" fill="none" stroke="none">
                          <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="#4285F4"/>
@@ -198,16 +198,16 @@ export default function EcommerceSeoHero() {
                   </div>
                   <div>
                     <h3 className="text-[#1a0dab] font-bold text-[15px] leading-tight mb-1 cursor-pointer hover:underline">{html($t("EcommerceSeoHero__t41", "Women's Running Jacket"))}</h3>
-                    <p className="text-[11px] text-slate-500 mb-2">{rich($t("EcommerceSeoHero__t42", "Lightweight • Breathable • Quick Dry"))}</p>
+                    <p className="text-[14px] text-slate-500 mb-2">{rich($t("EcommerceSeoHero__t42", "Lightweight • Breathable • Quick Dry"))}</p>
                     <div className="flex items-center gap-1 mb-2">
                       {[1,2,3,4,5].map((star) => (
                         <svg key={star} width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                       ))}
-                      <span className="text-[11px] text-slate-500 ml-1">{html($t("EcommerceSeoHero__t43", "(230)"))}</span>
+                      <span className="text-[14px] text-slate-500 ml-1">{html($t("EcommerceSeoHero__t43", "(230)"))}</span>
                     </div>
                     <div className="font-bold text-lg text-[#132a43] mb-1">{html($t("EcommerceSeoHero__t44", "$89.00"))}</div>
-                    <div className="text-[11px] text-[#00897b] font-bold mb-1">{html($t("EcommerceSeoHero__t45", "In Stock"))}</div>
-                    <div className="text-[10px] text-slate-500 flex items-center gap-1">
+                    <div className="text-[14px] text-[#00897b] font-bold mb-1">{html($t("EcommerceSeoHero__t45", "In Stock"))}</div>
+                    <div className="text-[14px] text-slate-500 flex items-center gap-1">
                       <CmsIcon k="EcommerceSeoHero__ic8" icon={ShoppingBag} size={10} strokeWidth={2} />
                       {html($t("EcommerceSeoHero__t46", "YourStore.com"))}</div>
                   </div>
@@ -223,7 +223,7 @@ export default function EcommerceSeoHero() {
 
               {/* Right Side Stats Panel */}
               <div className="hidden xl:flex w-[180px] bg-white rounded-2xl shadow-xl border border-slate-100 flex-col p-5 relative z-10 shrink-0">
-                <p className="text-[#00897b] text-[10px] font-bold tracking-widest uppercase text-center mb-4">{rich($t("EcommerceSeoHero__t47", "More Sales"))}</p>
+                <p className="text-[#00897b] text-[14px] font-bold tracking-widest uppercase text-center mb-4">{rich($t("EcommerceSeoHero__t47", "More Sales"))}</p>
                 <div className="w-full h-16 mb-6 relative">
                   <svg viewBox="0 0 100 40" className="w-full h-full overflow-visible">
                     <defs>
@@ -301,7 +301,7 @@ export default function EcommerceSeoHero() {
               
               <div className="flex flex-col items-center justify-center w-[calc((100%-1.5rem)/3)] h-[92px] sm:w-[120px] sm:h-[100px] px-2 py-2 bg-[#f0f9f8] rounded-xl border border-[#00897b] cursor-pointer group relative shrink-0">
                 <CmsIcon k="EcommerceSeoHero__ic13" icon={Shirt} size={28} className="mb-2" strokeWidth={1.5} color="#00897b" />
-                <span className="text-[10px] font-bold text-[#00897b] text-center leading-tight">{html($t("EcommerceSeoHero__t54", "Fashion & Apparel"))}</span>
+                <span className="text-[14px] font-bold text-[#00897b] text-center leading-tight">{html($t("EcommerceSeoHero__t54", "Fashion & Apparel"))}</span>
                 <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#f0f9f8] border-b border-r border-[#00897b] rotate-45"></div>
               </div>
 
@@ -315,7 +315,7 @@ export default function EcommerceSeoHero() {
               ].map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center justify-center w-[calc((100%-1.5rem)/3)] h-[92px] sm:w-[120px] sm:h-[100px] px-2 py-2 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 hover:border-slate-200 transition-colors text-[#00897b]/70 hover:text-[#00897b] shrink-0 lg:ml-3">
                   <div className="mb-2">{item.icon}</div>
-                  <span className="text-[10px] font-bold text-slate-500 text-center leading-tight">{item.label}</span>
+                  <span className="text-[14px] font-bold text-slate-500 text-center leading-tight">{item.label}</span>
                 </div>
               ))}
               

@@ -183,7 +183,7 @@ export default function BeforeAfterShowcase({ content }: { content?: Partial<BAC
         {/* THE RESULTS (Right Panel) */}
         <div className="w-full xl:w-[340px] bg-[#fafafa] border-t xl:border-t-0 xl:border-l border-slate-100 p-8 flex flex-col justify-center relative z-20">
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-[10px] font-bold tracking-[0.15em] text-[#132a43] uppercase">
+            <span className="text-[14px] font-bold tracking-[0.15em] text-[#132a43] uppercase">
               {selectedProject.name} {resultsLabel}</span>
           </div>
           <div className="h-px w-full bg-slate-200 mb-6" />
@@ -196,8 +196,8 @@ export default function BeforeAfterShowcase({ content }: { content?: Partial<BAC
                 </div>
                 <div>
                   <h3 className="text-h5 font-black text-[#0b3b35] mb-1">{stat.value}</h3>
-                  <p className="text-[11px] font-bold text-slate-800 mb-0.5 leading-snug">{stat.label}</p>
-                  <p className="text-[9px] text-slate-500 font-medium">{stat.sub}</p>
+                  <p className="text-[14px] font-bold text-slate-800 mb-0.5 leading-snug">{stat.label}</p>
+                  <p className="text-[14px] text-slate-500 font-medium">{stat.sub}</p>
                 </div>
               </div>
             ))}
@@ -232,7 +232,7 @@ export default function BeforeAfterShowcase({ content }: { content?: Partial<BAC
                   <p className="text-caption truncate font-bold" style={{ color: NAVY }}>
                     {p.name}
                   </p>
-                  <p className="truncate text-[10px] text-slate-400">{p.tag}</p>
+                  <p className="truncate text-[14px] text-slate-400">{p.tag}</p>
                 </div>
               </button>
             );

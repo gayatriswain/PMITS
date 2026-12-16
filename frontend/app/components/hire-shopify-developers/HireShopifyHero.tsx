@@ -122,7 +122,7 @@ function Buttons({ className = "" }: { className?: string }) {
     <div className={`flex items-center gap-5 ${className}`}>
       <Link
         href={$t("HireShopifyHero__t4", "#contact")}
-        className="group inline-flex items-center justify-center gap-3 h-[50px] px-8 rounded-full bg-[linear-gradient(90deg,#0b4a2c,#1b6b3f)] text-white text-[15px] font-semibold shadow-[0_16px_28px_-10px_rgba(14,77,47,0.75)] hover:brightness-110 transition whitespace-nowrap"
+        className="group inline-flex items-center justify-center gap-3 h-[50px] px-8 rounded-full bg-[linear-gradient(90deg,#0b4a2c,#1b6b3f)] text-white text-[14px] font-semibold shadow-[0_16px_28px_-10px_rgba(14,77,47,0.75)] hover:brightness-110 transition whitespace-nowrap"
       >
         {$t("HireShopifyHero__t5", "Get My Free Proposal")}
         <CmsIcon k="HireShopifyHero__i1" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform">
@@ -141,7 +141,7 @@ function Buttons({ className = "" }: { className?: string }) {
           />
           <CmsIcon k="HireShopifyHero__i2" icon={Phone} className="h-[18px] w-[18px]" style={{ color: NAVY }} fill="currentColor" />
         </span>
-        <span className="text-[15px] font-semibold" style={{ color: NAVY }}>
+        <span className="text-[14px] font-semibold" style={{ color: NAVY }}>
           {html($t("HireShopifyHero__t7", "Talk to Our Experts"))}</span>
       </Link>
     </div>
@@ -157,7 +157,7 @@ function Features({ className = "" }: { className?: string }) {
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e4f3e8] text-[#1f7a3f]">
             <ArtIcon icon={f.Icon} art={<Icon>{f.icon}</Icon>} className="h-6 w-6" strokeWidth={1.7} />
           </span>
-          <span className="whitespace-pre-line text-[12px] font-medium leading-snug text-slate-700">{f.label}</span>
+          <span className="whitespace-pre-line text-[13px] font-medium leading-snug text-slate-700">{f.label}</span>
         </div>
       ))}
     </div>
@@ -173,7 +173,7 @@ function TrustRow({ className = "" }: { className?: string }) {
           <span className="text-[#1f6b45] [&_svg]:h-[22px] [&_svg]:w-[22px] sm:[&_svg]:h-[26px] sm:[&_svg]:w-[26px]">
             <ArtIcon icon={t.Icon} art={<Icon>{t.icon}</Icon>} strokeWidth={1.7} />
           </span>
-          <span className="text-[12px] sm:text-[13px] leading-tight font-medium text-slate-600">
+          <span className="text-[13px] sm:text-[14px] leading-tight font-medium text-slate-600">
             {t.a}
             <br />
             {t.b}
@@ -248,13 +248,13 @@ export default function HireShopifyHero() {
 
               {/* ---------- copy ---------- */}
               <motion.div className="absolute left-[35px] top-[46px] w-[500px]" variants={stagger} initial="hidden" animate="show">
-                <motion.div variants={fadeUp} className="flex items-center gap-3 text-[11.5px] font-medium tracking-[0.2em] uppercase text-slate-500">
+                <motion.div variants={fadeUp} className="flex items-center gap-3 text-[14.5px] font-medium tracking-[0.2em] uppercase text-slate-500">
                   <span className="w-12 h-px bg-slate-300" />
                   {html($t("HireShopifyHero__t15", "Ecommerce Experts, Real Results"))}<span className="w-12 h-px bg-slate-300" />
                 </motion.div>
 
                 <motion.div variants={fadeUp} className="mt-4">
-                  <Heading className="text-[70px] leading-[1.04]" />
+                  <Heading className="text-h1" />
                 </motion.div>
 
                 <motion.p variants={fadeUp} className="mt-5 w-[480px] text-[15.5px] leading-[1.7] text-slate-600">
@@ -291,10 +291,10 @@ export default function HireShopifyHero() {
 
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden py-10 sm:py-14">
-          <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] uppercase text-slate-500">
+          <div className="flex items-center gap-3 text-[14px] font-medium tracking-[0.18em] uppercase text-slate-500">
             <span className="w-8 h-px bg-slate-300" />
             {html($t("HireShopifyHero__t15", "Ecommerce Experts, Real Results"))}</div>
-          <Heading className="mt-4 text-5xl sm:text-6xl leading-[1.05]" />
+          <Heading className="mt-4 text-h1" />
           <p className="text-body mt-5 text-slate-600 max-w-lg">{rich($t("HireShopifyHero__t18", "Power up your online business using the skills of industry-certified Shopify developers having diverse experiences and deep eCommerce insights."))}</p>
 
           <Features className="mt-6 max-w-lg" />

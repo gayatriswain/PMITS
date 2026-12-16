@@ -60,8 +60,8 @@ function AnalyticsVisual() {
   return (
     <Panel className="px-4 pb-2 pt-3">
       <div className="flex items-center justify-between">
-        <span className="text-[9px] font-semibold text-slate-700">{html($t("CustomCrmSmartTools__t1", "Sandro Tavares"))}</span>
-        <span className="flex items-center gap-1.5 rounded-md border border-slate-200 px-2 py-1 text-[8px] font-medium text-slate-600">
+        <span className="text-[14px] font-semibold text-slate-700">{html($t("CustomCrmSmartTools__t1", "Sandro Tavares"))}</span>
+        <span className="flex items-center gap-1.5 rounded-md border border-slate-200 px-2 py-1 text-[14px] font-medium text-slate-600">
           {html($t("CustomCrmSmartTools__t2", "Last 15 Days"))}<svg viewBox="0 0 10 10" className="h-2 w-2" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M2 3.5l3 3 3-3" />
           </svg>
@@ -111,14 +111,14 @@ function RelationshipVisual() {
     <Panel className="px-4 pt-3.5">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[8.5px] font-semibold text-slate-800">{rich($t("CustomCrmSmartTools__t3", "Intelligent CRM Framework"))}</p>
-          <p className="mt-1 text-[6.5px] text-slate-400">
+          <p className="text-[14px] font-semibold text-slate-800">{rich($t("CustomCrmSmartTools__t3", "Intelligent CRM Framework"))}</p>
+          <p className="mt-1 text-[14px] text-slate-400">
             {rich($t("CustomCrmSmartTools__t4", "Participant: "))}<span className="text-slate-600">{html($t("CustomCrmSmartTools__t5", "Alex Tarafe"))}</span>
             <span className="mx-2">·</span>
             {rich($t("CustomCrmSmartTools__t6", "Date added: "))}<span className="text-slate-600">{html($t("CustomCrmSmartTools__t7", "18/08/2024"))}</span>
           </p>
         </div>
-        <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[6.5px] font-semibold text-blue-600">{html($t("CustomCrmSmartTools__t8", "Medium"))}</span>
+        <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[14px] font-semibold text-blue-600">{html($t("CustomCrmSmartTools__t8", "Medium"))}</span>
       </div>
 
       <div className="mt-3 grid grid-cols-[1fr_auto] gap-3">
@@ -129,9 +129,9 @@ function RelationshipVisual() {
           ].map((p) => (
             <li key={p.name} className="rounded-md border border-slate-100 px-2.5 py-2 shadow-[0_2px_6px_-4px_rgba(15,35,51,0.25)]">
               <div className="flex items-center justify-between">
-                <span className="text-[8.5px] font-semibold text-slate-700">{p.name}</span>
+                <span className="text-[14px] font-semibold text-slate-700">{p.name}</span>
                 {p.tag && (
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[6px] font-semibold text-emerald-600">{p.tag}</span>
+                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[14px] font-semibold text-emerald-600">{p.tag}</span>
                 )}
               </div>
               <div className="mt-1.5 space-y-1">
@@ -144,7 +144,7 @@ function RelationshipVisual() {
         </ul>
 
         <div className="flex w-[82px] flex-col items-center pt-1">
-          <p className="self-start text-[6px] text-slate-400">{rich($t("CustomCrmSmartTools__t12", "Project Progress"))}</p>
+          <p className="self-start text-[14px] text-slate-400">{rich($t("CustomCrmSmartTools__t12", "Project Progress"))}</p>
           <div className="relative mt-1 h-[58px] w-[58px]">
             <svg viewBox="0 0 44 44" className="h-full w-full -rotate-90" aria-hidden>
               <circle cx="22" cy="22" r={r} fill="none" stroke="#e8edf5" strokeWidth="5" />
@@ -159,9 +159,9 @@ function RelationshipVisual() {
                 strokeDasharray={`${circ * 0.62} ${circ}`}
               />
             </svg>
-            <span className="absolute inset-0 grid place-items-center text-[10px] font-bold text-slate-800">15%</span>
+            <span className="absolute inset-0 grid place-items-center text-[14px] font-bold text-slate-800">15%</span>
           </div>
-          <div className="mt-1.5 flex items-center gap-2 text-[5.5px] text-slate-500">
+          <div className="mt-1.5 flex items-center gap-2 text-[14px] text-slate-500">
             <span className="flex items-center gap-0.5">
               <i className="h-1 w-1 rounded-full" style={{ background: BLUE }} />
               {html($t("CustomCrmSmartTools__t13", "Completed"))}</span>
@@ -235,7 +235,7 @@ function DataFlowVisual() {
         <span
           key={n.label}
           style={{ left: `${n.x}%`, top: `${n.y}%` }}
-          className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[8px] font-medium shadow-[0_4px_10px_-6px_rgba(15,35,51,0.5)] ${TONE[n.tone]}`}
+          className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[14px] font-medium shadow-[0_4px_10px_-6px_rgba(15,35,51,0.5)] ${TONE[n.tone]}`}
         >
           {n.label}
         </span>
@@ -256,7 +256,7 @@ function DataFlowVisual() {
 
 function Select({ value, chip }: { value: string; chip?: boolean }) {
   return (
-    <span className="flex items-center justify-between rounded border border-slate-200 bg-white px-2 py-1 text-[7px] text-slate-600">
+    <span className="flex items-center justify-between rounded border border-slate-200 bg-white px-2 py-1 text-[14px] text-slate-600">
       <span className={chip ? "rounded bg-blue-50 px-1.5 py-px font-semibold text-blue-600" : ""}>{value}</span>
       <svg viewBox="0 0 10 10" className="h-1.5 w-1.5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
         <path d="M2 3.5l3 3 3-3" />
@@ -269,7 +269,7 @@ function PlannerVisual() {
   const $t = useCmsText();
   return (
     <Panel className="px-4 pb-3 pt-3">
-      <div className="flex items-center justify-between text-[7px]">{rich($t("CustomCrmSmartTools__t15m", "<span class=\"font-semibold text-slate-700\">Task filters</span><span class=\"font-medium text-[#1d63ff]\">Reset filter</span>"))}</div>
+      <div className="flex items-center justify-between text-[14px]">{rich($t("CustomCrmSmartTools__t15m", "<span class=\"font-semibold text-slate-700\">Task filters</span><span class=\"font-medium text-[#1d63ff]\">Reset filter</span>"))}</div>
 
       <div className="mt-2.5 grid grid-cols-[34px_1fr_8px] items-center gap-x-2 gap-y-2">
         {[
@@ -279,19 +279,19 @@ function PlannerVisual() {
           { l: $t("CustomCrmSmartTools__t23", "Priority"), v: $t("CustomCrmSmartTools__t24", "High"), chip: false },
         ].map((row) => (
           <React.Fragment key={row.l}>
-            <span className="text-[6.5px] text-slate-400">{row.l}</span>
+            <span className="text-[14px] text-slate-400">{row.l}</span>
             <Select value={row.v} chip={row.chip} />
-            <span className="text-[8px] leading-none text-slate-300">⋮</span>
+            <span className="text-[14px] leading-none text-slate-300">⋮</span>
           </React.Fragment>
         ))}
       </div>
 
-      <p className="mt-2.5 text-[7px] font-medium" style={{ color: BLUE }}>
+      <p className="mt-2.5 text-[14px] font-medium" style={{ color: BLUE }}>
         {rich($t("CustomCrmSmartTools__t25", "+ Add Filter"))}</p>
 
       <div className="mt-2.5 flex justify-end gap-2">
-        <span className="rounded border border-slate-200 px-2.5 py-1 text-[7px] font-medium text-slate-600">{html($t("CustomCrmSmartTools__t26", "Cancel"))}</span>
-        <span className="rounded px-3 py-1 text-[7px] font-semibold text-white" style={{ background: BLUE }}>
+        <span className="rounded border border-slate-200 px-2.5 py-1 text-[14px] font-medium text-slate-600">{html($t("CustomCrmSmartTools__t26", "Cancel"))}</span>
+        <span className="rounded px-3 py-1 text-[14px] font-semibold text-white" style={{ background: BLUE }}>
           {html($t("CustomCrmSmartTools__t27", "Apply"))}</span>
       </div>
     </Panel>
@@ -364,7 +364,7 @@ export default function CustomCrmSmartTools() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-slate-700 uppercase">{html($t("CustomCrmSmartTools__t28", "Features"))}</span>
+          <span className="text-[14px] sm:text-xs font-semibold tracking-[0.18em] text-slate-700 uppercase">{html($t("CustomCrmSmartTools__t28", "Features"))}</span>
           <h2 className="text-h2 mt-3 font-extrabold tracking-tight text-[#0f2333]">{rich($t("CustomCrmSmartTools__t29m", "Smarter Tools to<br>Accelerate Your Growth"))}</h2>
           <p className="text-body mt-4 text-slate-500">{rich($t("CustomCrmSmartTools__t31m", "Explore powerful features designed to simplify<br class=\"hidden sm:block\"> workflows and boost team productivity."))}</p>
         </motion.div>

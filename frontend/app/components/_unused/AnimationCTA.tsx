@@ -36,7 +36,7 @@ export default function AnimationCTA() {
             {/* Left Information Panel */}
             <div className="lg:col-span-5 bg-gradient-to-br from-[#0c2e35] via-[#0d3b44] to-[#122b3e] text-white p-8 sm:p-10 flex flex-col justify-between">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-[11px] font-extrabold tracking-widest uppercase mb-6">
+                <span className="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-[14px] font-extrabold tracking-widest uppercase mb-6">
                   START YOUR PROJECT
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-snug mb-4">

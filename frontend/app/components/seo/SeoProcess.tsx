@@ -176,7 +176,7 @@ export default function SeoProcess() {
         <div className="flex flex-col items-center mb-16 text-center max-w-3xl mx-auto">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-12 h-px bg-teal-600/30" />
-            <span className="text-[10px] lg:text-[11px] font-bold tracking-[0.15em] text-teal-800 uppercase flex items-center gap-2">
+            <span className="text-[14px] lg:text-[14px] font-bold tracking-[0.15em] text-teal-800 uppercase flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
@@ -216,7 +216,7 @@ export default function SeoProcess() {
 
                   {/* Bottom Graphic Area */}
                   <div className="mt-auto bg-slate-50/50 rounded-xl p-4 border border-slate-100/50 flex flex-col min-h-[160px] relative overflow-hidden">
-                    <div className="text-[11px] font-bold text-slate-700 mb-3 relative z-10">{step.bottomLabel}</div>
+                    <div className="text-[14px] font-bold text-slate-700 mb-3 relative z-10">{step.bottomLabel}</div>
                     
                     <div className="flex flex-row justify-between items-start gap-2 relative z-10 h-full">
                       {step.bottomPoints.length > 0 && (
@@ -228,7 +228,7 @@ export default function SeoProcess() {
                                   <polyline points="20 6 9 17 4 12" />
                                 </svg>
                               </div>
-                              <span className="text-[10px] font-medium text-slate-600 max-w-[110px]">{point}</span>
+                              <span className="text-[14px] font-medium text-slate-600 max-w-[110px]">{point}</span>
                             </div>
                           ))}
                         </div>
@@ -270,8 +270,8 @@ export default function SeoProcess() {
               </svg>
             </div>
             <div>
-              <div className="text-[13px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t5", "Data-Driven Decisions"))}</div>
-              <div className="text-[11px] text-slate-500 leading-snug">{html($t("SeoProcess__t6", "Every action backed by data, not guesswork."))}</div>
+              <div className="text-[16px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t5", "Data-Driven Decisions"))}</div>
+              <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoProcess__t6", "Every action backed by data, not guesswork."))}</div>
             </div>
           </div>
 
@@ -285,8 +285,8 @@ export default function SeoProcess() {
               </svg>
             </div>
             <div>
-              <div className="text-[13px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t7", "Transparent Reporting"))}</div>
-              <div className="text-[11px] text-slate-500 leading-snug">{html($t("SeoProcess__t8", "Clear reports that show what matters most."))}</div>
+              <div className="text-[16px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t7", "Transparent Reporting"))}</div>
+              <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoProcess__t8", "Clear reports that show what matters most."))}</div>
             </div>
           </div>
 
@@ -299,8 +299,8 @@ export default function SeoProcess() {
               </svg>
             </div>
             <div>
-              <div className="text-[13px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t9", "Ethical & White-Hat SEO"))}</div>
-              <div className="text-[11px] text-slate-500 leading-snug">{html($t("SeoProcess__t10", "Safe, sustainable & Google-approved strategies."))}</div>
+              <div className="text-[16px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t9", "Ethical & White-Hat SEO"))}</div>
+              <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoProcess__t10", "Safe, sustainable & Google-approved strategies."))}</div>
             </div>
           </div>
 
@@ -314,8 +314,8 @@ export default function SeoProcess() {
               </svg>
             </div>
             <div>
-              <div className="text-[13px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t11", "Continuous Improvement"))}</div>
-              <div className="text-[11px] text-slate-500 leading-snug">{html($t("SeoProcess__t12", "We adapt, optimize & scale as you grow."))}</div>
+              <div className="text-[16px] font-bold text-[#132a43] mb-0.5">{html($t("SeoProcess__t11", "Continuous Improvement"))}</div>
+              <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoProcess__t12", "We adapt, optimize & scale as you grow."))}</div>
             </div>
           </div>
 
@@ -368,20 +368,20 @@ export default function SeoProcess() {
           {/* Right Content */}
           <div className="flex flex-col gap-4 relative z-10 lg:w-1/2 lg:items-start pl-0 lg:pl-4">
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
-              <Link href={$t("SeoProcess__u2", "/contact")} className="w-full sm:w-auto px-6 py-3.5 bg-amber-400 hover:bg-amber-500 text-[#132a43] font-bold text-[14px] rounded-lg transition-colors flex items-center justify-center gap-2">
+              <Link href={$t("SeoProcess__u2", "/contact")} className="w-full sm:w-auto px-6 py-3.5 bg-amber-400 hover:bg-amber-500 text-[#132a43] font-bold text-[17px] rounded-lg transition-colors flex items-center justify-center gap-2">
                 {$t("SeoProcess__t17", "Get My Free SEO Strategy")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </Link>
-              <Link href={$t("SeoProcess__u1", "/contact")} className="w-full sm:w-auto px-6 py-3.5 border border-slate-600 hover:border-slate-400 text-white font-medium text-[14px] rounded-lg transition-colors flex items-center justify-center gap-2">
+              <Link href={$t("SeoProcess__u1", "/contact")} className="w-full sm:w-auto px-6 py-3.5 border border-slate-600 hover:border-slate-400 text-white font-medium text-[17px] rounded-lg transition-colors flex items-center justify-center gap-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
                 {$t("SeoProcess__t18", "Schedule a Call")}</Link>
             </div>
             
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-[11px] text-slate-300">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-[14px] text-slate-300">
               <div className="flex items-center gap-1.5">
                 <div className="w-3.5 h-3.5 rounded-full border border-teal-500/50 flex items-center justify-center text-teal-400">
                   <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

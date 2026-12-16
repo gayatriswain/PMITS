@@ -16,7 +16,7 @@ export default function EcommerceSeoEcosystem() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-[1px] w-12 bg-teal-200"></div>
-            <span className="text-teal-600 text-[11px] font-bold tracking-widest uppercase">
+            <span className="text-teal-600 text-[14px] font-bold tracking-widest uppercase">
               {html($t("EcommerceSeoEcosystem__t1", "Be Found Where It Matters"))}</span>
             <div className="h-[1px] w-12 bg-teal-200"></div>
           </div>
@@ -48,7 +48,7 @@ export default function EcommerceSeoEcosystem() {
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <span className="text-[10px] font-bold text-teal-600 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t8", "HIGH INTENT • HIGH IMPACT"))}</span>
+                <span className="text-[14px] font-bold text-teal-600 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t8", "HIGH INTENT • HIGH IMPACT"))}</span>
               </div>
             </div>
 
@@ -73,7 +73,7 @@ export default function EcommerceSeoEcosystem() {
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <span className="text-[10px] font-bold text-teal-600 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t11", "MORE VISIBILITY • MORE CLICKS"))}</span>
+                <span className="text-[14px] font-bold text-teal-600 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t11", "MORE VISIBILITY • MORE CLICKS"))}</span>
               </div>
             </div>
           </div>
@@ -82,26 +82,26 @@ export default function EcommerceSeoEcosystem() {
           <div className="w-full max-w-[640px] flex flex-col items-center gap-4 relative z-10 shrink-0">
             
             {/* Floating Tabs Bar */}
-            <div className="bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 px-3 sm:px-6 pt-3 pb-0 flex items-center justify-between w-full sm:w-[92%] z-20 max-sm:[&_svg]:hidden max-sm:[&_span]:text-[11.5px] max-sm:[&_span]:whitespace-nowrap">
+            <div className="bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 px-3 sm:px-6 pt-3 pb-0 flex items-center justify-between w-full sm:w-[92%] z-20 max-sm:[&_svg]:hidden max-sm:[&_span]:text-[14.5px] max-sm:[&_span]:whitespace-nowrap">
               <div className="flex items-center gap-2 text-teal-700 pb-3 border-b-[3px] border-teal-500 cursor-pointer">
                 <img src={$t("EcommerceSeoEcosystem__logoGoogle", "/ecommerce-seo/google.svg")} alt="" width={16} height={16} className="shrink-0 object-contain" />
-                <span className="text-[13px] font-bold">{html($t("EcommerceSeoEcosystem__t12", "Search"))}</span>
+                <span className="text-[16px] font-bold">{html($t("EcommerceSeoEcosystem__t12", "Search"))}</span>
               </div>
               <div className="flex items-center gap-1.5 text-slate-600 pb-3 cursor-pointer hover:text-slate-900 transition-colors">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4285F4" strokeWidth="2"><path d="M17.5 17.5L22 22" strokeLinecap="round"/><path d="M20 11C20 15.9706 15.9706 20 11 20C6.02944 20 2 15.9706 2 11C2 6.02944 6.02944 2 11 2C15.9706 2 20 6.02944 20 11Z"/><circle cx="11" cy="11" r="3"/><path d="M14 8L8 14" strokeLinecap="round"/></svg>
-                <span className="text-[13px] font-semibold">{html($t("EcommerceSeoEcosystem__t13", "Shopping"))}</span>
+                <span className="text-[16px] font-semibold">{html($t("EcommerceSeoEcosystem__t13", "Shopping"))}</span>
               </div>
               <div className="flex items-center gap-1.5 text-slate-600 pb-3 cursor-pointer hover:text-slate-900 transition-colors">
                 <CmsIcon k="EcommerceSeoEcosystem__ic1" icon={ImageIcon} size={14} strokeWidth={2} color="#4285F4" />
-                <span className="text-[13px] font-semibold">{html($t("EcommerceSeoEcosystem__t14", "Images"))}</span>
+                <span className="text-[16px] font-semibold">{html($t("EcommerceSeoEcosystem__t14", "Images"))}</span>
               </div>
               <div className="flex items-center gap-1.5 text-slate-600 pb-3 cursor-pointer hover:text-slate-900 transition-colors">
                 <CmsIcon k="EcommerceSeoEcosystem__ic2" icon={Sparkles} size={14} strokeWidth={2.5} color="#4f46e5" />
-                <span className="text-[13px] font-semibold">{html($t("EcommerceSeoEcosystem__t15", "AI Overview"))}</span>
+                <span className="text-[16px] font-semibold">{html($t("EcommerceSeoEcosystem__t15", "AI Overview"))}</span>
               </div>
               <div className="flex items-center gap-1.5 text-slate-600 pb-3 cursor-pointer hover:text-slate-900 transition-colors">
                 <CmsIcon k="EcommerceSeoEcosystem__ic3" icon={SquarePlay} size={14} strokeWidth={2} color="#dc2626" />
-                <span className="text-[13px] font-semibold">{html($t("EcommerceSeoEcosystem__t16", "Videos"))}</span>
+                <span className="text-[16px] font-semibold">{html($t("EcommerceSeoEcosystem__t16", "Videos"))}</span>
               </div>
             </div>
 
@@ -113,7 +113,7 @@ export default function EcommerceSeoEcosystem() {
                   <span className="text-[#4285F4]">{html($t("EcommerceSeoEcosystem__t17", "G"))}</span><span className="text-[#EA4335]">o</span><span className="text-[#FBBC05]">o</span><span className="text-[#4285F4]">g</span><span className="text-[#34A853]">l</span><span className="text-[#EA4335]">e</span>
                 </div>
                 <div className="flex-1 min-w-0 h-10 sm:h-12 rounded-full border border-slate-200 bg-white shadow-sm flex items-center gap-2 px-3 sm:px-5 justify-between">
-                  <span className="min-w-0 truncate text-[12px] sm:text-[14px] text-slate-800">{html($t("EcommerceSeoEcosystem__t18", "minimalist leather backpack"))}</span>
+                  <span className="min-w-0 truncate text-[15px] sm:text-[17px] text-slate-800">{html($t("EcommerceSeoEcosystem__t18", "minimalist leather backpack"))}</span>
                   <div className="flex shrink-0 items-center gap-2 sm:gap-4 text-slate-400">
                     <CmsIcon k="EcommerceSeoEcosystem__ic4" icon={Mic} size={16} strokeWidth={2.5} color="#EA4335" />
                     <CmsIcon k="EcommerceSeoEcosystem__ic5" icon={Search} size={16} strokeWidth={2.5} color="#4285F4" />
@@ -134,10 +134,10 @@ export default function EcommerceSeoEcosystem() {
                       <svg viewBox="0 0 24 24" className="absolute inset-0 w-full h-full text-amber-400 fill-current" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2l2.4 2.8 3.7-1 1.7 3.4 3.8 1.4-.7 3.8 2.8 2.4-2.8 2.4.7 3.8-3.8 1.4-1.7 3.4-3.7-1L12 22l-2.4-2.8-3.7 1-1.7-3.4-3.8-1.4.7-3.8L-1.3 12l2.8-2.4-.7-3.8 3.8-1.4 1.7-3.4 3.7 1z"/>
                       </svg>
-                      <span className="text-[12px] font-bold text-slate-900 relative z-10">{html($t("EcommerceSeoEcosystem__t21", "1"))}</span>
+                      <span className="text-[15px] font-bold text-slate-900 relative z-10">{html($t("EcommerceSeoEcosystem__t21", "1"))}</span>
                     </div>
                     <div>
-                      <h3 className="text-[#1a0dab] text-[14.5px] sm:text-[18px] font-medium leading-tight hover:underline cursor-pointer">
+                      <h3 className="text-[#1a0dab] text-[17.5px] sm:text-[18px] font-medium leading-tight hover:underline cursor-pointer">
                         {html($t("EcommerceSeoEcosystem__t22", "Minimalist Leather Backpack"))}</h3>
                       <p className="text-small text-slate-500 mt-1">{rich($t("EcommerceSeoEcosystem__t23", "Stylish • Durable • Everyday Use"))}</p>
                     </div>
@@ -149,13 +149,13 @@ export default function EcommerceSeoEcosystem() {
                         <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                       ))}
                     </div>
-                    <span className="text-[13px] text-slate-500">{html($t("EcommerceSeoEcosystem__t24", "(320)"))}</span>
+                    <span className="text-[16px] text-slate-500">{html($t("EcommerceSeoEcosystem__t24", "(320)"))}</span>
                   </div>
                   
                   <div className="mb-1 text-[19px] sm:text-[22px] font-bold text-[#132a43]">{html($t("EcommerceSeoEcosystem__t25", "$79.99"))}</div>
-                  <div className="text-[13px] text-green-700 font-semibold mb-4">{html($t("EcommerceSeoEcosystem__t26", "In Stock"))}</div>
+                  <div className="text-[16px] text-green-700 font-semibold mb-4">{html($t("EcommerceSeoEcosystem__t26", "In Stock"))}</div>
                   
-                  <div className="flex items-center gap-1.5 text-[13px] text-slate-600 font-medium">
+                  <div className="flex items-center gap-1.5 text-[16px] text-slate-600 font-medium">
                     <CmsIcon k="EcommerceSeoEcosystem__ic6" icon={ShoppingBag} size={14} strokeWidth={2} />
                     {html($t("EcommerceSeoEcosystem__t27", "YourStore.com"))}</div>
                 </div>
@@ -192,7 +192,7 @@ export default function EcommerceSeoEcosystem() {
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <span className="text-[10px] font-bold text-indigo-500 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t32", "VISUAL SEARCH • MORE TRAFFIC"))}</span>
+                <span className="text-[14px] font-bold text-indigo-500 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t32", "VISUAL SEARCH • MORE TRAFFIC"))}</span>
               </div>
             </div>
 
@@ -212,7 +212,7 @@ export default function EcommerceSeoEcosystem() {
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <span className="text-[10px] font-bold text-emerald-600 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t35", "EMERGING SEARCH • FUTURE READY"))}</span>
+                <span className="text-[14px] font-bold text-emerald-600 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t35", "EMERGING SEARCH • FUTURE READY"))}</span>
               </div>
             </div>
 
@@ -232,24 +232,24 @@ export default function EcommerceSeoEcosystem() {
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <span className="text-[10px] font-bold text-red-500 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t38", "MORE EXPOSURE • MORE TRUST"))}</span>
+                <span className="text-[14px] font-bold text-red-500 tracking-widest uppercase">{html($t("EcommerceSeoEcosystem__t38", "MORE EXPOSURE • MORE TRUST"))}</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Logos Bar */}
-        <div className="mt-6 sm:mt-10 max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-100 p-6 relative z-20">
+        <div className="mt-6 sm:mt-10 max-w-[1200px] mx-auto bg-white rounded-2xl shadow-sm border border-slate-100 p-6 relative z-20">
           <div className="text-center mb-6">
             <span className="text-sm font-bold text-[#132a43]">{html($t("EcommerceSeoEcosystem__t39", "Helping Stores Get Found Across All Major Channels"))}</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 max-sm:[&>div>div]:flex max-sm:[&>div>div]:h-7 max-sm:[&>div>div]:items-center sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-8 md:gap-12">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 max-sm:[&>div>div]:flex max-sm:[&>div>div]:h-7 max-sm:[&>div>div]:items-center sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-8 md:gap-8 xl:gap-10">
             
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
               <div className="font-sans font-bold text-xl tracking-tighter">
                 <span className="text-blue-500">{html($t("EcommerceSeoEcosystem__t40", "G"))}</span><span className="text-red-500">o</span><span className="text-yellow-500">o</span><span className="text-blue-500">g</span><span className="text-green-500">l</span><span className="text-red-500">e</span>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t41", "Search"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t41", "Search"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
@@ -262,7 +262,7 @@ export default function EcommerceSeoEcosystem() {
                 </svg>
                 <div className="font-sans font-bold text-lg tracking-tighter">{html($t("EcommerceSeoEcosystem__t42", "Google"))}</div>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t43", "Shopping"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t43", "Shopping"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
@@ -270,14 +270,14 @@ export default function EcommerceSeoEcosystem() {
                 <CmsIcon k="EcommerceSeoEcosystem__ic11" icon={ImageIcon} size={18} strokeWidth={2} color="#4285F4" />
                 <div className="font-sans font-bold text-lg tracking-tighter">{html($t("EcommerceSeoEcosystem__t44", "Google"))}</div>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t45", "Images"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t45", "Images"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
               <div className="flex items-center gap-1.5">
                 <CmsIcon k="EcommerceSeoEcosystem__ic12" icon={Sparkles} size={18} strokeWidth={2} color="#059669" />
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t46", "AI Overviews"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t46", "AI Overviews"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
@@ -285,7 +285,7 @@ export default function EcommerceSeoEcosystem() {
                 <CmsIcon k="EcommerceSeoEcosystem__ic13" icon={SquarePlay} size={22} strokeWidth={2} color="#dc2626" />
                 <div className="font-sans font-bold text-lg tracking-tighter">{html($t("EcommerceSeoEcosystem__t47", "YouTube"))}</div>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t48", "Search"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t48", "Search"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
@@ -295,7 +295,7 @@ export default function EcommerceSeoEcosystem() {
                   <span className="ml-1">{html($t("EcommerceSeoEcosystem__t49", "Bing"))}</span>
                 </div>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t50", "Search"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t50", "Search"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
@@ -304,7 +304,7 @@ export default function EcommerceSeoEcosystem() {
                   <img src={$t("EcommerceSeoEcosystem__logoPinterest", "/ecommerce-seo/pinterest.svg")} alt="" width={20} height={20} className="shrink-0 object-contain" />
                   {html($t("EcommerceSeoEcosystem__t51", "Pinterest"))}</div>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t52", "Search"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t52", "Search"))}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
@@ -313,7 +313,7 @@ export default function EcommerceSeoEcosystem() {
                   <img src={$t("EcommerceSeoEcosystem__logoTiktok", "/ecommerce-seo/tiktok.svg")} alt="" width={20} height={20} className="shrink-0 object-contain" />
                   {html($t("EcommerceSeoEcosystem__t53", "TikTok"))}</div>
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t54", "Search"))}</span>
+              <span className="text-[14px] text-slate-500 font-semibold uppercase tracking-wide">{html($t("EcommerceSeoEcosystem__t54", "Search"))}</span>
             </div>
             
           </div>

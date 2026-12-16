@@ -25,7 +25,8 @@ export type BlogPostData = {
   toc: TocItem[];
   hero: PostImage;
   categories: { name: string; href: string }[];
-  tags: string[];
+  /** Tag, how many published posts carry it, and the listing it links to. */
+  tags: { name: string; count: number; href: string }[];
   author?: string;
   authorRole?: string;
   authorBio?: string;
@@ -88,12 +89,24 @@ function Share({ url, title, copyLabel, copiedLabel }: { url: string; title: str
 
 function Toc({ items }: { items: TocItem[] }) {
   return (
-    <ul className="border-l border-slate-200 text-[13.5px] leading-snug">
-      {items.map((i) => (
-        <li key={i.id}>
-          <a href={`#${i.id}`} className={`-ml-px block border-l-2 border-transparent py-1.5 text-slate-600 transition-colors hover:border-[#0f766e] hover:text-[#0f766e] ${i.level === 3 ? "pl-7" : "pl-3.5"}`}>{i.text}</a>
-        </li>
-      ))}
+    <ul className="text-[14px] leading-snug">
+      {items.map((i, n) => {
+        const sub = i.level === 3;
+        return (
+          <li key={i.id} className={sub ? "mt-1" : n === 0 ? "" : "mt-3"}>
+            <a
+              href={`#${i.id}`}
+              className={`group flex items-start gap-2.5 py-0.5 transition-colors hover:text-[#0f766e] ${sub ? "pl-5 text-[13px] text-slate-500" : "font-semibold text-[#0f2333]"}`}
+            >
+              <span
+                aria-hidden
+                className={`shrink-0 rounded-full transition-colors ${sub ? "mt-[7px] h-1 w-1 bg-slate-300 group-hover:bg-[#0f766e]" : "mt-[7px] h-1.5 w-1.5 bg-[#0f766e]"}`}
+              />
+              <span>{i.text}</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -112,7 +125,7 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#99f6e4]/35 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-[#14b8a6]/10 blur-3xl" />
         <div className="relative mx-auto max-w-[860px] px-5 text-center">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-slate-500">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-2 text-[15.5px] text-slate-500">
             <Link href="/" className="hover:text-[#0f766e]">{$t("BlogPostView__t1", "Home")}</Link>
             <span aria-hidden>/</span>
             <Link href="/blog" className="hover:text-[#0f766e]">{$t("BlogPostView__t2", "Blog")}</Link>
@@ -121,7 +134,7 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
           {post.categories.length > 0 && (
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {post.categories.map((c) => (
-                <Link key={c.name} href={c.href} className="rounded-full border border-[#0f766e]/20 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0f766e] hover:bg-[#f0fdfa]">
+                <Link key={c.name} href={c.href} className="rounded-full border border-[#0f766e]/20 bg-white px-3 py-1 text-[14px] font-bold uppercase tracking-wider text-[#0f766e] hover:bg-[#f0fdfa]">
                   {c.name}
                 </Link>
               ))}
@@ -131,13 +144,13 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
           <h1 className="font-playfair mt-4 text-balance text-[26px] font-bold leading-[1.2] tracking-[-0.01em] text-[#0f2333] sm:text-[34px] lg:text-[40px]">{post.title}</h1>
           {post.excerpt && <p className="mx-auto mt-3 max-w-[680px] text-[15px] leading-relaxed text-slate-600 sm:text-[16.5px]">{post.excerpt}</p>}
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[13px] text-slate-500">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[16px] text-slate-500">
             {post.author && (
               <span className="flex items-center gap-2.5 text-left">
                 <Avatar name={post.author} image={post.authorImage} size={36} />
                 <span className="leading-tight">
-                  <span className="block text-[13.5px] font-semibold text-[#0f2333]">{post.author}</span>
-                  {post.authorRole && <span className="block text-[12px]">{post.authorRole}</span>}
+                  <span className="block text-[16.5px] font-semibold text-[#0f2333]">{post.author}</span>
+                  {post.authorRole && <span className="block text-[15px]">{post.authorRole}</span>}
                 </span>
               </span>
             )}
@@ -161,18 +174,18 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
       </header>
 
       {post.hero && (
-        <div className="relative z-10 mx-auto -mt-14 max-w-[1080px] px-5 sm:-mt-20">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border-4 border-white bg-slate-100 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] sm:aspect-[16/7.5] sm:rounded-3xl sm:border-[6px]">
-            <Image src={post.hero.url} unoptimized={post.hero.unoptimized} alt={post.title} fill priority sizes="(min-width: 1080px) 1040px, 100vw" className="object-cover" />
+        <div className="relative z-10 mx-auto -mt-14 max-w-[1240px] px-5 sm:-mt-20">
+          <div className="relative overflow-hidden rounded-2xl border-4 border-white bg-slate-100 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] sm:rounded-3xl sm:border-[6px]">
+            <Image src={post.hero.url} unoptimized={post.hero.unoptimized} alt={post.title} width={1200} height={675} priority sizes="(min-width: 1240px) 1200px, 100vw" className="block h-auto w-full" />
           </div>
         </div>
       )}
 
-      <div className="mx-auto grid max-w-[1200px] items-start gap-6 px-5 py-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+      <div className="mx-auto grid max-w-[1640px] items-start gap-6 px-5 py-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
         <article className="min-w-0">
           {post.toc.length > 1 && (
             <details className={`group mb-5 lg:hidden ${card}`}>
-              <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-[14px] font-bold text-[#0f2333] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-[17px] font-bold text-[#0f2333] [&::-webkit-details-marker]:hidden">
                 {tocTitle}
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
@@ -206,7 +219,7 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
                   <FileText className="h-6 w-6" strokeWidth={1.6} />
                 </span>
                 <p className="mt-4 text-[16px] font-bold text-[#0f2333]">{$t("BlogPostView__t19", "The full article is coming soon.")}</p>
-                <p className="mx-auto mt-1.5 max-w-sm text-[14px] text-slate-500">{$t("BlogPostView__t20", "Please check back shortly, or explore our other insights in the meantime.")}</p>
+                <p className="mx-auto mt-1.5 max-w-sm text-[17px] text-slate-500">{$t("BlogPostView__t20", "Please check back shortly, or explore our other insights in the meantime.")}</p>
               </div>
             )}
 
@@ -227,17 +240,8 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
               </section>
             )}
 
-            {post.tags.length > 0 && (
-              <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-5">
-                <span className="mr-1 text-[13px] font-semibold text-[#0f2333]">{$t("BlogPostView__t11", "Tags")}</span>
-                {post.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-[12px] text-slate-600">#{tag}</span>
-                ))}
-              </div>
-            )}
-
             <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-5 lg:hidden">
-              <span className="text-[13px] font-semibold text-[#0f2333]">{$t("BlogPostView__t6", "Share this article")}</span>
+              <span className="text-[16px] font-semibold text-[#0f2333]">{$t("BlogPostView__t6", "Share this article")}</span>
               {share}
             </div>
           </div>
@@ -246,10 +250,10 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
             <div className={`mt-5 flex gap-4 p-5 sm:p-6 ${card}`}>
               <Avatar name={post.author} image={post.authorImage} size={56} />
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">{$t("BlogPostView__t10", "Written by")}</p>
+                <p className="text-[14px] font-bold uppercase tracking-wider text-[#0f766e]">{$t("BlogPostView__t10", "Written by")}</p>
                 <p className="mt-1 font-bold text-[#0f2333]">{post.author}</p>
-                {post.authorRole && <p className="text-[13px] text-slate-500">{post.authorRole}</p>}
-                <p className="mt-2 text-[14px] leading-relaxed text-slate-600">{post.authorBio}</p>
+                {post.authorRole && <p className="text-[16px] text-slate-500">{post.authorRole}</p>}
+                <p className="mt-2 text-[17px] leading-relaxed text-slate-600">{post.authorBio}</p>
               </div>
             </div>
           )}
@@ -259,22 +263,35 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
           </Link>
         </article>
 
-        <aside className="lg:sticky lg:top-28">
+        <aside>
           <div className="space-y-4">
             {post.toc.length > 1 && (
-              <div className={`hidden max-h-[40vh] overflow-y-auto p-5 lg:block ${card}`}>
-                <p className="mb-3 text-[12px] font-bold uppercase tracking-wider text-[#0f2333]">{tocTitle}</p>
+              <div className={`hidden p-5 lg:block ${card}`}>
+                <p className="mb-3 text-[15px] font-bold uppercase tracking-wider text-[#0f2333]">{tocTitle}</p>
                 <Toc items={post.toc} />
               </div>
             )}
+            {post.tags.length > 0 && (
+              <div className={`p-5 ${card}`}>
+                <p className="mb-3 text-[15px] font-bold uppercase tracking-wider text-[#0f2333]">{$t("BlogPostView__t11", "Tags")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <Link key={tag.name} href={`${tag.href}#all-articles`} className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 py-1 pl-3 pr-1.5 text-[15.5px] text-slate-600 transition-colors hover:bg-[#ccfbf1] hover:text-[#0f766e]">
+                      #{tag.name}
+                      <span className="rounded-full bg-white px-1.5 py-px text-[14px] font-bold text-[#0f766e]">{tag.count}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className={`hidden p-5 lg:block ${card}`}>
-              <p className="mb-3 text-[12px] font-bold uppercase tracking-wider text-[#0f2333]">{$t("BlogPostView__t6", "Share this article")}</p>
+              <p className="mb-3 text-[15px] font-bold uppercase tracking-wider text-[#0f2333]">{$t("BlogPostView__t6", "Share this article")}</p>
               {share}
             </div>
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b3b35] to-[#0b1b33] p-6 text-white">
               <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#2dd4bf]/25 blur-2xl" />
               <p className="text-h6 font-playfair relative font-bold">{$t("BlogPostView__t15", "Want results like this for your business?")}</p>
-              <p className="relative mt-2 text-[14px] leading-relaxed text-slate-300">{$t("BlogPostView__t16", "Talk to our team about your website, SEO and marketing.")}</p>
+              <p className="relative mt-2 text-[17px] leading-relaxed text-slate-300">{$t("BlogPostView__t16", "Talk to our team about your website, SEO and marketing.")}</p>
               <Link href={$t("BlogPostView__u1", "/contact")} className="relative mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14b8a6] px-4 py-3 text-sm font-semibold text-[#06251f] transition-colors hover:bg-[#2dd4bf]">
                 {$t("BlogPostView__t17", "Get a free consultation")} <ArrowRight className="h-4 w-4" />
               </Link>
@@ -285,7 +302,7 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
 
       {post.related.length > 0 && (
         <section className="border-t border-slate-100 bg-white py-10 sm:py-14">
-          <div className="mx-auto max-w-[1200px] px-5">
+          <div className="mx-auto max-w-[1640px] px-5">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-h4 font-playfair font-bold text-[#0f2333]">{$t("BlogPostView__t13", "Related articles")}</h2>
               <Link href={$t("BlogPostView__href2", "/blog")} className="shrink-0 text-sm font-semibold text-[#0f766e] hover:text-[#0b3b35]">{$t("BlogPostView__t14", "View all")}</Link>
@@ -293,12 +310,12 @@ export default function BlogPostView({ post }: { post: BlogPostData }) {
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {post.related.map((r) => (
                 <Link key={r.id} href={r.href} className="group overflow-hidden rounded-2xl border border-slate-100 bg-[#fafdfc] transition-shadow hover:shadow-lg">
-                  <div className="relative aspect-[16/10] bg-slate-100">
-                    {r.image && <Image src={r.image.url} unoptimized={r.image.unoptimized} alt="" fill sizes="(min-width: 1024px) 370px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
+                  <div className="relative aspect-[16/9] bg-slate-50">
+                    {r.image && <Image src={r.image.url} unoptimized={r.image.unoptimized} alt="" fill sizes="(min-width: 1024px) 370px, 100vw" className="object-contain transition-transform duration-500 group-hover:scale-105" />}
                   </div>
                   <div className="p-5">
                     <h3 className="font-bold leading-snug text-[#0f2333] group-hover:text-[#0f766e]">{r.title}</h3>
-                    {r.excerpt && <p className="mt-2 line-clamp-2 text-[14px] text-slate-600">{r.excerpt}</p>}
+                    {r.excerpt && <p className="mt-2 line-clamp-2 text-[17px] text-slate-600">{r.excerpt}</p>}
                     <p className="text-caption mt-3 text-slate-500">{r.meta}</p>
                   </div>
                 </Link>

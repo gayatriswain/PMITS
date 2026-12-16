@@ -441,7 +441,7 @@ function FeaturedContent({ project }: { project: Project }) {
   const $t = useCmsText();
   return (
     <div className="relative flex flex-col">
-      <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[9px] font-semibold tracking-[0.12em] uppercase text-teal-200">
+      <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[14px] font-semibold tracking-[0.12em] uppercase text-teal-200">
         <SparkIcon size={8} color="#5eead4" /> {html($t("CustomDevOurWork__t24", "Featured Project"))}</span>
       <h3 className="text-h4 mt-4 font-serif font-bold text-white">
         {project.title.map((line) => <span key={line} className="block">{line}</span>)}
@@ -451,7 +451,7 @@ function FeaturedContent({ project }: { project: Project }) {
       </p>
       <Link
         href={$t("CustomDevOurWork__t25", "/contact")}
-        className="group mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-[11.5px] font-medium text-white transition-colors hover:bg-white/10"
+        className="group mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-[14.5px] font-medium text-white transition-colors hover:bg-white/10"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-white" />
         {$t("CustomDevOurWork__t26", "View Case Study")}<span className="transition-transform group-hover:translate-x-0.5"><ArrowIcon size={13} /></span>
@@ -540,7 +540,7 @@ function ShowcaseCanvas({ project }: { project: Project }) {
           transition={{ duration: 0.45, ease: EASE }}
           className="absolute left-[56px] top-[104px] w-[225px]"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-teal-200">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[14px] font-semibold tracking-[0.12em] uppercase text-teal-200">
             <SparkIcon size={9} color="#5eead4" /> {html($t("CustomDevOurWork__t27", "Featured Project"))}</span>
           <h3 className="text-h4 mt-5 font-serif font-bold text-white">
             {project.title.map((line) => <span key={line} className="block">{line}</span>)}
@@ -550,7 +550,7 @@ function ShowcaseCanvas({ project }: { project: Project }) {
           </p>
           <Link
             href={$t("CustomDevOurWork__t28", "/contact")}
-            className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/25 px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-white/10"
+            className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/25 px-4 py-2 text-[16.5px] font-medium text-white transition-colors hover:bg-white/10"
           >
             <span className="h-2 w-2 rounded-full bg-white" />
             {$t("CustomDevOurWork__t29", "View Case Study")}<span className="transition-transform group-hover:translate-x-0.5"><ArrowIcon size={15} /></span>
@@ -652,8 +652,8 @@ function ProjectCarousel({ onChange }: { onChange: (i: number) => void }) {
                     <p.Icon color={isActive ? "#fff" : TEAL} />
                   </span>
                   <span className="min-w-0">
-                    <span className="line-clamp-2 text-[13px] sm:text-[14px] font-bold leading-snug" style={{ color: NAVY }}>{p.name}</span>
-                    <span className="mt-1 line-clamp-2 text-[11.5px] sm:text-[12.5px] leading-snug text-slate-500">{p.short}</span>
+                    <span className="line-clamp-2 text-[16px] sm:text-[17px] font-bold leading-snug" style={{ color: NAVY }}>{p.name}</span>
+                    <span className="mt-1 line-clamp-2 text-[14.5px] sm:text-[15.5px] leading-snug text-slate-500">{p.short}</span>
                   </span>
                 </button>
               </div>
@@ -721,7 +721,7 @@ function SuccessCta() {
               <pt.Icon size={22} />
               <div>
                 <p className="text-small font-semibold text-white">{pt.title}</p>
-                <p className="mt-0.5 text-[11.5px] text-slate-400">{pt.desc}</p>
+                <p className="mt-0.5 text-[14.5px] text-slate-400">{pt.desc}</p>
               </div>
             </div>
           ))}
@@ -742,7 +742,7 @@ function SuccessCta() {
             <div className="flex -space-x-2">
               <Image src={$t("CustomDevOurWork__avatars", "/trusted-clients.webp")} alt={$t("CustomDevOurWork__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
             </div>
-            <span className="text-[11.5px] text-slate-300 whitespace-nowrap">{html($t("CustomDevOurWork__t36", "Trusted by 500+ businesses"))}</span>
+            <span className="text-[14.5px] text-slate-300 whitespace-nowrap">{html($t("CustomDevOurWork__t36", "Trusted by 500+ businesses"))}</span>
           </div>
         </div>
       </div>
@@ -773,7 +773,7 @@ export default function CustomDevOurWork() {
               transition={{ duration: 0.6, ease: EASE }}
             >
               <span
-                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[14px] font-bold tracking-[0.14em] uppercase"
                 style={{ backgroundColor: "#e6f6f4", color: DEEP_TEAL }}
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: TEAL }} />

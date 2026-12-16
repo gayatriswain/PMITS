@@ -222,7 +222,7 @@ export default function EcommerceSeoResults() {
                   <div className="bg-[#09090b] rounded-2xl h-full p-6 sm:p-8 text-white relative overflow-hidden flex flex-col min-h-[380px] sm:min-h-[450px]">
                     <div className="flex justify-between items-center mb-6 sm:mb-12 relative z-10 gap-4">
                       <div className="font-bold text-lg tracking-tight truncate mr-auto">{currentData.company}</div>
-                      <div className="flex gap-2 xl:gap-4 text-[10px] xl:text-[11px] font-medium text-slate-400 hidden sm:flex shrink-0">
+                      <div className="flex gap-2 xl:gap-4 text-[14px] xl:text-[14px] font-medium text-slate-400 hidden sm:flex shrink-0">
                         <span className="text-white hover:text-white cursor-pointer transition-colors">{html($t("EcommerceSeoResults__t8", "Shop"))}</span>
                         <span className="hover:text-white cursor-pointer transition-colors">{html($t("EcommerceSeoResults__t9", "Categories"))}</span>
                         <span className="hover:text-white cursor-pointer transition-colors">{html($t("EcommerceSeoResults__t10", "Deals"))}</span>
@@ -237,13 +237,13 @@ export default function EcommerceSeoResults() {
                     <div className="relative z-10 max-w-[200px] my-auto">
                       <h3 className="text-h4 font-bold mb-4" dangerouslySetInnerHTML={{ __html: currentData.headline.replace('.', '.<br/>') }}></h3>
                       <p className="text-small text-slate-400 mb-6">{currentData.subHeadline}</p>
-                      <button className="bg-white text-black px-6 py-2.5 rounded-full text-[13px] font-bold flex items-center gap-2 hover:bg-slate-200 transition-colors">
+                      <button className="bg-white text-black px-6 py-2.5 rounded-full text-[16px] font-bold flex items-center gap-2 hover:bg-slate-200 transition-colors">
                         {html($t("EcommerceSeoResults__t12", "SHOP NOW "))}<CmsIcon k="EcommerceSeoResults__ic5" icon={ArrowRight} size={14} strokeWidth={2} />
                       </button>
                     </div>
 
                     <div className="absolute bottom-6 left-6 z-10">
-                      <div className="bg-white text-black px-3 py-1.5 rounded flex items-center gap-2 text-[11px] font-bold tracking-wider">
+                      <div className="bg-white text-black px-3 py-1.5 rounded flex items-center gap-2 text-[14px] font-bold tracking-wider">
                         <CmsIcon k="EcommerceSeoResults__ic6" icon={Headphones} size={14} strokeWidth={2.5} />
                         {currentData.tag}
                       </div>
@@ -259,7 +259,7 @@ export default function EcommerceSeoResults() {
 
                 {/* Middle Column: Info */}
                 <motion.div variants={itemVariants} className="lg:w-[27%] p-4 sm:p-8 lg:p-10 lg:pl-6 border-b lg:border-b-0 lg:border-r border-slate-100">
-                  <div className="text-teal-600 font-bold text-[13px] tracking-widest uppercase mb-4">{currentData.company}</div>
+                  <div className="text-teal-600 font-bold text-[16px] tracking-widest uppercase mb-4">{currentData.company}</div>
                   <h3 className="text-h5 font-bold text-[#132a43] mb-4">{currentData.title}</h3>
                   <p className="text-small text-slate-500 mb-8">
                     {currentData.desc}
@@ -271,7 +271,7 @@ export default function EcommerceSeoResults() {
                         <CmsIcon k="EcommerceSeoResults__ic7" icon={X} size={12} strokeWidth={3} color="#dc2626" />
                       </div>
                       <div>
-                        <h4 className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t13", "The Challenge"))}</h4>
+                        <h4 className="text-[17px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t13", "The Challenge"))}</h4>
                         <p className="text-small text-slate-500">{currentData.challenge}</p>
                       </div>
                     </div>
@@ -280,7 +280,7 @@ export default function EcommerceSeoResults() {
                         <CmsIcon k="EcommerceSeoResults__ic8" icon={Check} size={14} strokeWidth={3} color="#059669" />
                       </div>
                       <div>
-                        <h4 className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t14", "Our Approach"))}</h4>
+                        <h4 className="text-[17px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t14", "Our Approach"))}</h4>
                         <p className="text-small text-slate-500">{currentData.approach}</p>
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export default function EcommerceSeoResults() {
                         <CmsIcon k="EcommerceSeoResults__ic9" icon={ArrowUp} size={14} strokeWidth={3} color="#0d9488" />
                       </div>
                       <div>
-                        <h4 className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t15", "The Outcome"))}</h4>
+                        <h4 className="text-[17px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoResults__t15", "The Outcome"))}</h4>
                         <p className="text-small text-slate-500">{currentData.outcome}</p>
                       </div>
                     </div>
@@ -298,25 +298,25 @@ export default function EcommerceSeoResults() {
 
                 {/* Right Column: Metrics & Graph */}
                 <motion.div variants={itemVariants} className="lg:w-[38%] p-4 sm:p-8 lg:p-10 lg:px-7 flex flex-col">
-                  <div className="text-[11px] font-bold text-slate-400 tracking-widest uppercase mb-6">{html($t("EcommerceSeoResults__t16", "Organic Traffic"))}</div>
+                  <div className="text-[14px] font-bold text-slate-400 tracking-widest uppercase mb-6">{html($t("EcommerceSeoResults__t16", "Organic Traffic"))}</div>
                   
                   <div className="flex items-center gap-3 sm:gap-6 mb-8">
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t17", "Before SEO"))}</div>
+                      <div className="text-[14px] font-semibold text-slate-400 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t17", "Before SEO"))}</div>
                       <div className="text-2xl sm:text-3xl font-bold text-slate-800">{currentData.beforeTraffic}</div>
-                      <div className="text-[12px] text-slate-400">{html($t("EcommerceSeoResults__t18", "visits / month"))}</div>
+                      <div className="text-[15px] text-slate-400">{html($t("EcommerceSeoResults__t18", "visits / month"))}</div>
                     </div>
                     <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full border border-slate-200 flex items-center justify-center">
                       <CmsIcon k="EcommerceSeoResults__ic10" icon={ArrowRight} size={18} strokeWidth={2} />
                     </div>
                     <div>
-                      <div className="text-[11px] font-semibold text-teal-600 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t19", "After SEO"))}</div>
+                      <div className="text-[14px] font-semibold text-teal-600 uppercase tracking-wider mb-1">{html($t("EcommerceSeoResults__t19", "After SEO"))}</div>
                       <div className="text-2xl sm:text-3xl font-bold text-teal-700">{currentData.afterTraffic}</div>
-                      <div className="text-[12px] text-slate-400">{html($t("EcommerceSeoResults__t20", "visits / month"))}</div>
+                      <div className="text-[15px] text-slate-400">{html($t("EcommerceSeoResults__t20", "visits / month"))}</div>
                     </div>
                     <div className="ml-auto text-right">
                       <div className="text-xl sm:text-2xl font-bold text-teal-600">{currentData.trafficIncrease}</div>
-                      <div className="text-[12px] font-medium text-teal-700">{html($t("EcommerceSeoResults__t21", "Increase"))}</div>
+                      <div className="text-[15px] font-medium text-teal-700">{html($t("EcommerceSeoResults__t21", "Increase"))}</div>
                     </div>
                   </div>
 
@@ -382,7 +382,7 @@ export default function EcommerceSeoResults() {
                     )}
 
                     {/* X-Axis Labels Overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 flex text-[10px] font-bold uppercase tracking-wider px-2">
+                    <div className="absolute bottom-0 left-0 right-0 flex text-[14px] font-bold uppercase tracking-wider px-2">
                       <div className="w-1/2 text-slate-400 text-left">{html($t("EcommerceSeoResults__t22", "Before SEO"))}</div>
                       <div className="w-1/2 text-[#0d9488] text-left pl-2">{html($t("EcommerceSeoResults__t23", "After 6 Months"))}</div>
                     </div>
@@ -396,7 +396,7 @@ export default function EcommerceSeoResults() {
                       </div>
                       <div className="text-left">
                         <div className="font-bold text-[#0f766e] text-[18px] xl:text-[20px] leading-none mb-1">{currentData.revIncrease}</div>
-                        <div className="text-[9.5px] xl:text-[10.5px] text-[#132a43] font-semibold leading-[1.2]">{rich($t("EcommerceSeoResults__t24m", "Organic<br>Revenue"))}</div>
+                        <div className="text-[14px] xl:text-[14px] text-[#132a43] font-semibold leading-[1.2]">{rich($t("EcommerceSeoResults__t24m", "Organic<br>Revenue"))}</div>
                       </div>
                     </div>
                     <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
@@ -405,7 +405,7 @@ export default function EcommerceSeoResults() {
                       </div>
                       <div className="text-left">
                         <div className="font-bold text-[#0f766e] text-[18px] xl:text-[20px] leading-none mb-1">{currentData.transIncrease}</div>
-                        <div className="text-[9.5px] xl:text-[10.5px] text-[#132a43] font-semibold leading-[1.2]">{html($t("EcommerceSeoResults__t26", "Transactions"))}</div>
+                        <div className="text-[14px] xl:text-[14px] text-[#132a43] font-semibold leading-[1.2]">{html($t("EcommerceSeoResults__t26", "Transactions"))}</div>
                       </div>
                     </div>
                     <div className="bg-white rounded-[1rem] p-3 border border-slate-100 shadow-sm flex items-center gap-2.5 xl:gap-3 justify-start">
@@ -414,7 +414,7 @@ export default function EcommerceSeoResults() {
                       </div>
                       <div className="text-left">
                         <div className="font-bold text-[#0f766e] text-[18px] xl:text-[20px] leading-none mb-1">{currentData.rankIncrease}</div>
-                        <div className="text-[9.5px] xl:text-[10.5px] text-[#132a43] font-semibold leading-[1.2]">{rich($t("EcommerceSeoResults__t27m", "Top 10<br>Rankings"))}</div>
+                        <div className="text-[14px] xl:text-[14px] text-[#132a43] font-semibold leading-[1.2]">{rich($t("EcommerceSeoResults__t27m", "Top 10<br>Rankings"))}</div>
                       </div>
                     </div>
                   </div>
@@ -441,8 +441,8 @@ export default function EcommerceSeoResults() {
                     <img src={$t("EcommerceSeoResults__t29", "https://i.pravatar.cc/150?img=11")} alt={$t("EcommerceSeoResults__t30", "Rohan Mehta")} className="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <div className="font-bold text-[#132a43] text-[13px] mb-0.5">{currentData.authorName}</div>
-                    <div className="text-[11px] text-slate-500 font-medium">{currentData.authorTitle}</div>
+                    <div className="font-bold text-[#132a43] text-[16px] mb-0.5">{currentData.authorName}</div>
+                    <div className="text-[14px] text-slate-500 font-medium">{currentData.authorTitle}</div>
                   </div>
                 </div>
                 
@@ -455,8 +455,8 @@ export default function EcommerceSeoResults() {
                     <CmsIcon k="EcommerceSeoResults__ic14" icon={Calendar} size={18} strokeWidth={2} color="#0f766e" />
                   </div>
                   <div>
-                    <div className="text-[9px] font-bold text-[#0f766e] uppercase tracking-widest mb-1">{html($t("EcommerceSeoResults__t31", "Duration"))}</div>
-                    <div className="font-bold text-[#132a43] text-[12px]">{currentData.duration}</div>
+                    <div className="text-[14px] font-bold text-[#0f766e] uppercase tracking-widest mb-1">{html($t("EcommerceSeoResults__t31", "Duration"))}</div>
+                    <div className="font-bold text-[#132a43] text-[15px]">{currentData.duration}</div>
                   </div>
                 </div>
 
@@ -469,8 +469,8 @@ export default function EcommerceSeoResults() {
                     <CmsIcon k="EcommerceSeoResults__ic15" icon={Handshake} size={18} strokeWidth={2} color="#0f766e" />
                   </div>
                   <div>
-                    <div className="text-[9px] font-bold text-[#0f766e] uppercase tracking-widest mb-1">{html($t("EcommerceSeoResults__t32", "Industry"))}</div>
-                    <div className="font-bold text-[#132a43] text-[12px]">{currentData.industry}</div>
+                    <div className="text-[14px] font-bold text-[#0f766e] uppercase tracking-widest mb-1">{html($t("EcommerceSeoResults__t32", "Industry"))}</div>
+                    <div className="font-bold text-[#132a43] text-[15px]">{currentData.industry}</div>
                   </div>
                 </div>
 
@@ -483,18 +483,18 @@ export default function EcommerceSeoResults() {
         {/* Logos Bar (Carousel indicators) */}
         <div className="grid grid-cols-3 justify-items-center items-center gap-x-3 gap-y-5 mt-8 mb-8 text-center sm:flex sm:flex-wrap sm:justify-center sm:gap-12 sm:mt-12 sm:mb-12 text-[#132a43]">
           {SLIDES.map((slide, index) => (
-            <div key={slide.id} onClick={() => setActiveSlide(index)} className={`font-bold text-[14px] tracking-wide cursor-pointer transition-colors ${activeSlide === index ? 'border-b-2 border-[#132a43] pb-1 text-[#132a43]' : 'text-slate-400 hover:text-slate-600'}`}>
+            <div key={slide.id} onClick={() => setActiveSlide(index)} className={`font-bold text-[17px] tracking-wide cursor-pointer transition-colors ${activeSlide === index ? 'border-b-2 border-[#132a43] pb-1 text-[#132a43]' : 'text-slate-400 hover:text-slate-600'}`}>
               {slide.tabTitle}
             </div>
           ))}
           <div className="font-bold text-[16px] tracking-wide text-slate-400 flex flex-col items-center hover:text-slate-600 cursor-pointer transition-colors leading-none">
-            {html($t("EcommerceSeoResults__t33", "GearUp"))}<span className="text-[8px] tracking-[0.2em] mt-1 font-medium">{html($t("EcommerceSeoResults__t34", "SPORTS"))}</span>
+            {html($t("EcommerceSeoResults__t33", "GearUp"))}<span className="text-[14px] tracking-[0.2em] mt-1 font-medium">{html($t("EcommerceSeoResults__t34", "SPORTS"))}</span>
           </div>
           <div className="font-bold text-[16px] tracking-wide text-slate-400 flex flex-col items-center hover:text-slate-600 cursor-pointer transition-colors leading-none">
-            {html($t("EcommerceSeoResults__t35", "BabyNest"))}<span className="text-[8px] tracking-[0.2em] mt-1 font-medium">{html($t("EcommerceSeoResults__t36", "BABY & KIDS"))}</span>
+            {html($t("EcommerceSeoResults__t35", "BabyNest"))}<span className="text-[14px] tracking-[0.2em] mt-1 font-medium">{html($t("EcommerceSeoResults__t36", "BABY & KIDS"))}</span>
           </div>
           <div className="font-bold text-[16px] tracking-wide text-slate-400 flex flex-col items-center hover:text-slate-600 cursor-pointer transition-colors leading-none">
-            {html($t("EcommerceSeoResults__t37", "BookWagon"))}<span className="text-[8px] tracking-[0.2em] mt-1 font-medium">{html($t("EcommerceSeoResults__t38", "BOOKS & MORE"))}</span>
+            {html($t("EcommerceSeoResults__t37", "BookWagon"))}<span className="text-[14px] tracking-[0.2em] mt-1 font-medium">{html($t("EcommerceSeoResults__t38", "BOOKS & MORE"))}</span>
           </div>
         </div>
 

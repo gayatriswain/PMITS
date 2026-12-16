@@ -45,7 +45,7 @@ function ReasonCard({ c, on, onEnter, delay, from }: { c: Card; on: boolean; onE
       </span>
       <span className="flex-1">
         <span className="block text-[15px] font-semibold text-[#0c1e3d]">{c.title}</span>
-        {c.sub && <span className="block text-[13px] text-slate-500">{c.sub}</span>}
+        {c.sub && <span className="block text-[16px] text-slate-500">{c.sub}</span>}
       </span>
       <CmsIcon k="MagentoWhyUs__i1" icon={ArrowRightIcon} className={`h-4 w-4 shrink-0 transition-all duration-300 ${on ? "translate-x-1 text-[#0d9488]" : "text-slate-400"} group-hover:translate-x-1.5`}><ArrowRight className={`h-4 w-4 shrink-0 transition-all duration-300 ${on ? "translate-x-1 text-[#0d9488]" : "text-slate-400"} group-hover:translate-x-1.5`} /></CmsIcon>
     </motion.button>

@@ -354,7 +354,7 @@ export default function HireCakePhpEngagement() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
+              className="inline-flex items-center gap-3 text-[17px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               {html($t("HireCakePhpEngagement__t10", "Engagement Models"))}<i aria-hidden className="h-px w-9" style={{ background: RED, opacity: 0.45 }} />
@@ -447,7 +447,7 @@ export default function HireCakePhpEngagement() {
                   whileHover={{ scale: 1.07 }}
                 >
                   <ArtIcon icon={c.Icon} art={c.icon} className="h-5 w-5" />
-                  <span className="whitespace-pre-line text-[12px] font-semibold leading-tight text-slate-700">{c.label}</span>
+                  <span className="whitespace-pre-line text-[15px] font-semibold leading-tight text-slate-700">{c.label}</span>
                 </motion.div>
               </motion.div>
             ))}
@@ -471,7 +471,7 @@ export default function HireCakePhpEngagement() {
             >
               {m.popular && (
                 <motion.span
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-md px-4 py-1 text-[14px] font-semibold text-white"
+                  className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-md px-4 py-1 text-[17px] font-semibold text-white"
                   style={{ background: RED }}
                   animate={reduce ? undefined : { y: [0, -2, 0] }}
                   transition={{ duration: 2.4, repeat: Infinity }}
@@ -492,7 +492,7 @@ export default function HireCakePhpEngagement() {
               </div>
               <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5">
                 {m.checks.map((c) => (
-                  <li key={c} className="flex items-center gap-1.5 text-[14px] text-slate-600">
+                  <li key={c} className="flex items-center gap-1.5 text-[17px] text-slate-600">
                     <CmsIcon k="HireCakePhpEngagement__checkIcon" icon={CircleCheck} className="h-3.5 w-3.5 shrink-0 text-[#d92b32]"><Tick /></CmsIcon>
                     {c}
                   </li>
@@ -546,10 +546,10 @@ export default function HireCakePhpEngagement() {
                 ].map((c) => (
                   <div key={c.t} className="flex items-center gap-2.5 rounded-lg bg-white/80 px-3 py-2 ring-1 ring-[#f3dcdc]">
                     <span className="grid h-8 w-8 place-items-center rounded-full bg-[#fdeeee] text-[#d92b32]">{c.icon}</span>
-                    <p className="text-[13.5px] leading-tight text-slate-500">
+                    <p className="text-[16.5px] leading-tight text-slate-500">
                       {c.t}
                       <br />
-                      <b className="text-[14px] text-slate-700">{c.b}</b>
+                      <b className="text-[17px] text-slate-700">{c.b}</b>
                     </p>
                   </div>
                 ))}

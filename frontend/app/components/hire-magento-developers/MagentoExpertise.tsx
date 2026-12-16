@@ -220,7 +220,7 @@ export default function MagentoExpertise() {
                   <Icon name={it.icon} pick={it.Icon} className="h-[48%] w-[48%]" />
                 </span>
                 <span
-                  className={`absolute top-1/2 w-[165px] -translate-y-1/2 text-[14px] leading-snug transition-colors ${
+                  className={`absolute top-1/2 w-[165px] -translate-y-1/2 text-[17px] leading-snug transition-colors ${
                     it.side === -1 ? "right-[calc(100%+18px)] text-right" : "left-[calc(100%+18px)] text-left"
                   } ${on ? "font-semibold text-[#0c1e3d]" : "text-[#1e293b]"}`}
                 >

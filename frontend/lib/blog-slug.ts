@@ -9,3 +9,8 @@ export function categorySlug(name: string) {
 export function categoryHref(name: string) {
   return name === "All" ? "/blog" : `/blog/category/${categorySlug(name)}`;
 }
+
+/** URL of the listing of every article with a tag: /blog/tag/<tag>. */
+export function tagHref(tag: string) {
+  return `/blog/tag/${encodeURIComponent(tag)}`;
+}

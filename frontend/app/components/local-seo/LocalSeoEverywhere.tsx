@@ -76,16 +76,16 @@ export default function LocalSeoEverywhere() {
               transition={{ delay: i * 0.08, duration: 0.6, ease }}
               className="group relative max-sm:[&:last-child:nth-child(odd)]:col-span-2 md:max-lg:[&:last-child:nth-child(3n+1)]:col-start-2"
             >
-              <span className={`${heading.className} absolute -top-4 left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full bg-[#0b5f5a] text-[13px] font-bold text-white shadow-md`}>
+              <span className={`${heading.className} absolute -top-4 left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full bg-[#0b5f5a] text-[16px] font-bold text-white shadow-md`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="flex h-full flex-col items-center rounded-2xl border border-slate-100 bg-white px-3 pb-3 pt-8 text-center shadow-[0_18px_40px_-28px_rgba(15,40,80,.5)] transition duration-300 group-hover:-translate-y-1.5 group-hover:border-teal-100 group-hover:shadow-[0_24px_44px_-24px_rgba(15,118,110,.45)]">
                 <span className="flex h-[60px] w-[60px] sm:h-[76px] sm:w-[76px] items-center justify-center rounded-full bg-slate-50 shadow-[inset_0_0_0_1px_rgba(226,232,240,.8)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[6deg] 2xl:h-[96px] 2xl:w-[96px]">
                   <img src={logo} alt="" className="h-9 w-9 object-contain sm:h-11 sm:w-11 2xl:scale-[1.3]" />
                 </span>
-                <h3 className="mt-3 min-h-[2.6em] text-[13.5px] sm:mt-4 sm:text-[15px] font-semibold leading-tight text-[#0b1b33] 2xl:text-[16.5px]">{title}</h3>
-                <p className="text-small mt-1 flex-1 text-slate-600 max-sm:!text-[12px]">{text}</p>
-                <span className="mt-4 flex w-full items-center gap-2 rounded-xl bg-teal-50/70 px-3 py-2.5 text-left text-[12px] font-medium leading-tight text-[#0b1b33] max-sm:mt-3 max-sm:flex-col max-sm:gap-1 max-sm:px-2 max-sm:text-center max-sm:text-[11px]">
+                <h3 className="mt-3 min-h-[2.6em] text-[16.5px] sm:mt-4 sm:text-[15px] font-semibold leading-tight text-[#0b1b33] 2xl:text-[16.5px]">{title}</h3>
+                <p className="text-small mt-1 flex-1 text-slate-600 max-sm:!text-[15px]">{text}</p>
+                <span className="mt-4 flex w-full items-center gap-2 rounded-xl bg-teal-50/70 px-3 py-2.5 text-left text-[15px] font-medium leading-tight text-[#0b1b33] max-sm:mt-3 max-sm:flex-col max-sm:gap-1 max-sm:px-2 max-sm:text-center max-sm:text-[14px]">
                   <ChipIcon className="h-5 w-5 shrink-0 text-[#0f766e]" />
                   {chip}
                 </span>
@@ -122,8 +122,8 @@ export default function LocalSeoEverywhere() {
                   <Icon className="h-6 w-6" strokeWidth={1.8} />
                 </span>
                 <span>
-                  <span className="block text-[14px] font-semibold text-[#0b1b33] 2xl:text-[15.5px]">{title}</span>
-                  <span className="mt-0.5 block text-[12.5px] leading-relaxed text-slate-500 2xl:text-[13.5px]">{text}</span>
+                  <span className="block text-[17px] font-semibold text-[#0b1b33] 2xl:text-[15.5px]">{title}</span>
+                  <span className="mt-0.5 block text-[15.5px] leading-relaxed text-slate-500 2xl:text-[16.5px]">{text}</span>
                 </span>
               </div>
             ))}

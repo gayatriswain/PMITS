@@ -148,9 +148,9 @@ export default function CustomDevWhatWeBuild() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="text-center max-w-2xl mx-auto mb-14"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
-          <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-full" style={{ backgroundColor: "#e6f6f4", color: TEAL }}>
+          <span className="inline-flex items-center gap-2 text-[14px] font-bold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-full" style={{ backgroundColor: "#e6f6f4", color: TEAL }}>
             <span className="w-1 h-1 rounded-full" style={{ backgroundColor: TEAL }} />
             {html($t("CustomDevWhatWeBuild__t1", "What We Build"))}<span className="w-1 h-1 rounded-full" style={{ backgroundColor: TEAL }} />
           </span>
@@ -202,7 +202,7 @@ export default function CustomDevWhatWeBuild() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-full mb-4" style={{ backgroundColor: "#e6f6f4" }}>
                     <item.Badge />
                   </span>
-                  <h3 className="text-[14px] font-bold leading-snug" style={{ color: NAVY }}>{item.title}</h3>
+                  <h3 className="text-[17px] font-bold leading-snug" style={{ color: NAVY }}>{item.title}</h3>
                   <p className="text-caption text-slate-500 mt-2">{item.desc}</p>
                   <div className="relative w-full h-[120px] mt-5">
                     <Image src={item.image} alt="" fill sizes="(min-width: 640px) 320px, 90vw" className="object-contain" />
@@ -241,11 +241,11 @@ export default function CustomDevWhatWeBuild() {
           {/* 3-step process */}
           <div className="hidden lg:flex items-center divide-x divide-slate-100 shrink-0">
             {PROCESS_STEPS.map((s) => (
-              <div key={s.label} className="flex flex-col items-center gap-1.5 px-4 xl:px-5 text-center w-[110px]">
+              <div key={s.label} className="flex flex-col items-center gap-1.5 px-4 xl:px-5 text-center w-[140px] xl:w-[165px]">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4" }}>
                   <s.Icon />
                 </span>
-                <span className="text-[11px] font-semibold leading-tight" style={{ color: NAVY }}>{s.label}</span>
+                <span className="text-[14px] font-semibold leading-tight" style={{ color: NAVY }}>{s.label}</span>
               </div>
             ))}
           </div>
@@ -254,7 +254,7 @@ export default function CustomDevWhatWeBuild() {
           <div className="flex flex-col items-center xl:items-end gap-2.5 shrink-0 w-full xl:w-auto">
             <Link
               href={$t("CustomDevWhatWeBuild__t7", "/contact")}
-              className="group inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[13px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[16px] font-semibold text-white transition-transform hover:-translate-y-0.5"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("CustomDevWhatWeBuild__t8", "Start Your Project")}<span className="flex h-8 w-8 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
@@ -265,7 +265,7 @@ export default function CustomDevWhatWeBuild() {
               <div className="flex -space-x-2">
                 <Image src={$t("CustomDevWhatWeBuild__avatars", "/trusted-clients.webp")} alt={$t("CustomDevWhatWeBuild__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
               </div>
-              <span className="text-[11px] text-slate-500 whitespace-nowrap">{html($t("CustomDevWhatWeBuild__t9", "Trusted by 500+ businesses"))}</span>
+              <span className="text-[14px] text-slate-500 whitespace-nowrap">{html($t("CustomDevWhatWeBuild__t9", "Trusted by 500+ businesses"))}</span>
             </div>
           </div>
         </motion.div>

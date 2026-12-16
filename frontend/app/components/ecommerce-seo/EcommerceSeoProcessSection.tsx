@@ -18,7 +18,7 @@ export default function EcommerceSeoProcessSection() {
         <div className="text-center mb-8 sm:mb-10">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px w-8 bg-slate-300"></div>
-            <span className="text-[13px] font-bold text-[#0f766e] tracking-[0.2em] uppercase">{html($t("EcommerceSeoProcessSection__t1", "What We Do"))}</span>
+            <span className="text-[16px] font-bold text-[#0f766e] tracking-[0.2em] uppercase">{html($t("EcommerceSeoProcessSection__t1", "What We Do"))}</span>
             <div className="h-px w-8 bg-slate-300"></div>
           </div>
           <h2 className="text-h2 font-extrabold text-[#132a43] mb-4 tracking-tight">{rich($t("EcommerceSeoProcessSection__t2m", "End-to-End SEO for <span class=\"text-[#0f766e]\">Ecommerce Growth.</span>"))}</h2>
@@ -166,7 +166,7 @@ export default function EcommerceSeoProcessSection() {
                 }}
               />
               
-              <div className="absolute bottom-0 sm:bottom-[20px] left-1/2 -translate-x-1/2 text-[#0f766e] text-[10px] md:text-[11px] font-bold text-center tracking-widest leading-relaxed whitespace-nowrap z-20 bg-white/95 px-5 py-2.5 rounded-full shadow-md border border-slate-100">{rich($t("EcommerceSeoProcessSection__t13m", "BETTER VISIBILITY<br>MORE TRAFFIC<br>HIGHER REVENUE"))}</div>
+              <div className="absolute bottom-0 sm:bottom-[20px] left-1/2 -translate-x-1/2 text-[#0f766e] text-[14px] md:text-[14px] font-bold text-center tracking-widest leading-relaxed whitespace-nowrap z-20 bg-white/95 px-5 py-2.5 rounded-full shadow-md border border-slate-100">{rich($t("EcommerceSeoProcessSection__t13m", "BETTER VISIBILITY<br>MORE TRAFFIC<br>HIGHER REVENUE"))}</div>
 
               {/* Orbiting Icons (Desktop Only) */}
               <div className="hidden xl:block absolute inset-0 pointer-events-none">
@@ -256,9 +256,9 @@ function ProcessCard({ number, title, desc, ui, order }: { number: string, title
         <div className="flex items-start gap-3 mb-2">
           <span className="text-3xl font-black text-slate-200 leading-none">{number}</span>
           <div>
-            <h4 className="font-bold text-[#132a43] text-[14px] mb-1.5">{title}</h4>
+            <h4 className="font-bold text-[#132a43] text-[17px] mb-1.5">{title}</h4>
             <div className="w-5 h-[2px] bg-[#0f766e] mb-2.5"></div>
-            <p className="text-[11.5px] text-slate-500 leading-relaxed">{desc}</p>
+            <p className="text-[14.5px] text-slate-500 leading-relaxed">{desc}</p>
           </div>
         </div>
       </div>
@@ -290,8 +290,8 @@ function FeatureItem({ icon, title, desc }: { icon: React.ReactNode, title: stri
     <div className="flex items-start gap-3">
       <div className="text-2xl mt-1">{icon}</div>
       <div>
-        <h5 className="font-bold text-[#132a43] text-[12px] mb-1">{title}</h5>
-        <p className="text-[11px] text-slate-500 leading-tight">{desc}</p>
+        <h5 className="font-bold text-[#132a43] text-[15px] mb-1">{title}</h5>
+        <p className="text-[14px] text-slate-500 leading-tight">{desc}</p>
       </div>
     </div>
   );
@@ -305,15 +305,15 @@ function SearchIntentUI() {
     <div className="w-full bg-white rounded-xl p-3 shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col h-full justify-between border border-slate-50">
       <div>
         <div className="bg-white rounded-[2rem] border border-slate-100 p-1.5 px-2.5 flex items-center justify-between mb-2 shadow-sm">
-          <span className="text-[7.5px] font-medium text-[#132a43] truncate">{html($t("EcommerceSeoProcessSection__t36", "best noise cancelling headphones"))}</span>
+          <span className="text-[14px] font-medium text-[#132a43] truncate">{html($t("EcommerceSeoProcessSection__t36", "best noise cancelling headphones"))}</span>
           <CmsIcon k="EcommerceSeoProcessSection__i7" icon={Search} size={8} className="text-slate-400 shrink-0 ml-1.5" />
         </div>
-        <div className="text-[7.5px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoProcessSection__t37", "People also search for"))}</div>
+        <div className="text-[14px] font-bold text-[#132a43] mb-1">{html($t("EcommerceSeoProcessSection__t37", "People also search for"))}</div>
         <div className="flex gap-1 overflow-hidden flex-wrap mb-2">
-          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__wireless", "wireless"))}</span>
-          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__bluetooth", "bluetooth"))}</span>
-          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__t38", "over ear"))}</span>
-          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[6.5px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__t39", "noise cancelling"))}</span>
+          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[14px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__wireless", "wireless"))}</span>
+          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[14px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__bluetooth", "bluetooth"))}</span>
+          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[14px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__t38", "over ear"))}</span>
+          <span className="bg-[#ecfdf5] text-[#0f766e] px-1.5 py-0.5 rounded-full text-[14px] font-bold whitespace-nowrap">{html($t("EcommerceSeoProcessSection__t39", "noise cancelling"))}</span>
         </div>
       </div>
       
@@ -371,10 +371,10 @@ function ProductSeoUI() {
         <div className="h-1.5 w-full bg-slate-200 rounded mb-1"></div>
         <div className="flex items-center gap-0.5 mb-1">
           {[1,2,3,4,5].map(i => <Starey key={i} width="8" />)}
-          <span className="text-[5.5px] text-slate-400 ml-1">{html($t("EcommerceSeoProcessSection__t42", "(128)"))}</span>
+          <span className="text-[14px] text-slate-400 ml-1">{html($t("EcommerceSeoProcessSection__t42", "(128)"))}</span>
         </div>
-        <div className="font-bold text-[8.5px] text-[#132a43] mb-1">{html($t("EcommerceSeoProcessSection__t43", "$59.99"))}</div>
-        <div className="bg-[#0f766e] text-white text-[6.5px] font-bold text-center py-0.5 rounded">{html($t("EcommerceSeoProcessSection__t44", "Add to cart"))}</div>
+        <div className="font-bold text-[14px] text-[#132a43] mb-1">{html($t("EcommerceSeoProcessSection__t43", "$59.99"))}</div>
+        <div className="bg-[#0f766e] text-white text-[14px] font-bold text-center py-0.5 rounded">{html($t("EcommerceSeoProcessSection__t44", "Add to cart"))}</div>
       </div>
     </div>
   );
@@ -404,7 +404,7 @@ function TechnicalSeoUI() {
 
   return (
     <div ref={ref} className="w-full bg-white rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center border border-slate-50">
-      <div className="text-[12px] font-bold text-[#1e293b] mb-4">{html($t("EcommerceSeoProcessSection__t45", "Site Speed"))}</div>
+      <div className="text-[15px] font-bold text-[#1e293b] mb-4">{html($t("EcommerceSeoProcessSection__t45", "Site Speed"))}</div>
       
       {/* Semi-Circle Dial */}
       <div className="relative w-40 h-24 flex flex-col items-center justify-end overflow-visible mb-1 mt-1">
@@ -423,9 +423,9 @@ function TechnicalSeoUI() {
         </svg>
         <div className="text-center flex flex-col items-center z-10 relative mt-4">
           <div className="text-[28px] font-extrabold text-[#117664] leading-none flex items-baseline gap-1">
-            {count}<span className="text-[12px] text-[#475569] font-bold">{html($t("EcommerceSeoProcessSection__t46", "/100"))}</span>
+            {count}<span className="text-[15px] text-[#475569] font-bold">{html($t("EcommerceSeoProcessSection__t46", "/100"))}</span>
           </div>
-          <div className="text-[12px] font-bold text-[#117664] mt-1.5">{html($t("EcommerceSeoProcessSection__t47", "Excellent"))}</div>
+          <div className="text-[15px] font-bold text-[#117664] mt-1.5">{html($t("EcommerceSeoProcessSection__t47", "Excellent"))}</div>
         </div>
       </div>
     </div>
@@ -443,9 +443,9 @@ function ContentSeoUI() {
         <div className="h-1 w-3/4 bg-slate-200 rounded mb-1"></div>
         <div className="h-1 w-1/2 bg-slate-200 rounded mb-1.5"></div>
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i8" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t50", "Buying Guide"))}</span></div>
-          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i9" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t51", "Comparison"))}</span></div>
-          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i10" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[6.5px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t52", "Use Cases"))}</span></div>
+          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i8" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[14px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t50", "Buying Guide"))}</span></div>
+          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i9" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[14px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t51", "Comparison"))}</span></div>
+          <div className="flex items-center gap-1"><CmsIcon k="EcommerceSeoProcessSection__i10" icon={CheckCircle2} size={7} className="text-[#0f766e]" /><span className="text-[14px] font-bold text-slate-600">{html($t("EcommerceSeoProcessSection__t52", "Use Cases"))}</span></div>
         </div>
       </div>
     </div>
@@ -480,9 +480,9 @@ function SchemaUI() {
           </motion.div>
         ))}
       </div>
-      <div className="text-[#1a0dab] text-[10.5px] font-medium leading-snug mb-1 hover:underline cursor-pointer">{rich($t("EcommerceSeoProcessSection__t53m", "Wireless Headphones |<br>Active Noise Cancelling"))}</div>
-      <div className="text-[9px] text-slate-600 mb-1.5">{rich($t("EcommerceSeoProcessSection__t55m", "$59.99 • <span class=\"text-[#0f766e] font-medium\">In stock</span>"))}</div>
-      <div className="flex items-center gap-1 text-[8px] text-slate-500 font-medium">
+      <div className="text-[#1a0dab] text-[14px] font-medium leading-snug mb-1 hover:underline cursor-pointer">{rich($t("EcommerceSeoProcessSection__t53m", "Wireless Headphones |<br>Active Noise Cancelling"))}</div>
+      <div className="text-[14px] text-slate-600 mb-1.5">{rich($t("EcommerceSeoProcessSection__t55m", "$59.99 • <span class=\"text-[#0f766e] font-medium\">In stock</span>"))}</div>
+      <div className="flex items-center gap-1 text-[14px] text-slate-500 font-medium">
         <div className="flex gap-0.5">
           {[1,2,3,4,5].map(i => <Starey key={i} fill="#cbd5e1" width="8" />)} 
         </div>
@@ -495,7 +495,7 @@ function LinkBuildingUI() {
   const $t = useCmsText();
   return (
     <div className="w-full bg-white rounded-2xl p-5 pb-0 shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col border border-slate-50 relative overflow-hidden h-full min-h-[160px]">
-      <div className="text-[12px] font-bold text-[#1e293b] mb-4 text-left w-full z-10 relative">{html($t("EcommerceSeoProcessSection__t58", "Domain Authority"))}</div>
+      <div className="text-[15px] font-bold text-[#1e293b] mb-4 text-left w-full z-10 relative">{html($t("EcommerceSeoProcessSection__t58", "Domain Authority"))}</div>
       
       <div className="flex items-center justify-center gap-4 mb-8 z-10 relative">
         {/* Circle 42 */}
@@ -514,7 +514,7 @@ function LinkBuildingUI() {
           <span className="text-[20px] font-black text-[#0f172a] leading-none tracking-tight">{html($t("EcommerceSeoProcessSection__t59", "42"))}</span>
         </div>
         
-        <span className="text-[13px] font-bold text-[#334155] mt-1 z-10 px-1">to</span>
+        <span className="text-[16px] font-bold text-[#334155] mt-1 z-10 px-1">to</span>
         
         {/* Circle 68 */}
         <div className="relative w-16 h-16 flex items-center justify-center rounded-full">

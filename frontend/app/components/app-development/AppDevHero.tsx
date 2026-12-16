@@ -323,7 +323,7 @@ function FoodScreen() {
 
       <div className="px-4 flex min-h-0 flex-1 flex-col overflow-hidden pb-1">
         <p className="text-[9.5px] font-bold mb-1.5" style={{ color: NAVY }}>{rich($t("AppDevHero__t10", "Top Restaurants"))}</p>
-        <div className="flex flex-1 flex-col justify-between gap-0.5">
+        <div className="flex flex-col justify-start gap-2">
           {RESTAURANTS.map((r) => (
             <div key={r.name} className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-1.5 py-0.5">
               <span className="relative flex h-[26px] w-[26px] shrink-0 overflow-hidden rounded-md bg-orange-100">
@@ -377,7 +377,7 @@ function EcommerceScreen() {
 
       <div className="px-4 flex flex-1 flex-col pb-2">
         <p className="text-[9.5px] font-bold mb-2" style={{ color: NAVY }}>{rich($t("AppDevHero__t26", "Best Sellers"))}</p>
-        <div className="flex flex-1 flex-col justify-between">
+        <div className="flex flex-col justify-start gap-2.5">
           {[
             { name: $t("AppDevHero__t27", "Minimal Chair"), price: $t("AppDevHero__t28", "$88.00"), image: $t("AppDevHero__t29", "/83a9d1eb-da0f-4585-bf40-f9031fb7e5f1.webp") },
             { name: $t("AppDevHero__t30", "Everyday Sneakers"), price: $t("AppDevHero__t31", "$64.00"), image: $t("AppDevHero__t32", "/furnisher.webp") },
@@ -429,7 +429,7 @@ function HealthcareScreen() {
 
       <div className="px-4 flex flex-1 flex-col pb-2">
         <p className="text-[9.5px] font-bold mb-2" style={{ color: NAVY }}>{rich($t("AppDevHero__t46", "Upcoming Appointments"))}</p>
-        <div className="flex flex-1 flex-col justify-between">
+        <div className="flex flex-col justify-start gap-2.5">
           {[
             { name: $t("AppDevHero__t47", "Dr. James Carter"), meta: $t("AppDevHero__t48", "Today, 5:00 PM") },
             { name: $t("AppDevHero__t49", "Dr. Sarah Lee"), meta: $t("AppDevHero__t50", "Fri, 11:30 AM") },
@@ -486,7 +486,7 @@ function FitnessScreen() {
 
       <div className="px-4 flex flex-1 flex-col pb-2">
         <p className="text-[9.5px] font-bold mb-2" style={{ color: NAVY }}>{rich($t("AppDevHero__t63", "Workouts For You"))}</p>
-        <div className="flex flex-1 flex-col justify-between">
+        <div className="flex flex-col justify-start gap-2.5">
           {[
             { n: $t("AppDevHero__t64", "Full Body Strength"), m: $t("AppDevHero__t65", "45 min • 320 kcal") },
             { n: $t("AppDevHero__t66", "Yoga Flow"), m: $t("AppDevHero__t67", "30 min • 180 kcal") },
@@ -540,7 +540,7 @@ function FintechScreen() {
 
       <div className="px-4 flex flex-1 flex-col pb-2">
         <p className="text-[9.5px] font-bold mb-2" style={{ color: NAVY }}>{rich($t("AppDevHero__t80", "Recent Transactions"))}</p>
-        <div className="flex flex-1 flex-col justify-between">
+        <div className="flex flex-col justify-start gap-2.5">
           {TRANSACTIONS.map((t) => (
             <div key={t.name} className="flex items-center gap-2 rounded-xl bg-slate-50 px-2.5 py-2">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[9px] font-bold" style={{ color: "#7c3aed" }}>
@@ -571,7 +571,7 @@ function MoreScreen() {
         <p className="relative text-[10.5px] font-bold leading-snug" style={{ color: NAVY }}>{rich($t("AppDevHero__t87", "Real estate, education, travel & more"))}</p>
         <p className="relative text-[8px] text-slate-500 mt-1">{rich($t("AppDevHero__t88", "Custom apps for every industry we serve."))}</p>
       </div>
-      <div className="px-4 flex flex-1 flex-col justify-between pb-2">
+      <div className="px-4 flex flex-1 flex-col justify-start gap-2.5 pb-2">
         {[$t("AppDevHero__t89", "Real Estate"), $t("AppDevHero__t90", "Education"), $t("AppDevHero__t91", "Travel & Booking"), $t("AppDevHero__t92", "Logistics")].map((n) => (
           <div key={n} className="flex items-center gap-2 rounded-xl bg-slate-50 px-2.5 py-2.5">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#eef2f6", color: "#475569" }}>
@@ -648,7 +648,7 @@ function PeekCard({ cat, side, depth }: { cat: Category; side: "left" | "right";
   // far cards get a smaller extra push so they don't overshoot past the section edge again.
   // Phones: tucked in close behind the main phone so they stay on screen
   const isPhone = useIsPhone();
-  const offset = isPhone ? 112 + depth * 24 : 170 + depth * 110;
+  const offset = isPhone ? 112 + depth * 24 : 176 + depth * 104;
   const translateX = side === "left" ? -offset : offset;
   // the screen inside is laid out at the same width everywhere, then shrunk to fit the card
   const screenScale = isPhone ? 0.5 : 0.58;
@@ -663,7 +663,7 @@ function PeekCard({ cat, side, depth }: { cat: Category; side: "left" | "right";
     // right behind the phone) and slides out to translateX, so the card itself moves, not just its content.
     // `transformTemplate` keeps the `-50%` centering (from `left-1/2`) alongside framer's own x/scale.
     <motion.div
-      className={`absolute left-1/2 top-[3%] sm:top-[4%] w-[118px] sm:w-[138px] ${aspectClass} rounded-[22px] bg-white shadow-[0_20px_40px_-15px_rgba(15,23,42,0.22)] ring-1 ring-slate-100 overflow-hidden`}
+      className={`absolute left-1/2 top-[3%] sm:top-[4%] w-[118px] sm:w-[150px] ${aspectClass} rounded-[22px] bg-white shadow-[0_20px_40px_-15px_rgba(15,23,42,0.22)] ring-1 ring-slate-100 overflow-hidden`}
       style={{ transformOrigin: "bottom center", zIndex: 10 - depth }}
       transformTemplate={(_, generated) => `translateX(-50%) ${generated}`}
       initial={{ x: 0, scale: finalScale * 0.88, opacity: 0 }}
@@ -765,7 +765,7 @@ function CategoryCarousel({ items, activeIndex, onSelect, onStep }: { items: Cat
               >
                 <cat.Icon size={20} />
               </span>
-              <span className="whitespace-nowrap text-[12px] font-semibold" style={{ color: isActive ? DEEP_TEAL : "#64748b" }}>
+              <span className="whitespace-nowrap text-[15px] font-semibold" style={{ color: isActive ? DEEP_TEAL : "#64748b" }}>
                 {cat.label}
               </span>
             </motion.button>
@@ -835,13 +835,13 @@ export default function AppDevHero() {
         <motion.div variants={container} initial="hidden" animate="show" className="relative z-10">
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-md bg-[#e6f4f1] px-3 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase mb-6"
+            className="inline-flex items-center gap-2 rounded-md bg-[#e6f4f1] px-3 py-1.5 text-[14px] font-bold tracking-[0.14em] uppercase mb-6"
             style={{ color: TEAL }}
           >
             <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: TEAL }} />
             {html($t("AppDevHero__t99", "App Development"))}</motion.span>
 
-          <motion.h1 variants={fadeUp} className="font-heading text-[clamp(32px,3.4vw,52px)] font-bold leading-[1.16] tracking-[-0.025em] mb-6">
+          <motion.h1 variants={fadeUp} className="font-heading text-h1 font-bold tracking-[-0.025em] mb-6">
             <span className="block" style={{ color: NAVY }}>{html($t("AppDevHero__t100", "Powerful Apps."))}</span>
             <span className="block" style={{ color: NAVY }}>{html($t("AppDevHero__t101", "Meaningful Experiences."))}</span>
             <span className="block" style={{ color: DEEP_TEAL }}>{html($t("AppDevHero__t102", "Real Business Growth."))}</span>
@@ -852,17 +852,19 @@ export default function AppDevHero() {
 
           <motion.span variants={fadeUp} aria-hidden className="mt-6 mb-7 block h-[3px] w-10 rounded-full bg-amber-400" />
 
-          <motion.div variants={fadeUp} className="grid grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-slate-200 mb-9 max-w-[640px]">
+          <motion.div variants={fadeUp} className="mb-7 grid max-w-[680px] grid-cols-1 gap-x-12 gap-y-5 sm:grid-cols-2">
             {FEATURES.map((f) => (
-              <div key={f.title} className="pr-3 sm:px-4 sm:first:pl-0">
+              <div key={f.title} className="flex items-start gap-3.5">
                 <span
-                  className="flex h-11 w-11 items-center justify-center rounded-full mb-3"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
                   style={{ backgroundColor: f.bg, color: f.color }}
                 >
                   <f.Icon color={f.color} size={19} />
                 </span>
-                <p className="text-[13px] font-bold leading-snug mb-1.5" style={{ color: NAVY }}>{f.title}</p>
-                <p className="text-[11.5px] text-slate-500 leading-relaxed">{f.text}</p>
+                <div className="min-w-0">
+                  <p className="text-[16px] font-bold leading-snug mb-1" style={{ color: NAVY }}>{f.title}</p>
+                  <p className="text-[14.5px] text-slate-500 leading-snug">{f.text}</p>
+                </div>
               </div>
             ))}
           </motion.div>
@@ -870,7 +872,7 @@ export default function AppDevHero() {
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
             <Link
               href={$t("AppDevHero__t104", "/contact")}
-              className="inline-flex items-center gap-3 rounded-lg px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-3 rounded-lg px-6 py-3 text-[16px] font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("AppDevHero__t105", "Let's Build Your App")}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -880,7 +882,7 @@ export default function AppDevHero() {
             </Link>
             <Link
               href={$t("AppDevHero__t106", "/portfolio")}
-              className="inline-flex items-center gap-2.5 rounded-lg border px-5 py-3 text-[13px] font-semibold transition-colors hover:bg-[#e6f4f1]"
+              className="inline-flex items-center gap-2.5 rounded-lg border px-5 py-3 text-[16px] font-semibold transition-colors hover:bg-[#e6f4f1]"
               style={{ color: DEEP_TEAL, borderColor: DEEP_TEAL }}
             >
               {$t("AppDevHero__t107", "View Our Work")}<span className="flex h-5 w-5 items-center justify-center rounded-full border-[1.5px]" style={{ borderColor: DEEP_TEAL, color: DEEP_TEAL }}>
@@ -911,18 +913,18 @@ export default function AppDevHero() {
 
             {/* soft grounding shadow beneath the phone */}
             <div
-              className="absolute left-1/2 top-[calc(50%+200px)] sm:top-[calc(50%+232px)] z-0 h-7 w-[150px] sm:w-[175px] -translate-x-1/2 rounded-full bg-black/25 blur-xl pointer-events-none"
+              className="absolute left-1/2 top-[calc(50%+200px)] sm:top-[calc(50%+232px)] z-0 h-7 w-[150px] sm:w-[195px] -translate-x-1/2 rounded-full bg-black/25 blur-xl pointer-events-none"
               aria-hidden
             />
 
             {/* phone frame — zooms in into place (starts small, grows to its normal size) */}
             <motion.div
-              className="absolute left-1/2 top-1/2 z-20 w-[230px] aspect-[9/19] rounded-[38px] bg-[#0b0f1a] shadow-[0_35px_70px_-25px_rgba(15,23,42,0.45)] p-2"
+              className="absolute left-1/2 top-1/2 z-20 w-[250px] aspect-[9/19] rounded-[38px] bg-[#0b0f1a] shadow-[0_35px_70px_-25px_rgba(15,23,42,0.45)] p-2"
               style={{ border: "2px solid #1e2534" }}
               transformTemplate={(_, generated) => `translate(-50%, -50%) ${generated}`}
               initial={{ scale: 0.55, opacity: 0 }}
               // phones show the same 230px phone slightly smaller, so its screen doesn't get squeezed
-              animate={{ scale: isPhone ? 200 / 230 : 1, opacity: 1 }}
+              animate={{ scale: isPhone ? 200 / 250 : 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: EASE }}
             >
               {/* notch */}
@@ -975,7 +977,7 @@ export default function AppDevHero() {
                       <cat.Icon size={17} />
                     </span>
                     <span
-                      className="text-[11px] font-semibold whitespace-nowrap"
+                      className="text-[14px] font-semibold whitespace-nowrap"
                       style={{ color: isActive ? DEEP_TEAL : "#64748b" }}
                     >
                       {cat.label}
@@ -1011,7 +1013,7 @@ export default function AppDevHero() {
           className="w-full bg-white rounded-[24px] shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] border border-slate-100 p-6 lg:p-7 flex flex-col lg:flex-row items-center gap-6 lg:gap-10"
         >
           <div className="flex flex-col items-center lg:items-start gap-2 shrink-0">
-            <p className="text-[11px] font-bold uppercase leading-relaxed tracking-[0.12em] text-center lg:text-left" style={{ color: NAVY }}>{rich($t("AppDevHero__t108m", "Trusted by Businesses<br class=\"hidden lg:block\"> Worldwide"))}</p>
+            <p className="text-[14px] font-bold uppercase leading-relaxed tracking-[0.12em] text-center lg:text-left" style={{ color: NAVY }}>{rich($t("AppDevHero__t108m", "Trusted by Businesses<br class=\"hidden lg:block\"> Worldwide"))}</p>
             <div className="mt-1 flex -space-x-2">
               {AVATARS.map((a, i) => (
                 <div key={i} className="h-10 w-10 rounded-full ring-[3px] ring-white overflow-hidden relative bg-slate-200 shadow-sm">
@@ -1039,7 +1041,7 @@ export default function AppDevHero() {
                   <p className="text-h4 font-heading font-bold leading-none" style={{ color: NAVY }}>
                     {stat.target % 1 === 0 ? <Counter target={stat.target} suffix={stat.suffix} /> : `${stat.target}${stat.suffix}`}
                   </p>
-                  <p className="text-[12px] text-slate-500 mt-1.5">{stat.label}</p>
+                  <p className="text-[15px] text-slate-500 mt-1.5">{stat.label}</p>
                 </div>
               </div>
             ))}

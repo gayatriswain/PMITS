@@ -116,7 +116,7 @@ export default function CoreExpertise() {
                   <div>
                     <p className="text-small font-bold" style={{ color: NAVY }}>
                       {rich($t("CoreExpertise__t12", "3.2X"))}</p>
-                    <p className="text-[10px] leading-tight text-slate-500">{rich($t("CoreExpertise__t13m", "Higher Conversion Rate<br>For Our Clients"))}</p>
+                    <p className="text-[14px] leading-tight text-slate-500">{rich($t("CoreExpertise__t13m", "Higher Conversion Rate<br>For Our Clients"))}</p>
                   </div>
                 </div>
               </div>
@@ -153,7 +153,7 @@ export default function CoreExpertise() {
                   <p className="text-caption text-slate-500">{rich($t("CoreExpertise__t19", "Organic Traffic"))}</p>
                   <p className="text-body font-bold" style={{ color: TEAL }}>
                     {rich($t("CoreExpertise__t20", "+247%"))}</p>
-                  <p className="text-[10px] text-slate-400">{rich($t("CoreExpertise__t21", "Increase in 6 Months"))}</p>
+                  <p className="text-[14px] text-slate-400">{rich($t("CoreExpertise__t21", "Increase in 6 Months"))}</p>
                   <div className="mt-1 h-14 w-full">
                     <OrganicTrafficChart />
                   </div>
@@ -163,25 +163,25 @@ export default function CoreExpertise() {
                   <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
                     <p className="text-body font-bold" style={{ color: NAVY }}>
                       {rich($t("CoreExpertise__t22", "320+"))}</p>
-                    <p className="text-[10px] leading-tight text-slate-500">{rich($t("CoreExpertise__t23", "Keywords Ranked"))}</p>
-                    <p className="text-[10px] leading-tight text-slate-400">{rich($t("CoreExpertise__t24", "Top 3 Positions"))}</p>
+                    <p className="text-[14px] leading-tight text-slate-500">{rich($t("CoreExpertise__t23", "Keywords Ranked"))}</p>
+                    <p className="text-[14px] leading-tight text-slate-400">{rich($t("CoreExpertise__t24", "Top 3 Positions"))}</p>
                   </div>
                   <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
                     <p className="text-body font-bold" style={{ color: NAVY }}>
                       {rich($t("CoreExpertise__t25", "1.8M+"))}</p>
-                    <p className="text-[10px] leading-tight text-slate-500">{rich($t("CoreExpertise__t26", "Impressions"))}</p>
-                    <p className="text-[10px] leading-tight text-slate-400">{rich($t("CoreExpertise__t27", "in 6 Months"))}</p>
+                    <p className="text-[14px] leading-tight text-slate-500">{rich($t("CoreExpertise__t26", "Impressions"))}</p>
+                    <p className="text-[14px] leading-tight text-slate-400">{rich($t("CoreExpertise__t27", "in 6 Months"))}</p>
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-slate-200 bg-white p-3">
-                  <p className="text-[11px] font-semibold" style={{ color: TEAL }}>
+                  <p className="text-[14px] font-semibold" style={{ color: TEAL }}>
                     {rich($t("CoreExpertise__t28", "yourbusiness.com"))}</p>
-                  <p className="text-[10px] text-slate-500">{rich($t("CoreExpertise__t29", "Your Business — Official Site"))}</p>
+                  <p className="text-[14px] text-slate-500">{rich($t("CoreExpertise__t29", "Your Business — Official Site"))}</p>
                   <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100">
                     <div className="h-1.5 w-[92%] rounded-full" style={{ backgroundColor: TEAL }} />
                   </div>
-                  <p className="mt-1 text-[10px] font-semibold text-slate-600">{rich($t("CoreExpertise__t30", "#1 Position on Google"))}</p>
+                  <p className="mt-1 text-[14px] font-semibold text-slate-600">{rich($t("CoreExpertise__t30", "#1 Position on Google"))}</p>
                 </div>
               </div>
             </div>

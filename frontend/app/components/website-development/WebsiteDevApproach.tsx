@@ -543,7 +543,7 @@ export default function WebsiteDevApproach() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center text-center max-w-3xl mx-auto"
         >
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase mb-2" style={{ color: TEAL }}>
+          <p className="text-[14px] font-bold tracking-[0.15em] uppercase mb-2" style={{ color: TEAL }}>
             {rich($t("WebsiteDevApproach__t1", "Our Approach"))}</p>
           <div className="w-8 h-[2px] mb-6" style={{ backgroundColor: "#d4a54a" }} />
 
@@ -561,7 +561,7 @@ export default function WebsiteDevApproach() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href={$t("WebsiteDevApproach__t7", "/contact")}
-              className="inline-flex shrink-0 items-center gap-2 px-4 py-3 rounded-lg text-white text-[13px] font-semibold whitespace-nowrap shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
+              className="inline-flex shrink-0 items-center gap-2 px-4 py-3 rounded-lg text-white text-[16px] font-semibold whitespace-nowrap shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("WebsiteDevApproach__t8", "Let's Build Your Success Story")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -576,7 +576,7 @@ export default function WebsiteDevApproach() {
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
               </span>
-              <span className="text-[13px] font-semibold leading-tight whitespace-nowrap" style={{ color: NAVY }}>
+              <span className="text-[16px] font-semibold leading-tight whitespace-nowrap" style={{ color: NAVY }}>
                 {html($t("WebsiteDevApproach__t10", "See Our Process in Action"))}</span>
             </Link>
           </div>
@@ -626,12 +626,12 @@ export default function WebsiteDevApproach() {
               <path d="M1 1 L6 9 L11 1" fill="none" stroke={TEAL} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </motion.svg>
             <p
-              className="absolute left-1/2 top-[10px] -translate-x-1/2 -translate-y-1/2 px-4 bg-[#F5F7F8] text-[11px] font-bold tracking-[0.15em] uppercase whitespace-nowrap"
+              className="absolute left-1/2 top-[10px] -translate-x-1/2 -translate-y-1/2 px-4 bg-[#F5F7F8] text-[14px] font-bold tracking-[0.15em] uppercase whitespace-nowrap"
               style={{ color: TEAL }}
             >
               {rich($t("WebsiteDevApproach__t11", "Our Proven 5-Step Approach"))}</p>
           </div>
-          <p className="lg:hidden text-center text-[11px] font-bold tracking-[0.15em] uppercase mb-6" style={{ color: TEAL }}>
+          <p className="lg:hidden text-center text-[14px] font-bold tracking-[0.15em] uppercase mb-6" style={{ color: TEAL }}>
             {rich($t("WebsiteDevApproach__t11", "Our Proven 5-Step Approach"))}</p>
 
           <motion.div
@@ -649,7 +649,7 @@ export default function WebsiteDevApproach() {
                   className="relative flex-1 min-w-0 bg-white rounded-2xl border border-slate-100 shadow-[0_10px_30px_-12px_rgba(15,40,60,0.15)] px-4 pt-10 pb-6 flex flex-col items-center text-center"
                 >
                   <span
-                    className="absolute top-3 left-3 w-8 h-8 rounded-full flex items-center justify-center text-white text-[11px] font-bold shadow-md"
+                    className="absolute top-3 left-3 w-8 h-8 rounded-full flex items-center justify-center text-white text-[14px] font-bold shadow-md"
                     style={{ backgroundColor: DEEP_TEAL }}
                   >
                     {String(i + 1).padStart(2, "0")}

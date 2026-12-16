@@ -130,7 +130,7 @@ export default function AiSeoStrategy() {
                   </span>
                   <span>
                     <span className="block font-semibold text-[#0b1b33] 2xl:text-[17px]">{title}</span>
-                    <span className="mt-0.5 block text-[13px] leading-relaxed text-slate-500 2xl:text-[14px]">{text}</span>
+                    <span className="mt-0.5 block text-[16px] leading-relaxed text-slate-500 2xl:text-[17px]">{text}</span>
                   </span>
                 </motion.li>
               ))}

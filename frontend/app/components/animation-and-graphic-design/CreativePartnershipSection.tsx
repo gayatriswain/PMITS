@@ -175,7 +175,7 @@ export default function CreativePartnershipSection() {
             {/* Header Content */}
             <div className="max-w-xl">
               {/* Badge: + WHY CHOOSE US */}
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200/90 text-[11px] font-black tracking-widest text-slate-700 uppercase mb-5">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200/90 text-[14px] font-black tracking-widest text-slate-700 uppercase mb-5">
                 <span className="text-[#0d9488] font-bold text-xs">+</span>
                 <span>{html($t("CreativePartnershipSection__t3", "WHY CHOOSE US"))}</span>
               </div>
@@ -345,7 +345,7 @@ export default function CreativePartnershipSection() {
             
             {/* Callout: CREATING IMPACT, One Frame at a Time */}
             <div className="w-full lg:w-auto pb-5 lg:pb-0 border-b border-slate-100 lg:border-0 lg:pr-6 text-center lg:text-left flex-shrink-0">
-              <span className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 block mb-0.5">
+              <span className="text-[14px] font-black uppercase tracking-[0.22em] text-slate-400 block mb-0.5">
                 {html($t("CreativePartnershipSection__t23", "CREATING IMPACT,"))}</span>
               <span className="text-xl sm:text-[22px] font-extrabold italic text-transparent bg-clip-text bg-gradient-to-r from-[#0d9488] via-[#06b6d4] to-[#7c3aed] block leading-tight font-serif">
                 {html($t("CreativePartnershipSection__t24", "One Frame at a Time."))}</span>
@@ -362,7 +362,7 @@ export default function CreativePartnershipSection() {
               </div>
               <span className="text-2xl sm:text-[28px] font-black text-slate-900 tracking-tight leading-none">
                 {html($t("CreativePartnershipSection__t25", "500+"))}</span>
-              <span className="text-[11.5px] font-semibold text-slate-500 mt-1">
+              <span className="text-[14.5px] font-semibold text-slate-500 mt-1">
                 {html($t("CreativePartnershipSection__t26", "Projects Delivered"))}</span>
             </div>
 
@@ -373,7 +373,7 @@ export default function CreativePartnershipSection() {
               </div>
               <span className="text-2xl sm:text-[28px] font-black text-slate-900 tracking-tight leading-none">
                 {html($t("CreativePartnershipSection__t27", "100+"))}</span>
-              <span className="text-[11.5px] font-semibold text-slate-500 mt-1">
+              <span className="text-[14.5px] font-semibold text-slate-500 mt-1">
                 {html($t("CreativePartnershipSection__t28", "Happy Clients"))}</span>
             </div>
 
@@ -384,7 +384,7 @@ export default function CreativePartnershipSection() {
               </div>
               <span className="text-2xl sm:text-[28px] font-black text-slate-900 tracking-tight leading-none">
                 {html($t("CreativePartnershipSection__t29", "10+"))}</span>
-              <span className="text-[11.5px] font-semibold text-slate-500 mt-1">
+              <span className="text-[14.5px] font-semibold text-slate-500 mt-1">
                 {html($t("CreativePartnershipSection__t30", "Industries Served"))}</span>
             </div>
 
@@ -395,7 +395,7 @@ export default function CreativePartnershipSection() {
               </div>
               <span className="text-2xl sm:text-[28px] font-black text-slate-900 tracking-tight leading-none">
                 {html($t("CreativePartnershipSection__t31", "4.9/5"))}</span>
-              <span className="text-[11.5px] font-semibold text-slate-500 mt-0.5">
+              <span className="text-[14.5px] font-semibold text-slate-500 mt-0.5">
                 {html($t("CreativePartnershipSection__t32", "Client Rating"))}</span>
               <div className="text-amber-400 text-xs mt-1 tracking-wider">
                 ★★★★★
@@ -405,7 +405,7 @@ export default function CreativePartnershipSection() {
             {/* Mini-CTA: Let's Create Something Extraordinary Together. */}
             <div className="w-full lg:w-auto pt-5 lg:pt-0 border-t border-slate-100 lg:border-0 lg:pl-6 flex flex-col items-center lg:items-end justify-center flex-shrink-0">
               <div className="text-center lg:text-right mb-2.5">
-                <p className="text-[11.5px] font-bold text-slate-800 leading-tight">
+                <p className="text-[14.5px] font-bold text-slate-800 leading-tight">
                   {rich($t("CreativePartnershipSection__t33", "Let's Create Something"))}</p>
                 <p className="text-small font-extrabold italic text-transparent bg-clip-text bg-gradient-to-r from-[#0d9488] to-[#7c3aed]">
                   {rich($t("CreativePartnershipSection__t34", "Extraordinary Together."))}</p>

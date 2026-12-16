@@ -145,10 +145,10 @@ function StepDot({ step, align }: { step: (typeof LEFT_STEPS__cms)[number]; alig
       </span>
       {/* beside the icon on phones, under it from tablets up */}
       <div className="min-w-0 md:contents">
-        <p className="text-[12px] md:text-[11px] font-bold uppercase tracking-wide md:mt-3" style={{ color: NAVY }}>
+        <p className="text-[15px] md:text-[14px] font-bold uppercase tracking-wide md:mt-3" style={{ color: NAVY }}>
           {step.num}. {step.label}
         </p>
-        <p className="text-[12px] md:text-[10.5px] text-slate-500 leading-snug mt-1 md:mt-1.5">{step.desc}</p>
+        <p className="text-[15px] md:text-[14px] text-slate-500 leading-snug mt-1 md:mt-1.5">{step.desc}</p>
       </div>
     </motion.div>
   );
@@ -195,7 +195,7 @@ function DiscoverScreen() {
 
       <div className="px-4 pb-2">
         <p className="text-[9px] text-slate-400">{rich($t("AppDevProcess__t2", "Good Morning"))}</p>
-        <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("AppDevProcess__t3", "Discover what matters"))}</p>
+        <p className="text-[13px] font-bold" style={{ color: NAVY }}>{rich($t("AppDevProcess__t3", "Discover what matters"))}</p>
       </div>
 
       <div className="mx-4 mb-3 flex items-center gap-2 rounded-full bg-slate-100 px-3 py-2">
@@ -237,7 +237,7 @@ function DiscoverScreen() {
         <Image src={$t("AppDevProcess__t17", "/db67c28c-d876-48dc-bd73-fcdea87c15cb.webp")} alt="" fill className="object-cover" sizes="200px" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${DEEP_TEAL} 40%, transparent 95%)` }} />
         <p className="relative text-[8px] font-semibold uppercase tracking-wide text-white/70">{rich($t("AppDevProcess__t18", "Summer Sale"))}</p>
-        <p className="text-caption relative font-bold text-white mt-1">{rich($t("AppDevProcess__t19", "Up to 40% Off"))}</p>
+        <p className="text-[12px] relative font-bold text-white mt-1">{rich($t("AppDevProcess__t19", "Up to 40% Off"))}</p>
         <span className="relative inline-block mt-2 rounded-full bg-white px-2.5 py-1 text-[8px] font-bold" style={{ color: DEEP_TEAL }}>{html($t("AppDevProcess__t20", "Shop Now"))}</span>
       </div>
 
@@ -269,7 +269,7 @@ export default function AppDevProcess() {
           className="flex flex-col items-center text-center mb-8 md:mb-16 lg:mb-20"
         >
           <span
-            className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold tracking-[0.15em] uppercase mb-5"
+            className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[14px] font-bold tracking-[0.15em] uppercase mb-5"
             style={{ borderColor: "#e8d9b8", backgroundColor: CREAM, color: GOLD }}
           >
             <SparkleIcon color={GOLD} size={12} />
@@ -370,7 +370,7 @@ export default function AppDevProcess() {
                   <ArrowRightIcon color="#fff" size={20} />
                 </Link>
                 <div className="relative mt-2 text-center">
-                  <p className="font-serif italic text-[11.5px] leading-snug max-w-[140px]" style={{ color: GOLD }}>
+                  <p className="font-serif italic text-[14.5px] leading-snug max-w-[140px]" style={{ color: GOLD }}>
                     {rich($t("AppDevProcess__t34", "Take the first step towards your next big success."))}</p>
                 </div>
               </div>
@@ -382,14 +382,14 @@ export default function AppDevProcess() {
                 <div className="flex -space-x-2">
                   <Image src={$t("AppDevProcess__avatars", "/trusted-clients.webp")} alt={$t("AppDevProcess__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-7 w-auto max-w-none" />
                 </div>
-                <p className="text-[11px] text-slate-500">{rich($t("AppDevProcess__t37m", "<span class=\"font-bold text-[#132a43]\">50+ businesses</span> transformed with ProManage"))}</p>
+                <p className="text-[14px] text-slate-500">{rich($t("AppDevProcess__t37m", "<span class=\"font-bold text-[#132a43]\">50+ businesses</span> transformed with ProManage"))}</p>
               </div>
 
               <h3 className="text-h6 font-bold" style={{ color: NAVY }}>{html($t("AppDevProcess__t39", "Let's Build Your Success Story"))}</h3>
 
               <Link
                 href={$t("AppDevProcess__t40", "/contact")}
-                className="mt-4 inline-flex w-fit lg:self-start items-center gap-2 rounded-lg px-5 py-3 text-[13px] font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
+                className="mt-4 inline-flex w-fit lg:self-start items-center gap-2 rounded-lg px-5 py-3 text-[16px] font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: DEEP_TEAL }}
               >
                 {$t("AppDevProcess__t41", "Start Your Project ")}<ArrowRightIcon color="#fff" size={15} />
@@ -399,7 +399,7 @@ export default function AppDevProcess() {
                 {TRUST_BADGES.map((b) => (
                   <div key={b.label} className="flex items-center gap-1.5">
                     <b.Icon color={DEEP_TEAL} size={13} />
-                    <span className="text-[10.5px] text-slate-500 font-medium whitespace-nowrap">{b.label}</span>
+                    <span className="text-[14px] text-slate-500 font-medium whitespace-nowrap">{b.label}</span>
                   </div>
                 ))}
               </div>
@@ -413,7 +413,7 @@ export default function AppDevProcess() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 mt-8"
+          className="flex items-center justify-center gap-1.5 text-[14px] text-slate-400 mt-8"
         >
           <HeartIcon color="#cbd5e1" size={13} />
           <span>{rich($t("AppDevProcess__t42m", "Trusted by <span class=\"font-semibold text-[#0d9488]\">ambitious brands</span> worldwide"))}</span>

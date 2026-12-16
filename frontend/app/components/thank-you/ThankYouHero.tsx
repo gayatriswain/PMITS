@@ -97,7 +97,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
           </div>
 
           <motion.p
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#0d9488]/25 bg-white px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#0d9488]/25 bg-white px-4 py-1.5 text-[15px] font-bold uppercase tracking-[0.16em]"
             style={{ color: TEAL }}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -135,7 +135,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
           >
             <Link
               href={$t("ThankYouHero__t5", "/")}
-              className="group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(11,59,53,0.7)] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[17px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(11,59,53,0.7)] transition-transform hover:-translate-y-0.5"
               style={{ backgroundImage: `linear-gradient(135deg, ${TEAL}, ${DEEP})` }}
             >
               <CmsIcon k="ThankYouHero__i4" icon={Home} className="h-4 w-4" />
@@ -143,7 +143,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
             </Link>
             <Link
               href={$t("ThankYouHero__t7", "/blog")}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-[14px] font-semibold transition-colors hover:border-[#0d9488]/50"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-[17px] font-semibold transition-colors hover:border-[#0d9488]/50"
               style={{ color: NAVY }}
             >
               {$t("ThankYouHero__t8", "Read Our Insights")}
@@ -154,7 +154,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
 
         {/* what happens next */}
         <div className="mx-auto mt-14 max-w-[1000px]">
-          <p className="text-center text-[12px] font-bold uppercase tracking-[0.18em]" style={{ color: TEAL }}>{html($t("ThankYouHero__t9", "What happens next"))}</p>
+          <p className="text-center text-[15px] font-bold uppercase tracking-[0.18em]" style={{ color: TEAL }}>{html($t("ThankYouHero__t9", "What happens next"))}</p>
           <ol className="relative mt-6 grid gap-5 md:grid-cols-3">
             <span aria-hidden className="absolute left-[16%] right-[16%] top-8 hidden border-t-2 border-dashed border-[#0d9488]/25 md:block" />
             {steps.map((s, i) => {
@@ -169,7 +169,7 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
                 >
                   <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#e6f6f4]">
                     <Icon className="h-7 w-7" style={{ color: TEAL }} />
-                    <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-white text-[11px] font-bold shadow" style={{ color: TEAL }}>
+                    <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-white text-[14px] font-bold shadow" style={{ color: TEAL }}>
                       {i + 1}
                     </span>
                   </span>
@@ -196,13 +196,13 @@ export default function ThankYouHero({ contact = {} }: { contact?: ThankYouConta
             </p>
             <div className="flex flex-wrap gap-3">
               {contact.phone && (
-                <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px] font-medium transition-colors hover:bg-white/20">
+                <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[17px] font-medium transition-colors hover:bg-white/20">
                   <CmsIcon k="ThankYouHero__i7" icon={Phone} className="h-4 w-4" />
                   {contact.phone}
                 </a>
               )}
               {contact.email && (
-                <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px] font-medium transition-colors hover:bg-white/20">
+                <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[17px] font-medium transition-colors hover:bg-white/20">
                   <CmsIcon k="ThankYouHero__i8" icon={Mail} className="h-4 w-4" />
                   {contact.email}
                 </a>

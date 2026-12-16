@@ -508,7 +508,7 @@ function Stats() {
             <p className="text-body font-bold tabular-nums mb-1" style={{ color: DEEP_TEAL }}>
               {inView ? <Counter target={stat.number} suffix={stat.suffix} /> : `0${stat.suffix}`}
             </p>
-            <p className="text-[11px] text-slate-500">{stat.label}</p>
+            <p className="text-[14px] text-slate-500">{stat.label}</p>
           </div>
         </div>
       ))}
@@ -534,7 +534,7 @@ export default function WebsiteDevGrowthPlan() {
         >
           <div className="flex items-center gap-4 mb-3">
             <DottedRule />
-            <p className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
+            <p className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
               {rich($t("WebsiteDevGrowthPlan__t1", "Choose Your Growth Plan"))}</p>
             <DottedRule />
           </div>
@@ -610,7 +610,7 @@ export default function WebsiteDevGrowthPlan() {
             {/* Vertical label */}
             <div className="absolute left-5 top-44 bottom-12 flex flex-col items-center gap-3">
               <span
-                className="text-[10px] font-bold tracking-[0.25em] uppercase whitespace-nowrap [writing-mode:vertical-rl] rotate-180"
+                className="text-[14px] font-bold tracking-[0.25em] uppercase whitespace-nowrap [writing-mode:vertical-rl] rotate-180"
                 style={{ color: TEAL }}
               >
                 {html($t("WebsiteDevGrowthPlan__t4", "Our Core Focus"))}</span>
@@ -638,7 +638,7 @@ export default function WebsiteDevGrowthPlan() {
                 className="flex flex-col gap-3 mb-8"
               >
                 {FEATURES.map((f) => (
-                  <motion.li key={f} variants={listItem} className="flex items-center gap-2 text-[12px] text-slate-600">
+                  <motion.li key={f} variants={listItem} className="flex items-center gap-2 text-[15px] text-slate-600">
                     <span className="shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] flex items-center justify-center" style={{ borderColor: TEAL }}>
                       <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke={TEAL} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="20 6 9 17 4 12" />
@@ -649,10 +649,10 @@ export default function WebsiteDevGrowthPlan() {
                 ))}
               </motion.ul>
 
-              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-nowrap sm:items-center">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
                 <Link
                   href={$t("WebsiteDevGrowthPlan__t9", "/contact")}
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-white text-[12px] font-semibold whitespace-nowrap shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-white text-[15px] font-semibold whitespace-nowrap shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5"
                   style={{ backgroundColor: DEEP_TEAL }}
                 >
                   {$t("WebsiteDevGrowthPlan__t10", "Discuss Your Project")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -660,7 +660,7 @@ export default function WebsiteDevGrowthPlan() {
                     <path d="M12 5l7 7-7 7" />
                   </svg>
                 </Link>
-                <Link href={$t("WebsiteDevGrowthPlan__t11", "/portfolio")} className="group shrink-0 inline-flex items-center justify-center gap-2 text-[12px] font-semibold whitespace-nowrap" style={{ color: DEEP_TEAL }}>
+                <Link href={$t("WebsiteDevGrowthPlan__t11", "/portfolio")} className="group shrink-0 inline-flex items-center justify-center gap-2 text-[15px] font-semibold whitespace-nowrap" style={{ color: DEEP_TEAL }}>
                   <span className="border-b" style={{ borderColor: DEEP_TEAL }}>{html($t("WebsiteDevGrowthPlan__t12", "View Our Work"))}</span>
                   <span className="w-7 h-7 rounded-full border flex items-center justify-center transition-transform group-hover:translate-x-1" style={{ borderColor: DEEP_TEAL }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -720,7 +720,7 @@ export default function WebsiteDevGrowthPlan() {
 
                 <Link
                   href={$t("WebsiteDevGrowthPlan__t13", "/contact")}
-                  className="relative z-10 mt-auto inline-flex items-center gap-2 text-[13px] font-semibold self-start"
+                  className="relative z-10 mt-auto inline-flex items-center gap-2 text-[16px] font-semibold self-start"
                   style={{ color: DEEP_TEAL }}
                 >
                   {$t("WebsiteDevGrowthPlan__t14", "Learn More")}<motion.svg

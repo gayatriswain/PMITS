@@ -102,7 +102,7 @@ function ServiceCard({ service, content, quoteHref, quoteText, moreText }: { ser
               {c.features.map((f, k) => (
                 <motion.li
                   key={`${f}-${k}`}
-                  className="flex items-start gap-2 text-[13px] font-semibold leading-snug"
+                  className="flex items-start gap-2 text-[16px] font-semibold leading-snug"
                   style={{ color: NAVY }}
                   initial={{ opacity: 0, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -228,7 +228,7 @@ export default function OurServicesList({ navItems }: { navItems?: CmsNavItem[] 
                 >
                   <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
                   <span>{g.title}</span>
-                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${on ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"}`}>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[14px] ${on ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"}`}>
                     {g.items.length}
                   </span>
                 </button>
@@ -259,7 +259,7 @@ export default function OurServicesList({ navItems }: { navItems?: CmsNavItem[] 
                         <span className="block text-sm font-bold" style={{ color: NAVY }}>{g.title}</span>
                         <span className="mt-0.5 block text-xs leading-snug text-slate-500">{summaries[i] || g.blurb}</span>
                       </span>
-                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${on ? "bg-white text-[#0d9488]" : "bg-slate-100 text-slate-500"}`}>{g.items.length}</span>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[14px] font-bold ${on ? "bg-white text-[#0d9488]" : "bg-slate-100 text-slate-500"}`}>{g.items.length}</span>
                     </button>
                   </li>
                 );

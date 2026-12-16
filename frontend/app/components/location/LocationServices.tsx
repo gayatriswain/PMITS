@@ -162,7 +162,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
             <div className="flex gap-4">
               <div className="hidden shrink-0 flex-col items-center gap-3 lg:flex">
                 <span
-                  className="text-[10px] font-bold uppercase tracking-widest text-slate-400"
+                  className="text-[14px] font-bold uppercase tracking-widest text-slate-400"
                   style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
                 >
                   {html($t("LocationServices__t10", "Our Core Focus"))}</span>
@@ -293,7 +293,7 @@ export default function LocationServices({ slot1 }: { slot1: ReactNode }) {
                 <p className="text-caption font-bold" style={{ color: NAVY }}>
                   {l.name}
                 </p>
-                <p className="text-[10px] text-slate-400">{l.sub}</p>
+                <p className="text-[14px] text-slate-400">{l.sub}</p>
               </div>
             ))}
           </div>

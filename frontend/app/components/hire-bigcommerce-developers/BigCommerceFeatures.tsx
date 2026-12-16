@@ -156,7 +156,7 @@ export default function BigCommerceFeatures() {
                   className={`absolute top-1/2 -translate-y-1/2 w-[192px] ${slot.side === "l" ? "right-[calc(100%+48px)] text-right" : "left-[calc(100%+48px)] text-left"}`}
                 >
                   <span className={`${heading.className} block text-[15.5px] font-semibold transition-colors ${on ? "text-[#0d8f9a]" : "text-[#0b1a4a]"}`}>{f.title}</span>
-                  <span className="mt-1 block text-[12px] leading-snug text-slate-600">{f.text}</span>
+                  <span className="mt-1 block text-[15px] leading-snug text-slate-600">{f.text}</span>
                 </span>
               </motion.button>
             );
@@ -176,7 +176,7 @@ export default function BigCommerceFeatures() {
                 </span>
                 <span>
                   <span className={`${heading.className} block font-semibold text-[#0b1a4a]`}>{f.title}</span>
-                  <span className="mt-1 block text-[13px] leading-relaxed text-slate-600">{f.text}</span>
+                  <span className="mt-1 block text-[16px] leading-relaxed text-slate-600">{f.text}</span>
                 </span>
               </motion.div>
             ))}
@@ -200,7 +200,7 @@ export default function BigCommerceFeatures() {
                 [$t("BigCommerceFeatures__t13", "AK"), "from-sky-300 to-blue-500"],
                 [$t("BigCommerceFeatures__t14", "NP"), "from-teal-300 to-cyan-600"],
               ].map(([t, g]) => (
-                <span key={t} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-[10px] font-bold text-white ${g}`}>{t}</span>
+                <span key={t} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-[14px] font-bold text-white ${g}`}>{t}</span>
               ))}
             </span>
             <span>{rich($t("BigCommerceFeatures__t15m", "Let’s build something <span class=\"font-semibold text-[#0d8f9a]\">amazing</span> together."))}</span>

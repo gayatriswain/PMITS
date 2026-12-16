@@ -263,7 +263,7 @@ export default function BigCommerceHero() {
 
       <Container className="relative">
         <div className="mx-auto max-w-[900px] text-center">
-          <Eyebrow variant="line" className="text-[13px] tracking-[0.3em] sm:text-sm">{$t("BigCommerceHero__t36", "BigCommerce Development")}</Eyebrow>
+          <Eyebrow variant="line" className="text-[13px] tracking-[0.3em] sm:text-[14px]">{$t("BigCommerceHero__t36", "BigCommerce Development")}</Eyebrow>
           <h1 className={`text-h1 ${heading.className} mt-5 font-bold tracking-tight text-[#0b1a4a]`}>
             {[words1, words2].map((line, li) => (
               <span key={li} className="block">

@@ -114,6 +114,16 @@ function ContactRow({
 }
 
 /** Columns, contact details and footer copy come from the CMS (Navigation "footer" + Settings). */
+/** Copyright line with the year always current: "{year}" is replaced, and a year
+ *  typed after © (e.g. "© 2024 …" or "© 2020-2024 …") is kept up to date. */
+function copyrightText(text?: string) {
+  const year = String(new Date().getFullYear());
+  const t = text || "© {year} ProManage. All rights reserved.";
+  return t
+    .replace(/\{year\}/gi, year)
+    .replace(/(©\s*(?:\d{4}\s*[-–]\s*)?)\d{4}/, `$1${year}`);
+}
+
 export default async function Footer() {
   const legalLinks = [
     { label: "Privacy Policy", href: "/privacy" },
@@ -227,7 +237,7 @@ export default async function Footer() {
                 <div className="mt-1.5 h-0.5 w-6 rounded-full sm:mt-1 sm:h-px sm:w-5" style={{ backgroundColor: TEAL }} />
                 <ul className="mt-3 flex flex-col gap-0.5 sm:mt-4 sm:gap-6">
                   {col.links.map(({ label, href }) => {
-                    const cls = "flex items-start gap-1.5 py-2 text-[13px] leading-snug text-slate-600 sm:items-center sm:gap-1 sm:py-0 sm:text-sm";
+                    const cls = "flex items-start gap-1.5 py-2 text-[15px] leading-snug text-slate-600 sm:items-center sm:gap-1 sm:py-0 sm:text-[15px]";
                     const content = (
                       <>
                         <span className="mt-[3px] shrink-0 max-sm:text-teal-600 sm:mt-0">
@@ -394,7 +404,7 @@ export default async function Footer() {
           {/* one row: copyright + legal links | footer artwork | made in */}
           <div className="grid grid-cols-1 items-center gap-6 text-xs text-slate-400 md:grid-cols-[1fr_auto_1fr]">
             <div className="order-2 flex flex-col items-center gap-2.5 md:order-1 md:items-start">
-              <span>{f.copyright || "© 2024 ProManage. All rights reserved."}</span>
+              <span>{copyrightText(f.copyright)}</span>
               {legal.length > 0 && (
                 <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                   {legal.map((l, i) => (

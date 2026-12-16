@@ -42,7 +42,7 @@ export default function WebHostingHero() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#0f766e]/20 mb-8 shadow-sm self-start"
             >
               <CmsIcon k="WebHostingHero__i1" icon={Cloud} size={16} className="text-[#0f766e]" />
-              <span className="text-[11px] font-bold tracking-widest uppercase text-[#0f766e]">
+              <span className="text-[14px] font-bold tracking-widest uppercase text-[#0f766e]">
                 {html($t("WebHostingHero__t1", "WEBSITE HOSTING"))}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#14b8a6]"></span>
             </motion.div>
@@ -75,12 +75,12 @@ export default function WebHostingHero() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex flex-col sm:flex-row items-center gap-3 mb-6"
             >
-              <Link href={$t("WebHostingHero__u2", "/contact")} className="w-full sm:w-auto px-6 py-3 bg-[#0f766e] hover:bg-[#0d645d] text-white rounded-xl font-bold text-[14px] transition-all shadow-[0_8px_20px_rgba(15,118,110,0.2)] flex items-center justify-center gap-2 group">
+              <Link href={$t("WebHostingHero__u2", "/contact")} className="w-full sm:w-auto px-5 py-3 bg-[#0f766e] hover:bg-[#0d645d] text-white rounded-xl font-bold text-[15px] whitespace-nowrap transition-all shadow-[0_8px_20px_rgba(15,118,110,0.2)] flex items-center justify-center gap-2 group">
                 <CmsIcon k="WebHostingHero__i2" icon={Zap} size={16} fill="currentColor" />
                 {$t("WebHostingHero__t5", "Get My Hosting Plan")}<span className="group-hover:translate-x-1 transition-transform ml-1">→</span>
               </Link>
               
-              <Link href={$t("WebHostingHero__u1", "/contact")} className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-slate-50 text-[#0f2923] border border-[#0f766e]/20 rounded-xl font-bold text-[14px] transition-all flex items-center justify-center gap-2 shadow-sm">
+              <Link href={$t("WebHostingHero__u1", "/contact")} className="w-full sm:w-auto px-5 py-3 bg-white hover:bg-slate-50 text-[#0f2923] border border-[#0f766e]/20 rounded-xl font-bold text-[15px] whitespace-nowrap transition-all flex items-center justify-center gap-2 shadow-sm">
                 <CmsIcon k="WebHostingHero__i3" icon={MessageCircle} size={16} className="text-[#0f766e]" />
                 {$t("WebHostingHero__t6", "Talk to an Expert")}</Link>
             </motion.div>
@@ -90,7 +90,7 @@ export default function WebHostingHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="flex flex-wrap items-center gap-4 text-[12px] font-semibold text-slate-600"
+              className="flex flex-wrap items-center gap-4 text-[15px] font-semibold text-slate-600"
             >
               <div className="flex items-center gap-1.5">
                 <CmsIcon k="WebHostingHero__i4" icon={CheckCircle2} size={14} className="text-[#14b8a6]" />
@@ -141,11 +141,11 @@ export default function WebHostingHero() {
                 <CmsIcon k="WebHostingHero__i7" icon={Check} className="text-[#0f766e]" size={18} />
               </div>
               <div>
-                <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t12", "YOUR WEBSITE"))}</div>
+                <div className="text-[14px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t12", "YOUR WEBSITE"))}</div>
                 <div className="font-bold text-[#0f2923] flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#14b8a6]"></span>
                   {html($t("WebHostingHero__t13", "Online"))}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{html($t("WebHostingHero__t14", "Always Available"))}</div>
+                <div className="text-slate-500 text-[14px] mt-0.5">{html($t("WebHostingHero__t14", "Always Available"))}</div>
               </div>
             </div>
 
@@ -161,9 +161,9 @@ export default function WebHostingHero() {
                 <CmsIcon k="WebHostingHero__i8" icon={CloudLightning} className="text-slate-600" size={18} />
               </div>
               <div>
-                <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t15", "FAST DELIVERY"))}</div>
+                <div className="text-[14px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t15", "FAST DELIVERY"))}</div>
                 <div className="font-bold text-[#0f2923]">{html($t("WebHostingHero__t16", "98-100% Uptime*"))}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{html($t("WebHostingHero__t17", "High Performance"))}</div>
+                <div className="text-slate-500 text-[14px] mt-0.5">{html($t("WebHostingHero__t17", "High Performance"))}</div>
               </div>
             </div>
 
@@ -179,9 +179,9 @@ export default function WebHostingHero() {
                 <CmsIcon k="WebHostingHero__i9" icon={ShieldCheck} className="text-slate-600" size={18} />
               </div>
               <div>
-                <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t18", "SECURED"))}</div>
+                <div className="text-[14px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t18", "SECURED"))}</div>
                 <div className="font-bold text-[#0f2923]">{html($t("WebHostingHero__t19", "SSL + Firewall"))}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{html($t("WebHostingHero__t20", "Your Data, Protected"))}</div>
+                <div className="text-slate-500 text-[14px] mt-0.5">{html($t("WebHostingHero__t20", "Your Data, Protected"))}</div>
               </div>
             </div>
 
@@ -197,9 +197,9 @@ export default function WebHostingHero() {
                 <CmsIcon k="WebHostingHero__i10" icon={CheckCircle2} className="text-slate-600" size={18} />
               </div>
               <div>
-                <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t21", "READY FOR VISITORS"))}</div>
+                <div className="text-[14px] font-bold tracking-wider text-slate-400 uppercase mb-1">{html($t("WebHostingHero__t21", "READY FOR VISITORS"))}</div>
                 <div className="font-bold text-[#0f2923]">{html($t("WebHostingHero__t22", "Always On"))}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{html($t("WebHostingHero__t23", "Built for Every Visitor"))}</div>
+                <div className="text-slate-500 text-[14px] mt-0.5">{html($t("WebHostingHero__t23", "Built for Every Visitor"))}</div>
               </div>
             </div>
           </motion.div>
@@ -220,8 +220,8 @@ export default function WebHostingHero() {
             </div>
             <div>
               <div className="text-xl font-black text-[#0f2923] leading-none mb-1">99.9%</div>
-              <div className="text-[11px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t24", "Uptime Commitment"))}</div>
-              <div className="text-[10px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t25", "Your site. Always on."))}</div>
+              <div className="text-[14px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t24", "Uptime Commitment"))}</div>
+              <div className="text-[14px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t25", "Your site. Always on."))}</div>
             </div>
           </div>
           
@@ -232,8 +232,8 @@ export default function WebHostingHero() {
             </div>
             <div>
               <div className="text-xl font-black text-[#0f2923] leading-none mb-1">{html($t("WebHostingHero__t26", "24/7"))}</div>
-              <div className="text-[11px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t27", "Expert Support"))}</div>
-              <div className="text-[10px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t28", "Real people. Real help."))}</div>
+              <div className="text-[14px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t27", "Expert Support"))}</div>
+              <div className="text-[14px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t28", "Real people. Real help."))}</div>
             </div>
           </div>
           
@@ -244,8 +244,8 @@ export default function WebHostingHero() {
             </div>
             <div>
               <div className="text-xl font-black text-[#0f2923] leading-none mb-1">{html($t("WebHostingHero__t29", "Daily"))}</div>
-              <div className="text-[11px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t30", "Backups"))}</div>
-              <div className="text-[10px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t31", "Restore anytime."))}</div>
+              <div className="text-[14px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t30", "Backups"))}</div>
+              <div className="text-[14px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t31", "Restore anytime."))}</div>
             </div>
           </div>
           
@@ -256,8 +256,8 @@ export default function WebHostingHero() {
             </div>
             <div>
               <div className="text-xl font-black text-[#0f2923] leading-none mb-1">{html($t("WebHostingHero__t32", "Secure"))}</div>
-              <div className="text-[11px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t33", "By Design"))}</div>
-              <div className="text-[10px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t34", "Protection at every layer."))}</div>
+              <div className="text-[14px] font-bold text-[#0f766e]">{html($t("WebHostingHero__t33", "By Design"))}</div>
+              <div className="text-[14px] text-slate-500 mt-0.5">{html($t("WebHostingHero__t34", "Protection at every layer."))}</div>
             </div>
           </div>
         </motion.div>

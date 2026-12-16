@@ -108,7 +108,7 @@ export default function HireCakePhpResults({ trusted }: { trusted?: React.ReactN
           <motion.span
             variants={fadeUp}
             custom={0}
-            className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
+            className="inline-flex items-center gap-3 text-[17px] font-bold uppercase tracking-[0.24em]"
             style={{ color: RED }}
           >
             <i aria-hidden className="h-px w-10" style={{ background: RED, opacity: 0.45 }} />
@@ -163,12 +163,12 @@ export default function HireCakePhpResults({ trusted }: { trusted?: React.ReactN
                     </span>
                     <div>
                       <h3 className="text-[16px] font-bold leading-tight text-[#0f1a2e]">{p.title}</h3>
-                      <p className="mt-0.5 text-[13.5px] font-semibold" style={{ color: RED }}>
+                      <p className="mt-0.5 text-[16.5px] font-semibold" style={{ color: RED }}>
                         {p.industry}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">{p.text}</p>
+                  <p className="mt-3 text-[17.5px] leading-relaxed text-slate-500">{p.text}</p>
                   <hr className="my-3 mt-auto border-[#f0e6e6]" />
                   <div className="flex items-stretch">
                     {p.stats.map((s, k) => (
@@ -176,7 +176,7 @@ export default function HireCakePhpResults({ trusted }: { trusted?: React.ReactN
                         <p className="text-body font-extrabold" style={{ color: RED }}>
                           {s.value}
                         </p>
-                        <p className="mt-1 text-[12.5px] leading-tight text-slate-500">{s.label}</p>
+                        <p className="mt-1 text-[15.5px] leading-tight text-slate-500">{s.label}</p>
                       </div>
                     ))}
                   </div>
@@ -266,7 +266,7 @@ export default function HireCakePhpResults({ trusted }: { trusted?: React.ReactN
                     </CmsIcon>
                   </span>
                   <span>
-                    <span className="block text-[13px] font-semibold text-slate-400">{html($t("HireCakePhpResults__t15", "Call Us"))}</span>
+                    <span className="block text-[16px] font-semibold text-slate-400">{html($t("HireCakePhpResults__t15", "Call Us"))}</span>
                     <span className="block text-[15.5px] font-semibold text-[#0f1a2e]">{PHONE}</span>
                   </span>
                 </a>
@@ -282,7 +282,7 @@ export default function HireCakePhpResults({ trusted }: { trusted?: React.ReactN
                     </CmsIcon>
                   </span>
                   <span>
-                    <span className="block text-[13px] font-semibold text-slate-400">{html($t("HireCakePhpResults__t16", "Email Us"))}</span>
+                    <span className="block text-[16px] font-semibold text-slate-400">{html($t("HireCakePhpResults__t16", "Email Us"))}</span>
                     <span className="block text-[15.5px] font-semibold text-[#0f1a2e]">{EMAIL}</span>
                   </span>
                 </a>

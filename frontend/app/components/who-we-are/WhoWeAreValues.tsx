@@ -359,7 +359,7 @@ function ValuesList() {
               <span className="block text-[17px] font-semibold" style={{ color: TEAL }}>
                 {v.title}
               </span>
-              <span className="mt-1.5 block text-[14px] leading-[1.7] text-slate-600">{v.desc}</span>
+              <span className="mt-1.5 block text-[17px] leading-[1.7] text-slate-600">{v.desc}</span>
             </span>
           </motion.li>
         ))}

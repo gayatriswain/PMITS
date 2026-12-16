@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Container from "../shared/Container";
 import CountUp from "../shared/CountUp";
-import { ArrowRight, Emblem, Icon, ease, fadeUp, heading, useSeen, type IconName } from "../shared/MagentoShared";
+import { ArrowRight, Icon, ease, fadeUp, heading, type IconName } from "../shared/MagentoShared";
 import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
-import { ArrowRight as ArrowRightIcon, Briefcase, Check, ChevronDown, FileText, IndianRupee, LayoutGrid, Lock, Mail, Phone, User, Users, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight as ArrowRightIcon, Briefcase, ChevronDown, FileText, IndianRupee, LayoutGrid, Lock, Mail, Phone, User, Users, Zap, type LucideIcon } from "lucide-react";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 import { html, rich } from "@/components/cms/rich";
 import { goToThankYou } from "@/lib/forms";
@@ -36,7 +36,6 @@ const stats__cms = [
   { count: 250, label: "Projects Delivered" },
   { count: 10, label: "Years of Magento Experience" },
 ];
-const proposalItems__cms = ["Project Understanding", "Recommended Approach", "Timeline & Cost Estimate", "Next Steps"];
 
 type Form = { name: string; company: string; email: string; phone: string; type: string; message: string; website: string };
 const empty: Form = { name: "", company: "", email: "", phone: "", type: "", message: "", website: "" };
@@ -63,78 +62,8 @@ function Field({
         {icon}
         {children}
       </span>
-      {error && <span className="mt-1 block text-[11px] text-rose-500">{error}</span>}
+      {error && <span className="mt-1 block text-[14px] text-rose-500">{error}</span>}
     </label>
-  );
-}
-
-/** "Your Custom Proposal" sheet tucked into a dark-green folder pocket, peeking out from behind the form (xl+). */
-function ProposalPocket() {
-  const $t = useCmsText();
-  const proposalItems = useCmsData("MagentoProposal__proposalItems", proposalItems__cms);
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useSeen(ref);
-  return (
-    <div ref={ref} aria-hidden className="pointer-events-none absolute right-[calc(100%-24px)] top-[250px] hidden h-[480px] w-[340px] xl:block">
-      {/* folder back */}
-      <motion.div
-        initial={{ opacity: 0, rotate: 4 }}
-        animate={seen ? { opacity: 1, rotate: 14 } : undefined}
-        transition={{ duration: 1, ease }}
-        className="absolute left-[56px] top-[18px] h-[410px] w-[250px] origin-bottom rounded-[56px_56px_28px_28px] bg-gradient-to-b from-[#235f49] via-[#174837] to-[#0b2a20] shadow-[0_40px_70px_-30px_rgba(11,42,32,0.85)]"
-      >
-        <span className="absolute inset-x-6 top-3 h-px bg-white/15" />
-      </motion.div>
-
-      {/* sheets rising out of the pocket */}
-      <motion.div
-        initial={reduce ? false : { y: 90, opacity: 0 }}
-        animate={seen ? { y: 0, opacity: 1 } : undefined}
-        transition={{ duration: 1.1, delay: 0.35, ease }}
-        className="absolute inset-0"
-      >
-        <motion.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="absolute inset-0">
-          <div className="absolute left-[92px] top-[72px] h-[300px] w-[205px] rounded-xl bg-gradient-to-br from-[#efeee9] to-[#dcdad3] shadow-md" style={{ transform: "rotate(13deg)" }} />
-          <div
-            className="absolute left-[64px] top-[58px] h-[330px] w-[218px] rounded-xl bg-gradient-to-br from-white via-[#fbfbf9] to-[#ecebe6] p-6 shadow-[0_24px_40px_-18px_rgba(0,0,0,0.35)]"
-            style={{ transform: "rotate(9deg)" }}
-          >
-            <Emblem sizes="48px" className="w-[42px]" />
-            <p className={`text-body ${heading.className} mt-5 font-semibold text-[#111]`}>{rich($t("MagentoProposal__t1m", "Your<br>Custom Proposal"))}</p>
-            <ul className="mt-5 space-y-2.5">
-              {proposalItems.map((t, k) => (
-                <motion.li
-                  key={t}
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={seen ? { opacity: 1, x: 0 } : undefined}
-                  transition={{ delay: 1.1 + k * 0.15 }}
-                  className="flex items-center gap-2 whitespace-nowrap text-[11.5px] text-slate-700"
-                >
-                  <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#173f31] text-white">
-                    <CmsIcon k="MagentoProposal__i10" icon={Check} className="h-2.5 w-2.5"><svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3.5"><path d="m5 12 5 5 9-10" /></svg></CmsIcon>
-                  </span>
-                  {t}
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      {/* white curved pocket lip in front */}
-      <svg className="absolute bottom-0 left-0 h-[220px] w-[340px] drop-shadow-[0_-14px_22px_rgba(0,0,0,0.12)] [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%),linear-gradient(to_right,transparent_0%,black_14%)] [mask-composite:intersect]" viewBox="0 0 340 220" fill="none">
-        <defs>
-          <linearGradient id="magLip" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset="0.6" stopColor="#f6f5f1" />
-            <stop offset="1" stopColor="#e6e3dc" />
-          </linearGradient>
-        </defs>
-        <path d="M0 40 C 70 90, 150 150, 340 128 V220 H0 Z" fill="url(#magLip)" />
-        <path d="M0 40 C 70 90, 150 150, 340 128" stroke="#ffffff" strokeWidth="2" />
-      </svg>
-    </div>
   );
 }
 
@@ -201,8 +130,10 @@ export default function MagentoProposal() {
   const inputCls = "w-full bg-transparent py-3 text-sm text-[#0c1e3d] placeholder:text-slate-400 focus:outline-none";
 
   return (
-    <section id="magento-proposal" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-br from-[#f7f6f3] via-[#f4f4f1] to-[#eef1ef] py-14 sm:py-20">
+    <section id="magento-proposal" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-br from-[#f7f6f3] via-[#f4f4f1] to-[#eef1ef] py-12 sm:py-14">
       {/* light beam + dark green curves */}
+      <div aria-hidden className="pointer-events-none absolute -left-[22%] -top-[40%] hidden h-[1100px] w-[1100px] rounded-full border-[70px] border-white/70 blur-[3px] xl:block" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-[60%] left-[8%] hidden h-[900px] w-[900px] rounded-full border-[50px] border-white/60 blur-[3px] xl:block" />
       <div aria-hidden className="pointer-events-none absolute -top-24 left-[30%] h-[140%] w-[220px] rotate-[32deg] bg-gradient-to-b from-white/80 to-transparent blur-2xl" />
       <svg aria-hidden className="pointer-events-none absolute bottom-0 right-0 hidden h-[34%] w-[26%] lg:block" viewBox="0 0 400 400" preserveAspectRatio="none" fill="none">
         <path d="M400 0 C 300 120, 260 260, 120 400 H400 Z" fill="#14402f" />
@@ -210,10 +141,10 @@ export default function MagentoProposal() {
       </svg>
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_440px_190px] lg:gap-8 xl:gap-10">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_560px_190px] lg:gap-8 xl:gap-10">
           {/* left copy */}
           <div className="relative">
-            <motion.p variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-500">
+            <motion.p variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex items-center gap-3 text-[14px] font-semibold uppercase tracking-[0.3em] text-slate-500">
               <span className="h-px w-8 bg-slate-400" /> {rich($t("MagentoProposal__t3", "Let’s turn your idea into a plan "))}<span className="h-px w-8 bg-slate-400" />
             </motion.p>
             <motion.h2
@@ -222,14 +153,14 @@ export default function MagentoProposal() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true }}
-              className={`text-h2 ${heading.className} mt-5 font-bold tracking-tight text-[#111]`}
+              className={`text-[clamp(2rem,3.2vw,2.9rem)] leading-[1.1] ${heading.className} mt-5 font-bold tracking-tight text-[#111]`}
             >
               {rich($t("MagentoProposal__t4m", "Get My <span class=\"text-[#1b7a6e]\">Free Proposal</span>"))}
             </motion.h2>
             <motion.p variants={fadeUp} custom={2} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mt-4 max-w-[420px] text-slate-600">
               {rich($t("MagentoProposal__t6", "Share a few details about your Magento project and our experts will get back to you with a tailored proposal — no obligation, just real solutions."))}</motion.p>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:max-w-[270px]">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:max-w-[270px] min-[1400px]:max-w-[400px]">
               {perks.map((p, i) => (
                 <motion.div key={p.title} variants={fadeUp} custom={2.5 + i * 0.5} initial="hidden" whileInView="show" viewport={{ once: true }} className="group flex items-center gap-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#0c1e3d] shadow-sm ring-1 ring-slate-200 transition-all duration-300 group-hover:bg-[#1b7a6e] group-hover:text-white">
@@ -237,28 +168,27 @@ export default function MagentoProposal() {
                   </span>
                   <span>
                     <span className="block text-[15px] font-semibold text-[#111]">{p.title}</span>
-                    <span className="block text-[13px] text-slate-500">{p.text}</span>
+                    <span className="block text-[15px] text-slate-500 min-[1400px]:whitespace-nowrap">{p.text}</span>
                   </span>
                 </motion.div>
               ))}
             </div>
 
-            <div className="mt-10 text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-500">
+            <div className="mt-10 text-[14px] font-semibold uppercase tracking-[0.3em] text-slate-500">
               <span className="mb-3 block h-px w-10 bg-slate-400" />
               {html($t("MagentoProposal__t7", "Build  |  Grow  |  Scale"))}<span className="mt-1 block font-medium tracking-[0.2em] text-slate-400">{html($t("MagentoProposal__t8", "With certified Magento experts"))}</span>
             </div>
 
           </div>
 
-          {/* form card, with the proposal "pocket" tucked behind its left edge (xl+) */}
+          {/* form card */}
           <div className="relative">
-          <ProposalPocket />
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease }}
-            className="relative z-10 rounded-[22px] border border-white bg-white/95 p-6 shadow-[0_40px_80px_-40px_rgba(12,30,61,0.45)] backdrop-blur sm:p-8"
+            className="relative z-10 rounded-[22px] border border-white bg-white/95 p-6 shadow-[0_40px_80px_-40px_rgba(12,30,61,0.45)] backdrop-blur sm:p-7"
           >
             <AnimatePresence mode="wait">
               {status === "sent" ? (
@@ -280,7 +210,7 @@ export default function MagentoProposal() {
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-500">{rich($t("MagentoProposal__t12", "Tell us about your project"))}</p>
+                  <p className="text-[14px] font-semibold uppercase tracking-[0.25em] text-slate-500">{rich($t("MagentoProposal__t12", "Tell us about your project"))}</p>
                   <h3 className={`text-h4 ${heading.className} mt-3 font-bold text-[#111]`}>{rich($t("MagentoProposal__t13m", "Request Your<br><span class=\"text-[#1b7a6e]\">Free Proposal</span>"))}</h3>
                   <p className="text-small mt-3 text-slate-500">{rich($t("MagentoProposal__t15", "Fill in the details below and our Magento experts will get back to you shortly."))}</p>
 
@@ -312,7 +242,7 @@ export default function MagentoProposal() {
                         </select>
                         <CmsIcon k="MagentoProposal__i7" icon={ChevronDown} className="pointer-events-none absolute right-3 h-4 w-4 text-slate-500"><svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 h-4 w-4 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg></CmsIcon>
                       </span>
-                      {errors.type && <span className="mt-1 block text-[11px] text-rose-500">{errors.type}</span>}
+                      {errors.type && <span className="mt-1 block text-[14px] text-rose-500">{errors.type}</span>}
                     </label>
                     <label className="block">
                       <span className="sr-only">{html($t("MagentoProposal__t26", "Tell us about your project"))}</span>
@@ -326,9 +256,9 @@ export default function MagentoProposal() {
                           placeholder={$t("MagentoProposal__t27", "Tell us about your project *")}
                           className="w-full resize-none bg-transparent pb-6 text-sm text-[#0c1e3d] placeholder:text-slate-400 focus:outline-none"
                         />
-                        <span className="absolute bottom-2 right-3 text-[11px] text-slate-400">{f.message.length}/{MSG_MAX}</span>
+                        <span className="absolute bottom-2 right-3 text-[14px] text-slate-400">{f.message.length}/{MSG_MAX}</span>
                       </span>
-                      {errors.message && <span className="mt-1 block text-[11px] text-rose-500">{errors.message}</span>}
+                      {errors.message && <span className="mt-1 block text-[14px] text-rose-500">{errors.message}</span>}
                     </label>
                   </div>
 
@@ -403,7 +333,7 @@ export default function MagentoProposal() {
         </div>
       </Container>
 
-      <p className="absolute bottom-6 right-8 hidden text-right text-[10px] font-semibold uppercase leading-relaxed tracking-[0.25em] text-white/80 lg:block">
+      <p className="absolute bottom-6 right-8 hidden text-right text-[14px] font-semibold uppercase leading-relaxed tracking-[0.25em] text-white/80 lg:block">
         <span className="mr-3 inline-block h-px w-8 align-middle bg-white/60" />
         {rich($t("MagentoProposal__t33m", "Your vision.<br>Our expertise."))}</p>
     </section>

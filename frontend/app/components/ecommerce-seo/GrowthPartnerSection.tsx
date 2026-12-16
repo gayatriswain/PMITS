@@ -138,7 +138,7 @@ export default function GrowthPartnerSection() {
         <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px w-8 bg-[#0f766e]/30"></div>
-            <span className="text-[11px] font-bold text-[#0f766e] tracking-[0.15em] uppercase">{html($t("GrowthPartnerSection__t1", "Your Growth Partner"))}</span>
+            <span className="text-[14px] font-bold text-[#0f766e] tracking-[0.15em] uppercase">{html($t("GrowthPartnerSection__t1", "Your Growth Partner"))}</span>
             <div className="h-px w-8 bg-[#0f766e]/30"></div>
           </div>
           <h2 className="text-h2 font-black text-[#0f2923] mb-5 tracking-tight">{rich($t("GrowthPartnerSection__t2m", "You Bring the Store.<br><span class=\"text-[#0f766e]\">We'll Find the Growth.</span>"))}</h2>
@@ -209,7 +209,7 @@ export default function GrowthPartnerSection() {
                 <div className="w-full max-w-[260px] bg-white rounded-[14px] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col gap-3 mt-auto">
                   <div className="bg-[#f8fafc] rounded-md border border-slate-200 p-1.5 flex items-center gap-2">
                     <CmsIcon k="GrowthPartnerSection__i1" icon={Lock} size={12} className="text-[#0f766e]" />
-                    <span className="text-[10px] font-medium text-slate-600">{html($t("GrowthPartnerSection__t9", "https://yourstore.com"))}</span>
+                    <span className="text-[14px] font-medium text-slate-600">{html($t("GrowthPartnerSection__t9", "https://yourstore.com"))}</span>
                     <CmsIcon k="GrowthPartnerSection__i2" icon={Search} size={12} className="text-slate-400 ml-auto" />
                   </div>
                   <div className="flex gap-3 pb-1">
@@ -252,19 +252,19 @@ export default function GrowthPartnerSection() {
                 <div className="flex flex-col gap-3.5 text-left w-full max-w-[260px] mt-auto mb-4 pl-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i4" icon={Check} size={10} className="text-white stroke-[3]" /></div>
-                    <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t16", "Search intent & keyword gaps"))}</span>
+                    <span className="text-[14px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t16", "Search intent & keyword gaps"))}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i5" icon={Check} size={10} className="text-white stroke-[3]" /></div>
-                    <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t17", "Product & category opportunities"))}</span>
+                    <span className="text-[14px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t17", "Product & category opportunities"))}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i6" icon={Check} size={10} className="text-white stroke-[3]" /></div>
-                    <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t18", "Technical SEO & site health"))}</span>
+                    <span className="text-[14px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t18", "Technical SEO & site health"))}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <div className="w-4 h-4 rounded-full bg-[#0f766e] flex items-center justify-center shrink-0"><CmsIcon k="GrowthPartnerSection__i7" icon={Check} size={10} className="text-white stroke-[3]" /></div>
-                    <span className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t19", "Content & conversion insights"))}</span>
+                    <span className="text-[14px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t19", "Content & conversion insights"))}</span>
                   </div>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export default function GrowthPartnerSection() {
                 
                 {/* UI Card */}
                 <div className="w-full max-w-[260px] bg-white rounded-[14px] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col gap-4 text-left mt-auto">
-                  <div className="text-[11px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t24", "Your Growth Opportunities"))}</div>
+                  <div className="text-[14px] font-bold text-[#0f2923]">{html($t("GrowthPartnerSection__t24", "Your Growth Opportunities"))}</div>
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex-1 flex flex-col gap-3">
                       <div className="flex items-center gap-2.5"><div className="w-2.5 h-2.5 rounded-full bg-[#99f6e4] shrink-0"></div><div className="h-2 w-[80%] bg-slate-100 rounded-full"></div></div>
@@ -387,8 +387,8 @@ function TrustMarker({ icon, title, desc }: { icon: React.ReactNode, title: stri
         {icon}
       </div>
       <div className="text-left">
-        <h4 className="text-[13px] font-bold text-[#0f2923] mb-0.5">{title}</h4>
-        <p className="text-[11px] text-slate-500 leading-tight">{desc}</p>
+        <h4 className="text-[16px] font-bold text-[#0f2923] mb-0.5">{title}</h4>
+        <p className="text-[14px] text-slate-500 leading-tight">{desc}</p>
       </div>
     </div>
   );

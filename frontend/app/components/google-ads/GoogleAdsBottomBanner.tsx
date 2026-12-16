@@ -28,7 +28,7 @@ export default function GoogleAdsBottomBanner() {
             <div className="w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-[#00897b] to-[#004e48] flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(0,137,123,0.4)] border border-[#00897b]/50">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
             </div>
-            <h2 className="text-h2 font-bold text-white">{rich($t("GoogleAdsBottomBanner__t3m", "Ready to turn clicks<br class=\"hidden lg:block\"> into <span class=\"text-[#00cbb2]\">customers?</span>"))}</h2>
+            <h2 className="text-h3 font-bold text-white">{rich($t("GoogleAdsBottomBanner__t3m", "Ready to turn clicks<br class=\"hidden lg:block\"> into <span class=\"text-[#00cbb2]\">customers?</span>"))}</h2>
           </div>
 
           {/* Divider */}

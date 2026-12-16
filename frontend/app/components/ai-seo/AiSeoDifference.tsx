@@ -85,8 +85,8 @@ function Column({ kind }: { kind: "before" | "after" }) {
               <Icon className="h-4.5 w-4.5" strokeWidth={1.9} />
             </span>
             <span>
-              <span className="block text-[13px] font-bold text-[#0b1b33]">{title}</span>
-              <span className="mt-0.5 block text-[11.5px] leading-relaxed text-slate-500">{text}</span>
+              <span className="block text-[16px] font-bold text-[#0b1b33]">{title}</span>
+              <span className="mt-0.5 block text-[14.5px] leading-relaxed text-slate-500">{text}</span>
             </span>
           </motion.li>
         ))}
@@ -165,8 +165,8 @@ export default function AiSeoDifference() {
                     <span className="flex h-10 items-center justify-center transition-transform duration-300 group-hover:scale-110">
                       <Logo src={p.logo} className="h-8 w-8 2xl:h-10 2xl:w-10" />
                     </span>
-                    <span className="mt-2 text-[12.5px] font-bold text-[#0b1b33] 2xl:text-[13.5px]">{p.name}</span>
-                    <span className="mt-1 text-[10.5px] leading-snug text-slate-500">{p.sub}</span>
+                    <span className="mt-2 text-[15.5px] font-bold text-[#0b1b33] 2xl:text-[16.5px]">{p.name}</span>
+                    <span className="mt-1 text-[14px] leading-snug text-slate-500">{p.sub}</span>
                   </motion.div>
                 ))}
               </div>
@@ -195,7 +195,7 @@ export default function AiSeoDifference() {
                     <span className={`${heading.className} block text-2xl font-bold leading-none sm:text-[28px] ${c}`}>
                       <Figure value={value} />
                     </span>
-                    <span className="mt-1.5 block text-[13px] font-bold text-[#0b1b33]">{title}</span>
+                    <span className="mt-1.5 block text-[16px] font-bold text-[#0b1b33]">{title}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-slate-500">{text}</span>
                   </span>
                 </div>
@@ -203,7 +203,7 @@ export default function AiSeoDifference() {
             </div>
           </motion.div>
 
-          <div className="mt-8 flex items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.3em] text-slate-500 sm:gap-6">
+          <div className="mt-8 flex items-center justify-center gap-4 text-[14px] font-medium uppercase tracking-[0.3em] text-slate-500 sm:gap-6">
             <span className="hidden h-px w-16 bg-slate-200 sm:block" />
             <span className="flex items-center gap-1.5">
               <Sparkle className="h-3 w-3 text-[#0b1b33]" /> {html($t("AiSeoDifference__t13", "AI Powered."))}</span>

@@ -149,8 +149,8 @@ function StoreMockup() {
       <div className="rounded-2xl border-[6px] border-[#0e1117] bg-white shadow-[0_35px_70px_-25px_rgba(15,23,42,0.35)] overflow-hidden">
         {/* Storefront nav */}
         <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-slate-100">
-          <span className="text-[13px] font-bold tracking-widest" style={{ color: NAVY }}>{html($t("ShopifyWebDesignHero__t1", "PURELY"))}</span>
-          <div className="hidden sm:flex items-center gap-4 text-[10.5px] font-medium text-slate-500">{rich($t("ShopifyWebDesignHero__t2m", "<span>Shop</span><span>Collections</span><span>About</span><span>Blog</span>"))}</div>
+          <span className="text-[16px] font-bold tracking-widest" style={{ color: NAVY }}>{html($t("ShopifyWebDesignHero__t1", "PURELY"))}</span>
+          <div className="hidden sm:flex items-center gap-4 text-[14px] font-medium text-slate-500">{rich($t("ShopifyWebDesignHero__t2m", "<span>Shop</span><span>Collections</span><span>About</span><span>Blog</span>"))}</div>
           <div className="flex items-center gap-3 text-slate-500">
             <SearchIcon size={13} color="#64748b" />
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="1.8"><circle cx="12" cy="8" r="3.5" /><path d="M4.5 20c0-4 3.4-7 7.5-7s7.5 3 7.5 7" /></svg>
@@ -167,8 +167,8 @@ function StoreMockup() {
               <span className="w-6 border-t" style={{ borderColor: TEAL }} />
             </div>
             <h3 className="text-h6 font-serif font-bold" style={{ color: NAVY }}>{html($t("ShopifyWebDesignHero__t7", "Summer Collection"))}</h3>
-            <p className="text-[10px] text-slate-600 mt-1.5">{rich($t("ShopifyWebDesignHero__t8", "New arrivals. Natural comfort."))}</p>
-            <span className="mt-3 inline-block rounded-md px-3.5 py-1.5 text-[10px] font-semibold text-white" style={{ backgroundColor: TEAL }}>{html($t("ShopifyWebDesignHero__t9", "Shop Now"))}</span>
+            <p className="text-[14px] text-slate-600 mt-1.5">{rich($t("ShopifyWebDesignHero__t8", "New arrivals. Natural comfort."))}</p>
+            <span className="mt-3 inline-block rounded-md px-3.5 py-1.5 text-[14px] font-semibold text-white" style={{ backgroundColor: TEAL }}>{html($t("ShopifyWebDesignHero__t9", "Shop Now"))}</span>
           </div>
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function ShopifyWebDesignHero() {
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 mt-7">
               <Link
                 href={$t("ShopifyWebDesignHero__t13", "/contact")}
-                className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_15px_30px_-12px_rgba(15,92,86,0.6)] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[17px] font-semibold text-white shadow-[0_15px_30px_-12px_rgba(15,92,86,0.6)] transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: DEEP_TEAL }}
               >
                 {$t("ShopifyWebDesignHero__t14", "Get My Shopify Strategy")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
@@ -224,7 +224,7 @@ export default function ShopifyWebDesignHero() {
               </Link>
               <Link
                 href={$t("ShopifyWebDesignHero__t15", "/portfolio")}
-                className="inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 bg-white border border-slate-300 text-[14px] font-semibold transition-colors hover:border-slate-400"
+                className="inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 bg-white border border-slate-300 text-[17px] font-semibold transition-colors hover:border-slate-400"
                 style={{ color: NAVY }}
               >
                 {$t("ShopifyWebDesignHero__t16", "See Our Shopify Work")}</Link>
@@ -236,7 +236,7 @@ export default function ShopifyWebDesignHero() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4" }}>
                     <f.Icon />
                   </span>
-                  <span className="text-[12.5px] font-medium text-slate-600">{f.label}</span>
+                  <span className="text-[15.5px] font-medium text-slate-600">{f.label}</span>
                 </div>
               ))}
             </motion.div>
@@ -245,7 +245,7 @@ export default function ShopifyWebDesignHero() {
               <Image src={$t("ShopifyWebDesignHero__t17", "/shopify.webp")} alt={$t("ShopifyWebDesignHero__t18", "Shopify")} width={32} height={32} className="object-contain" />
               <div>
                 <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t19", "Built on Shopify."))}</p>
-                <p className="text-[11px] text-slate-400">{rich($t("ShopifyWebDesignHero__t20", "Designed for Growth."))}</p>
+                <p className="text-[14px] text-slate-400">{rich($t("ShopifyWebDesignHero__t20", "Designed for Growth."))}</p>
               </div>
             </motion.div>
           </motion.div>
@@ -289,7 +289,7 @@ export default function ShopifyWebDesignHero() {
                       >
                         <step.Icon size={13} color={isActive ? "#fff" : "#94a3b8"} />
                       </span>
-                      <span className="text-[9.5px] font-semibold text-center transition-colors duration-[800ms]" style={{ color: isActive ? TEAL : "#94a3b8" }}>{step.label}</span>
+                      <span className="text-[14px] font-semibold text-center transition-colors duration-[800ms]" style={{ color: isActive ? TEAL : "#94a3b8" }}>{step.label}</span>
                     </div>
                   </div>
                 )})}
@@ -323,24 +323,24 @@ export default function ShopifyWebDesignHero() {
                 </div>
                 <div className="p-3">
                   <p className="text-caption font-bold" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t22", "Linen Wrap Dress"))}</p>
-                  <p className="text-[11px] font-semibold mt-0.5" style={{ color: TEAL }}>{rich($t("ShopifyWebDesignHero__t23", "$89.00"))}</p>
+                  <p className="text-[14px] font-semibold mt-0.5" style={{ color: TEAL }}>{rich($t("ShopifyWebDesignHero__t23", "$89.00"))}</p>
                   <div className="flex items-center gap-1.5 mt-2">
-                    <span className="text-[8px] text-slate-400">{html($t("ShopifyWebDesignHero__t24", "Size"))}</span>
+                    <span className="text-[14px] text-slate-400">{html($t("ShopifyWebDesignHero__t24", "Size"))}</span>
                     {[$t("ShopifyWebDesignHero__t25", "S"), $t("ShopifyWebDesignHero__t26", "M"), $t("ShopifyWebDesignHero__t27", "L")].map((s) => (
-                      <span key={s} className={`flex h-4 w-4 items-center justify-center rounded text-[7px] font-semibold ${s === "M" ? "text-white" : "text-slate-500 border border-slate-200"}`} style={s === "M" ? { backgroundColor: TEAL } : undefined}>
+                      <span key={s} className={`flex h-4 w-4 items-center justify-center rounded text-[14px] font-semibold ${s === "M" ? "text-white" : "text-slate-500 border border-slate-200"}`} style={s === "M" ? { backgroundColor: TEAL } : undefined}>
                         {s}
                       </span>
                     ))}
                   </div>
                   <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="text-[8px] text-slate-400 mr-0.5">{html($t("ShopifyWebDesignHero__t28", "Color"))}</span>
+                    <span className="text-[14px] text-slate-400 mr-0.5">{html($t("ShopifyWebDesignHero__t28", "Color"))}</span>
                     {["#4d5f4a", "#8c8c8c", "#d8cbb8"].map((c, i) => (
                       <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c, boxShadow: i === 0 ? `0 0 0 1.5px #fff, 0 0 0 2.5px ${TEAL}` : undefined }} />
                     ))}
                   </div>
                   <div className="mt-2 space-y-1.5">
-                    <div className="rounded-lg py-1.5 text-center text-[9px] font-semibold text-white" style={{ backgroundColor: NAVY }}>{html($t("ShopifyWebDesignHero__t29", "Add to Cart"))}</div>
-                    <div className="rounded-lg py-1.5 text-center text-[9px] font-semibold border border-slate-200" style={{ color: NAVY }}>{html($t("ShopifyWebDesignHero__t30", "Buy it now"))}</div>
+                    <div className="rounded-lg py-1.5 text-center text-[14px] font-semibold text-white" style={{ backgroundColor: NAVY }}>{html($t("ShopifyWebDesignHero__t29", "Add to Cart"))}</div>
+                    <div className="rounded-lg py-1.5 text-center text-[14px] font-semibold border border-slate-200" style={{ color: NAVY }}>{html($t("ShopifyWebDesignHero__t30", "Buy it now"))}</div>
                   </div>
                 </div>
               </motion.div>
@@ -354,8 +354,8 @@ export default function ShopifyWebDesignHero() {
                 className="relative z-20 w-[150px] xl:w-[165px] rounded-2xl bg-white shadow-[0_20px_50px_-12px_rgba(15,23,42,0.28)] border border-slate-100 p-3 -ml-6 pointer-events-auto"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-[10px] font-bold" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t31", "Your Cart (2)"))}</p>
-                  <span className="text-slate-300 text-[9px]">✕</span>
+                  <p className="text-[14px] font-bold" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t31", "Your Cart (2)"))}</p>
+                  <span className="text-slate-300 text-[14px]">✕</span>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
@@ -363,8 +363,8 @@ export default function ShopifyWebDesignHero() {
                       <Image src={$t("ShopifyWebDesignHero__t21", "/case-luxera.webp")} alt="" fill sizes="28px" className="object-cover" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[8px] font-semibold truncate" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t22", "Linen Wrap Dress"))}</p>
-                      <p className="text-[7.5px] text-slate-400">{rich($t("ShopifyWebDesignHero__t23", "$89.00"))}</p>
+                      <p className="text-[14px] font-semibold truncate" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t22", "Linen Wrap Dress"))}</p>
+                      <p className="text-[14px] text-slate-400">{rich($t("ShopifyWebDesignHero__t23", "$89.00"))}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -372,13 +372,13 @@ export default function ShopifyWebDesignHero() {
                       <BagIcon size={12} color={TEAL} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[8px] font-semibold truncate" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t35", "Canvas Tote Bag"))}</p>
-                      <p className="text-[7.5px] text-slate-400">{rich($t("ShopifyWebDesignHero__t36", "$39.00"))}</p>
+                      <p className="text-[14px] font-semibold truncate" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignHero__t35", "Canvas Tote Bag"))}</p>
+                      <p className="text-[14px] text-slate-400">{rich($t("ShopifyWebDesignHero__t36", "$39.00"))}</p>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100">{rich($t("ShopifyWebDesignHero__t37m", "<span class=\"text-[8px] text-slate-500\">Subtotal</span><span class=\"text-[9px] font-bold text-[#132a43]\">$128.00</span>"))}</div>
-                <div className="mt-2 rounded-lg py-1.5 text-center text-[8px] font-semibold text-white" style={{ backgroundColor: TEAL }}>{html($t("ShopifyWebDesignHero__t39", "Checkout Securely"))}</div>
+                <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100">{rich($t("ShopifyWebDesignHero__t37m", "<span class=\"text-[14px] text-slate-500\">Subtotal</span><span class=\"text-[14px] font-bold text-[#132a43]\">$128.00</span>"))}</div>
+                <div className="mt-2 rounded-lg py-1.5 text-center text-[14px] font-semibold text-white" style={{ backgroundColor: TEAL }}>{html($t("ShopifyWebDesignHero__t39", "Checkout Securely"))}</div>
               </motion.div>
             </div>
           </motion.div>
@@ -395,7 +395,7 @@ export default function ShopifyWebDesignHero() {
           {TRUST_ROW.map((item) => (
             <div key={item.label} className="flex items-center gap-2.5">
               <item.Icon />
-              <span className="text-[12.5px] font-semibold text-slate-600">
+              <span className="text-[15.5px] font-semibold text-slate-600">
                 <span style={{ color: TEAL }}>{item.label}</span> {item.sub}
               </span>
             </div>

@@ -121,7 +121,7 @@ function ModelText({ m, fluid }: { m: Model; fluid: boolean }) {
     <div className="text-center">
       <h3 className={`${heading.className} font-bold uppercase leading-tight tracking-wide text-[#0c1e3d] ${fluid ? "text-[length:max(14px,1.6cqw)]" : "text-[17px]"}`}>{m.title}</h3>
       <p className={`mt-[0.35em] font-semibold ${orange ? "text-orange-500" : "text-[#0d9488]"} ${fluid ? "text-[length:max(12px,1.25cqw)]" : "text-sm"}`}>{m.tag}</p>
-      <ul className={`mx-auto w-fit space-y-[0.7em] text-left text-slate-700 ${fluid ? "mt-[1.4cqw] text-[length:max(11px,1.15cqw)]" : "mt-4 text-[13.5px]"}`}>
+      <ul className={`mx-auto w-fit space-y-[0.7em] text-left text-slate-700 ${fluid ? "mt-[1.4cqw] text-[length:max(11px,1.15cqw)]" : "mt-4 text-[16.5px]"}`}>
         {m.items.map((p) => (
           <li key={p} className="flex items-center gap-[0.7em]">
             <Tick orange={orange} />
@@ -314,11 +314,11 @@ export default function MagentoEngage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease }}
-          className="relative mx-auto mt-14 max-w-[1100px] overflow-hidden rounded-[22px] bg-gradient-to-r from-[#0a1a33] via-[#0c1e3d] to-[#0b2a44] px-6 py-7 text-white shadow-[0_30px_60px_-30px_rgba(12,30,61,0.8)] md:px-10"
+          className="relative mx-auto mt-14 max-w-[1240px] overflow-hidden rounded-[22px] bg-gradient-to-r from-[#0a1a33] via-[#0c1e3d] to-[#0b2a44] px-6 py-7 text-white shadow-[0_30px_60px_-30px_rgba(12,30,61,0.8)] md:px-10"
         >
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-cyan-400/10 blur-3xl" />
-          <div className="relative flex flex-col items-center gap-6 lg:flex-row lg:gap-10">
-            <div className="relative h-[120px] w-[180px] shrink-0">
+          <div className="relative flex flex-col items-center gap-6 xl:flex-row xl:gap-8">
+            <div className="relative h-[120px] w-[180px] shrink-0 xl:w-[160px]">
               <span aria-hidden className="absolute bottom-3 left-1/2 h-10 w-40 -translate-x-1/2 rounded-[50%] bg-cyan-400/30 blur-xl" />
               <Image src={$t("MagentoEngage__imgPlatform", "/magento/platform.webp")} alt="" width={IMG.platform.w} height={IMG.platform.h} sizes="180px" className="absolute bottom-[-14px] left-0 h-auto w-full" />
               <motion.div
@@ -339,13 +339,13 @@ export default function MagentoEngage() {
                 />
               ))}
             </div>
-            <div className="flex-1 text-center lg:text-left">
+            <div className="flex-1 text-center xl:text-left">
               <h3 className={`text-h5 ${heading.className} font-semibold`}>{html($t("MagentoEngage__t6", "Not sure which fits?"))}</h3>
               <p className={`text-body ${heading.className} font-medium text-[#2dd4bf]`}>{rich($t("MagentoEngage__t7", "We’ll help you find the right setup."))}</p>
-              <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 lg:justify-start xl:flex-nowrap">
+              <ul className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-3 xl:flex-nowrap xl:justify-start xl:gap-x-6">
                 {helpSteps.map((h) => (
-                  <li key={h.text} className="flex items-center gap-2.5 text-left text-xs leading-snug text-slate-300">
-                    <Icon name={h.icon} pick={h.Icon} className="h-6 w-6 text-slate-200" />
+                  <li key={h.text} className="flex items-center gap-2.5 whitespace-nowrap text-left text-[14px] leading-snug text-slate-300">
+                    <Icon name={h.icon} pick={h.Icon} className="h-6 w-6 shrink-0 text-slate-200" />
                     <span>
                       <Lines text={h.text} />
                     </span>
@@ -355,7 +355,7 @@ export default function MagentoEngage() {
             </div>
             <Link
               href={$t("MagentoEngage__t8", "#magento-proposal")}
-              className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border border-cyan-300/60 bg-gradient-to-r from-[#0e7490] to-[#0d9488] px-7 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-[0_0_30px_-6px_rgba(45,212,191,0.7)] transition hover:-translate-y-0.5"
+              className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border border-cyan-300/60 bg-gradient-to-r from-[#0e7490] to-[#0d9488] px-6 py-4 text-sm font-bold uppercase tracking-wide whitespace-nowrap text-white shadow-[0_0_30px_-6px_rgba(45,212,191,0.7)] transition hover:-translate-y-0.5"
             >
               <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/25 transition-[left] duration-700 group-hover:left-[120%]" />
               {$t("MagentoEngage__t9", "Let’s find the right setup")}<CmsIcon k="MagentoEngage__i1" icon={ArrowRightIcon} className="h-4 w-4 transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></CmsIcon>

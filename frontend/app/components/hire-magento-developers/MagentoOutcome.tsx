@@ -197,8 +197,8 @@ export default function MagentoOutcome() {
             className="relative mt-12 rounded-2xl border border-slate-200/80 px-5 pb-6 pt-8 sm:px-8"
             onMouseLeave={() => setRow(null)}
           >
-            <span className="absolute -top-3 left-3 whitespace-nowrap sm:left-[18%] rounded-md bg-[#0c1e3d] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{html($t("MagentoOutcome__t6", "What we do"))}</span>
-            <span className="absolute -top-3 right-3 whitespace-nowrap sm:right-[18%] rounded-md bg-[#0d9488] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white md:right-auto md:left-[62%]">{html($t("MagentoOutcome__t7", "What you get"))}</span>
+            <span className="absolute -top-3 left-3 whitespace-nowrap sm:left-[18%] rounded-md bg-[#0c1e3d] px-3 py-1 text-[14px] font-bold uppercase tracking-wide text-white">{html($t("MagentoOutcome__t6", "What we do"))}</span>
+            <span className="absolute -top-3 right-3 whitespace-nowrap sm:right-[18%] rounded-md bg-[#0d9488] px-3 py-1 text-[14px] font-bold uppercase tracking-wide text-white md:right-auto md:left-[62%]">{html($t("MagentoOutcome__t7", "What you get"))}</span>
 
             <div className="grid gap-0 md:grid-cols-[1fr_80px_1fr]">
               <ul className="divide-y divide-slate-100">

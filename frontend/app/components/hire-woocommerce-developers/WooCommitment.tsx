@@ -176,7 +176,7 @@ function CommitmentVisual() {
           <span className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ backgroundColor: PURPLE_SOFT }}>
             <CmsIcon k="WooCommitment__growthIcon" icon={ChartColumn} className="h-[20px] w-[20px]" color="#7f54b3"><BarsIcon size={20} /></CmsIcon>
           </span>
-          <p className="text-[11px] font-bold leading-tight" style={{ color: NAVY }}>{rich($t("WooCommitment__t3m", "Growing<br>Your Business<br><span class=\"text-[#7f54b3]\">is Our Goal!</span>"))}</p>
+          <p className="text-[14px] font-bold leading-tight" style={{ color: NAVY }}>{rich($t("WooCommitment__t3m", "Growing<br>Your Business<br><span class=\"text-[#7f54b3]\">is Our Goal!</span>"))}</p>
         </motion.div>
 
       </div>
@@ -196,7 +196,7 @@ export default function WooCommitment() {
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-purple-100 py-1 pl-1 pr-4 text-[11.5px] font-bold uppercase tracking-[0.08em]"
+              className="inline-flex items-center gap-2 rounded-full border border-purple-100 py-1 pl-1 pr-4 text-[14.5px] font-bold uppercase tracking-[0.08em]"
               style={{ backgroundColor: PURPLE_SOFT, color: PURPLE_DARK }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE }}>

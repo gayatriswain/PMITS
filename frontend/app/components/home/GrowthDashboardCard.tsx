@@ -33,7 +33,7 @@ function StatTile({ label, target }: { label: string; target: number }) {
       <p className="text-small font-bold" style={{ color: TEAL }}>
         <Counter target={target} prefix="+" suffix="%" />
       </p>
-      <p className="mt-1 text-[10px] leading-tight text-slate-500">{label}</p>
+      <p className="mt-1 text-[14px] leading-tight text-slate-500">{label}</p>
     </div>
   );
 }
@@ -105,7 +105,7 @@ export default function GrowthDashboardCard() {
               <div className="flex items-center justify-between">
                 <p className="text-caption font-semibold text-slate-500">{rich($t("GrowthDashboardCard__t2", "Growth Overview"))}</p>
                 <span
-                  className="rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-md"
+                  className="rounded-full px-2.5 py-1 text-[14px] font-bold text-white shadow-md"
                   style={{ backgroundColor: TEAL }}
                 >
                   <Counter target={215} prefix="+" suffix="%" />
@@ -128,7 +128,7 @@ export default function GrowthDashboardCard() {
                       axisLine={false}
                       tickLine={false}
                       tickFormatter={(v) => `${v}%`}
-                      tick={{ fontSize: 9, fill: "#94a3b8" }}
+                      tick={{ fontSize: 14, fill: "#94a3b8" }}
                       width={34}
                     />
                     <XAxis
@@ -136,7 +136,7 @@ export default function GrowthDashboardCard() {
                       axisLine={false}
                       tickLine={false}
                       interval={0}
-                      tick={{ fontSize: 9, fill: "#94a3b8" }}
+                      tick={{ fontSize: 14, fill: "#94a3b8" }}
                     />
                     <Area
                       type="monotone"

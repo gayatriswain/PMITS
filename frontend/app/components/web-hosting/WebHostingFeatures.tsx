@@ -16,11 +16,11 @@ const radialFeatures__cms = [
     title: "Unexpected downtime?",
     desc: "We keep your website online and reliable.",
     icon: <CmsIcon k="WebHostingFeatures__i1" icon={Clock} size={24} className="text-[#0f766e]" />,
-    position: "top-[-20px] left-1/2 -translate-x-1/2",
+    position: "top-[-84px] left-1/2 -translate-x-1/2",
     align: "text-left",
     flex: "flex-row",
     connector: "hidden",
-    width: "w-[280px]"
+    width: "w-[360px]"
   },
   {
     id: 2,
@@ -117,7 +117,7 @@ export default function WebHostingFeatures() {
         </div>
 
         {/* Center Illustration with Radial Features */}
-        <div className="relative max-w-3xl mx-auto mt-16 mb-8 hidden md:block">
+        <div className="relative max-w-3xl mx-auto mt-28 mb-8 hidden md:block">
           
           {/* Center Image */}
           <motion.div 
@@ -155,8 +155,8 @@ export default function WebHostingFeatures() {
                 
                 {/* Text */}
                 <div className={`${feature.align}`}>
-                  <h4 className="text-[14px] font-bold text-[#0f766e] mb-1">{feature.title}</h4>
-                  <p className="text-caption text-slate-600 font-medium">{feature.desc}</p>
+                  <h4 className="text-[16px] font-bold text-[#0f766e] mb-1">{feature.title}</h4>
+                  <p className="text-[14px] text-slate-600 font-medium">{feature.desc}</p>
                 </div>
               </div>
             </motion.div>
@@ -180,7 +180,7 @@ export default function WebHostingFeatures() {
                   {f.icon}
                 </div>
                 <div>
-                  <h4 className="text-[14px] font-bold text-[#0f766e] mb-1">{f.title}</h4>
+                  <h4 className="text-[17px] font-bold text-[#0f766e] mb-1">{f.title}</h4>
                   <p className="text-small text-slate-600 font-medium">{f.desc}</p>
                 </div>
              </div>
@@ -202,7 +202,7 @@ export default function WebHostingFeatures() {
                 </div>
                 <div>
                   <h4 className="text-[15px] font-bold text-[#0f2923] mb-1">{item.title}</h4>
-                  <p className="text-small text-slate-500 font-medium">{item.desc}</p>
+                  <p className="text-[14px] text-slate-500 font-medium">{item.desc}</p>
                 </div>
               </div>
             ))}

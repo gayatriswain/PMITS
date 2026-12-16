@@ -108,10 +108,10 @@ const INTENTS__cms = [
 ];
 
 const OUTCOMES__cms = [
-  { title: "New Phone Call", desc: "A potential customer is calling you.", Icon: PhoneIcon, bg: "#e0f2f1", top: "16%" },
+  { title: "New Phone Call", desc: "A potential customer is calling you.", Icon: PhoneIcon, bg: "#e0f2f1", top: "11%" },
   { title: "New Quote Request", desc: "Someone is interested in your service.", Icon: MailIcon, bg: "#e0f7fa", top: "39%" },
-  { title: "WhatsApp Enquiry", desc: "A new enquiry just came in.", Icon: MessageIcon, bg: "#e8f5e9", top: "62%" },
-  { title: "Appointment Confirmed", desc: "A customer is booked with you.", Icon: CalendarIcon, bg: "#e0f2f1", top: "85%" }
+  { title: "WhatsApp Enquiry", desc: "A new enquiry just came in.", Icon: MessageIcon, bg: "#e8f5e9", top: "65%" },
+  { title: "Appointment Confirmed", desc: "A customer is booked with you.", Icon: CalendarIcon, bg: "#e0f2f1", top: "89%" }
 ];
 
 export default function GoogleAdsEcosystem() {
@@ -165,13 +165,13 @@ export default function GoogleAdsEcosystem() {
             {/* Placed at right: 0 and translated right by 100% so their left edge exactly touches the dots without hiding them */}
             <p className="absolute -top-10 right-0 translate-x-full w-[280px] xl:w-[300px] text-center text-xs font-bold text-slate-800 uppercase tracking-widest">{rich($t("GoogleAdsEcosystem__t12", "Business Outcome"))}</p>
             {OUTCOMES.map((outcome) => (
-              <div key={outcome.title} className="absolute right-0 translate-x-full -translate-y-1/2 bg-white rounded-2xl shadow-[0_8px_25px_rgb(0,0,0,0.06)] border border-slate-100 p-4 flex items-start gap-4 w-[280px] xl:w-[300px] hover:border-[#00acc1] transition-colors cursor-default" style={{ top: outcome.top }}>
+              <div key={outcome.title} className="absolute right-0 translate-x-full -translate-y-1/2 bg-white rounded-2xl shadow-[0_8px_25px_rgb(0,0,0,0.06)] border border-slate-100 p-2.5 flex items-start gap-3 w-[280px] xl:w-[300px] hover:border-[#00acc1] transition-colors cursor-default" style={{ top: outcome.top }}>
                 <span className="flex items-center justify-center w-10 h-10 rounded-full shrink-0" style={{ backgroundColor: outcome.bg }}>
                   <outcome.Icon />
                 </span>
                 <div>
                   <h4 className="text-sm font-bold text-[#132a43]">{outcome.title}</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{outcome.desc}</p>
+                  <p className="text-[14px] text-slate-500 mt-0.5 leading-snug">{outcome.desc}</p>
                 </div>
               </div>
             ))}
@@ -200,7 +200,7 @@ export default function GoogleAdsEcosystem() {
                   </span>
                   <div>
                     <h4 className="text-sm font-bold text-[#132a43]">{outcome.title}</h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{outcome.desc}</p>
+                    <p className="text-[14px] text-slate-500 mt-0.5 leading-snug">{outcome.desc}</p>
                   </div>
                 </div>
               ))}

@@ -44,7 +44,7 @@ export default function HireAspNetWhyUs() {
     <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f7f9fc_0%,#f1f4f9_100%)] pt-16 sm:pt-24">
       <Container className="relative max-w-[1240px]">
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mx-auto max-w-[780px] text-center">
-          <motion.p variants={fadeUp} className="flex items-center justify-center gap-3 text-[14px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
+          <motion.p variants={fadeUp} className="flex items-center justify-center gap-3 text-[17px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
             <i aria-hidden className="relative h-px w-10 bg-[#0d8a91]/50 sm:w-16"><b className="absolute -left-0.5 -top-[2px] h-[5px] w-[5px] rounded-full bg-[#0d8a91]" /></i>
             {html($t("HireAspNetWhyUs__t1", "Why businesses choose us"))}
             <i aria-hidden className="relative h-px w-10 bg-[#0d8a91]/50 sm:w-16"><b className="absolute -right-0.5 -top-[2px] h-[5px] w-[5px] rounded-full bg-[#0d8a91]" /></i>

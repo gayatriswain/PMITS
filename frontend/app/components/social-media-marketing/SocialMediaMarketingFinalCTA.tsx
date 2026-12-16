@@ -53,7 +53,7 @@ function ProfileScreen() {
   const HIGHLIGHTS = useCmsData("SocialMediaMarketingFinalCTA__HIGHLIGHTS", HIGHLIGHTS__cms);
   const POST_TILES = useCmsData("SocialMediaMarketingFinalCTA__POST_TILES", POST_TILES__cms);
   return (
-    <div className="flex h-full flex-col px-3 pt-8 pb-2 text-[9px]">
+    <div className="flex h-full flex-col px-3 pt-8 pb-2 text-[14px]">
       <div className="flex items-center justify-between mb-3">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={NAVY} strokeWidth="2.5" strokeLinecap="round"><path d="M15 6 9 12 15 18" /></svg>
         <span className="flex items-center gap-1 font-bold" style={{ color: NAVY }}>
@@ -64,20 +64,20 @@ function ProfileScreen() {
       </div>
 
       <div className="flex items-center gap-2.5 mb-2.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white font-bold text-[11px]" style={{ backgroundColor: NAVY }}>{html($t("SocialMediaMarketingFinalCTA__t1", "B"))}</span>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white font-bold text-[14px]" style={{ backgroundColor: NAVY }}>{html($t("SocialMediaMarketingFinalCTA__t1", "B"))}</span>
         <div className="flex flex-1 justify-between text-center">
           {[[$t("SocialMediaMarketingFinalCTA__t2", "872"), $t("SocialMediaMarketingFinalCTA__t3", "Posts")], [$t("SocialMediaMarketingFinalCTA__t4", "28.6K"), $t("SocialMediaMarketingFinalCTA__t5", "Followers")], [$t("SocialMediaMarketingFinalCTA__t6", "129"), $t("SocialMediaMarketingFinalCTA__t7", "Following")]].map(([n, l]) => (
             <div key={l}>
               <p className="font-bold leading-tight" style={{ color: NAVY }}>{n}</p>
-              <p className="text-slate-400 text-[7px] leading-tight">{l}</p>
+              <p className="text-slate-400 text-[14px] leading-tight">{l}</p>
             </div>
           ))}
         </div>
       </div>
 
       <div className="flex gap-1.5 mb-3">
-        <span className="flex-1 rounded-md py-1 text-center font-semibold text-white text-[8px]" style={{ backgroundColor: TEAL }}>{html($t("SocialMediaMarketingFinalCTA__t8", "Follow"))}</span>
-        <span className="flex-1 rounded-md border border-slate-300 py-1 text-center font-semibold text-[8px]" style={{ color: NAVY }}>{html($t("SocialMediaMarketingFinalCTA__t9", "Message"))}</span>
+        <span className="flex-1 rounded-md py-1 text-center font-semibold text-white text-[14px]" style={{ backgroundColor: TEAL }}>{html($t("SocialMediaMarketingFinalCTA__t8", "Follow"))}</span>
+        <span className="flex-1 rounded-md border border-slate-300 py-1 text-center font-semibold text-[14px]" style={{ color: NAVY }}>{html($t("SocialMediaMarketingFinalCTA__t9", "Message"))}</span>
       </div>
 
       <div className="flex justify-between mb-3">
@@ -86,7 +86,7 @@ function ProfileScreen() {
             <span className="relative h-6 w-6 overflow-hidden rounded-full bg-slate-100 ring-1 ring-slate-200">
               <Image src={POST_TILES[(i + 2) % POST_TILES.length]} alt="" fill sizes="24px" className="object-cover" />
             </span>
-            <span className="text-slate-400 text-[6px]">{h}</span>
+            <span className="text-slate-400 text-[14px]">{h}</span>
           </div>
         ))}
       </div>
@@ -179,7 +179,7 @@ export default function SocialMediaMarketingFinalCTA() {
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
           <motion.div variants={fadeUp} className="flex items-center gap-3 mb-5">
             <span className="w-6 h-[2px]" style={{ backgroundColor: TEAL }} />
-            <span className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
+            <span className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
               {html($t("SocialMediaMarketingFinalCTA__t10", "Ready To Own Attention?"))}</span>
           </motion.div>
 
@@ -195,7 +195,7 @@ export default function SocialMediaMarketingFinalCTA() {
           <motion.div variants={fadeUp} className="mt-7">
             <Link
               href={$t("SocialMediaMarketingFinalCTA__t16", "/contact")}
-              className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-teal-900/15 transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[17px] font-semibold text-white shadow-lg shadow-teal-900/15 transition-transform hover:-translate-y-0.5"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("SocialMediaMarketingFinalCTA__t17", "Let's Grow Your Brand")}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
@@ -207,7 +207,7 @@ export default function SocialMediaMarketingFinalCTA() {
 
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-6 gap-y-2.5 mt-7">
             {TRUST_BADGES.map((badge) => (
-              <span key={badge} className="flex items-center gap-1.5 text-[12.5px] font-medium text-slate-500">
+              <span key={badge} className="flex items-center gap-1.5 text-[15.5px] font-medium text-slate-500">
                 <CheckCircleIcon />
                 {badge}
               </span>

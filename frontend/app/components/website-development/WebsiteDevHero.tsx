@@ -54,7 +54,7 @@ export default function WebsiteDevHero({ slot1 }: { slot1: ReactNode }) {
           <div className="flex items-center gap-4">
             <div className="flex -space-x-3">
               <Image src={$t("WebsiteDevHero__avatars", "/trusted-clients.webp")} alt={$t("WebsiteDevHero__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-10 w-auto max-w-none" />
-              <div className="w-10 h-10 rounded-full border-2 border-white bg-teal-50 flex items-center justify-center text-[11px] font-bold text-teal-700 shadow-sm z-10 relative">
+              <div className="w-10 h-10 rounded-full border-2 border-white bg-teal-50 flex items-center justify-center text-[14px] font-bold text-teal-700 shadow-sm z-10 relative">
                 {html($t("WebsiteDevHero__t13", "25+"))}</div>
             </div>
             <p className="text-caption font-medium text-slate-500">{rich($t("WebsiteDevHero__t14m", "Trusted by 250+<br>businesses worldwide"))}</p>

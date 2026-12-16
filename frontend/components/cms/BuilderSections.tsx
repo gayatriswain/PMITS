@@ -77,7 +77,7 @@ function BuilderHero({ c, first }: { c: C; first: boolean }) {
       <div className={`relative mx-auto grid max-w-7xl items-center gap-12 px-6 ${image ? "lg:grid-cols-2" : ""}`}>
         <div className={image ? "" : "mx-auto max-w-3xl text-center"}>
           {str(c.eyebrow) && (
-            <span className="inline-block rounded-full border border-[#0d9488]/25 bg-[#f0fdfa] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest" style={{ color: TEAL }}>
+            <span className="inline-block rounded-full border border-[#0d9488]/25 bg-[#f0fdfa] px-4 py-1.5 text-[14px] font-bold uppercase tracking-widest" style={{ color: TEAL }}>
               {str(c.eyebrow)}
             </span>
           )}

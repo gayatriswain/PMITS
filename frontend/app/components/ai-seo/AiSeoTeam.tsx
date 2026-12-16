@@ -128,8 +128,8 @@ export default function AiSeoTeam() {
                           <Icon className="relative h-7 w-7" strokeWidth={1.7} />
                         </span>
                         <h3 className="mx-auto mt-4 flex min-h-[2.5em] max-w-[11ch] items-center justify-center text-balance text-[15px] font-bold leading-tight text-[#0b1b33]">{title}</h3>
-                        <p className="mt-2.5 flex-1 text-[12px] leading-relaxed text-slate-600">{text}</p>
-                        <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold ${t.chip}`}>
+                        <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-slate-600">{text}</p>
+                        <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14.5px] font-semibold ${t.chip}`}>
                           <span className={`ai-anim h-2 w-2 rounded-full ${t.dot}`} style={{ animation: "aiBlink 1.6s ease-in-out infinite" }} />
                           {html($t("AiSeoTeam__t9", "Active"))}</span>
                       </motion.div>

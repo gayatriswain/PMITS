@@ -77,7 +77,7 @@ export default function SeoTransformation() {
         <div className="flex flex-col items-center mb-16">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-12 h-px bg-teal-600/30" />
-            <span className="text-[10px] lg:text-[11px] font-bold tracking-[0.15em] text-teal-800 uppercase">
+            <span className="text-[14px] lg:text-[14px] font-bold tracking-[0.15em] text-teal-800 uppercase">
               {html($t("SeoTransformation__t1", "REAL STRATEGIES. REAL RESULTS. REAL GROWTH."))}</span>
             <div className="w-12 h-px bg-teal-600/30" />
           </div>
@@ -91,7 +91,7 @@ export default function SeoTransformation() {
           
           {/* Left Panel: BEFORE */}
           <div className="flex-1 bg-white rounded-[24px] border border-red-100 shadow-[0_8px_30px_rgba(239,68,68,0.06)] relative pt-10 pb-5 px-5 lg:px-6 flex flex-col">
-            <div className="absolute top-0 left-6 -translate-y-1/2 bg-red-50 border border-red-100 text-red-600 text-[10px] font-bold px-3 py-1 rounded-full tracking-wider">
+            <div className="absolute top-0 left-6 -translate-y-1/2 bg-red-50 border border-red-100 text-red-600 text-[14px] font-bold px-3 py-1 rounded-full tracking-wider">
               {html($t("SeoTransformation__t5", "BEFORE PROMANAGE SEO"))}</div>
             
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-5 flex-1 mb-8">
@@ -101,20 +101,20 @@ export default function SeoTransformation() {
                 <div className="space-y-3">
                   {[1, 2, 3, 4, 5, 6, 7].map((num) => (
                     <div key={num} className="flex items-center gap-2.5">
-                      <div className="w-6 h-6 rounded bg-slate-400 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                      <div className="w-6 h-6 rounded bg-slate-400 text-white flex items-center justify-center text-[14px] font-bold shrink-0">
                         {num}
                       </div>
                       <div className="flex-1">
-                        <div className="text-[12px] font-semibold text-slate-700 leading-none mb-1">{html($t("SeoTransformation__t6", "Competitor "))}{String.fromCharCode(64 + num)}</div>
+                        <div className="text-[15px] font-semibold text-slate-700 leading-none mb-1">{html($t("SeoTransformation__t6", "Competitor "))}{String.fromCharCode(64 + num)}</div>
                         <div className="h-1 rounded-full bg-slate-100 w-[60%]" />
                       </div>
                     </div>
                   ))}
                   <div className="flex items-center gap-2.5 bg-red-50/50 p-1.5 -mx-1.5 rounded-lg border border-red-100/50">
-                    <div className="w-6 h-6 rounded bg-red-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                    <div className="w-6 h-6 rounded bg-red-500 text-white flex items-center justify-center text-[14px] font-bold shrink-0">
                       {html($t("SeoTransformation__t7", "8"))}</div>
                     <div className="flex-1">
-                      <div className="text-[12px] font-bold text-red-600 leading-none">{html($t("SeoTransformation__t8", "Your Business"))}</div>
+                      <div className="text-[15px] font-bold text-red-600 leading-none">{html($t("SeoTransformation__t8", "Your Business"))}</div>
                     </div>
                   </div>
                 </div>
@@ -152,8 +152,8 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[12px] font-bold text-red-950 mb-0.5">{html($t("SeoTransformation__t13", "Low Visibility"))}</div>
-                  <div className="text-[10px] text-slate-500 leading-snug">{html($t("SeoTransformation__t14", "Buried in search results"))}</div>
+                  <div className="text-[15px] font-bold text-red-950 mb-0.5">{html($t("SeoTransformation__t13", "Low Visibility"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoTransformation__t14", "Buried in search results"))}</div>
                 </div>
               </div>
               <div className="hidden sm:block w-px bg-red-100 self-stretch" />
@@ -167,8 +167,8 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[12px] font-bold text-red-950 mb-0.5">{html($t("SeoTransformation__t15", "Few Enquiries"))}</div>
-                  <div className="text-[10px] text-slate-500 leading-snug">{html($t("SeoTransformation__t16", "Missing potential customers"))}</div>
+                  <div className="text-[15px] font-bold text-red-950 mb-0.5">{html($t("SeoTransformation__t15", "Few Enquiries"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoTransformation__t16", "Missing potential customers"))}</div>
                 </div>
               </div>
               <div className="hidden sm:block w-px bg-red-100 self-stretch" />
@@ -180,8 +180,8 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[12px] font-bold text-red-950 mb-0.5">{html($t("SeoTransformation__t17", "Slow Growth"))}</div>
-                  <div className="text-[10px] text-slate-500 leading-snug">{html($t("SeoTransformation__t18", "Competitors taking all the opportunities"))}</div>
+                  <div className="text-[15px] font-bold text-red-950 mb-0.5">{html($t("SeoTransformation__t17", "Slow Growth"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-snug">{html($t("SeoTransformation__t18", "Competitors taking all the opportunities"))}</div>
                 </div>
               </div>
             </div>
@@ -190,12 +190,12 @@ export default function SeoTransformation() {
           {/* Middle Transition Column */}
           <div className="flex flex-col items-center justify-center py-2 lg:py-0 shrink-0 lg:w-40 xl:w-48">
             <div className="text-center mb-3">
-              <div className="text-[10px] font-bold text-[#0f5c56] tracking-wider mb-0.5">{rich($t("SeoTransformation__t19m", "THE PROMANAGE<br>TRANSFORMATION"))}</div>
+              <div className="text-[14px] font-bold text-[#0f5c56] tracking-wider mb-0.5">{rich($t("SeoTransformation__t19m", "THE PROMANAGE<br>TRANSFORMATION"))}</div>
             </div>
             
             <div className="text-center mb-4">
               <div className="text-xl font-bold text-[#0f5c56] leading-tight">{html($t("SeoTransformation__t21", "6 MONTHS"))}</div>
-              <div className="text-[10px] font-bold text-[#0f5c56] tracking-wider">{html($t("SeoTransformation__t22", "OF STRATEGIC SEO"))}</div>
+              <div className="text-[14px] font-bold text-[#0f5c56] tracking-wider">{html($t("SeoTransformation__t22", "OF STRATEGIC SEO"))}</div>
             </div>
 
             <div className="relative w-full h-12 mb-6 text-[#51a79d] hidden lg:block">
@@ -221,7 +221,7 @@ export default function SeoTransformation() {
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </div>
-                  <span className="text-[10px] font-medium text-slate-600">{text}</span>
+                  <span className="text-[14px] font-medium text-slate-600">{text}</span>
                 </div>
               ))}
             </div>
@@ -229,7 +229,7 @@ export default function SeoTransformation() {
 
           {/* Right Panel: AFTER */}
           <div className="flex-[1.2] bg-white rounded-[24px] border border-teal-100 shadow-[0_12px_40px_rgba(20,184,166,0.12)] relative pt-10 pb-5 px-5 lg:px-6 flex flex-col">
-            <div className="absolute top-0 right-6 lg:left-6 lg:right-auto -translate-y-1/2 bg-teal-50 border border-teal-100 text-[#0f5c56] text-[10px] font-bold px-3 py-1 rounded-full tracking-wider">
+            <div className="absolute top-0 right-6 lg:left-6 lg:right-auto -translate-y-1/2 bg-teal-50 border border-teal-100 text-[#0f5c56] text-[14px] font-bold px-3 py-1 rounded-full tracking-wider">
               {html($t("SeoTransformation__t28", "AFTER PROMANAGE SEO (6 MONTHS)"))}</div>
             
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-5 flex-1 mb-8">
@@ -240,7 +240,7 @@ export default function SeoTransformation() {
                   
                   {/* Rank 1 (Active) */}
                   <div className="flex items-center gap-3 bg-white p-2.5 md:p-3 rounded-xl shadow-[0_4px_20px_rgba(20,184,166,0.15)] ring-1 ring-teal-300 relative z-10 -mx-2 md:-mx-3">
-                    <div className="w-7 h-7 rounded-md bg-[#0f5c56] text-white flex items-center justify-center text-[12px] font-bold shrink-0">
+                    <div className="w-7 h-7 rounded-md bg-[#0f5c56] text-white flex items-center justify-center text-[15px] font-bold shrink-0">
                       {html($t("SeoTransformation__t29", "1"))}</div>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
@@ -254,7 +254,7 @@ export default function SeoTransformation() {
                           <path d="M6 4 H24 C31 4 35 8.5 35 15 C35 21.5 31 26 24 26 H17 V36 H6 Z M17 13 V17 H23 C24.5 17 25 16 25 15 C25 14 24.5 13 23 13 Z" fill="url(#seo-logo-sm2)" />
                           <path d="M6 26 L17 17 V36 H6 Z" fill="#0b3b35" opacity="0.55" />
                         </svg>
-                        <div className="text-[13px] font-bold text-[#132a43] leading-none">{html($t("SeoTransformation__t30", "Your Business"))}</div>
+                        <div className="text-[16px] font-bold text-[#132a43] leading-none">{html($t("SeoTransformation__t30", "Your Business"))}</div>
                         <div className="flex gap-0.5">
                           {[1, 2, 3, 4, 5].map((i) => (
                             <svg key={i} width="9" height="9" viewBox="0 0 24 24" fill="#f59e0b">
@@ -262,7 +262,7 @@ export default function SeoTransformation() {
                             </svg>
                           ))}
                         </div>
-                        <span className="text-[9px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded ml-auto">{html($t("SeoTransformation__t31", "Top Result"))}</span>
+                        <span className="text-[14px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded ml-auto">{html($t("SeoTransformation__t31", "Top Result"))}</span>
                       </div>
                       <div className="h-1 rounded-full bg-teal-400 w-[60%] mb-1" />
                       <div className="h-1 rounded-full bg-slate-200 w-[85%]" />
@@ -272,11 +272,11 @@ export default function SeoTransformation() {
                   {/* Ranks 2-5 */}
                   {[1, 2, 3, 4].map((num) => (
                     <div key={num} className="flex items-center gap-2.5">
-                      <div className="w-6 h-6 rounded bg-[#7c90cd] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                      <div className="w-6 h-6 rounded bg-[#7c90cd] text-white flex items-center justify-center text-[14px] font-bold shrink-0">
                         {num + 1}
                       </div>
                       <div className="flex-1">
-                        <div className="text-[12px] font-semibold text-slate-700 leading-none mb-1">{html($t("SeoTransformation__t32", "Competitor "))}{String.fromCharCode(64 + num)}</div>
+                        <div className="text-[15px] font-semibold text-slate-700 leading-none mb-1">{html($t("SeoTransformation__t32", "Competitor "))}{String.fromCharCode(64 + num)}</div>
                         <div className="h-1 rounded-full bg-slate-100 w-[60%]" />
                       </div>
                     </div>
@@ -339,11 +339,11 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[14px] font-bold text-[#0f5c56] leading-none mb-1">
+                  <div className="text-[17px] font-bold text-[#0f5c56] leading-none mb-1">
                     <DecimalCounter value={3.6} suffix="X" />
                   </div>
-                  <div className="text-[10px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t34", "More Calls"))}</div>
-                  <div className="text-[9px] text-slate-500 leading-tight">{html($t("SeoTransformation__t35", "From organic search"))}</div>
+                  <div className="text-[14px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t34", "More Calls"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-tight">{html($t("SeoTransformation__t35", "From organic search"))}</div>
                 </div>
               </div>
               <div className="hidden sm:block w-px bg-teal-100 self-stretch" />
@@ -355,11 +355,11 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[14px] font-bold text-[#0f5c56] leading-none mb-1">
+                  <div className="text-[17px] font-bold text-[#0f5c56] leading-none mb-1">
                     <DecimalCounter value={4.2} suffix="X" />
                   </div>
-                  <div className="text-[10px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t36", "More Enquiries"))}</div>
-                  <div className="text-[9px] text-slate-500 leading-tight">{html($t("SeoTransformation__t37", "High-quality leads"))}</div>
+                  <div className="text-[14px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t36", "More Enquiries"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-tight">{html($t("SeoTransformation__t37", "High-quality leads"))}</div>
                 </div>
               </div>
               <div className="hidden sm:block w-px bg-teal-100 self-stretch" />
@@ -373,11 +373,11 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[14px] font-bold text-[#0f5c56] leading-none mb-1">
+                  <div className="text-[17px] font-bold text-[#0f5c56] leading-none mb-1">
                     <DecimalCounter value={2.8} suffix="X" />
                   </div>
-                  <div className="text-[10px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t38", "More Revenue"))}</div>
-                  <div className="text-[9px] text-slate-500 leading-tight">{html($t("SeoTransformation__t39", "Organic traffic value"))}</div>
+                  <div className="text-[14px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t38", "More Revenue"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-tight">{html($t("SeoTransformation__t39", "Organic traffic value"))}</div>
                 </div>
               </div>
               <div className="hidden sm:block w-px bg-teal-100 self-stretch" />
@@ -393,9 +393,9 @@ export default function SeoTransformation() {
                   </svg>
                 </div>
                 <div className="flex flex-col items-center">
-                  <div className="text-[14px] font-bold text-[#0f5c56] leading-none mb-1">{html($t("SeoTransformation__t40", "Industry Leader"))}</div>
-                  <div className="text-[10px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t41", "Dominating your"))}</div>
-                  <div className="text-[9px] text-slate-500 leading-tight">{html($t("SeoTransformation__t42", "local market"))}</div>
+                  <div className="text-[17px] font-bold text-[#0f5c56] leading-none mb-1">{html($t("SeoTransformation__t40", "Industry Leader"))}</div>
+                  <div className="text-[14px] font-bold text-slate-700 leading-tight mb-0.5">{html($t("SeoTransformation__t41", "Dominating your"))}</div>
+                  <div className="text-[14px] text-slate-500 leading-tight">{html($t("SeoTransformation__t42", "local market"))}</div>
                 </div>
               </div>
             </div>

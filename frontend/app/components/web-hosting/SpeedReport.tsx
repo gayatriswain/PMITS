@@ -40,11 +40,11 @@ function Desc({ text }: { text: string }) {
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
     if (m[1]) parts.push(<a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-[#0f766e] underline underline-offset-2">{m[1]}</a>);
-    else parts.push(<code key={m.index} className="rounded bg-slate-100 px-1 py-0.5 text-[12px] text-slate-700">{m[3]}</code>);
+    else parts.push(<code key={m.index} className="rounded bg-slate-100 px-1 py-0.5 text-[15px] text-slate-700">{m[3]}</code>);
     last = m.index + m[0].length;
   }
   if (last < text.length) parts.push(text.slice(last));
-  return <p className="text-[13px] leading-relaxed text-slate-600">{parts.map((p, i) => <Fragment key={i}>{p}</Fragment>)}</p>;
+  return <p className="text-[16px] leading-relaxed text-slate-600">{parts.map((p, i) => <Fragment key={i}>{p}</Fragment>)}</p>;
 }
 
 function Ring({ score, size = 96, label }: { score: number | null; size?: number; label: string }) {
@@ -75,7 +75,7 @@ function Ring({ score, size = 96, label }: { score: number | null; size?: number
           {score ?? "N/A"}
         </span>
       </div>
-      <span className="text-center text-[13px] font-bold" style={{ color: INK }}>{label}</span>
+      <span className="text-center text-[16px] font-bold" style={{ color: INK }}>{label}</span>
     </div>
   );
 }
@@ -106,12 +106,12 @@ function AuditRow({ a, kind }: { a: AuditItem; kind: "opportunity" | "issue" }) 
         ) : (
           <XCircle className="h-4 w-4 shrink-0" style={{ color: t.color }} />
         )}
-        <span className="min-w-0 flex-1 text-[14px] font-semibold text-slate-800">{a.title}</span>
-        {saving && <span className="hidden shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold sm:inline" style={{ background: t.soft, color: t.color }}>{saving}</span>}
+        <span className="min-w-0 flex-1 text-[17px] font-semibold text-slate-800">{a.title}</span>
+        {saving && <span className="hidden shrink-0 rounded-full px-2.5 py-0.5 text-[15px] font-bold sm:inline" style={{ background: t.soft, color: t.color }}>{saving}</span>}
         <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
       </summary>
       <div className="space-y-2 px-4 pb-4 pl-10">
-        {saving && <p className="text-[12px] font-bold sm:hidden" style={{ color: t.color }}>{saving}</p>}
+        {saving && <p className="text-[15px] font-bold sm:hidden" style={{ color: t.color }}>{saving}</p>}
         <Desc text={a.description} />
       </div>
     </details>
@@ -146,11 +146,11 @@ function Loading({ url, strategy }: { url: string; strategy: Strategy }) {
             {stage}…
           </motion.p>
         </AnimatePresence>
-        <p className="mt-1 max-w-md break-all text-[13px] text-slate-500">
+        <p className="mt-1 max-w-md break-all text-[16px] text-slate-500">
           Testing <b className="text-slate-700">{url}</b> on {strategy === "mobile" ? "mobile" : "desktop"} with Google PageSpeed Insights
         </p>
       </div>
-      <p className="flex items-center gap-1.5 text-[12px] text-slate-400">
+      <p className="flex items-center gap-1.5 text-[15px] text-slate-400">
         <Clock className="h-3.5 w-3.5" /> {secs}s - a full test usually takes 20-60 seconds
       </p>
     </div>
@@ -191,9 +191,9 @@ export default function SpeedReport({
           {/* device switch + test again */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0f766e]">Speed report</p>
+              <p className="text-[15px] font-bold uppercase tracking-[0.14em] text-[#0f766e]">Speed report</p>
               {state.status === "done" && (
-                <p className="truncate text-[14px] text-slate-600">
+                <p className="truncate text-[17px] text-slate-600">
                   <a href={state.report.finalUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-slate-800 hover:text-[#0f766e]">{state.report.finalUrl}</a>
                   <span className="text-slate-400"> · {new Date(state.report.fetchedAt).toLocaleString()}</span>
                 </p>
@@ -209,7 +209,7 @@ export default function SpeedReport({
                     aria-selected={strategy === s}
                     disabled={busy}
                     onClick={() => onStrategy(s)}
-                    className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-bold transition disabled:cursor-not-allowed ${strategy === s ? "bg-white text-[#0f766e] shadow-sm" : "text-slate-500 hover:text-[#0f2923]"}`}
+                    className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[16px] font-bold transition disabled:cursor-not-allowed ${strategy === s ? "bg-white text-[#0f766e] shadow-sm" : "text-slate-500 hover:text-[#0f2923]"}`}
                   >
                     {s === "mobile" ? <Smartphone className="h-4 w-4" /> : <Monitor className="h-4 w-4" />}
                     {s === "mobile" ? "Mobile" : "Desktop"}
@@ -217,7 +217,7 @@ export default function SpeedReport({
                 ))}
               </div>
               {state.status === "done" && (
-                <button type="button" onClick={onRetry} className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-bold text-slate-600 transition hover:border-[#0f766e]/40 hover:text-[#0f766e]">
+                <button type="button" onClick={onRetry} className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[16px] font-bold text-slate-600 transition hover:border-[#0f766e]/40 hover:text-[#0f766e]">
                   <RefreshCw className="h-3.5 w-3.5" /> Test again
                 </button>
               )}
@@ -230,7 +230,7 @@ export default function SpeedReport({
             <div className="flex flex-col items-center gap-3 rounded-[24px] border border-rose-100 bg-white px-6 py-10 text-center">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-rose-50 text-rose-500"><AlertTriangle className="h-6 w-6" /></span>
               <p className="max-w-lg text-[15px] font-semibold text-slate-800">{state.message}</p>
-              <button type="button" onClick={onRetry} className="mt-1 flex items-center gap-2 rounded-full bg-[#0f766e] px-5 py-2.5 text-[14px] font-bold text-white transition hover:bg-[#0d645e]">
+              <button type="button" onClick={onRetry} className="mt-1 flex items-center gap-2 rounded-full bg-[#0f766e] px-5 py-2.5 text-[17px] font-bold text-white transition hover:bg-[#0d645e]">
                 <RefreshCw className="h-4 w-4" /> Try again
               </button>
             </div>
@@ -256,7 +256,7 @@ function Results({ report }: { report: Report }) {
             <Ring key={c.id} score={c.score} label={c.title} />
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-slate-100 pt-4 text-[12px] text-slate-500">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-slate-100 pt-4 text-[15px] text-slate-500">
           {[["0-49", "#e5383b"], ["50-89", "#e67e00"], ["90-100", "#0d9f6e"]].map(([r, c]) => (
             <span key={r} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: c }} /> {r}</span>
           ))}
@@ -269,7 +269,7 @@ function Results({ report }: { report: Report }) {
         icon={<Users className="h-4 w-4" />}
         note={
           report.field?.overall ? (
-            <span className="rounded-full px-3 py-1 text-[12px] font-bold" style={{ background: report.field.overall === "FAST" ? "#e7f8f1" : "#fdecec", color: report.field.overall === "FAST" ? "#0d9f6e" : "#e5383b" }}>
+            <span className="rounded-full px-3 py-1 text-[15px] font-bold" style={{ background: report.field.overall === "FAST" ? "#e7f8f1" : "#fdecec", color: report.field.overall === "FAST" ? "#0d9f6e" : "#e5383b" }}>
               Assessment: {report.field.overall === "FAST" ? "Passed" : "Failed"}
             </span>
           ) : null
@@ -277,7 +277,7 @@ function Results({ report }: { report: Report }) {
       >
         {report.field ? (
           <>
-            <p className="mb-4 text-[13px] text-slate-500">
+            <p className="mb-4 text-[16px] text-slate-500">
               How real Chrome visitors experienced {report.field.originFallback ? "this whole website" : "this page"} over the last 28 days.
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -285,16 +285,16 @@ function Results({ report }: { report: Report }) {
                 const t = (m.category && FIELD_TONE[m.category]) || { color: "#94a3b8", soft: "#f1f5f9", label: "N/A" };
                 return (
                   <div key={m.key} className="rounded-2xl p-4" style={{ background: t.soft }}>
-                    <p className="text-[12px] font-semibold text-slate-600">{m.label}</p>
+                    <p className="text-[15px] font-semibold text-slate-600">{m.label}</p>
                     <p className="mt-1 text-[22px] font-black" style={{ color: t.color }}>{fmtField(m.value, m.unit)}</p>
-                    <p className="text-[11px] font-bold" style={{ color: t.color }}>{t.label}</p>
+                    <p className="text-[14px] font-bold" style={{ color: t.color }}>{t.label}</p>
                   </div>
                 );
               })}
             </div>
           </>
         ) : (
-          <p className="flex items-start gap-2 rounded-2xl bg-slate-50 p-4 text-[13px] text-slate-600">
+          <p className="flex items-start gap-2 rounded-2xl bg-slate-50 p-4 text-[16px] text-slate-600">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
             Google doesn&apos;t have enough real-visitor data (Chrome UX Report) for this website yet, so Core Web Vitals from real users are N/A. The lab measurements below come from this test.
           </p>
@@ -302,7 +302,7 @@ function Results({ report }: { report: Report }) {
       </Panel>
 
       {/* lab metrics */}
-      <Panel title="Performance metrics" icon={<Gauge className="h-4 w-4" />} note={<span className="text-[12px] text-slate-400">Measured in this test ({report.strategy})</span>}>
+      <Panel title="Performance metrics" icon={<Gauge className="h-4 w-4" />} note={<span className="text-[15px] text-slate-400">Measured in this test ({report.strategy})</span>}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {report.lab.map((m) => {
             const t = tone(m.score);
@@ -310,7 +310,7 @@ function Results({ report }: { report: Report }) {
               <div key={m.key} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-4">
                 <span className="h-9 w-1.5 shrink-0 rounded-full" style={{ background: t.color }} />
                 <div className="min-w-0">
-                  <p className="text-[12px] font-semibold text-slate-500">{m.label}</p>
+                  <p className="text-[15px] font-semibold text-slate-500">{m.label}</p>
                   <p className="text-[20px] font-black" style={{ color: INK }}>{m.display ?? "N/A"}</p>
                 </div>
               </div>
@@ -321,16 +321,16 @@ function Results({ report }: { report: Report }) {
 
       {/* opportunities + diagnostics */}
       {perf && (perf.opportunities.length > 0 || perf.diagnostics.length > 0) && (
-        <Panel title="How to make it faster" icon={<Lightbulb className="h-4 w-4" />} note={<span className="text-[12px] text-slate-400">Click a row for details</span>}>
+        <Panel title="How to make it faster" icon={<Lightbulb className="h-4 w-4" />} note={<span className="text-[15px] text-slate-400">Click a row for details</span>}>
           {perf.opportunities.length > 0 && (
             <>
-              <p className="mb-2 text-[12px] font-bold uppercase tracking-wider text-slate-400">Opportunities</p>
+              <p className="mb-2 text-[15px] font-bold uppercase tracking-wider text-slate-400">Opportunities</p>
               <div className="mb-5 space-y-2">{perf.opportunities.map((a) => <AuditRow key={a.id} a={a} kind="opportunity" />)}</div>
             </>
           )}
           {perf.diagnostics.length > 0 && (
             <>
-              <p className="mb-2 text-[12px] font-bold uppercase tracking-wider text-slate-400">Diagnostics</p>
+              <p className="mb-2 text-[15px] font-bold uppercase tracking-wider text-slate-400">Diagnostics</p>
               <div className="space-y-2">{perf.diagnostics.map((a) => <AuditRow key={a.id} a={a} kind="opportunity" />)}</div>
             </>
           )}
@@ -343,21 +343,21 @@ function Results({ report }: { report: Report }) {
           {others.map((c) => (
             <div key={c.id}>
               <div className="mb-2 flex items-center justify-between gap-2">
-                <p className="text-[14px] font-black" style={{ color: INK }}>{c.title}</p>
-                <span className="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style={{ background: tone(c.score).soft, color: tone(c.score).color }}>{c.score ?? "N/A"}</span>
+                <p className="text-[17px] font-black" style={{ color: INK }}>{c.title}</p>
+                <span className="rounded-full px-2.5 py-0.5 text-[15px] font-bold" style={{ background: tone(c.score).soft, color: tone(c.score).color }}>{c.score ?? "N/A"}</span>
               </div>
               {c.failed.length > 0 ? (
                 <div className="space-y-2">{c.failed.map((a) => <AuditRow key={a.id} a={a} kind="issue" />)}</div>
               ) : (
-                <p className="flex items-center gap-2 text-[13px] text-emerald-700"><CheckCircle2 className="h-4 w-4" /> No failed checks</p>
+                <p className="flex items-center gap-2 text-[16px] text-emerald-700"><CheckCircle2 className="h-4 w-4" /> No failed checks</p>
               )}
               {c.passed.length > 0 && (
                 <details className="group mt-2">
-                  <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-[#0f766e]">
+                  <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[16px] font-semibold text-slate-500 hover:text-[#0f766e]">
                     <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {c.passed.length} passed checks
                     <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180" />
                   </summary>
-                  <ul className="mt-2 grid gap-1 pl-6 text-[13px] text-slate-600 sm:grid-cols-2">
+                  <ul className="mt-2 grid gap-1 pl-6 text-[16px] text-slate-600 sm:grid-cols-2">
                     {c.passed.map((p) => <li key={p.id} className="list-disc">{p.title}</li>)}
                   </ul>
                 </details>
@@ -366,11 +366,11 @@ function Results({ report }: { report: Report }) {
           ))}
           {perf && perf.passed.length > 0 && (
             <details className="group border-t border-slate-100 pt-4">
-              <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-[#0f766e]">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[16px] font-semibold text-slate-500 hover:text-[#0f766e]">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {perf.passed.length} passed performance checks
                 <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180" />
               </summary>
-              <ul className="mt-2 grid gap-1 pl-6 text-[13px] text-slate-600 sm:grid-cols-2">
+              <ul className="mt-2 grid gap-1 pl-6 text-[16px] text-slate-600 sm:grid-cols-2">
                 {perf.passed.map((p) => <li key={p.id} className="list-disc">{p.title}</li>)}
               </ul>
             </details>
@@ -379,7 +379,7 @@ function Results({ report }: { report: Report }) {
       </Panel>
 
       {report.warnings.length > 0 && (
-        <p className="flex items-start gap-2 rounded-2xl bg-amber-50 p-4 text-[12px] text-amber-800">
+        <p className="flex items-start gap-2 rounded-2xl bg-amber-50 p-4 text-[15px] text-amber-800">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> {report.warnings.join(" ")}
         </p>
       )}
@@ -388,13 +388,13 @@ function Results({ report }: { report: Report }) {
       <div className="flex flex-col items-center justify-between gap-4 rounded-[24px] bg-[#0f2923] px-6 py-6 text-center sm:flex-row sm:text-left">
         <div>
           <p className="text-[17px] font-black text-white">Want these issues fixed?</p>
-          <p className="text-[13px] text-white/70">Our team can speed up your website and host it on fast, managed servers.</p>
+          <p className="text-[16px] text-white/70">Our team can speed up your website and host it on fast, managed servers.</p>
         </div>
-        <Link href="/contact" className="flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-bold transition hover:bg-[#e2f8f5]" style={{ color: TEAL }}>
+        <Link href="/contact" className="flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[17px] font-bold transition hover:bg-[#e2f8f5]" style={{ color: TEAL }}>
           Talk to an expert <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
-      <p className="text-center text-[11px] text-slate-400">Results from Google PageSpeed Insights{report.lighthouseVersion ? ` (Lighthouse ${report.lighthouseVersion})` : ""}. Scores can vary a little between runs.</p>
+      <p className="text-center text-[14px] text-slate-400">Results from Google PageSpeed Insights{report.lighthouseVersion ? ` (Lighthouse ${report.lighthouseVersion})` : ""}. Scores can vary a little between runs.</p>
     </div>
   );
 }

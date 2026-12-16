@@ -129,21 +129,21 @@ export default function HowWeWorkProcess() {
               <CmsIcon k="HowWeWorkProcess__i2" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t8", "Custom Solutions"))}</p>
-                <p className="text-[14px] text-slate-500">{rich($t("HowWeWorkProcess__t9", "Built around your goals"))}</p>
+                <p className="text-[17px] text-slate-500">{rich($t("HowWeWorkProcess__t9", "Built around your goals"))}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <CmsIcon k="HowWeWorkProcess__i3" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t10", "Experienced Team"))}</p>
-                <p className="text-[14px] text-slate-500">{rich($t("HowWeWorkProcess__t11", "Experts who deliver"))}</p>
+                <p className="text-[17px] text-slate-500">{rich($t("HowWeWorkProcess__t11", "Experts who deliver"))}</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <CmsIcon k="HowWeWorkProcess__i4" icon={CheckCircle2} size={18} style={{ color: TEAL }} className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-[length:calc(var(--fs-small)+3px)] leading-normal font-bold" style={{ color: NAVY }}>{rich($t("HowWeWorkProcess__t12", "Measurable Impact"))}</p>
-                <p className="text-[14px] text-slate-500">{rich($t("HowWeWorkProcess__t13", "Results you can track"))}</p>
+                <p className="text-[17px] text-slate-500">{rich($t("HowWeWorkProcess__t13", "Results you can track"))}</p>
               </div>
             </div>
           </div>

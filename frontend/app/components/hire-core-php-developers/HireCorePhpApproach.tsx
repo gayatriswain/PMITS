@@ -387,7 +387,7 @@ function HexStep({ step, index }: { step: StepItem; index: number }) {
         <polygon points="52 5, 98 31, 98 89, 52 115, 6 89, 6 31" fill="none" stroke="#cfe3ee" strokeWidth="1" strokeLinejoin="round" opacity="0.8" />
       </svg>
       <div className="relative h-full flex flex-col items-center pt-[22px]">
-        <span className="text-[14px] font-bold text-[#0c1e3d] leading-none">{step.number}</span>
+        <span className="text-[17px] font-bold text-[#0c1e3d] leading-none">{step.number}</span>
         <motion.span
           className="mt-2 flex items-center justify-center"
           animate={{ y: [0, -3, 0] }}
@@ -427,7 +427,7 @@ export default function HireCorePhpApproach() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="text-[11px] font-bold tracking-[0.26em] text-[#0f8a83] uppercase">{html($t("HireCorePhpApproach__t1", "Our Approach"))}</div>
+          <div className="text-[14px] font-bold tracking-[0.26em] text-[#0f8a83] uppercase">{html($t("HireCorePhpApproach__t1", "Our Approach"))}</div>
           <div className="mt-2 flex items-center justify-center gap-3 text-slate-300">
             <span className="w-16 h-px bg-gradient-to-r from-transparent to-slate-300" />
             <CmsIcon k="HireCorePhpApproach__dividerIcon" icon={CodeXml} className="w-3.5 h-3.5 text-[#0f8a83]">
@@ -476,8 +476,8 @@ export default function HireCorePhpApproach() {
               )}
 
               <span className="mt-6 w-1 h-1 rounded-full bg-[#1aa6a6]" />
-              <h3 className="mt-4 text-[14px] font-bold text-[#0c1e3d]">{step.title}</h3>
-              <p className="mt-2 text-[11.5px] text-slate-500 leading-relaxed max-w-[165px]">{step.description}</p>
+              <h3 className="mt-4 text-[17px] font-bold text-[#0c1e3d]">{step.title}</h3>
+              <p className="mt-2 text-[14.5px] text-slate-500 leading-relaxed max-w-[165px]">{step.description}</p>
               <span className="mt-4 w-5 h-[2px] rounded-full bg-[#1aa6a6]/70" />
             </motion.div>
           ))}
@@ -502,7 +502,7 @@ export default function HireCorePhpApproach() {
           <div className="flex items-center gap-3 flex-wrap justify-center">
             <Link
               href={$t("HireCorePhpApproach__t8", "#contact")}
-              className="group inline-flex items-center justify-center gap-2 h-[44px] px-6 rounded-lg bg-[#0d8a94] text-white text-[13px] font-semibold shadow-md shadow-teal-600/25 hover:bg-[#0b7a84] transition-colors whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2 h-[44px] px-6 rounded-lg bg-[#0d8a94] text-white text-[16px] font-semibold shadow-md shadow-teal-600/25 hover:bg-[#0b7a84] transition-colors whitespace-nowrap"
             >
               {$t("HireCorePhpApproach__t9", "Hire PHP Developers")}<CmsIcon k="HireCorePhpApproach__hireIcon" icon={ArrowRight} className="w-4 h-4 group-hover:translate-x-1 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -511,7 +511,7 @@ export default function HireCorePhpApproach() {
             </Link>
             <Link
               href={$t("HireCorePhpApproach__t10", "#contact")}
-              className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-lg bg-white border border-slate-300 text-[#0c1e3d] text-[13px] font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-lg bg-white border border-slate-300 text-[#0c1e3d] text-[16px] font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap"
             >
               {$t("HireCorePhpApproach__t11", "Talk to an Expert")}<CmsIcon k="HireCorePhpApproach__talkIcon" icon={MessageSquare} className="w-4 h-4 text-slate-500"><svg viewBox="0 0 24 24" className="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -527,7 +527,7 @@ export default function HireCorePhpApproach() {
                 </svg>} />
                 <div>
                   <div className="text-[17px] font-bold text-[#0c1e3d] leading-none">{s.value}</div>
-                  <div className="mt-1 text-[12px] lg:text-[9.5px] text-slate-500 leading-tight">{s.label}</div>
+                  <div className="mt-1 text-[15px] lg:text-[14px] text-slate-500 leading-tight">{s.label}</div>
                 </div>
               </div>
             ))}

@@ -33,7 +33,7 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                 </svg>
               </span>
-              <span className="text-[10px] font-bold tracking-widest text-[#0d9488] uppercase pr-2">
+              <span className="text-[14px] font-bold tracking-widest text-[#0d9488] uppercase pr-2">
                 {html($t("WebsiteDevTransformations__t1", "Real Results, Real Growth"))}</span>
             </div>
 
@@ -78,14 +78,14 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
                   </svg>
                 </div>
                 <div className="pt-0.5">
-                  <h4 className="text-[14px] font-bold text-slate-900 leading-snug mb-1.5">
+                  <h4 className="text-[17px] font-bold text-slate-900 leading-snug mb-1.5">
                     {html($t("WebsiteDevTransformations__t6", "Curious what we can do for your business?"))}</h4>
-                  <p className="text-[11px] text-slate-500 leading-relaxed font-medium pr-2">
+                  <p className="text-[14px] text-slate-500 leading-relaxed font-medium pr-2">
                     {rich($t("WebsiteDevTransformations__t7", "Let's discuss your goals in a free strategy call."))}</p>
                 </div>
               </div>
 
-              <Link href={$t("WebsiteDevTransformations__t8", "/contact")} className="flex items-center justify-center gap-2 w-full bg-[#0b3b35] hover:bg-[#132a43] text-white text-[12px] font-semibold py-3 px-4 rounded-lg transition-colors">
+              <Link href={$t("WebsiteDevTransformations__t8", "/contact")} className="flex items-center justify-center gap-2 w-full bg-[#0b3b35] hover:bg-[#132a43] text-white text-[15px] font-semibold py-3 px-4 rounded-lg transition-colors">
                 {$t("WebsiteDevTransformations__t9", "Book Free Strategy Call")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14"></path>
                   <path d="M12 5l7 7-7 7"></path>
@@ -98,7 +98,7 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
               <div className="flex -space-x-2">
                 <Image src={$t("WebsiteDevTransformations__avatars", "/trusted-clients.webp")} alt={$t("WebsiteDevTransformations__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-7 w-auto max-w-none" />
               </div>
-              <p className="text-[10px] font-bold text-slate-700 leading-tight">{rich($t("WebsiteDevTransformations__t12m", "50+ businesses<br><span class=\"text-slate-400 font-medium\">transformed with ProManage</span>"))}</p>
+              <p className="text-[14px] font-bold text-slate-700 leading-tight">{rich($t("WebsiteDevTransformations__t12m", "50+ businesses<br><span class=\"text-slate-400 font-medium\">transformed with ProManage</span>"))}</p>
             </div>
 
           </div>
@@ -125,8 +125,8 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
                  <Image src={$t("WebsiteDevTransformations__t15", "/ravi-sharma-avatar.webp")} alt={$t("WebsiteDevTransformations__t16", "Rahul Mehta")} fill className="object-cover" />
               </div>
               <div>
-                 <h4 className="text-[12px] sm:text-[13px] font-bold text-slate-900 leading-tight mb-0.5">{html($t("WebsiteDevTransformations__t17", "Rahul Mehta"))}</h4>
-                 <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">{rich($t("WebsiteDevTransformations__t18", "Founder, Organic Harvest"))}</p>
+                 <h4 className="text-[15px] sm:text-[16px] font-bold text-slate-900 leading-tight mb-0.5">{html($t("WebsiteDevTransformations__t17", "Rahul Mehta"))}</h4>
+                 <p className="text-[14px] sm:text-[14px] text-slate-500 font-medium leading-tight">{rich($t("WebsiteDevTransformations__t18", "Founder, Organic Harvest"))}</p>
               </div>
             </div>
           </div>
@@ -145,12 +145,12 @@ export default function WebsiteDevTransformations({ showcase }: { showcase?: Rea
             </div>
             
             <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
-              <Link href={$t("WebsiteDevTransformations__t21", "/testimonials")} className="bg-[#0b3b35] hover:bg-[#132a43] text-white text-[12px] font-semibold py-3 px-5 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
+              <Link href={$t("WebsiteDevTransformations__t21", "/testimonials")} className="bg-[#0b3b35] hover:bg-[#132a43] text-white text-[15px] font-semibold py-3 px-5 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
                 {$t("WebsiteDevTransformations__t22", "See More Success Stories")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
               </Link>
               <div className="flex items-center gap-1.5 text-[#0d9488]/80 sm:mr-1 mt-0.5">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 15c0-4.4 3.6-8 8-8s8 3.6 8 8"></path><polyline points="17 11 21 15 17 19"></polyline></svg>
-                <span className="text-[9px] font-bold tracking-wide">{html($t("WebsiteDevTransformations__t23", "Explore more transformations"))}</span>
+                <span className="text-[14px] font-bold tracking-wide">{html($t("WebsiteDevTransformations__t23", "Explore more transformations"))}</span>
               </div>
             </div>
           </div>

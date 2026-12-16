@@ -114,9 +114,9 @@ export default function BigCommerceBenefits() {
                     <Icon3D g={s.g} pick={s.Icon} size={110} active={on} />
                   </motion.div>
                   <p className={`mt-6 flex items-center gap-2 text-xl font-bold transition-colors ${on ? "text-[#2348e6]" : "text-[#2348e6]/80"}`}>
-                    <span className="text-[10px] tracking-[0.2em] text-[#2348e6]/50">•</span>
+                    <span className="text-[14px] tracking-[0.2em] text-[#2348e6]/50">•</span>
                     {s.n}
-                    <span className="text-[10px] tracking-[0.2em] text-[#2348e6]/50">••</span>
+                    <span className="text-[14px] tracking-[0.2em] text-[#2348e6]/50">••</span>
                   </p>
                   <h3 className={`${heading.className} mt-2 text-[16px] font-semibold text-[#0b1a4a]`}>{s.title}</h3>
                   <p className="text-small mt-2 max-w-[200px] text-slate-600">{s.text}</p>

@@ -102,7 +102,7 @@ function TeamStack() {
         {AVATARS.map((a) => (
           <span
             key={a.initials}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-[11px] font-bold text-white ring-[3px] ring-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[14px] font-bold text-white ring-[3px] ring-white"
             style={{ background: a.bg }}
           >
             {a.initials}
@@ -165,10 +165,10 @@ function PerksBar() {
         <div key={p.title} className={`flex items-center gap-3 px-3 ${i > 0 ? "md:border-l md:border-slate-200" : ""} ${i % 2 === 1 ? "border-l border-slate-200 md:border-l" : ""}`}>
           <p.Icon size={30} color={DEEP_TEAL} />
           <span className="leading-tight">
-            <span className="block text-[14px] font-semibold" style={{ color: TEAL }}>
+            <span className="block text-[17px] font-semibold" style={{ color: TEAL }}>
               {p.title}
             </span>
-            <span className="mt-0.5 block text-[12px] text-slate-500">{p.desc}</span>
+            <span className="mt-0.5 block text-[15px] text-slate-500">{p.desc}</span>
           </span>
         </div>
       ))}

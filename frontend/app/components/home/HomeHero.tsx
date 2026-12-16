@@ -260,7 +260,7 @@ function RingCard({
       >
         <Icon className={isActive ? "h-6 w-6" : "h-5 w-5"} strokeWidth={1.75} />
       </span>
-      <span className={`text-left font-bold leading-[1.2] tracking-tight ${isActive ? "text-[17.5px]" : "text-[14.5px]"}`}>
+      <span className={`text-left font-bold leading-[1.2] tracking-tight ${isActive ? "text-[17.5px]" : "text-[17.5px]"}`}>
         {rich(service.title)}
       </span>
     </span>
@@ -532,12 +532,12 @@ export default function HomeHero() {
                 },
               ].map((c, i) => (
                 <div key={i} className="invisible col-start-1 row-start-1 sm:hidden" aria-hidden>
-                  <span className="inline-flex items-center gap-2 border px-3 py-1.5 text-[10px] font-bold tracking-[0.04em]">
+                  <span className="inline-flex items-center gap-2 border px-3 py-1.5 text-[14px] font-bold tracking-[0.04em]">
                     <BadgeCheck className="h-4 w-4" />
                     {html(c.badge)}
                   </span>
                   <p className="mt-3.5 text-[26px] font-extrabold leading-[1.1] tracking-tight">{c.title}</p>
-                  <p className="mt-3.5 text-[14px] leading-relaxed">{c.text}</p>
+                  <p className="mt-3.5 text-[17px] leading-relaxed">{c.text}</p>
                 </div>
               ))}
               <AnimatePresence initial={false}>
@@ -552,7 +552,7 @@ export default function HomeHero() {
                   <div className="flex items-center justify-center gap-4">
                     <span className="hidden h-px w-16 bg-gradient-to-r from-transparent to-slate-300/80 sm:block" />
                     <span
-                      className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white/85 px-3 py-1.5 text-[10px] font-bold tracking-[0.04em] shadow-sm backdrop-blur-sm sm:px-3.5 sm:text-[11px] sm:tracking-[0.08em]"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white/85 px-3 py-1.5 text-[14px] font-bold tracking-[0.04em] shadow-sm backdrop-blur-sm sm:px-3.5 sm:text-[14px] sm:tracking-[0.08em]"
                       style={{ color: NAVY }}
                     >
                       <CmsIcon k="HomeHero__i8" icon={BadgeCheck} className="h-4 w-4 text-[#0b6b5e]" />
@@ -563,7 +563,7 @@ export default function HomeHero() {
 
                   <div className="relative mx-auto w-fit">
                     <h1
-                      className="mt-3.5 text-[26px] font-extrabold leading-[1.1] tracking-tight sm:text-[42px] lg:text-[48px] xl:text-[54px]"
+                      className="text-h1 mt-3.5 font-extrabold tracking-tight lg:whitespace-nowrap"
                       style={{ color: NAVY }}
                     >
                       {isDefaultSlide ? (
@@ -588,7 +588,7 @@ export default function HomeHero() {
                     {/* Brush swoosh under emphasised phrase */}
                     <svg
                       viewBox="0 0 300 24"
-                      className="pointer-events-none absolute -bottom-2.5 right-[1%] hidden w-[42%] sm:block"
+                      className="pointer-events-none absolute -bottom-[22px] right-[1%] hidden w-[42%] sm:block"
                       fill="none"
                       aria-hidden
                     >
@@ -604,7 +604,7 @@ export default function HomeHero() {
                     </svg>
                   </div>
 
-                  <p className="mx-auto mt-3.5 max-w-2xl text-[14px] leading-relaxed text-slate-600 sm:text-[15.5px]">
+                  <p className="mx-auto mt-3.5 max-w-2xl text-[17px] leading-relaxed text-slate-600 sm:text-[15.5px]">
                     {isDefaultSlide
                       ? rich(
                           $t(

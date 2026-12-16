@@ -367,6 +367,18 @@ export function SettingsEditor() {
               {nestedKey === "defaultSeo" && (
                 <div className="mt-4 border-t border-slate-100 pt-4">
                   <FieldGroup
+                    values={v}
+                    onChange={setV}
+                    errors={errors}
+                    fields={[
+                      { name: "allowIndexing", label: "Index & follow (allow search engines)", type: "boolean", help: "Checked: Google can index and follow the whole website. Unchecked: every page is set to noindex, nofollow and robots.txt blocks crawlers. Keep it unchecked until the site is ready to go live." },
+                    ]}
+                  />
+                </div>
+              )}
+              {nestedKey === "defaultSeo" && (
+                <div className="mt-4 border-t border-slate-100 pt-4">
+                  <FieldGroup
                     values={analytics}
                     onChange={(x) => setV({ ...v, analytics: x })}
                     errors={errors}

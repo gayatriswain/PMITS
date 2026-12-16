@@ -244,7 +244,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
             <div className="w-full lg:w-[35%] relative flex flex-col sm:max-lg:flex-row overflow-hidden bg-white">
               <div className="relative z-20 px-5 pt-6 pb-5 sm:px-6 lg:px-8 lg:pt-7 flex flex-col sm:max-lg:w-[60%] sm:max-lg:shrink-0 sm:max-lg:justify-center">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 border border-teal-100 text-[#00897b] text-[10px] font-bold tracking-wider uppercase mb-5 shadow-sm">
+                  <div className="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 border border-teal-100 text-[#00897b] text-[14px] font-bold tracking-wider uppercase mb-5 shadow-sm">
                     <span>★</span> {isSample ? "Sample Case Study" : html($t("GoogleAdsCaseStudy__t8", "Featured Case Study"))}</div>
                   
                   <div className="grid grid-cols-[auto_1fr] items-center gap-x-3.5 sm:flex sm:items-start sm:gap-6">
@@ -253,7 +253,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                     </div>
                     
                     <div className="max-sm:contents">
-                      <p className="text-[#00897b] text-[11px] font-bold tracking-[0.15em] uppercase sm:mb-4 sm:mt-1">{story.eyebrow}</p>
+                      <p className="text-[#00897b] text-[14px] font-bold tracking-[0.15em] uppercase sm:mb-4 sm:mt-1">{story.eyebrow}</p>
                       
                       <h3 className="text-h4 font-bold text-[#132a43] mb-4 max-sm:col-span-2 max-sm:mt-4 max-sm:mb-2.5 font-serif relative z-30 tracking-tight">
                         {story.title}</h3>
@@ -268,14 +268,14 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                   <div>
                     <div className="flex items-center gap-1.5 text-slate-500 mb-1">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                      <span className="text-[10px] font-bold tracking-wider uppercase">{html($t("GoogleAdsCaseStudy__t13", "Industry"))}</span>
+                      <span className="text-[14px] font-bold tracking-wider uppercase">{html($t("GoogleAdsCaseStudy__t13", "Industry"))}</span>
                     </div>
                     <p className="text-small font-semibold text-[#1a2b3c]">{story.industry}</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-slate-500 mb-1">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                      <span className="text-[10px] font-bold tracking-wider uppercase">{html($t("GoogleAdsCaseStudy__t15", "Duration"))}</span>
+                      <span className="text-[14px] font-bold tracking-wider uppercase">{html($t("GoogleAdsCaseStudy__t15", "Duration"))}</span>
                     </div>
                     <p className="text-small font-semibold text-[#1a2b3c]">{story.duration}</p>
                   </div>
@@ -304,7 +304,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                     <div className="max-sm:grid max-sm:flex-1 max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3">
                       <h4 className="max-sm:col-start-2 max-sm:row-start-1 max-sm:row-span-2 max-sm:!mb-0 text-h4 font-bold text-[#00897b] mb-1">{story.stat1}</h4>
                       <p className="max-sm:col-start-1 max-sm:row-start-1 text-caption font-bold text-[#132a43] mb-1">{story.stat1Label}</p>
-                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[10px] text-slate-400">{story.stat1Note}</p>
+                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[14px] text-slate-400">{story.stat1Note}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 rounded-2xl bg-[#f4f9f8] px-3 py-3 text-left sm:flex-col sm:gap-0 sm:px-1.5 sm:py-3.5 sm:text-center lg:block lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
@@ -314,7 +314,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                     <div className="max-sm:grid max-sm:flex-1 max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3">
                       <h4 className="max-sm:col-start-2 max-sm:row-start-1 max-sm:row-span-2 max-sm:!mb-0 text-h4 font-bold text-[#132a43] mb-1">{story.stat2}</h4>
                       <p className="max-sm:col-start-1 max-sm:row-start-1 text-caption font-bold text-[#132a43] mb-1">{story.stat2Label}</p>
-                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[10px] text-slate-400">{story.stat2Note}</p>
+                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[14px] text-slate-400">{story.stat2Note}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 rounded-2xl bg-[#f4f9f8] px-3 py-3 text-left sm:flex-col sm:gap-0 sm:px-1.5 sm:py-3.5 sm:text-center lg:block lg:rounded-none lg:bg-transparent lg:p-0 lg:text-left">
@@ -324,7 +324,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                     <div className="max-sm:grid max-sm:flex-1 max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3">
                       <h4 className="max-sm:col-start-2 max-sm:row-start-1 max-sm:row-span-2 max-sm:!mb-0 text-h4 font-bold text-[#00897b] mb-1">{story.stat3}</h4>
                       <p className="max-sm:col-start-1 max-sm:row-start-1 text-caption font-bold text-[#132a43] mb-1">{story.stat3Label}</p>
-                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[10px] text-slate-400">{story.stat3Note}</p>
+                      <p className="max-sm:col-start-1 max-sm:row-start-2 text-[14px] text-slate-400">{story.stat3Note}</p>
                     </div>
                   </div>
                 </div>
@@ -332,7 +332,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
 
               {/* Animated Chart */}
               <div className="relative pt-4">
-                <div className="flex items-center gap-6 mb-5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="flex items-center gap-6 mb-5 text-[14px] font-bold uppercase tracking-wider text-slate-500">
                   <div className="flex items-center gap-2"><span className="w-4 h-1 bg-[#00897b] rounded-full"></span> {html($t("GoogleAdsCaseStudy__t26", "Leads"))}</div>
                   <div className="flex items-center gap-2"><span className="w-4 h-1 bg-[#a3b1c6] rounded-full"></span> {html($t("GoogleAdsCaseStudy__t27", "Cost Per Lead"))}</div>
                 </div>
@@ -437,12 +437,12 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
                     className="absolute right-0 top-[-6px] lg:top-[-25px] -translate-y-full transform bg-white shadow-[0_5px_15px_rgba(0,0,0,0.1)] border border-slate-50 rounded-lg px-3 py-1.5 flex flex-col items-center z-30"
                   >
                     <span className="text-[#00897b] font-bold text-sm leading-tight">{story.peak}</span>
-                    <span className="text-slate-400 text-[9px] font-bold uppercase tracking-wider">{html($t("GoogleAdsCaseStudy__t29", "Leads"))}</span>
+                    <span className="text-slate-400 text-[14px] font-bold uppercase tracking-wider">{html($t("GoogleAdsCaseStudy__t29", "Leads"))}</span>
                     <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-50"></div>
                   </motion.div>
 
                   {/* X Axis labels */}
-                  <div className="absolute -bottom-3 sm:bottom-0 left-0 w-full flex justify-between text-[10px] text-slate-400 font-medium">{rich($t("GoogleAdsCaseStudy__t30m", "<span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>"))}</div>
+                  <div className="absolute -bottom-3 sm:bottom-0 left-0 w-full flex justify-between text-[14px] text-slate-400 font-medium">{rich($t("GoogleAdsCaseStudy__t30m", "<span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>"))}</div>
                 </div>
               </div>
             </div>
@@ -451,7 +451,7 @@ export default function GoogleAdsCaseStudy({ trustedSlot }: { trustedSlot?: Reac
             <div className="w-full lg:w-[25%] bg-[#fafdfc] p-6 lg:p-8 border-t lg:border-t-0 lg:border-l border-slate-100 flex flex-col justify-center relative z-20 max-lg:items-center max-lg:text-center">
               {isSample ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-5 text-center">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#00897b]">Sample layout</p>
+                  <p className="text-[14px] font-bold uppercase tracking-wider text-[#00897b]">Sample layout</p>
                   <p className="mt-2 text-small text-slate-500">
                     These figures are examples, not client results. An approved client story and quote will appear here.
                   </p>

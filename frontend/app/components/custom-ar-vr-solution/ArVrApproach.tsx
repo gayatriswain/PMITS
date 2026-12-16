@@ -229,7 +229,7 @@ export default function ArVrApproach() {
           <motion.span
             variants={fadeUp}
             custom={0}
-            className="block text-[11px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
+            className="block text-[14px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
           >
             {html($t("ArVrApproach__t1", "Our Approach"))}</motion.span>
           <motion.h2
@@ -251,9 +251,9 @@ export default function ArVrApproach() {
           <motion.div variants={fadeUp} custom={3} className="mt-5">
             <Link
               href={$t("ArVrApproach__t6", "#showreel")}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#d9d9f5] bg-white px-5 py-2 text-[13px] font-semibold text-[#0f1535] transition-colors duration-200 hover:border-[#5b43e8] hover:text-[#5b43e8]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#d9d9f5] bg-white px-5 py-2 text-[16px] font-semibold text-[#0f1535] transition-colors duration-200 hover:border-[#5b43e8] hover:text-[#5b43e8]"
             >
-              {$t("ArVrApproach__t7", "See How It Works")}<span className="grid h-5 w-5 place-items-center rounded-full bg-[#5b43e8] text-[8px] text-white">
+              {$t("ArVrApproach__t7", "See How It Works")}<span className="grid h-5 w-5 place-items-center rounded-full bg-[#5b43e8] text-[14px] text-white">
                 ▶
               </span>
             </Link>
@@ -356,7 +356,7 @@ export default function ArVrApproach() {
                 <p className="text-xl font-black leading-none text-[#0f1535] sm:text-2xl">
                   <CountUp value={st.value} suffix={st.suffix} />
                 </p>
-                <p className="mt-1 text-[11.5px] leading-tight text-slate-500">{st.label}</p>
+                <p className="mt-1 text-[14.5px] leading-tight text-slate-500">{st.label}</p>
               </div>
             </div>
           ))}

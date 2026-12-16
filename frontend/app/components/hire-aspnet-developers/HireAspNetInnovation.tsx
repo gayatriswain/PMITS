@@ -165,7 +165,7 @@ export default function HireAspNetInnovation() {
             <motion.div variants={fadeUp} custom={4} className="mt-8 flex flex-wrap gap-4">
               <Link
                 href={$t("HireAspNetInnovation__t5", "#aspnet-contact")}
-                className="group inline-flex items-center gap-3 rounded-xl px-5 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.04em] sm:px-6 sm:py-4 sm:text-[16px] sm:tracking-[0.06em] text-white shadow-[0_16px_30px_-16px_rgba(13,138,145,0.9)] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-3 rounded-xl px-5 py-3.5 text-[15.5px] font-bold uppercase tracking-[0.04em] sm:px-6 sm:py-4 sm:text-[16px] sm:tracking-[0.06em] text-white shadow-[0_16px_30px_-16px_rgba(13,138,145,0.9)] transition-transform hover:-translate-y-0.5"
                 style={{ backgroundImage: "linear-gradient(135deg,#0b6f78,#13a0a9)" }}
               >
                 {$t("HireAspNetInnovation__t6", "Start a project")}
@@ -173,7 +173,7 @@ export default function HireAspNetInnovation() {
               </Link>
               <Link
                 href={$t("HireAspNetInnovation__t7", "/contact")}
-                className="group inline-flex items-center gap-3 rounded-xl border border-[#0d8a91]/45 bg-white px-5 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.04em] sm:px-6 sm:py-4 sm:text-[16px] sm:tracking-[0.06em] transition-colors hover:border-[#0d8a91] hover:bg-[#f0fbfb]"
+                className="group inline-flex items-center gap-3 rounded-xl border border-[#0d8a91]/45 bg-white px-5 py-3.5 text-[15.5px] font-bold uppercase tracking-[0.04em] sm:px-6 sm:py-4 sm:text-[16px] sm:tracking-[0.06em] transition-colors hover:border-[#0d8a91] hover:bg-[#f0fbfb]"
                 style={{ color: NAVY }}
               >
                 {$t("HireAspNetInnovation__t8", "Talk to an expert")}
@@ -186,7 +186,7 @@ export default function HireAspNetInnovation() {
                 return (
                   <li key={i} className="flex flex-col items-center gap-2 px-1.5 text-center sm:flex-row sm:gap-3 sm:px-5 sm:text-left sm:first:pl-0">
                     <Icon className="h-8 w-8 shrink-0" strokeWidth={1.5} style={{ color: TEAL }} />
-                    <span className="max-w-[110px] text-[11px] font-bold uppercase leading-tight tracking-[0.03em] sm:text-[15px] sm:tracking-[0.06em]" style={{ color: NAVY }}>{f.label}</span>
+                    <span className="max-w-[110px] text-[14px] font-bold uppercase leading-tight tracking-[0.03em] sm:text-[15px] sm:tracking-[0.06em]" style={{ color: NAVY }}>{f.label}</span>
                   </li>
                 );
               })}
@@ -222,7 +222,7 @@ export default function HireAspNetInnovation() {
                 </span>
                 <span className="flex min-w-0 flex-1 items-baseline gap-3 sm:block">
                   <span className="font-heading block w-[64px] shrink-0 text-[19px] font-bold leading-none sm:w-auto sm:text-h4" style={{ color: TEAL }}>{s.value}</span>
-                  <span className="block text-[13px] leading-snug text-slate-600 sm:mt-1.5 sm:max-w-[110px] sm:text-[length:calc(var(--fs-caption)+3px)]">{s.label}</span>
+                  <span className="block text-[16px] leading-snug text-slate-600 sm:mt-1.5 sm:max-w-[110px] sm:text-[length:calc(var(--fs-caption)+3px)]">{s.label}</span>
                 </span>
               </li>
             );
@@ -235,7 +235,7 @@ export default function HireAspNetInnovation() {
             <i aria-hidden className="hidden h-px w-24 bg-slate-300 sm:block lg:w-40" />
             <Link
               href={$t("HireAspNetInnovation__t12", "#aspnet-contact")}
-              className="group inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.08em] sm:text-[15px] sm:tracking-[0.14em]"
+              className="group inline-flex items-center gap-3 text-[15px] font-bold uppercase tracking-[0.08em] sm:text-[15px] sm:tracking-[0.14em]"
               style={{ color: TEAL }}
             >
               {$t("HireAspNetInnovation__t13", "Let's build something amazing together")}

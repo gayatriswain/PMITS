@@ -143,7 +143,7 @@ export default function AnimationGraphicDesignHero() {
             
             {/* Tag Badge with Underline */}
             <div className="mb-4 sm:mb-5">
-              <span className="text-[11px] sm:text-[12px] font-black tracking-[0.22em] text-[#0d9488] uppercase block">
+              <span className="text-[14px] sm:text-[15px] font-black tracking-[0.22em] text-[#0d9488] uppercase block">
                 {html($t("AnimationGraphicDesignHero__t7", "ANIMATION & GRAPHIC DESIGN"))}</span>
               <div className="w-10 h-[3px] bg-[#0d9488] rounded-full mt-2" />
             </div>
@@ -182,9 +182,9 @@ export default function AnimationGraphicDesignHero() {
               <div className="flex flex-col items-start gap-2">
                 <VideoSparkleIcon />
                 <div>
-                  <h3 className="font-bold text-slate-800 text-[13px] sm:text-[13.5px] leading-tight mb-1">
+                  <h3 className="font-bold text-slate-800 text-[16px] sm:text-[16.5px] leading-tight mb-1">
                     {html($t("AnimationGraphicDesignHero__t17", "Engaging Animations"))}</h3>
-                  <p className="text-slate-500 text-[11px] sm:text-[11.5px] leading-snug">
+                  <p className="text-slate-500 text-[14px] sm:text-[14.5px] leading-snug">
                     {rich($t("AnimationGraphicDesignHero__t18", "2D, 3D & motion graphics that tell your story."))}</p>
                 </div>
               </div>
@@ -193,9 +193,9 @@ export default function AnimationGraphicDesignHero() {
               <div className="flex flex-col items-start gap-2">
                 <PenToolIcon />
                 <div>
-                  <h3 className="font-bold text-slate-800 text-[13px] sm:text-[13.5px] leading-tight mb-1">
+                  <h3 className="font-bold text-slate-800 text-[16px] sm:text-[16.5px] leading-tight mb-1">
                     {html($t("AnimationGraphicDesignHero__t19", "Creative Designs"))}</h3>
-                  <p className="text-slate-500 text-[11px] sm:text-[11.5px] leading-snug">
+                  <p className="text-slate-500 text-[14px] sm:text-[14.5px] leading-snug">
                     {rich($t("AnimationGraphicDesignHero__t20", "Eye-catching visuals that build your brand."))}</p>
                 </div>
               </div>
@@ -204,9 +204,9 @@ export default function AnimationGraphicDesignHero() {
               <div className="flex flex-col items-start gap-2">
                 <ClockDeliveryIcon />
                 <div>
-                  <h3 className="font-bold text-slate-800 text-[13px] sm:text-[13.5px] leading-tight mb-1">
+                  <h3 className="font-bold text-slate-800 text-[16px] sm:text-[16.5px] leading-tight mb-1">
                     {html($t("AnimationGraphicDesignHero__t21", "On-Time Delivery"))}</h3>
-                  <p className="text-slate-500 text-[11px] sm:text-[11.5px] leading-snug">
+                  <p className="text-slate-500 text-[14px] sm:text-[14.5px] leading-snug">
                     {rich($t("AnimationGraphicDesignHero__t22", "High-quality deliverables on time, every time."))}</p>
                 </div>
               </div>
@@ -215,9 +215,9 @@ export default function AnimationGraphicDesignHero() {
               <div className="flex flex-col items-start gap-2">
                 <TargetBrandIcon />
                 <div>
-                  <h3 className="font-bold text-slate-800 text-[13px] sm:text-[13.5px] leading-tight mb-1">
+                  <h3 className="font-bold text-slate-800 text-[16px] sm:text-[16.5px] leading-tight mb-1">
                     {html($t("AnimationGraphicDesignHero__t23", "Brand Focused"))}</h3>
-                  <p className="text-slate-500 text-[11px] sm:text-[11.5px] leading-snug">
+                  <p className="text-slate-500 text-[14px] sm:text-[14.5px] leading-snug">
                     {rich($t("AnimationGraphicDesignHero__t24", "Designs that connect and convert."))}</p>
                 </div>
               </div>
@@ -259,7 +259,7 @@ export default function AnimationGraphicDesignHero() {
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute top-[10%] left-[2%] sm:left-[5%] lg:left-[4%] bg-white rounded-2xl p-3 sm:p-4 shadow-[0_12px_32px_-6px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between w-[115px] sm:w-[142px] z-20 pointer-events-none"
               >
-                <div className="text-slate-800 font-bold text-xs sm:text-[13px] leading-tight">{rich($t("AnimationGraphicDesignHero__t27m", "Smooth<br>Animation"))}</div>
+                <div className="text-slate-800 font-bold text-xs sm:text-[16px] leading-tight">{rich($t("AnimationGraphicDesignHero__t27m", "Smooth<br>Animation"))}</div>
                 <div className="mt-2.5 w-full">
                   <svg viewBox="0 0 64 20" fill="none" className="w-full h-auto">
                     <path
@@ -278,7 +278,7 @@ export default function AnimationGraphicDesignHero() {
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
                 className="absolute top-[32%] right-[2%] sm:right-[4%] lg:right-[3%] bg-white rounded-2xl p-3 sm:p-4 shadow-[0_12px_32px_-6px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between w-[120px] sm:w-[152px] z-20 pointer-events-none"
               >
-                <div className="text-slate-800 font-bold text-xs sm:text-[13px] leading-tight mb-2">{rich($t("AnimationGraphicDesignHero__t29m", "Creative<br>Designs"))}</div>
+                <div className="text-slate-800 font-bold text-xs sm:text-[16px] leading-tight mb-2">{rich($t("AnimationGraphicDesignHero__t29m", "Creative<br>Designs"))}</div>
                 <div className="w-full h-9 sm:h-11 flex items-center justify-center">
                   <svg viewBox="0 0 64 48" fill="none" className="w-full h-full">
                     {/* Horizontal handle guide line */}

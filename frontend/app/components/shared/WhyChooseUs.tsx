@@ -180,7 +180,7 @@ export default function WhyChooseUs() {
                     <StatValue value={stat.value} />
                   </p>
                   <p className="text-caption font-medium text-slate-600">{stat.label}</p>
-                  <p className="text-[11px] text-slate-400">{stat.sub}</p>
+                  <p className="text-[14px] text-slate-400">{stat.sub}</p>
                 </div>
               </div>
             ))}

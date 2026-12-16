@@ -183,7 +183,7 @@ export default function MagentoHero() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActive(i)}
-                  className={`relative flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-[13px] leading-snug transition-colors sm:text-sm lg:justify-center ${
+                  className={`relative flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-[16px] leading-snug transition-colors sm:text-sm lg:justify-center ${
                     i > 0 ? "lg:border-l lg:border-slate-200/80 lg:rounded-none" : ""
                   } ${i === needs.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}
                 >
@@ -331,23 +331,23 @@ export default function MagentoHero() {
             {features.map((f, i) => (
               <div
                 key={flatLine(f.title)}
-                className={`xl:absolute xl:w-[19.52%] xl:-translate-y-1/2 ${f.side === "l" ? "xl:left-0" : "xl:right-0"} ${f.row === 0 ? "xl:top-[23%]" : "xl:top-[64%]"}`}
+                className={`xl:absolute xl:w-[20.9%] xl:-translate-y-1/2 ${f.side === "l" ? "xl:-left-[1.4%]" : "xl:-right-[1.4%]"} ${f.row === 0 ? "xl:top-[23%]" : "xl:top-[64%]"}`}
               >
                 <motion.div
                   initial={{ opacity: 0, x: f.side === "l" ? -40 : 40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.8, delay: 1.1 + i * 0.12, ease }}
                   whileHover={{ y: -4 }}
-                  className="group relative flex items-center gap-4 rounded-2xl border border-white bg-white/90 px-5 py-5 shadow-[0_18px_40px_-24px_rgba(12,30,61,0.45)] backdrop-blur transition-shadow hover:shadow-[0_24px_46px_-22px_rgba(13,148,136,0.5)] xl:px-6 xl:py-6"
+                  className="group relative flex items-center gap-4 rounded-2xl border border-white bg-white/90 px-5 py-5 xl:min-h-[122px] shadow-[0_18px_40px_-24px_rgba(12,30,61,0.45)] backdrop-blur transition-shadow hover:shadow-[0_24px_46px_-22px_rgba(13,148,136,0.5)] xl:px-6 xl:py-6"
                 >
                   <span className="shrink-0 text-[#0d9488] transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                     <Icon name={f.icon} pick={f.Icon} className="h-10 w-10 xl:h-11 xl:w-11" />
                   </span>
                   <span>
-                    <span className="block text-[13px] font-bold uppercase leading-tight tracking-wide text-[#0c1e3d] xl:text-sm">
+                    <span className="block text-[13px] font-bold uppercase leading-tight tracking-wide text-[#0c1e3d] xl:text-[14px]">
                       <Lines text={f.title} />
                     </span>
-                    <span className="mt-1.5 block text-xs leading-snug text-slate-500 xl:text-[13px]">
+                    <span className="mt-1.5 block text-[13px] leading-snug text-slate-500 xl:text-[14px]">
                       <Lines text={f.text} />
                     </span>
                   </span>
@@ -363,13 +363,13 @@ export default function MagentoHero() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="mx-auto mt-8 flex max-w-[860px] flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-slate-200/70 pt-6 text-sm text-slate-600"
+          className="mx-auto mt-8 grid max-w-[1000px] grid-cols-1 justify-items-center gap-y-3 border-t border-slate-200/70 pt-6 text-[15px] text-slate-600 sm:grid-cols-2 sm:gap-x-8 lg:flex lg:flex-nowrap lg:items-center lg:justify-center lg:gap-x-6"
         >
           {trust.map((t, i) => (
             <motion.li
               key={t}
               variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { delay: 0.2 + i * 0.1 } } }}
-              className={`flex items-center gap-2 ${i > 0 ? "sm:border-l sm:border-slate-200 sm:pl-6" : ""}`}
+              className={`flex items-center gap-2 whitespace-nowrap ${i > 0 ? "lg:border-l lg:border-slate-200 lg:pl-6" : ""}`}
             >
               <CmsIcon k="MagentoHero__i3" icon={CircleCheck} className="h-5 w-5 text-[#0d9488]"><Icon name="check" className="h-5 w-5 text-[#0d9488]" /></CmsIcon>
               {t}

@@ -5,7 +5,8 @@ import { submitEnquiry, goToThankYou } from "@/lib/forms";
 import Honeypot from "@/components/cms/Honeypot";
 import { motion } from "framer-motion";
 import Container from "../shared/Container";
-import { useCmsData, useCmsText } from "@/components/cms/SectionContent";
+import TrustedBar from "../shared/TrustedBar";
+import { useCmsText } from "@/components/cms/SectionContent";
 import { html, rich } from "@/components/cms/rich";
 
 /* =========================================================================
@@ -35,73 +36,11 @@ const FIELD_ICONS = {
 } as const;
 
 /* =========================================================================
-   TRUSTED-BY LOGOS (simple marks drawn in code)
-   ========================================================================= */
-
-const NAVY = "#0b2447";
-
-function LogoMark({ type }: { type: "hexG" | "cube" | "plus" | "hex" | "f" | "bars" }) {
-  const common = { viewBox: "0 0 24 24", className: "w-7 h-7 flex-shrink-0" };
-  switch (type) {
-    case "hexG":
-      return (
-        <svg {...common}>
-          <path d="M12 2 21 7v10l-9 5-9-5V7Z" fill={NAVY} />
-          <path d="M15.5 10.2a4 4 0 1 0 .3 3.8H12" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-        </svg>
-      );
-    case "cube":
-      return (
-        <svg {...common}>
-          <path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#1e3a8a" />
-          <path d="M3 7.5 12 12.5v9L3 16.5Z" fill={NAVY} />
-          <path d="M21 7.5v9l-9 5v-9Z" fill="#142a5c" />
-        </svg>
-      );
-    case "plus":
-      return (
-        <svg {...common}>
-          <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" fill={NAVY} stroke={NAVY} strokeWidth="1.5" strokeLinejoin="round" />
-          <circle cx="12" cy="12" r="2.3" fill="#fff" />
-        </svg>
-      );
-    case "hex":
-      return (
-        <svg {...common}>
-          <path d="M12 2 21 7v10l-9 5-9-5V7Z" fill={NAVY} />
-          <path d="M8 13l4-6 4 6-4 4Z" fill="#fff" />
-        </svg>
-      );
-    case "f":
-      return (
-        <svg {...common}>
-          <path d="M5 4h14v4.2h-9V11h7v4h-7v5H5Z" fill={NAVY} />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...common}>
-          <path d="M3 21V10h5.5v11M9.5 21V3H15v18M16 21v-8h5v8" fill={NAVY} />
-        </svg>
-      );
-  }
-}
-
-const logos__cms = [
-  { name: "Greenwoods", sub: "REALTY", type: "hexG" as const },
-  { name: "Eduspark", sub: "LEARNING", type: "cube" as const },
-  { name: "CarePlus", sub: "HEALTHCARE", type: "plus" as const },
-  { name: "SwiftLogix", sub: "LOGISTICS", type: "hex" as const },
-  { name: "FinEdge", sub: "SOLUTIONS", type: "f" as const },
-  { name: "BuildWell", sub: "INDUSTRIES", type: "bars" as const },
-];
-
-/* =========================================================================
    FORM
    ========================================================================= */
 
 const inputBase =
-  "w-full rounded-xl bg-white border border-slate-200/90 text-[13px] text-[#0b2447] placeholder:text-slate-500 shadow-[0_2px_8px_-4px_rgba(15,35,51,0.12)] focus:outline-none focus:border-[#0f8a83] focus:ring-2 focus:ring-[#0f8a83]/15 transition";
+  "w-full rounded-xl bg-white border border-slate-200/90 text-[16px] text-[#0b2447] placeholder:text-slate-500 shadow-[0_2px_8px_-4px_rgba(15,35,51,0.12)] focus:outline-none focus:border-[#0f8a83] focus:ring-2 focus:ring-[#0f8a83]/15 transition";
 
 function Field({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
@@ -198,7 +137,7 @@ function ConsultationForm() {
       <button
         type="submit"
         disabled={sending}
-        className="group mt-5 w-full h-[52px] rounded-full bg-[linear-gradient(90deg,#0b6b70_0%,#12a39c_100%)] text-white text-[13.5px] sm:text-[15px] font-semibold shadow-[0_14px_30px_-12px_rgba(15,138,131,0.7)] flex items-center justify-between pl-3 sm:pl-8 pr-2 hover:brightness-105 transition disabled:opacity-70 cursor-pointer"
+        className="group mt-5 w-full h-[52px] rounded-full bg-[linear-gradient(90deg,#0b6b70_0%,#12a39c_100%)] text-white text-[16.5px] sm:text-[15px] font-semibold shadow-[0_14px_30px_-12px_rgba(15,138,131,0.7)] flex items-center justify-between pl-3 sm:pl-8 pr-2 hover:brightness-105 transition disabled:opacity-70 cursor-pointer"
       >
         <span className="flex-1 text-center">{sending ? $t("CustomCrmStartJourney__t9", "Sending...") : $t("CustomCrmStartJourney__t10", "Get My Free CRM Consultation")}</span>
         <span className="w-10 h-10 rounded-full bg-white text-[#0f8a83] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
@@ -206,7 +145,7 @@ function ConsultationForm() {
         </span>
       </button>
 
-      <ul className="mt-5 flex flex-wrap items-center justify-center gap-y-2 text-[12px] text-slate-600">
+      <ul className="mt-5 flex flex-wrap items-center justify-center gap-y-2 text-[15px] text-slate-600">
         {[$t("CustomCrmStartJourney__t11", "Free Consultation"), $t("CustomCrmStartJourney__t12", "No Obligation"), $t("CustomCrmStartJourney__t13", "Expert Guidance")].map((t, i) => (
           <li key={t} className={`flex items-center gap-2 px-5 ${i > 0 ? "sm:border-l border-slate-200" : ""}`}>
             <span className="w-[18px] h-[18px] rounded-full border border-[#0f8a83] text-[#0f8a83] flex items-center justify-center">
@@ -228,7 +167,6 @@ const dots = "bg-[radial-gradient(circle,#8fd0cb_1.2px,transparent_1.6px)] [back
 
 export default function CustomCrmStartJourney() {
   const $t = useCmsText();
-  const logos = useCmsData("CustomCrmStartJourney__logos", logos__cms);
   return (
     <section id="contact" className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#f3f8fa_0%,#fbfdfd_100%)] pt-4 sm:pt-5 pb-12 sm:pb-14 font-sans scroll-mt-20">
       {/* Dotted decoration */}
@@ -269,21 +207,9 @@ export default function CustomCrmStartJourney() {
               </div>
             </div>
 
-            {/* Trusted by */}
-            <div className="relative border-t border-slate-100 bg-[#fafcfd] px-4 py-7 sm:px-10">
-              <p className="text-caption text-center font-bold tracking-[0.16em] text-[#0f8a83] uppercase">
-                {rich($t("CustomCrmStartJourney__t17", "Trusted by businesses that grow with us"))}</p>
-              <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-5">
-                {logos.map((l) => (
-                  <div key={l.name} className="flex items-center gap-2.5 text-[#0b2447]">
-                    <LogoMark type={l.type} />
-                    <div className="leading-none">
-                      <div className="text-[17px] font-extrabold tracking-tight">{l.name}</div>
-                      <div className="mt-1 text-[8.5px] font-semibold tracking-[0.2em] text-slate-500">{l.sub}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            {/* Trusted by: the shared client-logo bar */}
+            <div className="border-t border-slate-100 bg-[#fafcfd] p-4 sm:p-6">
+              <TrustedBar />
             </div>
           </motion.div>
 

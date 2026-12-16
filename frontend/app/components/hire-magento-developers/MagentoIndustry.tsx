@@ -48,7 +48,7 @@ function Badges({ className = "" }: { className?: string }) {
           className={`group flex items-center justify-center gap-3 ${i > 0 ? "sm:border-l sm:border-slate-300/70" : ""}`}
         >
           <Icon name={b.icon} pick={b.Icon} className="h-7 w-7 text-[#0c1e3d] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0d9488]" />
-          <span className="text-[13px] leading-tight text-[#0c1e3d]">
+          <span className="text-[16px] leading-tight text-[#0c1e3d]">
             <Lines text={b.label} />
           </span>
         </motion.li>
@@ -77,7 +77,7 @@ function Chip({ c, i, mx, my, reduce }: { c: (typeof chips__cms)[number]; i: num
           <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${c.tint}`}>
             <Icon name={c.icon} pick={c.Icon} className="h-5 w-5" />
           </span>
-          <span className="text-[12.5px] font-medium leading-snug text-[#0c1e3d]">
+          <span className="text-[15.5px] font-medium leading-snug text-[#0c1e3d]">
             <Lines text={c.text} />
           </span>
         </motion.div>
@@ -212,7 +212,7 @@ export default function MagentoIndustry() {
                     <span className={`flex h-12 w-12 items-center justify-center rounded-full ${it.tint} ${it.color} transition-transform duration-300 ${on ? "scale-110" : ""}`}>
                       <Icon name={it.icon} pick={it.Icon} className="h-6 w-6" />
                     </span>
-                    <span className="mt-2 min-h-[32px] text-[12px] font-medium leading-tight text-[#0c1e3d]">
+                    <span className="mt-2 min-h-[32px] text-[15px] font-medium leading-tight text-[#0c1e3d]">
                       <Lines text={it.label} />
                     </span>
                     <span className={`absolute bottom-1 right-2 text-xl font-bold transition-colors ${on ? "text-[#0d9488]/30" : "text-slate-200"}`}>{html($t("MagentoIndustry__t9", "0"))}{i + 1}</span>

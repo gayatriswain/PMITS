@@ -125,7 +125,7 @@ function IntroVisual() {
             {rich($t("WooIntro__t3", "Built For"))}<br />
             {rich($t("WooIntro__t4", "Performance"))}</p>
           <div className="mt-2 flex items-end justify-between gap-2">
-            <p className="text-[10px] leading-snug text-slate-500">{rich($t("WooIntro__t5m", "High speed. Better<br>experience. More sales."))}</p>
+            <p className="text-[14px] leading-snug text-slate-500">{rich($t("WooIntro__t5m", "High speed. Better<br>experience. More sales."))}</p>
             <CmsIcon k="WooIntro__cardTrendIcon" icon={TrendingUp} className="h-[16px] w-[16px]" color="#0d9488"><TrendIcon size={16} /></CmsIcon>
           </div>
         </motion.div>
@@ -138,7 +138,7 @@ function IntroVisual() {
           transition={{ duration: 0.7, ease: EASE, delay: 0.6 }}
           className="absolute left-[340px] top-[322px] w-[220px] rounded-2xl border border-slate-100 bg-white px-4 py-3.5 shadow-[0_25px_45px_-18px_rgba(15,40,60,0.45)]"
         >
-          <p className="text-[11px] font-medium text-slate-500">{rich($t("WooIntro__t7", "Sales This Month"))}</p>
+          <p className="text-[14px] font-medium text-slate-500">{rich($t("WooIntro__t7", "Sales This Month"))}</p>
           <div className="mt-1 flex items-end justify-between">
             <div>
               <p className="text-body font-extrabold" style={{ color: NAVY }}>{rich($t("WooIntro__t8", "$48,750"))}</p>
@@ -181,7 +181,7 @@ export default function WooIntro() {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <span
-              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50/70 py-1 pl-1 pr-3.5 text-[11px] font-bold tracking-[0.08em] uppercase"
+              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50/70 py-1 pl-1 pr-3.5 text-[14px] font-bold tracking-[0.08em] uppercase"
               style={{ color: DEEP_TEAL }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white border border-teal-100">
@@ -202,7 +202,7 @@ export default function WooIntro() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href={$t("WooIntro__t18", "/contact")}
-                className="group inline-flex items-center gap-4 rounded-full py-2 pl-2 pr-7 text-[13.5px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_15px_30px_-12px_rgba(13,148,136,0.7)] transition hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-4 rounded-full py-2 pl-2 pr-7 text-[16.5px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_15px_30px_-12px_rgba(13,148,136,0.7)] transition hover:-translate-y-0.5"
                 style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">

@@ -104,7 +104,7 @@ export function Pill({ children, className = "", dark = false }: { children: Rea
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease }}
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] sm:text-xs ${
+      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[14px] font-semibold uppercase tracking-[0.14em] sm:text-xs ${
         dark ? "border-white/15 bg-white/5 text-teal-200" : "border-teal-100 bg-teal-50/70 text-[#0f766e]"
       } ${className}`}
     >
@@ -351,7 +351,7 @@ export function ClientWordmarks({ className = "" }: { className?: string }) {
           >
             {m.big}
           </span>
-          <span className="mt-1 text-[7.5px] font-medium tracking-[0.35em] sm:text-[8px] 2xl:text-[10px]">{m.small}</span>
+          <span className="mt-1 text-[14px] font-medium tracking-[0.35em] sm:text-[14px] 2xl:text-[14px]">{m.small}</span>
         </div>
       ))}
       <div className="flex items-center gap-2 px-5 sm:px-8 lg:px-10">

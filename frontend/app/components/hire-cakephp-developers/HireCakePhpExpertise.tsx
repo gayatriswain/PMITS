@@ -225,7 +225,7 @@ export default function HireCakePhpExpertise() {
       <Container className="relative max-w-[1240px]">
         {/* heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.24em]" style={{ color: RED }}>
+          <span className="inline-flex items-center gap-2 text-[17px] font-bold uppercase tracking-[0.24em]" style={{ color: RED }}>
             <i aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
             {html($t("HireCakePhpExpertise__t1", "CakePHP Expertise"))}</span>
           <h2 className="text-h2 mt-4 font-serif font-bold tracking-tight text-[#0f1a2e]">{rich($t("HireCakePhpExpertise__t2m", "More than Developers.<br><span class=\"text-[#d92b32]\">A Complete CakePHP Partner.</span>"))}</h2>
@@ -248,7 +248,7 @@ export default function HireCakePhpExpertise() {
                 <ArtIcon icon={c.Icon} art={c.icon} className="h-7 w-7" />
               </span>
               <h3 className="mt-4 text-[17px] leading-[1.45] font-bold text-[#0f1a2e]">{c.title}</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-slate-500">{c.text}</p>
+              <p className="mt-2 text-[17.5px] leading-relaxed text-slate-500">{c.text}</p>
             </motion.li>
           ))}
         </ul>
@@ -270,7 +270,7 @@ export default function HireCakePhpExpertise() {
                     <CountUp value={s.value} suffix={s.suffix} />
                   </p>
                   <p className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-2 font-bold text-[#0f1a2e]">{s.title}</p>
-                  <p className="mt-1 max-w-[150px] text-[13.5px] leading-snug text-slate-500">{s.text}</p>
+                  <p className="mt-1 max-w-[150px] text-[16.5px] leading-snug text-slate-500">{s.text}</p>
                 </li>
               ))}
             </ul>

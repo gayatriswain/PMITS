@@ -206,7 +206,7 @@ export default function AiSeoRankEverywhere({ trustedSlot }: { trustedSlot?: Rea
                     setTab(i);
                     setAuto(false);
                   }}
-                  className={`relative flex shrink-0 items-center gap-2 px-3 py-3 text-[13px] font-medium transition-colors sm:px-4 sm:text-sm ${
+                  className={`relative flex shrink-0 items-center gap-2 px-3 py-3 text-[16px] font-medium transition-colors sm:px-4 sm:text-sm ${
                     tab === i ? "text-[#0b1b33]" : "text-slate-500 hover:text-slate-800"
                   }`}
                 >

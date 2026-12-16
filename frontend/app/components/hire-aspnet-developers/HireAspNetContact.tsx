@@ -107,7 +107,7 @@ function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="group mt-1 flex items-center justify-center gap-3 rounded-lg px-4 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.04em] sm:px-5 sm:py-4 sm:text-[16px] sm:tracking-[0.08em] text-white shadow-[0_16px_30px_-16px_rgba(13,95,110,0.9)] transition-opacity hover:opacity-95 disabled:opacity-70"
+        className="group mt-1 flex items-center justify-center gap-3 rounded-lg px-4 py-3.5 text-[15.5px] font-bold uppercase tracking-[0.04em] sm:px-5 sm:py-4 sm:text-[16px] sm:tracking-[0.08em] text-white shadow-[0_16px_30px_-16px_rgba(13,95,110,0.9)] transition-opacity hover:opacity-95 disabled:opacity-70"
         style={{ backgroundImage: "linear-gradient(90deg,#0b4a5c,#0d8a91)" }}
       >
         {sending ? $t("HireAspNetContact__t8", "Sending…") : $t("HireAspNetContact__t9", "Get a free consultation")}
@@ -160,7 +160,7 @@ export default function HireAspNetContact() {
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl sm:h-14 sm:w-14 bg-white shadow-[0_12px_24px_-14px_rgba(13,27,62,0.4)] ring-1 ring-slate-100 transition-transform duration-300 group-hover:-translate-y-1" style={{ color: TEAL }}>
                       <Icon className="h-6 w-6" strokeWidth={1.7} />
                     </span>
-                    <span className="text-[14px] font-medium leading-tight text-slate-600 sm:mt-3 sm:text-[15px]">{pk.label}</span>
+                    <span className="text-[17px] font-medium leading-tight text-slate-600 sm:mt-3 sm:text-[15px]">{pk.label}</span>
                   </li>
                 );
               })}
@@ -228,7 +228,7 @@ export default function HireAspNetContact() {
               {rich($t("HireAspNetContact__t17", "Share your project details and our team will get back to you shortly."))}
             </p>
             <ContactForm />
-            <p className="mt-4 flex items-center justify-center gap-2 text-[14.5px] text-slate-500">
+            <p className="mt-4 flex items-center justify-center gap-2 text-[17.5px] text-slate-500">
               <CmsIcon k="HireAspNetContact__i11" icon={Lock} className="h-3.5 w-3.5" style={{ color: TEAL }} />
               {html($t("HireAspNetContact__t18", "We respect your privacy. Your information is safe."))}
             </p>
@@ -260,7 +260,7 @@ export default function HireAspNetContact() {
               </p>
               <Link
                 href={$t("HireAspNetContact__t27", "/contact")}
-                className="group mt-6 inline-flex items-center gap-4 rounded-lg border border-[#38c6cf]/60 sm:whitespace-nowrap px-5 py-3 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white sm:px-6 sm:py-3.5 sm:text-[16px] sm:tracking-[0.1em] transition-colors hover:bg-white/10"
+                className="group mt-6 inline-flex items-center gap-4 rounded-lg border border-[#38c6cf]/60 sm:whitespace-nowrap px-5 py-3 text-[15.5px] font-bold uppercase tracking-[0.06em] text-white sm:px-6 sm:py-3.5 sm:text-[16px] sm:tracking-[0.1em] transition-colors hover:bg-white/10"
               >
                 {$t("HireAspNetContact__t28", "Start your project")}
                 <CmsIcon k="HireAspNetContact__i12" icon={ArrowRight} className="h-5 w-5 transition-transform group-hover:translate-x-1" />

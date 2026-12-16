@@ -131,7 +131,7 @@ function ServiceChip({ service, delay, side }: { service: Service; delay: number
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#0f2340] transition-colors duration-300 group-hover:border-teal-200 group-hover:bg-teal-50 group-hover:text-[#0d9488]">
           {ICONS[service.icon] ?? ICONS.web}
         </span>
-        <span className="text-[15px] font-bold leading-snug lg:max-xl:text-[13.5px]" style={{ color: NAVY }}>
+        <span className="text-[15px] font-bold leading-snug lg:max-xl:text-[16.5px]" style={{ color: NAVY }}>
           {rich(service.title)}
         </span>
       </div>
@@ -249,7 +249,7 @@ export default function OurServicesHero() {
             {html($t("OurServicesHero__t1", "Our Services"))}
           </span>
 
-          <h1 className="mt-5 text-[32px] font-extrabold leading-[1.12] tracking-tight sm:text-[44px] lg:text-[54px]" style={{ color: NAVY }}>
+          <h1 className="text-h1 mt-5 font-extrabold tracking-tight" style={{ color: NAVY }}>
             {rich($t("OurServicesHero__t2m", "End-to-End Digital Solutions<br><span class=\"text-[#0d9488]\">for Modern Businesses</span>"))}
           </h1>
 

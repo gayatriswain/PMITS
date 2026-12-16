@@ -6,6 +6,7 @@ import Header from "./components/layout/Header";
 import PreviewBanner from "@/components/cms/PreviewBanner";
 import { getCollection, getMediaAlts, getNavigation, getSettings, type NavItem } from "@/lib/cms";
 import MediaAlts from "@/components/cms/MediaAlts";
+import { siteIndexable } from "@/lib/seo";
 import Footer from "./components/layout/Footer";
 import "./globals.css";
 
@@ -47,6 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: s?.defaultSeo?.title || name, template: s?.defaultSeo?.titleTemplate?.includes("%s") ? s.defaultSeo.titleTemplate : "%s" },
     description: s?.defaultSeo?.description || "Website development, SEO and digital marketing that help businesses grow.",
     applicationName: name,
+    robots: (await siteIndexable()) ? undefined : { index: false, follow: false },
     icons: s?.favicon ? { icon: s.favicon } : undefined,
   };
 }

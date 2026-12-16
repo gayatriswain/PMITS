@@ -188,7 +188,7 @@ export default function HireCakePhpHireOptions() {
           <motion.span
             variants={fadeUp}
             custom={0}
-            className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
+            className="inline-flex items-center gap-3 text-[17px] font-bold uppercase tracking-[0.24em]"
             style={{ color: RED }}
           >
             <i aria-hidden className="h-px w-8" style={{ background: RED, opacity: 0.5 }} />
@@ -252,7 +252,7 @@ export default function HireCakePhpHireOptions() {
                 >
                   {p.featured && (
                     <span
-                      className="absolute right-4 top-0 -translate-y-1/2 rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.14em] text-white shadow-md"
+                      className="absolute right-4 top-0 -translate-y-1/2 rounded-full px-3 py-1 text-[15px] font-bold uppercase tracking-[0.14em] text-white shadow-md"
                       style={{ background: RED }}
                     >
                       {html($t("HireCakePhpHireOptions__t7", "★ Most Popular"))}</span>
@@ -268,7 +268,7 @@ export default function HireCakePhpHireOptions() {
                     <div>
                       <h3 className="text-[16px] font-bold leading-tight text-[#0f1a2e]">{p.title}</h3>
                       <p
-                        className="mt-0.5 text-[12.5px] font-bold uppercase tracking-[0.14em]"
+                        className="mt-0.5 text-[15.5px] font-bold uppercase tracking-[0.14em]"
                         style={{ color: RED }}
                       >
                         {p.tag}
@@ -327,8 +327,8 @@ export default function HireCakePhpHireOptions() {
                       <ArtIcon icon={f.Icon} art={f.icon} className="h-5 w-5" />
                     </span>
                     <div>
-                      <h4 className="text-[14.5px] font-bold leading-tight text-[#0f1a2e]">{f.title}</h4>
-                      <p className="mt-0.5 text-[13.5px] leading-snug text-slate-500">{f.text}</p>
+                      <h4 className="text-[17.5px] font-bold leading-tight text-[#0f1a2e]">{f.title}</h4>
+                      <p className="mt-0.5 text-[16.5px] leading-snug text-slate-500">{f.text}</p>
                     </div>
                   </li>
                 ))}
@@ -340,11 +340,11 @@ export default function HireCakePhpHireOptions() {
               >
                 <h4 className="text-[15.5px] font-bold leading-snug text-[#0f1a2e]">
                   {html($t("HireCakePhpHireOptions__t9", "Need help choosing the right developer?"))}</h4>
-                <p className="mt-1 text-[13.5px] leading-snug text-slate-500">
+                <p className="mt-1 text-[16.5px] leading-snug text-slate-500">
                   {rich($t("HireCakePhpHireOptions__t10", "Our experts will help you find the perfect fit for your project."))}</p>
                 <Link
                   href={$t("HireCakePhpHireOptions__t11", "#contact")}
-                  className="group mt-2 inline-flex items-center gap-1.5 text-[14.5px] font-semibold"
+                  className="group mt-2 inline-flex items-center gap-1.5 text-[17.5px] font-semibold"
                   style={{ color: RED }}
                 >
                   {$t("HireCakePhpHireOptions__t12", "Get a Free Consultation")}<span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">

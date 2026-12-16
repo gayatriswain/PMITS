@@ -43,7 +43,7 @@ export default function WebHostingSecurity() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-1.5 text-[#0f766e] text-[11px] font-bold tracking-widest uppercase mb-4">
+            <div className="inline-flex items-center gap-1.5 text-[#0f766e] text-[14px] font-bold tracking-widest uppercase mb-4">
               {html($t("WebHostingSecurity__t1", "SECURITY YOU CAN TRUST "))}<CmsIcon k="WebHostingSecurity__i1" icon={ShieldCheck} size={14} />
             </div>
 
@@ -56,8 +56,8 @@ export default function WebHostingSecurity() {
             <div className="bg-white rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-slate-100 mb-4">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSecurity__t5", "Protection"))}</span>
-                  <span className="bg-[#10b981] text-white text-[10px] font-black px-2 py-0.5 rounded">{html($t("WebHostingSecurity__t6", "ON"))}</span>
+                  <span className="text-[16px] font-bold text-[#0f2923]">{html($t("WebHostingSecurity__t5", "Protection"))}</span>
+                  <span className="bg-[#10b981] text-white text-[14px] font-black px-2 py-0.5 rounded">{html($t("WebHostingSecurity__t6", "ON"))}</span>
                 </div>
                 <div className="w-11 h-6 bg-[#10b981] rounded-full relative shadow-inner cursor-pointer">
                   <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow"></div>
@@ -69,7 +69,7 @@ export default function WebHostingSecurity() {
                 </div>
                 <div>
                   <p className="text-small font-bold text-[#0f2923]">{rich($t("WebHostingSecurity__t7", "Your website is secure"))}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{rich($t("WebHostingSecurity__t8", "All protection layers are active"))}</p>
+                  <p className="text-[14px] text-slate-400 mt-0.5">{rich($t("WebHostingSecurity__t8", "All protection layers are active"))}</p>
                 </div>
               </div>
             </div>
@@ -223,7 +223,7 @@ export default function WebHostingSecurity() {
                 </div>
                 <div>
                   <p className="text-caption font-bold text-[#0f2923] leading-tight">{rich(c.title.replace(/<br\s*\/?>/gi, " "))}</p>
-                  <p className="text-[10px] text-slate-500 leading-snug mt-0.5">{rich(c.text)}</p>
+                  <p className="text-[14px] text-slate-500 leading-snug mt-0.5">{rich(c.text)}</p>
                 </div>
               </motion.div>
             ))}
@@ -243,7 +243,7 @@ export default function WebHostingSecurity() {
                   </div>
                   <div>
                     <p className="text-caption font-bold text-[#0f2923]">{rich(c.title)}</p>
-                    <p className="text-[11px] text-slate-500 leading-snug mt-1">{rich(c.text)}</p>
+                    <p className="text-[14px] text-slate-500 leading-snug mt-1">{rich(c.text)}</p>
                   </div>
                 </div>
               ))}
@@ -290,7 +290,7 @@ export default function WebHostingSecurity() {
                   </div>
                   <div>
                     <p className="text-caption font-bold text-[#0f2923]">{item.title}</p>
-                    <p className="text-[10px] text-slate-500 leading-tight whitespace-pre-line mt-0.5">{item.sub}</p>
+                    <p className="text-[14px] text-slate-500 leading-tight whitespace-pre-line mt-0.5">{item.sub}</p>
                   </div>
                 </div>
                 {i < arr.length - 1 && <div className="hidden sm:block w-px h-10 bg-slate-100"></div>}

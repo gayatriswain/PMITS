@@ -114,7 +114,7 @@ function Tile({ tile }: { tile: Tile }) {
       ) : (
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25" />
       )}
-      <span className="absolute left-3 bottom-3 rounded-full bg-white px-2 py-1 text-[12px] font-medium tracking-tight text-black">
+      <span className="absolute left-3 bottom-3 rounded-full bg-white px-2 py-1 text-[15px] font-medium tracking-tight text-black">
         {tile.views}
       </span>
     </div>
@@ -231,7 +231,7 @@ export default function SocialMediaMarketingContentGrid() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[11px] font-semibold text-slate-500 shadow-sm mb-6"
+            className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[14px] font-semibold text-slate-500 shadow-sm mb-6"
           >
             {html($t("SocialMediaMarketingContentGrid__t1", "UGC · Short-form · Creator marketing"))}</motion.span>
 
@@ -257,7 +257,7 @@ export default function SocialMediaMarketingContentGrid() {
           <motion.div variants={fadeUp} className="mt-8">
             <Link
               href={$t("SocialMediaMarketingContentGrid__t7", "/contact")}
-              className="group inline-flex items-center gap-3 rounded-full border border-slate-900 bg-white pl-2 pr-5 py-2 text-[13px] font-bold transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-3 rounded-full border border-slate-900 bg-white pl-2 pr-5 py-2 text-[16px] font-bold transition-transform hover:-translate-y-0.5"
               style={{ color: NAVY }}
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white transition-transform group-hover:rotate-45">
@@ -321,7 +321,7 @@ export default function SocialMediaMarketingContentGrid() {
                 <a
                   key={i}
                   href={p.href}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white pl-1.5 pr-3 py-1.5 text-[11px] font-semibold shadow-sm transition-colors hover:border-slate-300"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white pl-1.5 pr-3 py-1.5 text-[14px] font-semibold shadow-sm transition-colors hover:border-slate-300"
                   style={{ color: NAVY }}
                 >
                   <span

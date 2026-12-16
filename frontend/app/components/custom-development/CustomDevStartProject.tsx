@@ -310,7 +310,7 @@ function StartProjectForm() {
   }
 
   const fieldBase =
-    "w-full rounded-xl border bg-white px-4 text-[14px] text-slate-700 placeholder:text-slate-400 outline-none transition focus:ring-4";
+    "w-full rounded-xl border bg-white px-4 text-[17px] text-slate-700 placeholder:text-slate-400 outline-none transition focus:ring-4";
   const fieldState = (bad: boolean) =>
     bad ? "border-red-300 focus:border-red-400 focus:ring-red-100" : "border-slate-200 focus:border-teal-400 focus:ring-teal-100";
 
@@ -340,7 +340,7 @@ function StartProjectForm() {
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="mt-2 text-[13px] font-semibold underline underline-offset-4"
+            className="mt-2 text-[16px] font-semibold underline underline-offset-4"
             style={{ color: DEEP_TEAL }}
           >
             {html($t("CustomDevStartProject__t6", "Share another idea"))}</button>
@@ -355,7 +355,7 @@ function StartProjectForm() {
               <BulbIcon />
             </span>
             <div className="flex-1 min-w-0">
-              <label htmlFor="sp-idea" className="mb-2 block text-[14px] font-semibold" style={{ color: NAVY }}>
+              <label htmlFor="sp-idea" className="mb-2 block text-[17px] font-semibold" style={{ color: NAVY }}>
                 {html($t("CustomDevStartProject__t7", "What are you looking to build?"))}</label>
               <div className="relative">
                 <textarea
@@ -371,7 +371,7 @@ function StartProjectForm() {
                   aria-describedby="sp-idea-msg"
                   className={`${fieldBase} ${fieldState(touched.idea && !!ideaError)} resize-none py-3 pb-7`}
                 />
-                <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] text-slate-400">
+                <span className="pointer-events-none absolute bottom-2.5 right-3 text-[14px] text-slate-400">
                   {idea.length} / {IDEA_MAX}
                 </span>
               </div>
@@ -386,7 +386,7 @@ function StartProjectForm() {
               <MailIcon />
             </span>
             <div className="flex-1 min-w-0">
-              <label htmlFor="sp-email" className="mb-2 block text-[14px] font-semibold" style={{ color: NAVY }}>
+              <label htmlFor="sp-email" className="mb-2 block text-[17px] font-semibold" style={{ color: NAVY }}>
                 {html($t("CustomDevStartProject__t9", "Your Work Email"))}</label>
               <input
                 id="sp-email"
@@ -416,7 +416,7 @@ function StartProjectForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="group relative flex h-14 w-full items-center justify-center rounded-full pl-4 pr-14 sm:px-14 text-center leading-tight text-[14px] sm:text-[16px] font-semibold text-white shadow-[0_18px_35px_-15px_rgba(13,148,136,0.8)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
+            className="group relative flex h-14 w-full items-center justify-center rounded-full pl-4 pr-14 sm:px-14 text-center leading-tight text-[17px] sm:text-[16px] font-semibold text-white shadow-[0_18px_35px_-15px_rgba(13,148,136,0.8)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
             style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
           >
             {status === "submitting" ? (
@@ -431,7 +431,7 @@ function StartProjectForm() {
             </span>
           </button>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[15px] text-slate-500">
             <span className="flex items-center gap-1.5"><LockIcon /> {html($t("CustomDevStartProject__t12", "Free consultation"))}</span>
             <span className="h-1 w-1 rounded-full bg-teal-500" />
             <span>{html($t("CustomDevStartProject__t13", "No obligation"))}</span>
@@ -463,8 +463,8 @@ function ContactStrip() {
           <PhoneIcon />
         </span>
         <span>
-          <span className="block text-[14px] font-semibold" style={{ color: NAVY }}>{html($t("CustomDevStartProject__t16", "We're just a call away."))}</span>
-          <span className="block text-[12px] text-slate-500">{html($t("CustomDevStartProject__t17", "Mon - Sat (10 AM - 7 PM IST)"))}</span>
+          <span className="block text-[17px] font-semibold" style={{ color: NAVY }}>{html($t("CustomDevStartProject__t16", "We're just a call away."))}</span>
+          <span className="block text-[15px] text-slate-500">{html($t("CustomDevStartProject__t17", "Mon - Sat (10 AM - 7 PM IST)"))}</span>
           <span className="block text-[20px] font-bold" style={{ color: DEEP_TEAL }}>{$t("CustomDevStartProject__phone", "+91 98765 43210")}</span>
         </span>
       </a>
@@ -483,7 +483,7 @@ function ContactStrip() {
         className="group flex items-center gap-4 rounded-2xl border border-teal-200 bg-teal-50/40 px-5 py-3.5 transition hover:border-teal-400 hover:bg-teal-50 shrink-0"
       >
         <CalendarIcon />
-        <span>{rich($t("CustomDevStartProject__t21m", "<span class=\"block text-[15px] font-semibold text-[#0f5c56]\">Schedule a Call</span><span class=\"block text-[11.5px] text-slate-500\">Pick a time that works for you</span>"))}</span>
+        <span>{rich($t("CustomDevStartProject__t21m", "<span class=\"block text-[15px] font-semibold text-[#0f5c56]\">Schedule a Call</span><span class=\"block text-[14.5px] text-slate-500\">Pick a time that works for you</span>"))}</span>
         <span className="ml-2 transition-transform group-hover:translate-x-1"><ArrowIcon color={TEAL} /></span>
       </Link>
     </motion.div>
@@ -494,7 +494,7 @@ export default function CustomDevStartProject() {
   const $t = useCmsText();
   const FEATURES = useCmsData("CustomDevStartProject__FEATURES", FEATURES__cms);
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f8f8] via-white to-[#eef6f5] py-12 sm:py-16 lg:py-20">
+    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#f4f8f8] via-white to-[#eef6f5] py-10 sm:py-12 lg:py-14">
       {/* soft background waves */}
       <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full opacity-40" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden>
         {Array.from({ length: 12 }).map((_, i) => (
@@ -511,7 +511,7 @@ export default function CustomDevStartProject() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <span className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.1em] uppercase" style={{ color: DEEP_TEAL }}>
+            <span className="inline-flex items-center gap-2 text-[15px] font-bold tracking-[0.1em] uppercase" style={{ color: DEEP_TEAL }}>
               <span className="flex h-6 w-6 items-center justify-center rounded-full border border-teal-200 bg-teal-50">
                 <BoltIcon />
               </span>

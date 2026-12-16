@@ -324,23 +324,23 @@ export default function ShopifyStoreArchitecture() {
   return (
     <section className="relative w-full bg-[#fcfdfd] py-16 overflow-hidden border-t border-slate-100">
       <div className="max-w-[1600px] mx-auto px-4 md:px-8">
-        <div className="flex flex-col xl:flex-row items-center xl:items-start gap-8 xl:gap-12">
+        <div className="flex flex-col 2xl:flex-row items-center 2xl:items-start gap-8 2xl:gap-12">
           
           {/* Left Column */}
-          <div className="w-full xl:w-[320px] shrink-0 text-center xl:text-left pt-0 xl:pt-16">
-            <div className="flex items-center justify-center xl:justify-start gap-2 mb-4">
+          <div className="w-full 2xl:w-[320px] shrink-0 text-center 2xl:text-left pt-0 2xl:pt-16">
+            <div className="flex items-center justify-center 2xl:justify-start gap-2 mb-4">
               <span className="w-5 h-0.5" style={{ backgroundColor: TEAL }} />
-              <span className="text-[10px] font-extrabold tracking-widest text-[#0b3b35] uppercase">{html($t("ShopifyStoreArchitecture__t56", "Store Architecture"))}</span>
+              <span className="text-[14px] font-extrabold tracking-widest text-[#0b3b35] uppercase">{html($t("ShopifyStoreArchitecture__t56", "Store Architecture"))}</span>
             </div>
             
             <h2 className="text-[28px] md:text-[36px] xl:text-[46px] leading-[1.15] font-black mb-4" style={{ color: NAVY }}>{rich($t("ShopifyStoreArchitecture__t57m", "A Better Store Starts With <span class=\"text-[#0d9488]\">Better Structure.</span>"))}</h2>
             
-            <p className="text-small text-slate-600 font-medium mb-8 max-w-lg mx-auto xl:mx-0">
+            <p className="text-small text-slate-600 font-medium mb-8 max-w-lg mx-auto 2xl:mx-0">
               {rich($t("ShopifyStoreArchitecture__t59", "We design the entire shopping journey with purpose and conversion in mind. Every step is crafted to guide customers from discovery to purchase—seamlessly."))}</p>
             
             <Link
               href={$t("ShopifyStoreArchitecture__t60", "/contact")}
-              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-[14px] font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-[17px] font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("ShopifyStoreArchitecture__t61", "See How We Design Stores")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -350,7 +350,7 @@ export default function ShopifyStoreArchitecture() {
             </Link>
 
             {/* Feature Mini-cards */}
-            <div className="hidden xl:flex items-stretch mt-12">
+            <div className="hidden xl:flex justify-center 2xl:justify-start items-stretch mt-12">
               {[
                 { icon: <ChartUpIcon />, text: $t("ShopifyStoreArchitecture__t62", "Better Experience\nMore Conversions") },
                 { icon: <ShieldIcon />, text: $t("ShopifyStoreArchitecture__t63", "Built for Trust\nand Credibility") },
@@ -358,7 +358,7 @@ export default function ShopifyStoreArchitecture() {
               ].map((f, i) => (
                 <div key={i} className={`flex flex-col items-start gap-2 w-[115px] ${i > 0 ? "border-l border-[#dcedeb] pl-4 ml-4" : ""}`}>
                   <div className="text-[#0b3b35]">{f.icon}</div>
-                  <span className="text-[9px] font-bold text-[#132a43] leading-[1.4] whitespace-pre-line">{f.text}</span>
+                  <span className="text-[12px] font-bold text-[#132a43] leading-[1.4] whitespace-pre-line">{f.text}</span>
                 </div>
               ))}
             </div>
@@ -369,10 +369,10 @@ export default function ShopifyStoreArchitecture() {
             
             {/* Top Badge */}
             <div className="flex justify-center mb-8 w-full">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e6f4f1] border border-[#ccede5]">
+              <div className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-[#e6f4f1] border border-[#ccede5] text-center">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
-                <span className="text-[9px] font-black tracking-widest text-[#0b3b35] uppercase">{html($t("ShopifyStoreArchitecture__t65", "The Shopping Journey We Design"))}</span>
-                <span className="w-3 h-[1.5px] bg-[#0d9488] ml-1" />
+                <span className="text-[14px] font-black tracking-widest text-[#0b3b35] uppercase">{html($t("ShopifyStoreArchitecture__t65", "The Shopping Journey We Design"))}</span>
+                <span className="hidden sm:block w-3 h-[1.5px] bg-[#0d9488] ml-1" />
               </div>
             </div>
 
@@ -396,7 +396,7 @@ export default function ShopifyStoreArchitecture() {
                   >
                     <span className="flex scale-[0.68]">{step.icon}</span>
                   </span>
-                  <span className={`text-[10.5px] max-[374px]:text-[9px] leading-tight ${i === activeStep ? "font-bold text-[#0b3b35]" : "font-medium text-slate-500"}`}>
+                  <span className={`text-[12px] sm:text-[14px] tracking-tight sm:tracking-normal leading-tight ${i === activeStep ? "font-bold text-[#0b3b35]" : "font-medium text-slate-500"}`}>
                     {step.title}
                   </span>
                 </button>
@@ -406,17 +406,17 @@ export default function ShopifyStoreArchitecture() {
             <div
               ref={trackRef}
               onScroll={onTrackScroll}
-              className="flex items-start lg:justify-center xl:justify-start gap-4 lg:gap-5 relative z-10 w-full max-w-[1100px] max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory max-lg:pt-2 max-lg:pb-2 max-sm:px-[calc(50%-125px)] sm:max-lg:px-[calc(50%-100px)] max-lg:[scrollbar-width:none]"
+              className="flex items-start lg:justify-center 2xl:justify-start gap-4 lg:gap-3 xl:gap-5 relative z-10 w-full max-w-[1180px] 2xl:max-w-[1100px] mx-auto 2xl:mx-0 max-lg:overflow-x-auto max-lg:snap-x max-lg:snap-mandatory max-lg:pt-2 max-lg:pb-2 max-sm:px-[calc(50%-125px)] sm:max-lg:px-[calc(50%-100px)] max-lg:[scrollbar-width:none]"
             >
               {STEPS.map((step, index) => (
-                <div key={step.id} className="relative flex flex-col items-center w-[200px] xl:w-[220px] shrink-0 max-lg:snap-center max-sm:[zoom:1.25]">
+                <div key={step.id} className="relative flex flex-col items-center w-[200px] lg:w-[180px] xl:w-[220px] 2xl:w-[205px] shrink-0 max-lg:snap-center max-sm:[zoom:1.25]">
                   
                   {/* Connectors (Top) */}
 
                   {/* Step Number & Connector Line */}
                   <div className="flex flex-col items-center mb-1.5 z-20 relative max-lg:hidden">
                     <div className="w-7 h-7 rounded-full bg-white border border-[#75ae9c] flex items-center justify-center shadow-sm z-10">
-                      <span className="text-[10px] font-black text-[#0a302a]">{step.id}</span>
+                      <span className="text-[14px] font-black text-[#0a302a]">{step.id}</span>
                     </div>
                     <div className="w-[1.5px] h-2 bg-[#75ae9c] -mt-0.5" />
                   </div>
@@ -427,8 +427,8 @@ export default function ShopifyStoreArchitecture() {
                   </div>
 
                   {/* Step Title & Desc */}
-                  <h4 className="text-[13px] font-bold text-[#0b3b35] mb-1">{step.title}</h4>
-                  <p className="text-[10px] text-slate-500 font-medium text-center whitespace-pre-line leading-snug mb-6">
+                  <h4 className="text-[16px] font-bold text-[#0b3b35] mb-1">{step.title}</h4>
+                  <p className="text-[14px] text-slate-500 font-medium text-center whitespace-pre-line leading-snug mb-6">
                     {step.desc}
                   </p>
 
@@ -480,7 +480,7 @@ export default function ShopifyStoreArchitecture() {
                </div>
                <div>
                  <p className="text-[26px] font-black text-[#0b3b35] leading-none mb-1">{rich($t("ShopifyStoreArchitecture__t68", "2.5x"))}</p>
-                 <p className="text-[9px] font-bold text-[#0f2333] leading-snug">{rich($t("ShopifyStoreArchitecture__t69m", "Higher Conversion<br>with Better Structure"))}</p>
+                 <p className="text-[14px] font-bold text-[#0f2333] leading-snug">{rich($t("ShopifyStoreArchitecture__t69m", "Higher Conversion<br>with Better Structure"))}</p>
                </div>
             </div>
 
@@ -493,7 +493,7 @@ export default function ShopifyStoreArchitecture() {
                </div>
                <div>
                  <p className="text-[26px] font-black text-[#0b3b35] leading-none mb-1">35%</p>
-                 <p className="text-[9px] font-bold text-[#0f2333] leading-snug">{rich($t("ShopifyStoreArchitecture__t71m", "Increase in AOV with<br>Optimized Flow"))}</p>
+                 <p className="text-[14px] font-bold text-[#0f2333] leading-snug">{rich($t("ShopifyStoreArchitecture__t71m", "Increase in AOV with<br>Optimized Flow"))}</p>
                </div>
             </div>
 
@@ -506,7 +506,7 @@ export default function ShopifyStoreArchitecture() {
                </div>
                <div>
                  <p className="text-[26px] font-black text-[#0b3b35] leading-none mb-1">60%</p>
-                 <p className="text-[9px] font-bold text-[#0f2333] leading-snug">{rich($t("ShopifyStoreArchitecture__t73m", "Fewer Drop-offs with<br>Seamless Checkout"))}</p>
+                 <p className="text-[14px] font-bold text-[#0f2333] leading-snug">{rich($t("ShopifyStoreArchitecture__t73m", "Fewer Drop-offs with<br>Seamless Checkout"))}</p>
                </div>
             </div>
           </div>

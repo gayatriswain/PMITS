@@ -54,8 +54,8 @@ function ProjectCard({ project }: { project: HeroProject }) {
       <div className="flex items-center gap-2 px-3 py-2">
         <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: project.accent || "#0d9488" }} />
         <span className="min-w-0">
-          <span className="block truncate text-[12px] font-bold leading-tight text-[#0f2340]">{project.name}</span>
-          {project.category && <span className="block truncate text-[10px] leading-tight text-slate-500">{project.category}</span>}
+          <span className="block truncate text-[15px] font-bold leading-tight text-[#0f2340]">{project.name}</span>
+          {project.category && <span className="block truncate text-[14px] leading-tight text-slate-500">{project.category}</span>}
         </span>
       </div>
     </div>
@@ -272,18 +272,18 @@ export default function PortfolioHero({ projects }: { projects?: HeroProject[] }
           className="mx-auto max-w-4xl"
         >
           <span
-            className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/30 bg-white/90 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] shadow-xs"
+            className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/30 bg-white/90 px-4 py-1.5 text-[14px] font-bold uppercase tracking-[0.12em] shadow-xs"
             style={{ color: NAVY }}
           >
             <CmsIcon k="PortfolioHero__i1" icon={Layers} className="h-3.5 w-3.5" style={{ color: TEAL_TEXT }} />
             {html($t("PortfolioHero__t31", "OUR PORTFOLIO"))}</span>
 
           <h1
-            className="mt-5 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] lg:text-[56px]"
+            className="text-h1 mt-5 font-extrabold tracking-tight"
             style={{ color: NAVY }}
           >{rich($t("PortfolioHero__t32m", "Digital Experiences That<br>Create <em class=\"italic font-extrabold text-[#0d9488]\">Real Impact</em>"))}</h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-slate-600 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-[17.5px] leading-relaxed text-slate-600 sm:text-base">
             {html($t("PortfolioHero__t35", "A showcase of web, app, UI/UX and digital solutions built to solve real business challenges."))}</p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">

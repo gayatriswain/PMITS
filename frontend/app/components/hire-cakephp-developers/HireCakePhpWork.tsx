@@ -393,7 +393,7 @@ export default function HireCakePhpWork() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="inline-block text-[14px] font-bold uppercase tracking-[0.24em]"
+              className="inline-block text-[17px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               {html($t("HireCakePhpWork__t52", "Our Work"))}</motion.span>

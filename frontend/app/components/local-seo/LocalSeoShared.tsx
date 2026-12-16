@@ -39,7 +39,7 @@ export function LPill({ children, className = "", soft = false }: { children: Re
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease }}
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0f766e] sm:text-xs 2xl:px-5 2xl:py-2 2xl:text-[14px] ${
+      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[14px] font-semibold uppercase tracking-[0.12em] text-[#0f766e] sm:text-xs 2xl:px-5 2xl:py-2 2xl:text-[17px] ${
         soft ? "border-transparent bg-teal-50" : "border-teal-200/80 bg-white/70"
       } ${className}`}
     >

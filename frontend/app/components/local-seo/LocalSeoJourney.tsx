@@ -31,7 +31,7 @@ function SearchMock() {
   return (
     <div className="relative h-full">
       <div className={`${card} mx-auto h-[86%] w-[86%] p-3`}>
-        <div className="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-[12px] text-slate-700">
+        <div className="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-[15px] text-slate-700">
           <CmsIcon k="LocalSeoJourney__i1" icon={Search} className="h-3.5 w-3.5 text-[#0f766e]" />
           <span className="flex-1 overflow-hidden whitespace-nowrap">
             <span className="ai-anim inline-block overflow-hidden align-bottom" style={{ animation: "aiType 2.4s steps(19) infinite alternate" }}>
@@ -54,9 +54,9 @@ function SearchMock() {
         className={`${card} absolute bottom-0 left-0 w-[84%] p-3`}
       >
         <p className="text-caption font-semibold text-[#0b1b33]">{rich($t("LocalSeoJourney__t2", "Coffee Shop Near Me"))}</p>
-        <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500">
+        <p className="mt-1 flex items-center gap-1 text-[14px] text-slate-500">
           <Stars n={4} className="h-3 w-3" /> {rich($t("LocalSeoJourney__t3", "(120)"))}</p>
-        <p className="mt-1 text-[11px]">{rich($t("LocalSeoJourney__t4m", "<span class=\"font-semibold text-green-600\">Open</span> <span class=\"text-slate-500\">· Cafe · 0.2 mi</span>"))}</p>
+        <p className="mt-1 text-[14px]">{rich($t("LocalSeoJourney__t4m", "<span class=\"font-semibold text-green-600\">Open</span> <span class=\"text-slate-500\">· Cafe · 0.2 mi</span>"))}</p>
       </motion.div>
     </div>
   );
@@ -74,8 +74,8 @@ function MapMock() {
         <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg">
           <Image src={$t("LocalSeoJourney__mapThumb", "/local-seo/gbp-thumb-1.webp")} alt="" fill sizes="44px" className="object-cover" />
         </span>
-        <span className="min-w-0 text-[10.5px] leading-tight">
-          <span className="block text-[12px] font-semibold text-[#0b1b33]">{html($t("LocalSeoJourney__t6", "Your Business"))}</span>
+        <span className="min-w-0 text-[14px] leading-tight">
+          <span className="block text-[15px] font-semibold text-[#0b1b33]">{html($t("LocalSeoJourney__t6", "Your Business"))}</span>
           <span className="flex items-center gap-1 text-slate-500">
             {html($t("LocalSeoJourney__t7", "4.9 "))}<Stars className="h-2.5 w-2.5" /> {html($t("LocalSeoJourney__t8", "(256)"))}</span>
           <span className="text-slate-500">{rich($t("LocalSeoJourney__t9m", "Cafe · 0.2 mi · <span class=\"text-green-600\">Open</span>"))}</span>
@@ -96,10 +96,10 @@ function ProfileMock() {
         <p className={`text-body ${heading.className} flex items-center gap-1.5 font-bold text-[#0b1b33]`}>
           {rich($t("LocalSeoJourney__t11", "Your Business "))}<CmsIcon k="LocalSeoJourney__i3" icon={BadgeCheck} className="h-4 w-4 fill-blue-500 text-white" />
         </p>
-        <p className="flex items-center gap-1 text-[11px] text-slate-500">
+        <p className="flex items-center gap-1 text-[14px] text-slate-500">
           {rich($t("LocalSeoJourney__t12", "4.9 "))}<Stars className="h-3 w-3" /> {rich($t("LocalSeoJourney__t13", "(256)"))}</p>
-        <p className="text-[11px]">{rich($t("LocalSeoJourney__t14m", "<span class=\"font-semibold text-green-600\">Open</span> <span class=\"text-slate-500\">· Closes 9 PM</span>"))}</p>
-        <div className="mt-2 grid grid-cols-4 text-center text-[9.5px] text-slate-500">
+        <p className="text-[14px]">{rich($t("LocalSeoJourney__t14m", "<span class=\"font-semibold text-green-600\">Open</span> <span class=\"text-slate-500\">· Closes 9 PM</span>"))}</p>
+        <div className="mt-2 grid grid-cols-4 text-center text-[14px] text-slate-500">
           {[
             { I: cmsIcon("LocalSeoJourney__i4", Phone), l: $t("LocalSeoJourney__t16", "Call") },
             { I: cmsIcon("LocalSeoJourney__i5", CornerUpRight), l: $t("LocalSeoJourney__t17", "Directions") },
@@ -125,7 +125,7 @@ function ActionMock() {
     <div className="mx-auto flex h-full w-[94%] flex-col gap-3">
       <div className={`${card} flex-1 p-3`}>
         <p className="text-caption font-semibold text-[#0b1b33]">{rich($t("LocalSeoJourney__t20", "Call Your Business"))}</p>
-        <p className="text-[10.5px] text-slate-500">{rich($t("LocalSeoJourney__t21", "Tap to call now"))}</p>
+        <p className="text-[14px] text-slate-500">{rich($t("LocalSeoJourney__t21", "Tap to call now"))}</p>
         <div className="relative mt-2 flex justify-center">
           <span className="ai-anim absolute top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-[#0f766e]/30" style={{ animation: "aiPing 1.8s ease-out infinite" }} />
           <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0f766e] text-white shadow-lg">
@@ -135,7 +135,7 @@ function ActionMock() {
       </div>
       <div className={`${card} flex-1 overflow-hidden p-3`}>
         <p className="text-caption font-semibold text-[#0b1b33]">{rich($t("LocalSeoJourney__t22", "Get Directions"))}</p>
-        <p className="text-[10.5px] text-slate-500">{rich($t("LocalSeoJourney__t23", "0.2 miles away"))}</p>
+        <p className="text-[14px] text-slate-500">{rich($t("LocalSeoJourney__t23", "0.2 miles away"))}</p>
         <div className="relative mt-2 h-[52%] overflow-hidden rounded-lg">
           <Image src={$t("LocalSeoJourney__route", "/local-seo/journey-route.webp")} alt="" fill sizes="200px" className="object-cover" />
         </div>
@@ -160,10 +160,10 @@ function CustomersMock() {
       >
         <p className="text-caption flex items-center gap-2 font-semibold text-[#0b1b33]">
           <CmsIcon k="LocalSeoJourney__i9" icon={Users} className="h-4 w-4 text-[#0f766e]" /> {rich($t("LocalSeoJourney__t24", "Happy Customers"))}</p>
-        <p className="mt-0.5 text-[10.5px] leading-snug text-slate-500">{rich($t("LocalSeoJourney__t25", "More reviews. More referrals. More growth."))}</p>
+        <p className="mt-0.5 text-[14px] leading-snug text-slate-500">{rich($t("LocalSeoJourney__t25", "More reviews. More referrals. More growth."))}</p>
         <div className="mt-2 flex items-center gap-1.5">
           <Image src={$t("LocalSeoJourney__avatars", "/local-seo/avatars.webp")} alt="" width={135} height={45} className="h-7 w-auto" />
-          <span className="rounded-full bg-[#0f766e] px-2 py-1 text-[10px] font-bold text-white">{html($t("LocalSeoJourney__t26", "+120"))}</span>
+          <span className="rounded-full bg-[#0f766e] px-2 py-1 text-[14px] font-bold text-white">{html($t("LocalSeoJourney__t26", "+120"))}</span>
         </div>
       </motion.div>
     </div>
@@ -247,7 +247,7 @@ export default function LocalSeoJourney() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-50 text-[#0f766e] transition-transform duration-300 group-hover:scale-110">
                 <Icon className="h-5 w-5" strokeWidth={2} fill={Icon === Star ? "currentColor" : "none"} />
               </span>
-              <span className="text-[14px] leading-snug text-[#0b1b33] 2xl:text-[15px]">{label}</span>
+              <span className="text-[17px] leading-snug text-[#0b1b33] 2xl:text-[15px]">{label}</span>
             </div>
           ))}
         </motion.div>

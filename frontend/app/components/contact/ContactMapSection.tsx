@@ -29,7 +29,7 @@ export default function ContactMapSection() {
           <div className="inline-flex items-center gap-3">
             <span className="h-px w-8 bg-[#0d7d71]/45" aria-hidden />
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.2em]"
+              className="text-[14px] font-bold uppercase tracking-[0.2em]"
               style={{ color: TEAL }}
             >
               FIND US
@@ -82,7 +82,7 @@ export default function ContactMapSection() {
               <p className="text-xs font-bold sm:text-sm" style={{ color: NAVY }}>
                 A-25 ARV Park, Sector 63,
               </p>
-              <p className="text-[11px] text-slate-500 sm:text-xs">
+              <p className="text-[14px] text-slate-500 sm:text-xs">
                 Noida 201301, Uttar Pradesh, India
               </p>
             </div>

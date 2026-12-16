@@ -112,7 +112,7 @@ export default function HireCorePhpSolutions() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.24em] text-[#0d9488] uppercase">
+              <span className="text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.24em] text-[#0d9488] uppercase">
                 {html($t("HireCorePhpSolutions__t1", "BUILT FOR YOUR BUSINESS"))}</span>
             </motion.div>
 
@@ -253,7 +253,7 @@ export default function HireCorePhpSolutions() {
                   </motion.div>
 
                   {/* Step Number */}
-                  <span className="text-[13px] font-bold text-[#1aa6a6]/60 mb-1">
+                  <span className="text-[16px] font-bold text-[#1aa6a6]/60 mb-1">
                     {item.step}
                   </span>
 
@@ -303,7 +303,7 @@ export default function HireCorePhpSolutions() {
             {/* Dark Navy Button: Hire Core PHP Developers → */}
             <Link
               href={$t("HireCorePhpSolutions__t10", "#contact")}
-              className="group inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-[#061325] text-white text-[13px] sm:text-[13.5px] font-bold hover:bg-[#0f2340] active:scale-95 transition-all shadow-md cursor-pointer"
+              className="group inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-[#061325] text-white text-[16px] sm:text-[16.5px] font-bold hover:bg-[#0f2340] active:scale-95 transition-all shadow-md cursor-pointer"
             >
               <span>{html($t("HireCorePhpSolutions__t11", "Hire Core PHP Developers"))}</span>
               <CmsIcon k="HireCorePhpSolutions__hireIcon" icon={ArrowRight} className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform">
@@ -325,7 +325,7 @@ export default function HireCorePhpSolutions() {
             {/* White Outlined Button: Talk to an Expert 💬 */}
             <Link
               href={$t("HireCorePhpSolutions__t12", "#contact")}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 text-[#0d9488] text-[13px] sm:text-[13.5px] font-bold transition-all active:scale-95 cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 text-[#0d9488] text-[16px] sm:text-[16.5px] font-bold transition-all active:scale-95 cursor-pointer shadow-sm"
             >
               <span>{html($t("HireCorePhpSolutions__t13", "Talk to an Expert"))}</span>
               <CmsIcon k="HireCorePhpSolutions__talkIcon" icon={MessageSquare} className="w-4 h-4 text-[#0d9488]">

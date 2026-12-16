@@ -208,18 +208,18 @@ function CardFace({ c }: { c: Card }) {
           <c.icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
         </span>
         <h3
-          className="text-[14px] font-extrabold uppercase leading-tight tracking-wide text-white"
+          className="text-[17px] font-extrabold uppercase leading-tight tracking-wide text-white"
         >
           {c.title}
         </h3>
         <p
-          className="mt-2 text-[11.5px] leading-snug text-white/80"
+          className="mt-2 text-[14.5px] leading-snug text-white/80"
         >
           {c.text}
         </p>
         <Link
           href={c.href || "#contact-form"}
-          className="group/link mt-2.5 inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-white"
+          className="group/link mt-2.5 inline-flex w-fit items-center gap-1 text-[15px] font-semibold text-white"
         >
           {$t("ArVrShowcase__t2", "Explore")}<span aria-hidden className="transition-transform duration-300 group-hover/link:translate-x-1">
             →
@@ -320,7 +320,7 @@ export default function ArVrShowcase() {
           <motion.span
             variants={fadeUp}
             custom={0}
-            className="block text-[11px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
+            className="block text-[14px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
           >
             {html($t("ArVrShowcase__t3", "What we create"))}</motion.span>
           <motion.h2
@@ -342,9 +342,9 @@ export default function ArVrShowcase() {
           <motion.div variants={fadeUp} custom={3} className="mt-5">
             <Link
               href={$t("ArVrShowcase__t8", "#contact-form")}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#d9d9f5] bg-white px-5 py-2 text-[13px] font-semibold text-[#0f1535] transition-colors duration-200 hover:border-[#5b43e8] hover:text-[#5b43e8]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#d9d9f5] bg-white px-5 py-2 text-[16px] font-semibold text-[#0f1535] transition-colors duration-200 hover:border-[#5b43e8] hover:text-[#5b43e8]"
             >
-              {$t("ArVrShowcase__t9", "Explore All Solutions")}<span className="grid h-5 w-5 place-items-center rounded-full bg-[#5b43e8] text-[8px] text-white">
+              {$t("ArVrShowcase__t9", "Explore All Solutions")}<span className="grid h-5 w-5 place-items-center rounded-full bg-[#5b43e8] text-[14px] text-white">
                 ▶
               </span>
             </Link>
@@ -479,7 +479,7 @@ export default function ArVrShowcase() {
                 <f.icon className="h-5 w-5" strokeWidth={1.7} />
               </span>
               <div>
-                <h3 className="text-[13.5px] font-bold text-[#0f1535]">{f.title}</h3>
+                <h3 className="text-[16.5px] font-bold text-[#0f1535]">{f.title}</h3>
                 <p className="text-caption mt-0.5 text-slate-500">{f.text}</p>
               </div>
             </li>

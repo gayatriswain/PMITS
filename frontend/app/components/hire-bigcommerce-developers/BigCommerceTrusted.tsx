@@ -158,7 +158,7 @@ export default function BigCommerceTrusted() {
                   {s.icon === "network" ? <ArtIcon icon={s.Icon} art={<Globe className="h-7 w-7" strokeWidth={1.65} />} className="h-7 w-7" strokeWidth={1.65} /> : <Icon name={s.icon} pick={s.Icon} className="h-7 w-7" />}
                 </span>
                 <p className={`${heading.className} mt-3 text-[25px] sm:text-[26px] font-bold text-[#0b1a4a] leading-tight`}>{s.value}</p>
-                <p className="mt-1 text-[13px] leading-snug text-slate-600">
+                <p className="mt-1 text-[16px] leading-snug text-slate-600">
                   {s.label[0]}
                   <br />
                   {s.label[1]}
@@ -167,7 +167,7 @@ export default function BigCommerceTrusted() {
             ))}
           </ul>
           <div className="relative z-10 mt-6 flex justify-center sm:mt-9">
-            <Link href={$t("BigCommerceTrusted__href", "#bigcommerce-quote")} className="group inline-flex items-center gap-3 text-[14px] sm:text-[15px] font-semibold text-[#0d8f9a]">
+            <Link href={$t("BigCommerceTrusted__href", "#bigcommerce-quote")} className="group inline-flex items-center gap-3 text-[17px] sm:text-[15px] font-semibold text-[#0d8f9a]">
               {$t("BigCommerceTrusted__t7", "See all customer stories")}<span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0d8f9a] text-white transition-transform group-hover:translate-x-1">
                 <CmsIcon k="BigCommerceTrusted__i1" icon={ArrowRightIcon} className="h-4 w-4"><ArrowRight className="h-4 w-4" /></CmsIcon>
               </span>

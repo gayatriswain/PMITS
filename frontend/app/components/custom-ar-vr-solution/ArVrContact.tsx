@@ -80,7 +80,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
     <section id="ar-vr-contact" className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_60%,#ffffff_0%,#f3f2f6_60%,#eeedf2_100%)] pb-10 pt-12 lg:pt-16">
       <Container className="relative">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t5", "Let's build your next"))}</p>
+          <p className="text-[16px] font-bold uppercase tracking-[0.2em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t5", "Let's build your next"))}</p>
           <i aria-hidden className="mx-auto mt-2 block h-[2px] w-8 rounded-full" style={{ background: PURPLE }} />
           <h2 className="text-h2 font-heading mt-4 font-bold leading-[1.1] tracking-[-0.02em]" style={{ color: NAVY }}>
             <span className="block">{html($t("ArVrContact__t6", "Ready to create"))}</span>
@@ -89,15 +89,15 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
           <p className="text-body mx-auto mt-4 max-w-[460px] text-slate-600">{rich($t("ArVrContact__t9", "Whether you have a bold idea or need expert guidance, our team is ready to turn your vision into immersive reality."))}</p>
         </motion.div>
 
-        <ul className="mx-auto mt-8 grid max-w-[720px] gap-5 sm:grid-cols-3 sm:divide-x sm:divide-slate-300/60">
+        <ul className="mx-auto mt-8 grid max-w-[980px] gap-5 sm:grid-cols-3 sm:divide-x sm:divide-slate-300/60">
           {perks.map((p, i) => {
             const Icon = PERK_ICONS[i % PERK_ICONS.length];
             return (
-              <li key={i} className="flex items-start gap-3 sm:px-4 sm:first:pl-0">
+              <li key={i} className="flex items-start gap-3 sm:px-6 sm:first:pl-0">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#ecebfb]"><Icon className="h-5 w-5" style={{ color: PURPLE }} /></span>
                 <span>
-                  <span className="block text-[14px] font-bold" style={{ color: NAVY }}>{p.title}</span>
-                  <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-600">{p.text}</span>
+                  <span className="block text-[17px] font-bold" style={{ color: NAVY }}>{p.title}</span>
+                  <span className="mt-0.5 block text-[15.5px] leading-snug text-slate-600">{p.text}</span>
                 </span>
               </li>
             );
@@ -118,7 +118,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
           <div className="order-2 lg:order-1 lg:[transform-origin:100%_50%] lg:[transform:translateX(8px)_scale(0.94)_rotateY(25deg)_rotateZ(-2deg)]">
             {logos.length > 0 && (
               <motion.div className="relative rounded-2xl border border-white/70 bg-white/35 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.35)] backdrop-blur-md" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
-                <p className="text-center text-[11.5px] font-bold uppercase tracking-[0.16em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t10", "Trusted by innovative leaders"))}</p>
+                <p className="text-center text-[14.5px] font-bold uppercase tracking-[0.16em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t10", "Trusted by innovative leaders"))}</p>
                 <ul className="mt-6 grid grid-cols-3 items-center gap-x-4 gap-y-7 pb-6">
                   {logos.map((l, i) => (
                     <li key={i} className="flex justify-center">
@@ -132,8 +132,8 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
                       {brands.avatars.map((a, i) => <Avatar key={i} src={a.photo} alt="" className="h-8 w-8" />)}
                     </span>
                     <span className="leading-tight">
-                      <span className="block text-[13px] font-bold" style={{ color: NAVY }}>{brands.count}</span>
-                      <span className="block text-[11px] text-slate-500">{brands.label}</span>
+                      <span className="block text-[16px] font-bold" style={{ color: NAVY }}>{brands.count}</span>
+                      <span className="block text-[14px] text-slate-500">{brands.label}</span>
                     </span>
                   </div>
                 )}
@@ -149,14 +149,14 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: EASE }}
           >
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t11", "Start your journey"))}</p>
+            <p className="text-[15px] font-bold uppercase tracking-[0.18em]" style={{ color: PURPLE }}>{html($t("ArVrContact__t11", "Start your journey"))}</p>
             <h3 className="text-h4 font-heading mt-2 font-bold" style={{ color: NAVY }}>{html($t("ArVrContact__t12", "Book a Free Consultation"))}</h3>
             <p className="text-small mt-2 text-slate-600">{rich($t("ArVrContact__t13", "Let's explore how we can create measurable results for your business."))}</p>
-            <Link href={$t("ArVrContact__t14", "/contact")} className="group mt-6 flex items-center justify-center gap-3 rounded-lg bg-[linear-gradient(90deg,#5b43e8,#6d5ef5)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_14px_28px_-12px_rgba(91,67,232,0.8)]">
+            <Link href={$t("ArVrContact__t14", "/contact")} className="group mt-6 flex items-center justify-center gap-3 rounded-lg bg-[linear-gradient(90deg,#5b43e8,#6d5ef5)] px-6 py-3.5 text-[16px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_14px_28px_-12px_rgba(91,67,232,0.8)]">
               {$t("ArVrContact__t15", "Book a call")}
               <CmsIcon k="ArVrContact__i8" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href={$t("ArVrContact__t16", "/contact")} className="mt-4 inline-block text-[12px] font-bold uppercase tracking-[0.12em] hover:underline" style={{ color: PURPLE }}>
+            <Link href={$t("ArVrContact__t16", "/contact")} className="mt-4 inline-block text-[15px] font-bold uppercase tracking-[0.12em] hover:underline" style={{ color: PURPLE }}>
               {$t("ArVrContact__t17", "Or send us a message")}
             </Link>
           </motion.div>
@@ -166,13 +166,13 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
             {quote.text && (
               <motion.figure className="relative rounded-2xl border border-white/70 bg-white/35 p-6 shadow-[0_20px_44px_-30px_rgba(15,21,53,0.35)] backdrop-blur-md" initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
                 <CmsIcon k="ArVrContact__i9" icon={Quote} className="h-7 w-7 fill-current" style={{ color: PURPLE }} />
-                <blockquote className="mt-3 text-[14px] leading-relaxed text-slate-700">{quote.text}</blockquote>
+                <blockquote className="mt-3 text-[17px] leading-relaxed text-slate-700">{quote.text}</blockquote>
                 {quote.name && (
                   <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-200/70 pt-4">
                     <Avatar src={quote.photo} alt={quote.name} className="h-11 w-11" />
                     <span>
-                      <span className="block text-[13.5px] font-bold" style={{ color: NAVY }}>{quote.name}</span>
-                      {quote.role && <span className="block max-w-[200px] text-[11.5px] leading-snug text-slate-500">{quote.role}</span>}
+                      <span className="block text-[16.5px] font-bold" style={{ color: NAVY }}>{quote.name}</span>
+                      {quote.role && <span className="block max-w-[200px] text-[14.5px] leading-snug text-slate-500">{quote.role}</span>}
                     </span>
                   </figcaption>
                 )}
@@ -181,7 +181,7 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
                     <CmsIcon k="ArVrContact__i10" icon={TrendingUp} className="h-7 w-7" style={{ color: PURPLE }} />
                     <span>
                       <span className="block text-[22px] font-heading font-extrabold leading-none" style={{ color: NAVY }}>{quote.metric}</span>
-                      <span className="mt-0.5 block max-w-[130px] text-[10.5px] leading-snug text-slate-500">{quote.metricLabel}</span>
+                      <span className="mt-0.5 block max-w-[130px] text-[14px] leading-snug text-slate-500">{quote.metricLabel}</span>
                     </span>
                   </div>
                 )}
@@ -204,8 +204,8 @@ export default function ArVrContact({ details }: { details: ArVrContactDetails }
                       <span className="flex items-center gap-3">
                         <c.icon className="h-7 w-7 shrink-0" strokeWidth={1.5} style={{ color: PURPLE }} />
                         <span>
-                          <span className="block text-[13px] font-bold" style={{ color: NAVY }}>{c.label}</span>
-                          <span className="block max-w-[200px] text-[12.5px] text-slate-600">{c.value}</span>
+                          <span className="block text-[16px] font-bold" style={{ color: NAVY }}>{c.label}</span>
+                          <span className="block max-w-[200px] text-[15.5px] text-slate-600">{c.value}</span>
                         </span>
                       </span>
                     );

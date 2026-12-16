@@ -215,9 +215,9 @@ function ProposalIllustration() {
       >
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50"><CmsIcon k="WooProposal__trustedIcon" icon={Users} className="h-[20px] w-[20px]" color="#0d9488"><PeopleIcon /></CmsIcon></span>
         <div className="leading-tight">
-          <p className="text-[10.5px] text-slate-500">{rich($t("WooProposal__t2", "Trusted by"))}</p>
+          <p className="text-[14px] text-slate-500">{rich($t("WooProposal__t2", "Trusted by"))}</p>
           <p className="text-body font-extrabold" style={{ color: NAVY }}>{rich($t("WooProposal__t3", "100+"))}</p>
-          <p className="text-[10px] text-slate-500">{rich($t("WooProposal__t4", "Businesses Worldwide"))}</p>
+          <p className="text-[14px] text-slate-500">{rich($t("WooProposal__t4", "Businesses Worldwide"))}</p>
         </div>
         <svg className="ml-1" width="42" height="34" viewBox="0 0 42 34" fill="none" aria-hidden>
           {[[2, 22], [11, 16], [20, 12], [29, 6]].map(([x, y]) => <rect key={x} x={x} y={y} width="6" height={32 - y} rx="1" fill="#99e0d7" />)}
@@ -268,7 +268,7 @@ function Field({
         <span className="shrink-0">{icon}</span>
         {children}
       </div>
-      <p id={`${id}-err`} className="mt-1 min-h-[14px] text-[11px] text-red-300">{error}</p>
+      <p id={`${id}-err`} className="mt-1 min-h-[14px] text-[14px] text-red-300">{error}</p>
     </div>
   );
 }
@@ -328,7 +328,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
     }
   }
 
-  const input = "h-[50px] w-full bg-transparent text-[14px] text-white placeholder:text-slate-300/80 outline-none";
+  const input = "h-[50px] w-full bg-transparent text-[17px] text-white placeholder:text-slate-300/80 outline-none";
 
   return (
     <div className="relative rounded-[26px] px-6 py-8 sm:px-9 sm:py-9 shadow-[0_40px_80px_-40px_rgba(5,40,40,0.8)]" style={{ backgroundColor: PANEL }}>
@@ -363,7 +363,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
           <p className="text-body font-bold text-white">{rich($t("WooProposal__t7", "Thank you! Your request is in."))}</p>
           <p className="text-small max-w-sm text-slate-300">
             {rich($t("WooProposal__t8", "Our experts will review your details and send your free proposal within 24 hours."))}</p>
-          <button type="button" onClick={() => setStatus("idle")} className="mt-2 text-[13px] font-semibold text-teal-300 underline underline-offset-4">
+          <button type="button" onClick={() => setStatus("idle")} className="mt-2 text-[16px] font-semibold text-teal-300 underline underline-offset-4">
             {html($t("WooProposal__t9", "Submit another request"))}</button>
         </motion.div>
       ) : (
@@ -385,7 +385,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
                 <input {...bind("phone")} type="tel" autoComplete="tel" aria-label="Phone Number (with country code)" className={`${input} peer`} />
                 {/* two-line placeholder (a native one can't wrap), hidden once there's a value */}
                 {!values.phone && (
-                  <span className="pointer-events-none absolute inset-y-0 left-0 flex flex-col justify-center text-[14px] leading-tight text-slate-300/80">{rich($t("WooProposal__t13m", "Phone Number*<span class=\"text-[12px] text-slate-300/60\">(with country code)</span>"))}</span>
+                  <span className="pointer-events-none absolute inset-y-0 left-0 flex flex-col justify-center text-[17px] leading-tight text-slate-300/80">{rich($t("WooProposal__t13m", "Phone Number*<span class=\"text-[15px] text-slate-300/60\">(with country code)</span>"))}</span>
                 )}
               </span>
             </Field>
@@ -406,10 +406,10 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
                   rows={4}
                   maxLength={MESSAGE_MAX}
                   placeholder={$t("WooProposal__t16", "What's your biggest challenge right now? What's not working with your current digital presence?")}
-                  className="w-full resize-y bg-transparent pb-3 text-[14px] leading-relaxed text-white placeholder:text-slate-300/80 outline-none"
+                  className="w-full resize-y bg-transparent pb-3 text-[17px] leading-relaxed text-white placeholder:text-slate-300/80 outline-none"
                 />
               </div>
-              <p id={`${fieldPrefix}-message-err`} className="mt-1 min-h-[14px] text-[11px] text-red-300">{show("message")}</p>
+              <p id={`${fieldPrefix}-message-err`} className="mt-1 min-h-[14px] text-[14px] text-red-300">{show("message")}</p>
             </div>
           </div>
 
@@ -428,7 +428,7 @@ function ProposalForm({ formId, fieldPrefix }: { formId: string; fieldPrefix: st
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="group relative mt-5 flex h-[58px] w-full items-center justify-center gap-2 rounded-xl pl-3 pr-14 text-[13px] font-bold uppercase tracking-[0.03em] text-white sm:gap-3 sm:px-14 sm:text-[15px] sm:tracking-[0.06em] shadow-[0_18px_35px_-14px_rgba(45,212,191,0.6)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
+            className="group relative mt-5 flex h-[58px] w-full items-center justify-center gap-2 rounded-xl pl-3 pr-14 text-[16px] font-bold uppercase tracking-[0.03em] text-white sm:gap-3 sm:px-14 sm:text-[15px] sm:tracking-[0.06em] shadow-[0_18px_35px_-14px_rgba(45,212,191,0.6)] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
             style={{ background: "linear-gradient(90deg, #0f766e, #14b8a6 55%, #0f766e)" }}
           >
             {status === "submitting" ? (
@@ -473,7 +473,7 @@ export default function WooProposal({
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white px-3.5 py-1.5 text-[14px] font-bold uppercase tracking-[0.08em] shadow-sm"
               style={{ color: DEEP_TEAL }}
             >
               <CmsIcon k="WooProposal__badgeIcon" icon={Send} className="h-[14px] w-[14px]" color="#0d9488"><PlaneIcon /></CmsIcon> {html($t("WooProposal__t21", "Let's turn your idea into reality"))}</motion.span>

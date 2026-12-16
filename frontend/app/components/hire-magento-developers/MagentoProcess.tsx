@@ -168,7 +168,7 @@ export default function MagentoProcess() {
             </Link>
           </motion.div>
 
-          <p className="hidden text-right text-[10px] font-semibold uppercase leading-relaxed tracking-[0.25em] text-slate-400 lg:absolute lg:right-0 lg:top-1/2 lg:block lg:-translate-y-1/2">
+          <p className="hidden text-right text-[14px] font-semibold uppercase leading-relaxed tracking-[0.25em] text-slate-400 lg:absolute lg:right-0 lg:top-1/2 lg:block lg:-translate-y-1/2">
             <span className="mr-3 inline-block h-px w-8 align-middle bg-slate-300" />
             {rich($t("MagentoProcess__t12m", "Your ecommerce<br>growth partner"))}</p>
         </div>

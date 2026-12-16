@@ -383,7 +383,7 @@ export default function AnimationProcess() {
                 <div>
                   <h4 className="font-bold text-slate-900 text-sm leading-tight">
                     {html($t("AnimationProcess__t12", "Ravi Sharma"))}</h4>
-                  <p className="text-[11px] text-slate-400 font-normal">
+                  <p className="text-[14px] text-slate-400 font-normal">
                     {rich($t("AnimationProcess__t13", "Founder, WellnessKart"))}</p>
                 </div>
               </div>
@@ -399,7 +399,7 @@ export default function AnimationProcess() {
                 </div>
                 <span className="text-2xl sm:text-[26px] font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationProcess__t14", "500+"))}</span>
-                <span className="text-[11px] font-semibold text-slate-500 mt-1">
+                <span className="text-[14px] font-semibold text-slate-500 mt-1">
                   {html($t("AnimationProcess__t15", "Projects Completed"))}</span>
                 <div className="w-8 h-0.5 bg-teal-500 rounded-full mt-2" />
               </div>
@@ -411,7 +411,7 @@ export default function AnimationProcess() {
                 </div>
                 <span className="text-2xl sm:text-[26px] font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationProcess__t16", "100+"))}</span>
-                <span className="text-[11px] font-semibold text-slate-500 mt-1">
+                <span className="text-[14px] font-semibold text-slate-500 mt-1">
                   {html($t("AnimationProcess__t17", "Happy Clients"))}</span>
                 <div className="w-8 h-0.5 bg-blue-500 rounded-full mt-2" />
               </div>
@@ -423,7 +423,7 @@ export default function AnimationProcess() {
                 </div>
                 <span className="text-2xl sm:text-[26px] font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationProcess__t18", "10+"))}</span>
-                <span className="text-[11px] font-semibold text-slate-500 mt-1">
+                <span className="text-[14px] font-semibold text-slate-500 mt-1">
                   {html($t("AnimationProcess__t19", "Industries Served"))}</span>
                 <div className="w-8 h-0.5 bg-purple-500 rounded-full mt-2" />
               </div>
@@ -435,7 +435,7 @@ export default function AnimationProcess() {
                 </div>
                 <span className="text-2xl sm:text-[26px] font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationProcess__t20", "4.9/5"))}</span>
-                <span className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                <span className="text-[14px] font-semibold text-slate-500 mt-0.5">
                   {html($t("AnimationProcess__t21", "Client Rating"))}</span>
                 <div className="text-amber-400 text-xs mt-1">
                   ★★★★★

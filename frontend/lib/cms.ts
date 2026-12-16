@@ -50,6 +50,8 @@ export type CmsSettings = {
   clientLogos?: { name?: string; image?: string }[];
   defaultSeo?: { title?: string; titleTemplate?: string; description?: string; ogImage?: string };
   analytics?: { googleAnalyticsId?: string; googleTagManagerId?: string; metaPixelId?: string };
+  /** Settings -> SEO & Tracking "Index & follow": false blocks search engines on the whole site; unset follows ALLOW_INDEXING. */
+  allowIndexing?: boolean;
   /** Settings -> Additional CSS */
   customCss?: string;
 };

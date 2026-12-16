@@ -8,6 +8,7 @@ import { GlobalSlot } from "@/components/cms/CmsSections";
 import CtaSection from "../../components/shared/CtaSection";
 import PortfolioDetailView, { type PortfolioViewItem } from "../../components/portfolio/PortfolioDetailView";
 import { findCuratedProject, getRelatedProjects } from "../../components/portfolio/portfolioData";
+import { siteIndexable } from "@/lib/seo";
 
 /** A project's page, from the CMS Portfolio module (the built-in projects stand in if the CMS is down). */
 type CmsProject = {
@@ -91,6 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!loaded) return { title: "Project not found", robots: { index: false } };
 
   const { detail: p, seo = {} } = loaded;
+  const siteOk = await siteIndexable();
   const title = seo.title || `${p.name} | Portfolio | ProManage`;
   const description =
     seo.description ||
@@ -108,8 +110,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical },
     robots: {
-      index: seo.robotsIndex !== false,
-      follow: seo.robotsFollow !== false,
+      index: siteOk && seo.robotsIndex !== false,
+      follow: siteOk && seo.robotsFollow !== false,
     },
     openGraph: {
       type: "website",

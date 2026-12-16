@@ -224,16 +224,17 @@ export default function ServicesShowcase() {
         </div>
 
         {/* Left nav (sticky, scrollspy-highlighted) + right cards that scroll normally */}
-        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-[300px_1fr] lg:gap-10">
+        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-[340px_1fr] lg:gap-10">
           <div className="hidden lg:block">
-            <div className="sticky top-32 flex flex-col gap-3">
+            <div className="sticky top-32 flex flex-col gap-2">
               {services.map((s, i) => (
                 <button
                   key={s.title}
                   type="button"
                   onClick={() => scrollToIndex(i)}
-                  className="flex items-center gap-1.5 whitespace-nowrap text-left font-sans text-sm transition-colors"
+                  className="flex items-center gap-2.5 rounded-xl px-4 py-4 text-left font-sans text-[18px] leading-snug transition-colors hover:bg-slate-50"
                   style={{
+                    background: activeIndex === i ? "rgba(13,148,136,0.08)" : undefined,
                     color: activeIndex === i ? TEAL : "#64748b",
                     fontWeight: activeIndex === i ? 700 : 500,
                   }}

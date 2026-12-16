@@ -111,7 +111,7 @@ function ContentCard({ card }: { card: CardData }) {
         <Image src={card.image} alt={card.label} fill sizes="180px" className="object-cover" />
       </div>
       <div className="flex items-center justify-between px-3.5 py-3">
-        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-500">
+        <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-slate-500">
           <card.Icon size={13} />
           {card.label}
         </span>
@@ -151,7 +151,7 @@ function LiveMediaCard({ item }: { item: InstagramMedia }) {
         )}
       </div>
       {item.caption && (
-        <span className="mt-3 text-[11px] text-slate-500 leading-snug line-clamp-2">{item.caption}</span>
+        <span className="mt-3 text-[14px] text-slate-500 leading-snug line-clamp-2">{item.caption}</span>
       )}
     </motion.a>
   );
@@ -264,7 +264,7 @@ export default function SocialMediaMarketingContentTypes({
           <div>
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-3">
               <span className="w-6 h-[2px]" style={{ backgroundColor: TEAL }} />
-              <span className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
+              <span className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
                 {html($t("SocialMediaMarketingContentTypes__t1", "Content That Connects"))}</span>
             </motion.div>
             <motion.h2 variants={fadeUp} className="text-h2 font-serif font-bold">
@@ -301,7 +301,7 @@ export default function SocialMediaMarketingContentTypes({
           transition={{ duration: 0.6, ease: EASE }}
           className="mt-14 lg:mt-16 flex flex-col items-center text-center"
         >
-          <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-slate-400 mb-5">
+          <p className="text-[14px] font-bold tracking-[0.25em] uppercase text-slate-400 mb-5">
             {rich($t("SocialMediaMarketingContentTypes__t8", "Creating Impact Across Platforms"))}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             {PLATFORMS.map((p) => {
@@ -320,12 +320,12 @@ export default function SocialMediaMarketingContentTypes({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${p.label} (opens in a new tab)`}
-                  className="flex items-center gap-2 rounded-full px-1 py-1 text-[13px] font-medium text-slate-500 transition-all hover:-translate-y-0.5 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                  className="flex items-center gap-2 rounded-full px-1 py-1 text-[16px] font-medium text-slate-500 transition-all hover:-translate-y-0.5 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
                 >
                   {inner}
                 </a>
               ) : (
-                <span key={p.label} className="flex items-center gap-2 px-1 py-1 text-[13px] font-medium text-slate-500">
+                <span key={p.label} className="flex items-center gap-2 px-1 py-1 text-[16px] font-medium text-slate-500">
                   {inner}
                 </span>
               );

@@ -154,7 +154,7 @@ export default function PortfolioDetailView({
                 </figcaption>
               ) : (
                 img.caption && (
-                  <figcaption className={cols === 2 ? "mt-2.5 text-xs leading-relaxed text-slate-500" : "mt-2 text-center text-[11px] font-medium text-slate-500"}>
+                  <figcaption className={cols === 2 ? "mt-2.5 text-xs leading-relaxed text-slate-500" : "mt-2 text-center text-[14px] font-medium text-slate-500"}>
                     {img.caption}
                   </figcaption>
                 )
@@ -216,7 +216,7 @@ export default function PortfolioDetailView({
             <div className="sticky top-24">
               {/* Top bar: 1 / 6 + View As Gallery */}
               <div className="mb-4 flex items-center justify-between gap-2 pl-5">
-                <span className="text-[11px] font-semibold text-slate-600 tabular-nums">
+                <span className="text-[14px] font-semibold text-slate-600 tabular-nums">
                   {activeIdx + 1} / {rail.length}
                 </span>
                 <button
@@ -225,7 +225,7 @@ export default function PortfolioDetailView({
                     setModalIdx(activeIdx);
                     setGalleryOpen(true);
                   }}
-                  className="inline-flex items-center gap-1 rounded-md bg-[#0d1117] px-2.5 py-1.5 text-[10px] font-semibold text-white shadow-xs transition hover:bg-slate-800 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-md bg-[#0d1117] px-2.5 py-1.5 text-[14px] font-semibold text-white shadow-xs transition hover:bg-slate-800 cursor-pointer"
                 >
                   <CmsIcon k="PortfolioDetailView__i2" icon={Play} className="h-2.5 w-2.5 fill-current" />
                   View As Gallery
@@ -244,7 +244,7 @@ export default function PortfolioDetailView({
                       className="group flex items-start gap-2.5 text-left cursor-pointer"
                     >
                       <span
-                        className={`w-3.5 shrink-0 pt-0.5 text-[11px] tabular-nums transition-colors ${
+                        className={`w-3.5 shrink-0 pt-0.5 text-[14px] tabular-nums transition-colors ${
                           active
                             ? "font-extrabold text-[#ef4444]"
                             : "font-medium text-slate-400 group-hover:text-slate-600"
@@ -279,7 +279,7 @@ export default function PortfolioDetailView({
           <article className="min-w-0">
             {/* Case Study Title Block */}
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0d7d71]">
+              <div className="flex flex-wrap items-center gap-2 text-[14px] font-bold uppercase tracking-[0.14em] text-[#0d7d71]">
                 <span>Case Study</span>
                 <span className="text-slate-300">•</span>
                 <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[#0d7d71]">
@@ -310,7 +310,7 @@ export default function PortfolioDetailView({
                 <section key={i} className={sec.title ? `border-t border-slate-100 ${i === 0 ? "mt-5 pt-5" : "mt-6 pt-5 sm:mt-7 sm:pt-6"}` : "mt-5"}>
                   {sec.title && (
                     <>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                      <p className="text-[14px] font-bold uppercase tracking-[0.16em] text-slate-400">
                         {number}
                         {sec.label && ` / ${sec.label}`}
                       </p>
@@ -335,7 +335,7 @@ export default function PortfolioDetailView({
             {/* Outcomes table */}
             {table.length > 0 && (
               <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
-                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-5 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-5 py-3 text-[14px] font-bold uppercase tracking-wider text-slate-500">
                   <span>Deliverable &amp; Focus Area</span>
                   <span>Measured Impact</span>
                 </div>
@@ -410,7 +410,7 @@ export default function PortfolioDetailView({
               {/* 4 Stacked Key Impact Cards (card 2 highlighted mint just like reference) */}
               {metrics.length > 0 && (
               <div className="space-y-2.5">
-                <p className="px-1 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">
+                <p className="px-1 text-[14px] font-bold uppercase tracking-[0.15em] text-slate-400">
                   Key Impact
                 </p>
                 {metrics.slice(0, 4).map((m, i) => (
@@ -434,7 +434,7 @@ export default function PortfolioDetailView({
                     >
                       {m.label}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[14px] text-slate-500">
                       {m.sublabel}
                     </p>
                   </div>
@@ -444,7 +444,7 @@ export default function PortfolioDetailView({
 
               {/* Dark Navy Conversion Box matching bottom-right reference card */}
               <div className="rounded-2xl bg-[#0d1624] p-6 text-white shadow-[0_18px_36px_-18px_rgba(13,22,36,0.65)]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+                <p className="text-[14px] font-bold uppercase tracking-[0.16em] text-emerald-300">
                   Start Your Build
                 </p>
                 <h3 className="mt-2 text-base font-bold leading-snug text-white">

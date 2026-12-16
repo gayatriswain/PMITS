@@ -324,7 +324,7 @@ export default function WhyChooseUsBenefits() {
                   <Counter target={s.value} suffix={s.suffix} />
                 </p>
                 <p className="text-[length:calc(var(--fs-caption)+3px)] leading-normal font-semibold text-slate-600">{s.label}</p>
-                <p className="text-[14px] text-slate-400">{s.sub}</p>
+                <p className="text-[17px] text-slate-400">{s.sub}</p>
               </div>
             </div>
           ))}

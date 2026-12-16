@@ -64,7 +64,7 @@ export default function ShopifyResultsAndForm() {
           
           {/* Left Text */}
           <div className="lg:w-[35%]">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#e0f2fe] text-[#0284c7] rounded-full text-[10px] font-bold uppercase tracking-widest mb-6">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#e0f2fe] text-[#0284c7] rounded-full text-[14px] font-bold uppercase tracking-widest mb-6">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
               </svg>
@@ -87,7 +87,7 @@ export default function ShopifyResultsAndForm() {
                 <div className="text-[32px] font-black text-[#0f2333] mb-1 flex items-center gap-1">
                   <span className="text-[#10b981] text-[20px]">↑</span> 68%
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t6m", "Average Increase in<br>Conversion Rate"))}</p>
+                <p className="text-[14px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t6m", "Average Increase in<br>Conversion Rate"))}</p>
               </div>
 
               {/* Stat 2 */}
@@ -98,7 +98,7 @@ export default function ShopifyResultsAndForm() {
                 <div className="text-[32px] font-black text-[#0f2333] mb-1 flex items-center gap-1">
                   <span className="text-[#10b981] text-[20px]">↑</span> 54%
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t8m", "Average Increase in<br>Add-to-Cart Rate"))}</p>
+                <p className="text-[14px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t8m", "Average Increase in<br>Add-to-Cart Rate"))}</p>
               </div>
 
               {/* Stat 3 */}
@@ -109,7 +109,7 @@ export default function ShopifyResultsAndForm() {
                 <div className="text-[32px] font-black text-[#0f2333] mb-1 flex items-center gap-1">
                   <span className="text-[#10b981] text-[20px]">↑</span> 42%
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t10m", "Average Increase in<br>Checkout Completion"))}</p>
+                <p className="text-[14px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t10m", "Average Increase in<br>Checkout Completion"))}</p>
               </div>
 
               {/* Stat 4 */}
@@ -120,11 +120,11 @@ export default function ShopifyResultsAndForm() {
                 <div className="text-[32px] font-black text-[#0f2333] mb-1 flex items-center gap-1">
                   <span className="text-[#10b981] text-[20px]">↑</span> 35%
                 </div>
-                <p className="text-[11px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t12m", "Average Increase in<br>Revenue"))}</p>
+                <p className="text-[14px] text-slate-500 font-medium">{rich($t("ShopifyResultsAndForm__t12m", "Average Increase in<br>Revenue"))}</p>
               </div>
 
             </div>
-            <p className="text-[10px] text-slate-400 font-medium text-right">
+            <p className="text-[14px] text-slate-400 font-medium text-right">
               {rich($t("ShopifyResultsAndForm__t14", "Results vary by store, niche and products. Data from our client stores."))}</p>
           </div>
         </div>
@@ -143,26 +143,26 @@ export default function ShopifyResultsAndForm() {
 
               <div className="flex gap-4 flex-1">
                 {/* 3 Features */}
-                <div className="flex flex-col gap-6 w-[160px] shrink-0 mt-4">
+                <div className="flex flex-col gap-6 w-full md:w-[240px] lg:w-[170px] xl:w-[210px] 2xl:w-[240px] shrink-0 mt-4">
                   <div className="flex items-start gap-3">
                     <div className="text-[#0d9488] shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
                     <div>
-                      <h4 className="text-[11px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t19", "Tailored Strategy"))}</h4>
-                      <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{rich($t("ShopifyResultsAndForm__t20", "Built around your brand and goals."))}</p>
+                      <h4 className="text-[12px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t19", "Tailored Strategy"))}</h4>
+                      <p className="text-[12px] text-slate-500 leading-tight mt-0.5">{rich($t("ShopifyResultsAndForm__t20", "Built around your brand and goals."))}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="text-[#10b981] shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
                     <div>
-                      <h4 className="text-[11px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t21", "Conversion Focused"))}</h4>
-                      <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{rich($t("ShopifyResultsAndForm__t22", "Designed to turn visitors into buyers."))}</p>
+                      <h4 className="text-[12px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t21", "Conversion Focused"))}</h4>
+                      <p className="text-[12px] text-slate-500 leading-tight mt-0.5">{rich($t("ShopifyResultsAndForm__t22", "Designed to turn visitors into buyers."))}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="text-[#0ea5e9] shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
                     <div>
-                      <h4 className="text-[11px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t23", "Growth Driven"))}</h4>
-                      <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{rich($t("ShopifyResultsAndForm__t24", "Optimized to scale your business."))}</p>
+                      <h4 className="text-[12px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t23", "Growth Driven"))}</h4>
+                      <p className="text-[12px] text-slate-500 leading-tight mt-0.5">{rich($t("ShopifyResultsAndForm__t24", "Optimized to scale your business."))}</p>
                     </div>
                   </div>
                 </div>
@@ -198,7 +198,7 @@ export default function ShopifyResultsAndForm() {
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     </div>
-                    <input type="text" name="name" required placeholder={$t("ShopifyResultsAndForm__t30", "Your Name")} className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-xl text-[14px] outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all" />
+                    <input type="text" name="name" required placeholder={$t("ShopifyResultsAndForm__t30", "Your Name")} className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-xl text-[17px] outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all" />
                   </div>
                   
                   {/* Email */}
@@ -206,7 +206,7 @@ export default function ShopifyResultsAndForm() {
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     </div>
-                    <input type="email" name="email" required placeholder={$t("ShopifyResultsAndForm__t31", "Work Email")} className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-xl text-[14px] outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all" />
+                    <input type="email" name="email" required placeholder={$t("ShopifyResultsAndForm__t31", "Work Email")} className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-xl text-[17px] outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all" />
                   </div>
                 </div>
 
@@ -215,7 +215,7 @@ export default function ShopifyResultsAndForm() {
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                   </div>
-                  <input type="text" name="storeUrl" placeholder={$t("ShopifyResultsAndForm__t32", "Your Shopify Store or Website URL")} className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-xl text-[14px] outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all" />
+                  <input type="text" name="storeUrl" placeholder={$t("ShopifyResultsAndForm__t32", "Your Shopify Store or Website URL")} className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-xl text-[17px] outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all" />
                 </div>
 
                 {/* Dropdown */}
@@ -223,7 +223,7 @@ export default function ShopifyResultsAndForm() {
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                   </div>
-                  <select name="goal" defaultValue="" className="w-full pl-12 pr-10 py-4 bg-white border border-slate-200 rounded-xl text-[14px] text-slate-500 outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all appearance-none">
+                  <select name="goal" defaultValue="" className="w-full pl-12 pr-10 py-4 bg-white border border-slate-200 rounded-xl text-[17px] text-slate-500 outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488] transition-all appearance-none">
                     <option value="" disabled>{$t("ShopifyResultsAndForm__t33", "What are you looking to achieve?")}</option>
                     <option value="redesign">{$t("ShopifyResultsAndForm__t34", "Full Store Redesign")}</option>
                     <option value="cro">{$t("ShopifyResultsAndForm__t35", "Conversion Rate Optimization")}</option>
@@ -246,31 +246,31 @@ export default function ShopifyResultsAndForm() {
                 </button>
                 </>
                 )}
-                <div className="flex items-center justify-center gap-1.5 mt-1 text-[11px] text-slate-500 font-medium">
+                <div className="flex items-center justify-center gap-1.5 mt-1 text-[14px] text-slate-500 font-medium">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   {html($t("ShopifyResultsAndForm__t40", "100% Confidential. No spam. Just expert advice."))}</div>
 
                 {/* Features below form */}
-                <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-teal-100/70 bg-teal-50/50 px-4 py-3">
+                <div className="mt-2 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap lg:flex-nowrap sm:items-center sm:justify-between rounded-2xl border border-teal-100/70 bg-teal-50/50 px-4 py-3">
                   <div className="flex items-center gap-2">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     <div>
-                      <h4 className="text-[10px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t41", "Free Strategy Session"))}</h4>
-                      <p className="text-[9px] text-slate-500">{rich($t("ShopifyResultsAndForm__t42", "No obligations."))}</p>
+                      <h4 className="text-[14px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t41", "Free Strategy Session"))}</h4>
+                      <p className="text-[14px] text-slate-500">{rich($t("ShopifyResultsAndForm__t42", "No obligations."))}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
                     <div>
-                      <h4 className="text-[10px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t43", "Actionable Insights"))}</h4>
-                      <p className="text-[9px] text-slate-500">{rich($t("ShopifyResultsAndForm__t44", "Clear next steps."))}</p>
+                      <h4 className="text-[14px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t43", "Actionable Insights"))}</h4>
+                      <p className="text-[14px] text-slate-500">{rich($t("ShopifyResultsAndForm__t44", "Clear next steps."))}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     <div>
-                      <h4 className="text-[10px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t45", "Trusted by Brands"))}</h4>
-                      <p className="text-[9px] text-slate-500">{rich($t("ShopifyResultsAndForm__t46", "Worldwide."))}</p>
+                      <h4 className="text-[14px] font-bold text-[#0f2333]">{html($t("ShopifyResultsAndForm__t45", "Trusted by Brands"))}</h4>
+                      <p className="text-[14px] text-slate-500">{rich($t("ShopifyResultsAndForm__t46", "Worldwide."))}</p>
                     </div>
                   </div>
                 </div>
@@ -311,7 +311,7 @@ export default function ShopifyResultsAndForm() {
                   <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" strokeWidth="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 ))}
               </div>
-              <p className="text-[10px] text-slate-500 font-medium text-right">{rich($t("ShopifyResultsAndForm__t54m", "Rated 5.0 by our clients<br>for results and experience."))}</p>
+              <p className="text-[14px] text-slate-500 font-medium text-right">{rich($t("ShopifyResultsAndForm__t54m", "Rated 5.0 by our clients<br>for results and experience."))}</p>
             </div>
           </div>
 

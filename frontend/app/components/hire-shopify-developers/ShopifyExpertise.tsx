@@ -104,7 +104,7 @@ export default function ShopifyExpertise() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center justify-center gap-3 text-[11px] font-medium tracking-[0.28em] uppercase text-slate-500">
+          <div className="flex items-center justify-center gap-3 text-[14px] font-medium tracking-[0.28em] uppercase text-slate-500">
             <span className="w-12 h-px bg-slate-300" />
             {html($t("ShopifyExpertise__t6", "What we do best"))}<span className="w-12 h-px bg-slate-300" />
           </div>
@@ -127,7 +127,7 @@ export default function ShopifyExpertise() {
               whileHover={{ y: -6 }}
               className="group relative rounded-2xl bg-white/85 backdrop-blur border border-white shadow-[0_24px_44px_-26px_rgba(15,70,45,0.35)] hover:shadow-[0_30px_50px_-24px_rgba(15,90,50,0.45)] transition-shadow p-6 flex flex-col"
             >
-              <span className="absolute left-5 top-5 px-3 py-1 rounded-full bg-[#e4f3e8] text-[11.5px] font-semibold text-slate-600">{c.number}</span>
+              <span className="absolute left-5 top-5 px-3 py-1 rounded-full bg-[#e4f3e8] text-[14.5px] font-semibold text-slate-600">{c.number}</span>
 
               <div className="mx-auto w-[150px] h-[120px] transition-transform duration-500 group-hover:scale-105">
                 {c.image ? <img src={c.image} alt="" loading="lazy" className="h-full w-full object-contain" /> : null}
@@ -166,7 +166,7 @@ export default function ShopifyExpertise() {
               <motion.path d="M2 11 C 30 11, 80 7, 116 2" stroke="#2f9e4f" strokeWidth="2.5" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.4 }} />
             </svg>
           </motion.div>
-          <div className="hidden sm:flex items-center gap-3 text-[9.5px] font-medium tracking-[0.22em] uppercase text-slate-400">
+          <div className="hidden sm:flex items-center gap-3 text-[14px] font-medium tracking-[0.22em] uppercase text-slate-400">
             <span className="w-10 h-px bg-slate-300" />
             {html($t("ShopifyExpertise__t13", "Your ecommerce"))}<br />
             {html($t("ShopifyExpertise__t14", "growth partner"))}</div>

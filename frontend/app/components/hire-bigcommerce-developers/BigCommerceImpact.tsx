@@ -67,11 +67,11 @@ export default function BigCommerceImpact() {
         <div className="mt-10 grid items-center gap-10 xl:grid-cols-[0.62fr_1fr] xl:gap-8">
           {/* story */}
           <div>
-            <motion.span variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="inline-block rounded-full bg-gradient-to-r from-[#2348e6] to-[#3b6cf6] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            <motion.span variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="inline-block rounded-full bg-gradient-to-r from-[#2348e6] to-[#3b6cf6] px-4 py-1.5 text-[14px] font-bold uppercase tracking-wider text-white">
               {html($t("BigCommerceImpact__t6", "Success story"))}</motion.span>
             <motion.p variants={fadeUp} custom={0.5} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-4 font-serif text-[34px] italic leading-none text-[#1f2937]">
               {BRAND}
-              <span className="ml-1 align-top text-[10px] not-italic tracking-[0.3em] text-slate-500">{html($t("BigCommerceImpact__t7", "HOME"))}</span>
+              <span className="ml-1 align-top text-[14px] not-italic tracking-[0.3em] text-slate-500">{html($t("BigCommerceImpact__t7", "HOME"))}</span>
             </motion.p>
             <motion.p variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-body mt-3 max-w-[340px] text-slate-600">
               {rich($t("BigCommerceImpact__t8", "From inspiration to impact—scaling globally with BigCommerce."))}</motion.p>
@@ -109,7 +109,7 @@ export default function BigCommerceImpact() {
             >
               <div className="flex gap-4">
                 <span className="font-serif text-5xl leading-none text-[#2348e6]">“</span>
-                <blockquote className="text-[14px] leading-relaxed text-slate-700">
+                <blockquote className="text-[17px] leading-relaxed text-slate-700">
                   {rich($t("BigCommerceImpact__t9", "BigCommerce gave us the flexibility, performance, and scalability to take our brand to the next level globally."))}</blockquote>
               </div>
               <figcaption className="mt-4 flex items-center gap-3">

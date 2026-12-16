@@ -149,25 +149,25 @@ function StoryCard({ story, index, viewText, active, smooth }: { story: Story; i
                 }
               />
             </span>
-            <span className={`text-[10px] @min-[380px]:text-[9px] font-bold ${theme.textColor} ${fade}`}>{story.badge}</span>
+            <span className={`text-[14px] @min-[380px]:text-[14px] font-bold ${theme.textColor} ${fade}`}>{story.badge}</span>
           </div>
         )}
 
         <h3 className={`text-base xl:text-lg font-bold mb-1 ${theme.textColor} ${fade}`}>{story.name}</h3>
-        <p className={`text-[11px] @min-[380px]:text-[9px] xl:text-[10px] font-medium mb-3 ${theme.subtextColor} ${fade}`}>{story.service}</p>
+        <p className={`text-[14px] @min-[380px]:text-[14px] xl:text-[14px] font-medium mb-3 ${theme.subtextColor} ${fade}`}>{story.service}</p>
 
         {/* Stats Row */}
         <div className="flex gap-3 mb-3">
           {stats.map((stat, sIdx) => (
             <div key={sIdx} className="flex flex-col gap-1">
               <span className={`text-base xl:text-lg font-extrabold ${theme.statsColor} ${fade}`}>{stat.value}</span>
-              <span className={`text-[10px] @min-[380px]:text-[8px] xl:text-[9px] font-medium leading-tight ${theme.textColor} ${fade}`}>{stat.label}</span>
+              <span className={`text-[14px] @min-[380px]:text-[14px] xl:text-[14px] font-medium leading-tight ${theme.textColor} ${fade}`}>{stat.label}</span>
             </div>
           ))}
         </div>
 
         {story.link && (
-          <Link href={story.link} className={`inline-flex items-center gap-1.5 text-xs @min-[380px]:text-[10px] xl:text-[11px] font-bold ${theme.textColor} ${fade} hover:opacity-70 mt-auto pb-1`}>
+          <Link href={story.link} className={`inline-flex items-center gap-1.5 text-xs @min-[380px]:text-[14px] xl:text-[14px] font-bold ${theme.textColor} ${fade} hover:opacity-70 mt-auto pb-1`}>
             {story.linkText || viewText}
             <CmsIcon k="RecentSuccessStories__i1" icon={ArrowRight} className="h-3.5 w-3.5"><Arrow size={14} /></CmsIcon>
           </Link>

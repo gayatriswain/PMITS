@@ -210,7 +210,7 @@ export default function HireCakePhpProcess() {
         >
           <motion.div variants={fadeUp} custom={0} className="flex flex-col items-center gap-2">
             <span
-              className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]"
+              className="inline-flex items-center gap-3 text-[17px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               <i aria-hidden className="h-px w-10" style={{ background: RED, opacity: 0.45 }} />
@@ -277,7 +277,7 @@ export default function HireCakePhpProcess() {
                 {/* number + node on the wave */}
                 <div className="relative flex w-full flex-col items-center">
                   <span
-                    className="relative z-[2] mb-2 grid h-[18px] min-w-[22px] place-items-center rounded-full border bg-white px-1 text-[11.5px] font-bold"
+                    className="relative z-[2] mb-2 grid h-[18px] min-w-[22px] place-items-center rounded-full border bg-white px-1 text-[14.5px] font-bold"
                     style={{ color: RED, borderColor: "#f1c9cb" }}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -296,7 +296,7 @@ export default function HireCakePhpProcess() {
                 </div>
 
                 <h3 className="mt-5 px-2 text-[17px] font-bold text-[#0f1a2e]">{s.title}</h3>
-                <p className="mt-2 max-w-[170px] px-2 text-[14px] leading-relaxed text-slate-500">{s.text}</p>
+                <p className="mt-2 max-w-[170px] px-2 text-[17px] leading-relaxed text-slate-500">{s.text}</p>
               </motion.li>
             ))}
           </ol>
@@ -318,7 +318,7 @@ export default function HireCakePhpProcess() {
               <span aria-hidden className="hidden h-16 w-px bg-[#eadada] sm:block" />
               <div>
                 <h3 className="text-h6 font-playfair font-bold text-[#0f1a2e]">{rich($t("HireCakePhpProcess__t5m", "Built with process.<br><span class=\"text-[#d92b32]\">Delivered with perfection.</span>"))}</h3>
-                <p className="mt-2 max-w-[260px] text-[14px] leading-relaxed text-slate-500">
+                <p className="mt-2 max-w-[260px] text-[17px] leading-relaxed text-slate-500">
                   {rich($t("HireCakePhpProcess__t7", "Our structured approach ensures quality at every step and results that drive your business forward."))}</p>
               </div>
             </div>
@@ -336,7 +336,7 @@ export default function HireCakePhpProcess() {
                     <ArtIcon icon={p.Icon} art={p.icon} className="h-6 w-6" />
                   </span>
                   <h4 className="text-[15px] font-bold text-[#0f1a2e]">{p.title}</h4>
-                  <p className="mt-1 text-[13.5px] leading-snug text-slate-500">{p.text}</p>
+                  <p className="mt-1 text-[16.5px] leading-snug text-slate-500">{p.text}</p>
                 </li>
               ))}
             </ul>

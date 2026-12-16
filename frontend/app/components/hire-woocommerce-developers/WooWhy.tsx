@@ -138,7 +138,7 @@ export default function WooWhy() {
           <motion.div variants={fadeUp} className="flex items-center gap-3">
             <span className="hidden sm:block h-px w-16 bg-gradient-to-r from-transparent to-teal-300" />
             <span
-              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-[13px] font-semibold"
+              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50 px-4 py-1.5 text-[16px] font-semibold"
               style={{ color: DEEP_TEAL }}
             >
               <CmsIcon k="WooWhy__badgeIcon" icon={Trophy} className="h-[14px] w-[14px]" color="#0d9488"><TrophyIcon /></CmsIcon> {html($t("WooWhy__t2", "Why WooCommerce?"))}</span>
@@ -192,7 +192,7 @@ export default function WooWhy() {
                   >
                     <ArtIcon icon={r.Icon} art={<r.Art />} className="h-10 w-10" color={TEAL} strokeWidth={1.6} />
                   </span>
-                  <h3 className="mt-4 text-[14.5px] font-bold" style={{ color: NAVY }}>{r.title}</h3>
+                  <h3 className="mt-4 text-[17.5px] font-bold" style={{ color: NAVY }}>{r.title}</h3>
                   <p className="text-caption mt-1.5 max-w-[170px] text-slate-500">{r.desc}</p>
                   <span
                     className="mt-4 block h-[3px] rounded-full transition-all duration-300"

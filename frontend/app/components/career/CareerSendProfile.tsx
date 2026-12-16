@@ -205,7 +205,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 mb-3"
             >
-              <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.25em] text-[#008f9c] uppercase flex items-center gap-1.5">
+              <span className="text-[14px] sm:text-[15px] font-bold tracking-[0.25em] text-[#008f9c] uppercase flex items-center gap-1.5">
                 <span className="text-amber-500/80 font-normal">· · ·</span>
                 {html($t("CareerSendProfile__t1", "DON'T SEE YOUR ROLE?"))}<span className="text-amber-500/80 font-normal">· · ·</span>
               </span>
@@ -357,9 +357,9 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                       <CmsIcon k="CareerSendProfile__i2" icon={Users} size={14} strokeWidth={2.4} />
                     </div>
                     <div>
-                      <h4 className="text-[13px] font-bold text-[#0a1f2c] leading-tight">
+                      <h4 className="text-[16px] font-bold text-[#0a1f2c] leading-tight">
                         {html($t("CareerSendProfile__t11", "We're always growing"))}</h4>
-                      <p className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                      <p className="text-[14.5px] text-slate-500 leading-snug mt-0.5">
                         {rich($t("CareerSendProfile__t12", "New roles open up regularly."))}</p>
                     </div>
                   </div>
@@ -370,9 +370,9 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                       <CmsIcon k="CareerSendProfile__i3" icon={Target} size={14} strokeWidth={2.4} />
                     </div>
                     <div>
-                      <h4 className="text-[13px] font-bold text-[#0a1f2c] leading-tight">
+                      <h4 className="text-[16px] font-bold text-[#0a1f2c] leading-tight">
                         {html($t("CareerSendProfile__t13", "The right match matters"))}</h4>
-                      <p className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                      <p className="text-[14.5px] text-slate-500 leading-snug mt-0.5">
                         {rich($t("CareerSendProfile__t14", "We'll reach out when the perfect opportunity comes along."))}</p>
                     </div>
                   </div>
@@ -383,9 +383,9 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                       <CmsIcon k="CareerSendProfile__i4" icon={Heart} size={14} strokeWidth={2.4} />
                     </div>
                     <div>
-                      <h4 className="text-[13px] font-bold text-[#0a1f2c] leading-tight">
+                      <h4 className="text-[16px] font-bold text-[#0a1f2c] leading-tight">
                         {html($t("CareerSendProfile__t15", "Your skills can inspire"))}</h4>
-                      <p className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                      <p className="text-[14.5px] text-slate-500 leading-snug mt-0.5">
                         {rich($t("CareerSendProfile__t16", "You might be the missing piece we didn't know we needed."))}</p>
                     </div>
                   </div>
@@ -471,7 +471,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                     {/* Row 1: Full Name & Email Address */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                        <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                           {html($t("CareerSendProfile__t24", "Full Name"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
@@ -484,13 +484,13 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                             value={formData.fullName}
                             onChange={handleInputChange}
                             placeholder={$t("CareerSendProfile__t25", "e.g. John Doe")}
-                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all"
+                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                        <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                           {html($t("CareerSendProfile__t26", "Email Address"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
@@ -503,7 +503,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                             value={formData.email}
                             onChange={handleInputChange}
                             placeholder={$t("CareerSendProfile__t27", "e.g. john@example.com")}
-                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all"
+                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all"
                           />
                         </div>
                       </div>
@@ -512,7 +512,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                     {/* Row 2: Phone Number & Experience */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                        <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                           {html($t("CareerSendProfile__t28", "Phone Number"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
@@ -525,13 +525,13 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                             value={formData.phone}
                             onChange={handleInputChange}
                             placeholder={$t("CareerSendProfile__t29", "e.g. +91 98765 43210")}
-                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all"
+                            className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                        <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                           {html($t("CareerSendProfile__t30", "Experience"))}</label>
                         <div className="relative">
                           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
@@ -542,7 +542,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                             name="experience"
                             value={formData.experience}
                             onChange={handleInputChange}
-                            className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all appearance-none cursor-pointer"
+                            className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all appearance-none cursor-pointer"
                           >
                             <option value="">{$t("CareerSendProfile__t31", "Select your experience")}</option>
                             <option value="Fresher / 0-1 Yrs">{$t("CareerSendProfile__t32", "Fresher (0 - 1 Yrs)")}</option>
@@ -560,7 +560,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
 
                     {/* Position applying for (open jobs from the CMS) */}
                     <div>
-                      <label htmlFor="career-position" className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                      <label htmlFor="career-position" className="block text-[15px] font-bold text-slate-700 mb-1.5">
                         {html($t("CareerSendProfile__t60", "Position Applying For"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
@@ -571,7 +571,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           name="position"
                           value={position}
                           onChange={(e) => setPosition(e.target.value)}
-                          className={`w-full pl-9 pr-8 py-2.5 rounded-xl border bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all appearance-none cursor-pointer ${position ? "border-[#008f9c]/60" : "border-slate-200"}`}
+                          className={`w-full pl-9 pr-8 py-2.5 rounded-xl border bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all appearance-none cursor-pointer ${position ? "border-[#008f9c]/60" : "border-slate-200"}`}
                         >
                           <option value="">{$t("CareerSendProfile__t61", "General application (any suitable role)")}</option>
                           {positions.map((p) => (
@@ -586,7 +586,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
 
                     {/* Row 3: Current Role / Most Recent Role */}
                     <div>
-                      <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                      <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                         {html($t("CareerSendProfile__t37", "Current Role / Most Recent Role"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
@@ -598,14 +598,14 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           value={formData.currentRole}
                           onChange={handleInputChange}
                           placeholder={$t("CareerSendProfile__t38", "e.g. UI/UX Designer")}
-                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all"
                         />
                       </div>
                     </div>
 
                     {/* Row 4: Skills / Expertise (optional) */}
                     <div>
-                      <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                      <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                         {html($t("CareerSendProfile__t39", "Skills / Expertise (optional)"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
@@ -617,14 +617,14 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           value={formData.skills}
                           onChange={handleInputChange}
                           placeholder={$t("CareerSendProfile__t40", "e.g. Figma, React, Node.js, UI Design")}
-                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all"
                         />
                       </div>
                     </div>
 
                     {/* Row 5: Tell us about yourself */}
                     <div>
-                      <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                      <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                         {html($t("CareerSendProfile__t41", "Tell us about yourself"))}</label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-3 text-slate-400">
@@ -636,14 +636,14 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                           value={formData.message}
                           onChange={handleInputChange}
                           placeholder={$t("CareerSendProfile__t42", "Share a bit about your background, your passion, and what excites you.")}
-                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[13px] text-[#0a1f2c] transition-all resize-none"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#fbfdfd] hover:border-slate-300 focus:bg-white focus:border-[#008f9c] focus:ring-2 focus:ring-teal-100 outline-none text-xs sm:text-[16px] text-[#0a1f2c] transition-all resize-none"
                         />
                       </div>
                     </div>
 
                     {/* Row 6: Upload Resume Dropzone */}
                     <div>
-                      <label className="block text-[12px] font-bold text-slate-700 mb-1.5">
+                      <label className="block text-[15px] font-bold text-slate-700 mb-1.5">
                         {html($t("CareerSendProfile__t43", "Upload Resume"))}</label>
                       
                       <input
@@ -677,7 +677,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                                 <p className="text-caption font-bold text-[#0a1f2c] line-clamp-1">
                                   {resumeFile.name}
                                 </p>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-[14px] text-slate-500">
                                   {(resumeFile.size / (1024 * 1024)).toFixed(2)} {rich($t("CareerSendProfile__t44", "MB • Ready to submit"))}</p>
                               </div>
                             </div>
@@ -705,7 +705,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                               </div>
                             </div>
 
-                            <div className="text-right text-[10.5px] sm:text-[11px] text-slate-400 font-medium leading-tight">
+                            <div className="text-right text-[14px] sm:text-[14px] text-slate-400 font-medium leading-tight">
                               <div>{html($t("CareerSendProfile__t46", "PDF, DOCX"))}</div>
                               <div>{html($t("CareerSendProfile__t47", "(Up to 5MB)"))}</div>
                             </div>
@@ -726,7 +726,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="group inline-flex items-center justify-between sm:justify-start gap-4 px-7 py-3 rounded-full bg-gradient-to-r from-[#008f9c] via-[#04616d] to-[#06242f] hover:from-[#007b86] hover:to-[#021b22] text-white font-bold text-[13px] sm:text-sm shadow-[0_12px_28px_-6px_rgba(0,143,156,0.4)] hover:shadow-[0_16px_34px_-6px_rgba(0,143,156,0.5)] transition-all cursor-pointer disabled:opacity-70"
+                        className="group inline-flex items-center justify-between sm:justify-start gap-4 px-7 py-3 rounded-full bg-gradient-to-r from-[#008f9c] via-[#04616d] to-[#06242f] hover:from-[#007b86] hover:to-[#021b22] text-white font-bold text-[16px] sm:text-sm shadow-[0_12px_28px_-6px_rgba(0,143,156,0.4)] hover:shadow-[0_16px_34px_-6px_rgba(0,143,156,0.5)] transition-all cursor-pointer disabled:opacity-70"
                       >
                         <span>{isSubmitting ? $t("CareerSendProfile__t48", "Submitting...") : $t("CareerSendProfile__t49", "Submit Profile")}</span>
                         <span className="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center transition-transform group-hover:rotate-12 group-hover:scale-110">
@@ -739,7 +739,7 @@ export default function CareerSendProfile({ jobs = [] }: { jobs?: JobOption[] })
                         <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-[#008f9c] shrink-0">
                           <CmsIcon k="CareerSendProfile__i21" icon={ShieldCheck} size={18} strokeWidth={2.2} />
                         </div>
-                        <div className="text-[11px] text-slate-500 leading-tight">
+                        <div className="text-[14px] text-slate-500 leading-tight">
                           <p className="font-semibold text-slate-700">{rich($t("CareerSendProfile__t50", "Your information is safe with us."))}</p>
                           <p>{rich($t("CareerSendProfile__t51", "We respect your privacy."))}</p>
                         </div>

@@ -206,8 +206,8 @@ export default function LocalSeoHero() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-50 text-[#0f766e] transition-transform duration-300 group-hover:-translate-y-1 2xl:h-12 2xl:w-12">
                     <Icon className="h-5 w-5 2xl:h-6 2xl:w-6" strokeWidth={1.8} />
                   </span>
-                  <span className="mt-3 text-[12.5px] font-semibold text-[#0b1b33] 2xl:text-[13.5px]">{title}</span>
-                  <span className="text-[11.5px] text-slate-500 2xl:text-[12.5px]">{sub}</span>
+                  <span className="mt-3 text-[15.5px] font-semibold text-[#0b1b33] 2xl:text-[16.5px]">{title}</span>
+                  <span className="text-[14.5px] text-slate-500 2xl:text-[15.5px]">{sub}</span>
                 </motion.div>
               ))}
             </div>
@@ -229,7 +229,7 @@ export default function LocalSeoHero() {
                     <span className="flex items-center gap-1.5 text-sm font-bold text-[#0b1b33]">
                       {r.rate} <Stars className="h-3.5 w-3.5" color={r.red ? "text-red-500" : "text-amber-400"} />
                     </span>
-                    <span className="text-[11.5px] text-slate-500">{r.note}</span>
+                    <span className="text-[14.5px] text-slate-500">{r.note}</span>
                   </span>
                 </div>
               ))}
@@ -247,7 +247,7 @@ export default function LocalSeoHero() {
                 className="absolute left-[18%] top-[-17%] z-20 flex h-[10%] w-[66%] items-center gap-[1.5cqw] rounded-full border border-white bg-white/95 px-[2cqw] shadow-[0_16px_36px_-20px_rgba(15,40,80,.45)]"
               >
                 <GoogleWord className="text-[2.6cqw] max-md:text-[15px]" />
-                <span className="flex h-[72%] flex-1 items-center rounded-full border border-slate-100 px-[1.6cqw] text-[1.45cqw] text-slate-700 max-md:text-[11px]">{html($t("LocalSeoHero__t31", "restaurant near me"))}</span>
+                <span className="flex h-[72%] flex-1 items-center rounded-full border border-slate-100 px-[1.6cqw] text-[1.45cqw] text-slate-700 max-md:text-[14px]">{html($t("LocalSeoHero__t31", "restaurant near me"))}</span>
                 <CmsIcon k="LocalSeoHero__i9" icon={Mic} className="h-[2.2cqw] w-[2.2cqw] text-blue-500 max-md:h-3.5 max-md:w-3.5" />
                 <CmsIcon k="LocalSeoHero__i10" icon={Search} className="h-[2.2cqw] w-[2.2cqw] text-blue-500 max-md:h-3.5 max-md:w-3.5" />
               </motion.div>
@@ -284,7 +284,7 @@ export default function LocalSeoHero() {
               <div className="relative mt-2 overflow-hidden [mask-image:linear-gradient(90deg,#000_85%,transparent)]">
                 <div className="flex w-max gap-2.5" style={{ animation: "aiMarquee 26s linear infinite" }}>
                   {[...QUERIES, ...QUERIES].map((q, i) => (
-                    <span key={i} className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] text-slate-700 2xl:text-[14px]">
+                    <span key={i} className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[16px] text-slate-700 2xl:text-[17px]">
                       <CmsIcon k="LocalSeoHero__i16" icon={Search} className="h-3.5 w-3.5 text-slate-400" /> {q}
                     </span>
                   ))}
@@ -306,7 +306,7 @@ export default function LocalSeoHero() {
           {EXPERTISE.map(({ Icon, label }, i) => (
             <div key={label} className={`group flex items-center gap-3 lg:px-4 ${i ? "lg:border-l lg:border-slate-100" : ""}`}>
               <Icon className="h-7 w-7 shrink-0 text-[#0f766e] transition-transform duration-300 group-hover:scale-110 2xl:h-8 2xl:w-8" strokeWidth={1.6} />
-              <span className="text-[13.5px] font-medium leading-snug text-[#0b1b33] 2xl:text-[14.5px]">{label}</span>
+              <span className="text-[16.5px] font-medium leading-snug text-[#0b1b33] 2xl:text-[17.5px]">{label}</span>
             </div>
           ))}
         </motion.div>

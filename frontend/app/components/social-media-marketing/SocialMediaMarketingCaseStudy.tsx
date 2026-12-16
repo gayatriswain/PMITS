@@ -369,7 +369,7 @@ export default function SocialMediaMarketingCaseStudy() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <span className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
+            <span className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
               {html($t("SocialMediaMarketingCaseStudy__t1", "04 · Proof & Results"))}</span>
             <h2 className="text-h2 font-serif font-bold mt-3">
               <span className="block" style={{ color: NAVY }}>{html($t("SocialMediaMarketingCaseStudy__t2", "Real Strategies."))}</span>
@@ -394,7 +394,7 @@ export default function SocialMediaMarketingCaseStudy() {
                   <p className="text-body font-bold" style={{ color: NAVY }}>
                     {Number.isInteger(s.target) ? <Counter target={s.target} suffix={s.suffix} /> : `${s.target}${s.suffix}`}
                   </p>
-                  <p className="text-[11px] text-slate-500 whitespace-nowrap">{s.label}</p>
+                  <p className="text-[14px] text-slate-500 whitespace-nowrap">{s.label}</p>
                 </div>
               </div>
             ))}
@@ -451,7 +451,7 @@ export default function SocialMediaMarketingCaseStudy() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 mt-3 text-[11px] text-slate-500">
+                  <div className="flex items-center gap-4 mt-3 text-[14px] text-slate-500">
                     <span className="flex items-center gap-1">❤ {active.engagement.likes}</span>
                     <span className="flex items-center gap-1">💬 {active.engagement.comments}</span>
                     <span className="flex items-center gap-1">↗ {active.engagement.shares}</span>
@@ -461,7 +461,7 @@ export default function SocialMediaMarketingCaseStudy() {
                     {active.channelTags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-slate-200 px-2.5 py-1 text-[10px] font-medium text-slate-500"
+                        className="rounded-full border border-slate-200 px-2.5 py-1 text-[14px] font-medium text-slate-500"
                       >
                         {tag}
                       </span>
@@ -472,21 +472,21 @@ export default function SocialMediaMarketingCaseStudy() {
                 {/* Brand / Challenge / Strategy */}
                 <motion.div variants={listContainer} initial="hidden" animate="show">
                   <motion.div variants={fadeUp}>
-                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t5", "The Brand"))}</p>
+                    <p className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t5", "The Brand"))}</p>
                     <p className="text-body font-bold mt-1" style={{ color: NAVY }}>{active.brand}</p>
                     <p className="text-caption text-slate-500">{active.category}</p>
                   </motion.div>
 
                   <motion.div variants={fadeUp} className="mt-5">
-                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t6", "Challenge"))}</p>
+                    <p className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t6", "Challenge"))}</p>
                     <p className="text-caption text-slate-500 mt-1.5">{active.challenge}</p>
                   </motion.div>
 
                   <motion.div variants={fadeUp} className="mt-5">
-                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t7", "Our Strategy"))}</p>
+                    <p className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{rich($t("SocialMediaMarketingCaseStudy__t7", "Our Strategy"))}</p>
                     <ul className="flex flex-col gap-2 mt-2">
                       {active.strategyPoints.map((point) => (
-                        <li key={point} className="flex items-start gap-2 text-[12.5px] text-slate-600">
+                        <li key={point} className="flex items-start gap-2 text-[15.5px] text-slate-600">
                           <span className="mt-0.5"><CheckIcon /></span>
                           {point}
                         </li>
@@ -502,7 +502,7 @@ export default function SocialMediaMarketingCaseStudy() {
         {/* More growth stories — auto-advancing carousel (same `selected` state as the main card
             above, so both stay in sync); arrows sit stacked on the right, centered on the row */}
         <div className="mt-10 lg:mt-14">
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-400 mb-4">{rich($t("SocialMediaMarketingCaseStudy__t8", "More Growth Stories"))}</p>
+          <p className="text-[14px] font-bold tracking-[0.2em] uppercase text-slate-400 mb-4">{rich($t("SocialMediaMarketingCaseStudy__t8", "More Growth Stories"))}</p>
 
           <div
             className="flex items-center gap-3"
@@ -533,9 +533,9 @@ export default function SocialMediaMarketingCaseStudy() {
                         <Image src={s.mainImage} alt={s.brand} fill sizes="48px" className="object-cover" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[12.5px] font-bold truncate" style={{ color: NAVY }}>{s.brand}</span>
-                        <span className="block text-[10.5px] text-slate-400 truncate">{s.category}</span>
-                        <span className="block text-[13px] font-bold mt-0.5" style={{ color: DEEP_TEAL }}>{s.stat}</span>
+                        <span className="block text-[15.5px] font-bold truncate" style={{ color: NAVY }}>{s.brand}</span>
+                        <span className="block text-[14px] text-slate-400 truncate">{s.category}</span>
+                        <span className="block text-[16px] font-bold mt-0.5" style={{ color: DEEP_TEAL }}>{s.stat}</span>
                       </span>
                     </button>
                   ))}
@@ -586,7 +586,7 @@ export default function SocialMediaMarketingCaseStudy() {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4" }}>
                   <f.Icon />
                 </span>
-                <p className="text-[13px] sm:text-[11px] font-semibold leading-snug" style={{ color: NAVY }}>{f.title}</p>
+                <p className="text-[16px] sm:text-[14px] font-semibold leading-snug" style={{ color: NAVY }}>{f.title}</p>
               </div>
             ))}
           </div>

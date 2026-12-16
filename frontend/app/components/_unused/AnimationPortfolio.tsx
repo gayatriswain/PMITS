@@ -92,7 +92,7 @@ export default function AnimationPortfolio() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-[11px] font-bold tracking-widest text-[#0d9488] uppercase mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-[14px] font-bold tracking-widest text-[#0d9488] uppercase mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0d9488]" />
               CREATIVE SHOWCASE
             </div>
@@ -150,7 +150,7 @@ export default function AnimationPortfolio() {
                   />
                   {/* Category Pill Over Image */}
                   <div className="absolute top-4 left-4 z-10">
-                    <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm">
+                    <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[14px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm">
                       {project.categoryLabel}
                     </span>
                   </div>
@@ -173,7 +173,7 @@ export default function AnimationPortfolio() {
                       {project.tags.map((tag, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold"
+                          className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[14px] font-semibold"
                         >
                           {tag}
                         </span>

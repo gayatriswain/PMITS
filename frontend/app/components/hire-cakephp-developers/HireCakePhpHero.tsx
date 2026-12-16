@@ -101,7 +101,7 @@ export default function HireCakePhpHero() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="block text-[14px] font-bold uppercase tracking-[0.24em]"
+              className="block text-[17px] font-bold uppercase tracking-[0.24em]"
               style={{ color: RED }}
             >
               {html($t("HireCakePhpHero__t1", "Hire CakePHP Developers"))}</motion.span>
@@ -163,10 +163,10 @@ export default function HireCakePhpHero() {
                   >
                     <ArtIcon icon={f.Icon} art={f.icon} className="h-[18px] w-[18px]" />
                   </span>
-                  <h3 className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#0f1a2e]">
+                  <h3 className="text-[16px] font-extrabold uppercase tracking-[0.08em] text-[#0f1a2e]">
                     {f.title}
                   </h3>
-                  <p className="mt-1 text-[13.5px] leading-snug text-slate-500">{f.text}</p>
+                  <p className="mt-1 text-[16.5px] leading-snug text-slate-500">{f.text}</p>
                 </li>
               ))}
             </motion.ul>

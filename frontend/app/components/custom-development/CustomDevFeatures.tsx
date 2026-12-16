@@ -45,11 +45,11 @@ const CustomDevFeatures = () => {
   ];
 
   return (
-    <section className="py-24 max-sm:py-8 bg-[#f8fafc] relative overflow-hidden font-sans">
+    <section className="py-14 max-sm:py-8 bg-[#f8fafc] relative overflow-hidden font-sans">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto mb-16 max-sm:mb-8">
+        <div className="text-center max-w-3xl mx-auto mb-10 max-sm:mb-8">
           <h3 className="text-teal-600 font-bold tracking-[0.15em] uppercase text-xs mb-4">
             {html($t("CustomDevFeatures__t13", "Custom isn't extra. It's everything."))}</h3>
           <h2 className="text-h2 font-extrabold text-slate-900 mb-6">
@@ -224,8 +224,8 @@ const CustomDevFeatures = () => {
                 <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center mb-4 border border-teal-100/50">
                   {React.cloneElement(item.icon as React.ReactElement<{ className?: string }>, { className: 'w-5 h-5 text-teal-600' })}
                 </div>
-                <h4 className="text-[14px] sm:text-[17px] font-bold text-slate-900 mb-2">{item.title}</h4>
-                <p className="text-small max-sm:text-[12px] text-slate-500">
+                <h4 className="text-[17px] sm:text-[17px] font-bold text-slate-900 mb-2">{item.title}</h4>
+                <p className="text-small max-sm:text-[15px] text-slate-500">
                   {item.desc}
                 </p>
               </motion.div>
@@ -234,10 +234,10 @@ const CustomDevFeatures = () => {
         </div>
 
         {/* Bottom Banner */}
-        <div className="bg-white rounded-[32px] p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col xl:flex-row items-center justify-between gap-8">
+        <div className="bg-white rounded-[32px] p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col xl:flex-row items-center justify-between gap-6 xl:gap-8">
           
           {/* Banner Left */}
-          <div className="flex items-start gap-5 flex-1 max-w-xl">
+          <div className="flex items-start gap-5 flex-1 max-w-xl xl:min-w-[360px]">
             <div className="w-12 h-12 rounded-full bg-teal-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-teal-600/30">
               <CmsIcon k="CustomDevFeatures__i13" icon={Send} className="w-5 h-5 text-white ml-[-2px]" />
             </div>
@@ -249,20 +249,20 @@ const CustomDevFeatures = () => {
           </div>
 
           {/* Banner Middle (Trust Badges) */}
-          <div className="flex flex-wrap justify-center xl:justify-start gap-x-8 gap-y-4">
+          <div className="flex flex-wrap justify-center xl:justify-start xl:flex-nowrap gap-x-5 gap-y-4 shrink-0">
             <div className="flex flex-col items-center gap-2">
               <CmsIcon k="CustomDevFeatures__i14" icon={ShieldCheck} className="w-5 h-5 text-teal-600" />
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{html($t("CustomDevFeatures__t22", "Free Strategy Session"))}</span>
+              <span className="text-[14px] font-semibold text-slate-400 uppercase tracking-wide whitespace-nowrap">{html($t("CustomDevFeatures__t22", "Free Strategy Session"))}</span>
             </div>
             <div className="w-[1px] h-8 bg-slate-100 hidden sm:block"></div>
             <div className="flex flex-col items-center gap-2">
               <CmsIcon k="CustomDevFeatures__i15" icon={Lock} className="w-5 h-5 text-teal-600" />
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{html($t("CustomDevFeatures__t23", "No Obligation"))}</span>
+              <span className="text-[14px] font-semibold text-slate-400 uppercase tracking-wide whitespace-nowrap">{html($t("CustomDevFeatures__t23", "No Obligation"))}</span>
             </div>
             <div className="w-[1px] h-8 bg-slate-100 hidden sm:block"></div>
             <div className="flex flex-col items-center gap-2">
               <CmsIcon k="CustomDevFeatures__i16" icon={CheckCircle} className="w-5 h-5 text-teal-600" />
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{html($t("CustomDevFeatures__t24", "100% Confidential"))}</span>
+              <span className="text-[14px] font-semibold text-slate-400 uppercase tracking-wide whitespace-nowrap">{html($t("CustomDevFeatures__t24", "100% Confidential"))}</span>
             </div>
           </div>
 

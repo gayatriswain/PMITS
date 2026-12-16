@@ -177,7 +177,7 @@ export default function VisualCommunicationSolutions() {
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           {/* Top Tag: WHAT WE DO */}
           <div className="inline-block mb-4">
-            <span className="text-[11px] sm:text-[12px] font-black tracking-[0.25em] text-[#0d9488] uppercase block">
+            <span className="text-[14px] sm:text-[15px] font-black tracking-[0.25em] text-[#0d9488] uppercase block">
               {html($t("VisualCommunicationSolutions__t1", "WHAT WE DO"))}</span>
             <div className="w-8 h-[2.5px] bg-[#0d9488] rounded-full mx-auto mt-1.5" />
           </div>
@@ -229,7 +229,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50/70 border border-teal-100/60 flex items-center justify-center shrink-0">
                       <Cube3dIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t9", "2D & 3D Animation"))}</span>
                   </div>
 
@@ -238,7 +238,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50/70 border border-teal-100/60 flex items-center justify-center shrink-0">
                       <ProductCubeIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t10", "Product Animation"))}</span>
                   </div>
 
@@ -247,7 +247,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50/70 border border-teal-100/60 flex items-center justify-center shrink-0">
                       <PlayVideoIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t11", "Explainer Videos"))}</span>
                   </div>
 
@@ -256,7 +256,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50/70 border border-teal-100/60 flex items-center justify-center shrink-0">
                       <CharacterIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t12", "Character Animation"))}</span>
                   </div>
 
@@ -265,7 +265,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50/70 border border-teal-100/60 flex items-center justify-center shrink-0">
                       <WaveformIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t13", "Motion Graphics"))}</span>
                   </div>
 
@@ -274,7 +274,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50/70 border border-teal-100/60 flex items-center justify-center shrink-0">
                       <LottieSpinIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t14", "GIF & Lottie Animation"))}</span>
                   </div>
 
@@ -365,7 +365,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50/70 border border-purple-100/60 flex items-center justify-center shrink-0">
                       <DiamondBrandIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t21", "Brand Identity Design"))}</span>
                   </div>
 
@@ -374,7 +374,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50/70 border border-purple-100/60 flex items-center justify-center shrink-0">
                       <PackagingIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t22", "Packaging Design"))}</span>
                   </div>
 
@@ -383,7 +383,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50/70 border border-purple-100/60 flex items-center justify-center shrink-0">
                       <MarketingBrochureIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t23", "Marketing Collateral"))}</span>
                   </div>
 
@@ -392,7 +392,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50/70 border border-purple-100/60 flex items-center justify-center shrink-0">
                       <PresentationSlidesIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t24", "Presentation Design"))}</span>
                   </div>
 
@@ -401,7 +401,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50/70 border border-purple-100/60 flex items-center justify-center shrink-0">
                       <SocialMediaPostIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t25", "Social Media Graphics"))}</span>
                   </div>
 
@@ -410,7 +410,7 @@ export default function VisualCommunicationSolutions() {
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50/70 border border-purple-100/60 flex items-center justify-center shrink-0">
                       <PrintDigitalIcon />
                     </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-bold text-slate-700 leading-tight">
+                    <span className="text-[15px] sm:text-[15.5px] font-bold text-slate-700 leading-tight">
                       {html($t("VisualCommunicationSolutions__t26", "Print & Digital Design"))}</span>
                   </div>
 

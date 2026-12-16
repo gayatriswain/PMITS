@@ -90,7 +90,7 @@ export default function HireShopifyExpect() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
-            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.18em] sm:gap-4 sm:text-[13px] sm:tracking-[0.22em]" style={{ color: TEAL }}>
+            <p className="flex items-center gap-3 text-[15px] font-semibold uppercase tracking-[0.18em] sm:gap-4 sm:text-[16px] sm:tracking-[0.22em]" style={{ color: TEAL }}>
               <i aria-hidden className="h-px w-8 bg-current sm:w-10" />
               {html($t("HireShopifyExpect__t1", "More than just development"))}
               <i aria-hidden className="h-px w-8 bg-current sm:w-10" />
@@ -117,7 +117,7 @@ export default function HireShopifyExpect() {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-[15px] font-bold leading-snug" style={{ color: INK }}>{it.title}</span>
-                      <span className="mt-1 block text-[13px] leading-snug text-slate-600">{it.text}</span>
+                      <span className="mt-1 block text-[16px] leading-snug text-slate-600">{it.text}</span>
                     </span>
                   </motion.li>
                 );
@@ -127,14 +127,14 @@ export default function HireShopifyExpect() {
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
                 href={$t("HireShopifyExpect__t5", "#contact")}
-                className="inline-flex items-center gap-3 rounded-full bg-[linear-gradient(90deg,#0f7a4e,#139b6b)] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(15,122,78,0.8)] transition-transform hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-[16px]"
+                className="inline-flex items-center gap-3 rounded-full bg-[linear-gradient(90deg,#0f7a4e,#139b6b)] px-6 py-3.5 text-[17px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(15,122,78,0.8)] transition-transform hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-[16px]"
               >
                 {$t("HireShopifyExpect__t6", "Get My Free Proposal")}
                 <CmsIcon k="HireShopifyExpect__i9" icon={ChevronRight} className="h-5 w-5" />
               </Link>
               <Link href={$t("HireShopifyExpect__t7", "/contact")} className="group flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition-transform group-hover:scale-105"><CmsIcon k="HireShopifyExpect__i10" icon={Phone} className="h-4 w-4 fill-current" style={{ color: INK }} /></span>
-                <span className="border-b-2 border-[#139b8c]/60 pb-0.5 text-[14px] font-medium sm:text-[15px]" style={{ color: INK }}>{html($t("HireShopifyExpect__t8", "Talk to Our Shopify Experts"))}</span>
+                <span className="border-b-2 border-[#139b8c]/60 pb-0.5 text-[17px] font-medium sm:text-[15px]" style={{ color: INK }}>{html($t("HireShopifyExpect__t8", "Talk to Our Shopify Experts"))}</span>
               </Link>
             </div>
           </motion.div>

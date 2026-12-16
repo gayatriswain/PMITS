@@ -249,9 +249,9 @@ function FeatureCard({ f, side }: { f: Feature; side: "left" | "right" }) {
         />
       </span>
       <div className="min-w-0">
-        <h3 className="text-[14px] xl:text-[15px] font-bold text-[#0f2333] leading-snug">{f.title}</h3>
+        <h3 className="text-[17px] xl:text-[15px] font-bold text-[#0f2333] leading-snug">{f.title}</h3>
         <p className="text-caption mt-1 text-slate-500">{f.desc}</p>
-        <Link href={f.href || "/contact"} className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0f8a83] hover:text-[#0f5e63]">
+        <Link href={f.href || "/contact"} className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0f8a83] hover:text-[#0f5e63]">
           {f.link}
           <ArrowCircle />
         </Link>
@@ -342,7 +342,7 @@ function Hub() {
         <CodeLogo className="w-[clamp(30px,3vw,46px)] h-[clamp(30px,3vw,46px)]" />
         <span className="mt-[clamp(4px,0.5vw,8px)] text-[clamp(16px,1.65vw,24px)] font-bold text-white tracking-wide leading-none">
           {html($t("CustomCrmFeatures__t1", "YOUR CRM"))}</span>
-        <span className="mt-[clamp(4px,0.6vw,9px)] text-[clamp(9px,0.9vw,13px)] text-white/90 leading-snug">{rich($t("CustomCrmFeatures__t2m", "Your Data. Your Process.<br>One Smart System."))}</span>
+        <span className="mt-[clamp(4px,0.6vw,9px)] text-[clamp(14px,0.9vw,14px)] text-white/90 leading-snug">{rich($t("CustomCrmFeatures__t2m", "Your Data. Your Process.<br>One Smart System."))}</span>
       </div>
     </div>
   );
@@ -379,8 +379,8 @@ function FloatingTile({
 
 // Text sizes scale with the viewport so the dashboard stays proportional on smaller laptops
 const TXT = {
-  title: "text-[clamp(8px,0.68vw,10.5px)]",
-  small: "text-[clamp(6.2px,0.47vw,7.3px)]",
+  title: "text-[clamp(14px,0.68vw,14px)]",
+  small: "text-[clamp(14px,0.47vw,14px)]",
   value: "text-[clamp(14px,1.45vw,22px)]",
 };
 
@@ -555,7 +555,7 @@ export default function CustomCrmFeatures() {
       <Container className="relative z-10">
         {/* ======================= HEADER ======================= */}
         <div className="relative text-center max-w-2xl mx-auto">
-          <span className="text-[11px] sm:text-xs font-black tracking-[0.2em] text-[#0f8a83] uppercase">{html($t("CustomCrmFeatures__t16", "Do More With Your CRM"))}</span>
+          <span className="text-[14px] sm:text-xs font-black tracking-[0.2em] text-[#0f8a83] uppercase">{html($t("CustomCrmFeatures__t16", "Do More With Your CRM"))}</span>
           <h2 className="text-h2 mt-3 font-extrabold tracking-tight text-[#0f2333]">{rich($t("CustomCrmFeatures__t17m", "Powerful Features.<br><span class=\"text-[#0f8a83]\">Real Results.</span>"))}</h2>
           <p className="text-body mt-4 lg:mt-1 text-slate-600">{rich($t("CustomCrmFeatures__t19m", "Everything you need to manage, automate and grow your business<br class=\"hidden sm:block\"> — in one custom-built CRM."))}</p>
         </div>
@@ -698,7 +698,7 @@ export default function CustomCrmFeatures() {
             </svg>
             <div>
               <h4 className="text-base font-bold text-[#0f2333] leading-snug">{rich($t("CustomCrmFeatures__t22m", "Built to Drive<br>Real Business Impact"))}</h4>
-              <p className="mt-1 text-[11.5px] text-slate-500 leading-snug">
+              <p className="mt-1 text-[14.5px] text-slate-500 leading-snug">
                 {rich($t("CustomCrmFeatures__t24", "Smarter workflows. Stronger relationships. Better decisions."))}</p>
               <div className="mt-2 flex gap-1">
                 <span className="w-6 h-1 rounded-full bg-[#0f8a83]" />
@@ -720,7 +720,7 @@ export default function CustomCrmFeatures() {
                   <span className="text-2xl font-extrabold text-[#0f2333] leading-none">{s.value}</span>
                   <span className="text-[#0f8a83] text-sm font-bold">↗</span>
                 </div>
-                <p className="mt-1 text-[11.5px] text-slate-500 leading-snug">{s.label}</p>
+                <p className="mt-1 text-[14.5px] text-slate-500 leading-snug">{s.label}</p>
               </div>
             </div>
           ))}

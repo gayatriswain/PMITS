@@ -238,7 +238,7 @@ export default function HireAspNetHero() {
         <div className="mx-auto flex max-w-[880px] flex-col items-center text-center">
           <motion.div initial="hidden" animate="show" className="flex items-center gap-3">
             <motion.i variants={fadeUp} custom={0} aria-hidden className="h-px w-8 bg-[#0d8a91]/50 sm:w-14" />
-            <motion.span variants={fadeUp} custom={0} className="inline-flex items-center gap-2.5 text-[14px] font-bold uppercase tracking-[0.14em] sm:text-[15px] sm:tracking-[0.26em]" style={{ color: NAVY }}>
+            <motion.span variants={fadeUp} custom={0} className="inline-flex items-center gap-2.5 text-[17px] font-bold uppercase tracking-[0.14em] sm:text-[15px] sm:tracking-[0.26em]" style={{ color: NAVY }}>
               <span style={{ color: TEAL }} className="font-mono text-[16px] font-black tracking-tighter">
                 <CmsIcon k="HireAspNetHero__badgeIcon" icon={Code2} className="h-4 w-4">&lt;/&gt;</CmsIcon>
               </span>
@@ -280,7 +280,7 @@ export default function HireAspNetHero() {
           <motion.div initial="hidden" animate="show" variants={fadeUp} custom={6} className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href={$t("HireAspNetHero__t10", "#aspnet-contact")}
-              className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-lg px-6 text-[14px] font-semibold sm:px-7 sm:text-[17px] text-white shadow-[0_16px_30px_-12px_rgba(13,138,145,0.8)] transition-all hover:-translate-y-0.5 active:scale-95"
+              className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-lg px-6 text-[17px] font-semibold sm:px-7 sm:text-[17px] text-white shadow-[0_16px_30px_-12px_rgba(13,138,145,0.8)] transition-all hover:-translate-y-0.5 active:scale-95"
               style={{ background: "linear-gradient(180deg,#139aa1,#0c7f87)" }}
             >
               <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -294,7 +294,7 @@ export default function HireAspNetHero() {
             </Link>
             <Link
               href={$t("HireAspNetHero__t12", "/contact")}
-              className="group inline-flex h-12 items-center gap-3 rounded-lg border bg-white/60 px-6 text-[14px] font-semibold sm:px-7 sm:text-[17px] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white active:scale-95"
+              className="group inline-flex h-12 items-center gap-3 rounded-lg border bg-white/60 px-6 text-[17px] font-semibold sm:px-7 sm:text-[17px] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white active:scale-95"
               style={{ borderColor: "#5fc0c4", color: TEAL }}
             >
               {$t("HireAspNetHero__t13", "Talk to an Expert")}<CmsIcon k="HireAspNetHero__expertIcon" icon={ArrowRight} className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
@@ -316,7 +316,7 @@ export default function HireAspNetHero() {
                 >
                   <ArtIcon icon={f.Icon} art={f.icon} className="h-[22px] w-[22px]" />
                 </motion.span>
-                <span className="text-[14px] leading-tight text-slate-600">
+                <span className="text-[17px] leading-tight text-slate-600">
                   {f.a}
                   <br />
                   {f.b}
@@ -339,7 +339,7 @@ export default function HireAspNetHero() {
           className="text-[length:calc(var(--fs-caption)+3px)] leading-[1.5] mt-1 flex items-center justify-center gap-3 text-slate-600"
         >
           <span aria-hidden className="hidden h-px w-20 bg-gradient-to-r from-transparent to-[#0d8a91]/50 sm:block" />
-          <span className="flex gap-0.5 text-[14px]" style={{ color: TEAL }} aria-hidden>
+          <span className="flex gap-0.5 text-[17px]" style={{ color: TEAL }} aria-hidden>
             {[0, 1, 2, 3, 4].map((i) => (
               <motion.span key={i} animate={reduce ? undefined : { opacity: [0.5, 1, 0.5], scale: [1, 1.25, 1] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.25 }}>
                 <CmsIcon k="HireAspNetHero__starIcon" icon={Star} className="h-3 w-3">★</CmsIcon>

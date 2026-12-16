@@ -290,7 +290,7 @@ function ChecklistCard({
       transition={{ duration: 0.7, ease: EASE }}
       className="rounded-3xl border border-slate-100 bg-white p-6 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)]"
     >
-      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: TEAL }}>
+      <span className="inline-flex items-center gap-1.5 text-[14px] font-bold uppercase tracking-widest" style={{ color: TEAL }}>
         <Icon color={TEAL} size={13} />
         {badge}
       </span>
@@ -304,8 +304,8 @@ function ChecklistCard({
               {it.Icon ? <it.Icon size={15} /> : <CheckIcon color={DEEP_TEAL} size={12} />}
             </span>
             <span>
-              <span className="block text-[13px] font-bold" style={{ color: NAVY }}>{it.title}</span>
-              <span className="block text-[11.5px] text-slate-500 leading-snug mt-0.5">{it.desc}</span>
+              <span className="block text-[16px] font-bold" style={{ color: NAVY }}>{it.title}</span>
+              <span className="block text-[14.5px] text-slate-500 leading-snug mt-0.5">{it.desc}</span>
             </span>
           </motion.li>
         ))}
@@ -575,10 +575,10 @@ function StatsBar() {
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, ease: EASE }}
-      className="w-full bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] p-5 grid grid-cols-2 lg:grid-cols-5 gap-y-6"
+      className="w-full bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-25px_rgba(15,40,60,0.25)] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-6"
     >
       {STATS.map((stat, i) => (
-        <div key={stat.label} className={`flex items-center justify-center gap-2.5 px-2 ${i > 0 ? "lg:border-l border-slate-100" : ""}`}>
+        <div key={stat.label} className={`flex items-center justify-start sm:justify-center gap-2.5 px-2 ${i > 0 ? "lg:border-l border-slate-100" : ""}`}>
           <span className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: "#e6f6f4", color: DEEP_TEAL }}>
             <stat.Icon color={DEEP_TEAL} size={18} />
           </span>
@@ -586,18 +586,18 @@ function StatsBar() {
             <p className="text-body font-bold tabular-nums" style={{ color: DEEP_TEAL }}>
               {Number.isInteger(stat.target) ? <Counter target={stat.target} suffix={stat.suffix} /> : `${stat.target}${stat.suffix}`}
             </p>
-            <p className="text-[11px] font-semibold text-slate-700 mt-1">{stat.label}</p>
-            {stat.sub && <p className="text-[9.5px] text-slate-400">{stat.sub}</p>}
+            <p className="text-[14px] font-semibold text-slate-700 mt-1">{stat.label}</p>
+            {stat.sub && <p className="text-[14px] text-slate-400">{stat.sub}</p>}
           </div>
         </div>
       ))}
-      <div className="flex items-center justify-center gap-2.5 px-2 lg:border-l border-slate-100 col-span-2 lg:col-span-1">
+      <div className="flex items-center justify-start sm:justify-center gap-2.5 px-2 lg:border-l border-slate-100 sm:col-span-2 lg:col-span-1">
         <span className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: "#e6f6f4", color: DEEP_TEAL }}>
           <TRUSTED_BY.Icon color={DEEP_TEAL} size={18} />
         </span>
         <div>
           <p className="text-small font-bold" style={{ color: DEEP_TEAL }}>{TRUSTED_BY.label}</p>
-          <p className="text-[9.5px] text-slate-400 leading-snug max-w-[130px]">{TRUSTED_BY.sub}</p>
+          <p className="text-[14px] text-slate-400 leading-snug sm:max-w-[130px]">{TRUSTED_BY.sub}</p>
         </div>
       </div>
     </motion.div>
@@ -640,7 +640,7 @@ export default function AppDevShowcase() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="h-1 w-1 rounded-full" style={{ backgroundColor: TEAL }} />
-              <span className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: TEAL }}>{html($t("AppDevShowcase__t36", "Real Results, Real Growth"))}</span>
+              <span className="text-[14px] font-bold tracking-[0.2em] uppercase" style={{ color: TEAL }}>{html($t("AppDevShowcase__t36", "Real Results, Real Growth"))}</span>
               <span className="h-1 w-1 rounded-full" style={{ backgroundColor: TEAL }} />
             </div>
             <h2 className="text-h2 font-serif font-bold" style={{ color: NAVY }}>{rich($t("AppDevShowcase__t37m", "Imagine Your Business.<br><span class=\"text-[#0d9488]\">In Every Customer's Pocket.</span>"))}</h2>
@@ -651,7 +651,7 @@ export default function AppDevShowcase() {
           {/* 3-column showcase */}
           <div className="grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)_290px] gap-3 items-start">
             {/* Left column */}
-            <div className="flex flex-col gap-6 order-2 lg:order-1">
+            <div className="flex flex-col gap-6 order-2 lg:order-none lg:col-start-1 lg:row-start-1">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -677,12 +677,12 @@ export default function AppDevShowcase() {
             </div>
 
             {/* Center: phone + peeks */}
-            <div className="order-1 lg:order-2 flex flex-col items-center">
+            <div className="order-1 lg:order-none lg:col-start-2 lg:row-start-1 flex flex-col items-center">
               <div className="relative w-full flex items-center justify-center">
                 <div className="hidden xl:block">
                   <Peek key={at(-2).label} cat={at(-2)} side="left" z={1} />
                 </div>
-                <div className="hidden lg:block">
+                <div className="hidden xl:block">
                   <Peek key={at(-1).label} cat={at(-1)} side="left" overlap touchPhone z={2} />
                 </div>
 
@@ -698,7 +698,7 @@ export default function AppDevShowcase() {
                   <PhoneScreenFor cat={active} />
                 </motion.div>
 
-                <div className="hidden lg:block">
+                <div className="hidden xl:block">
                   <Peek key={at(1).label} cat={at(1)} side="right" touchPhone z={2} />
                 </div>
                 <div className="hidden xl:block">
@@ -708,10 +708,11 @@ export default function AppDevShowcase() {
 
               <p className="text-body font-serif italic mt-6" style={{ color: TEAL }}>
                 {rich($t("AppDevShowcase__t45", "Your App. Your Brand. Our Expertise."))}</p>
+
             </div>
 
             {/* Right column */}
-            <div className="flex flex-col gap-6 order-3">
+            <div className="flex flex-col gap-6 order-3 lg:order-none lg:col-start-3 lg:row-start-1 lg:row-span-2">
               <motion.div
                 initial={{ opacity: 0, y: 20, scale: 0.97 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -725,12 +726,12 @@ export default function AppDevShowcase() {
                   </span>
                   <div>
                     <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("AppDevShowcase__t46", "Curious how we can do the same for you?"))}</p>
-                    <p className="text-[11px] text-slate-500 leading-relaxed mt-1">{rich($t("AppDevShowcase__t47", "Let's discuss your goals in a free strategy call."))}</p>
+                    <p className="text-[14px] text-slate-500 leading-relaxed mt-1">{rich($t("AppDevShowcase__t47", "Let's discuss your goals in a free strategy call."))}</p>
                   </div>
                 </div>
                 <Link
                   href={$t("AppDevShowcase__t48", "/contact")}
-                  className="flex items-center justify-center gap-2 w-full rounded-lg py-2.5 text-[12px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+                  className="flex items-center justify-center gap-2 w-full rounded-lg py-2.5 text-[15px] font-semibold text-white transition-transform hover:-translate-y-0.5"
                   style={{ backgroundColor: DEEP_TEAL }}
                 >
                   {$t("AppDevShowcase__t49", "Book Free Strategy Call")}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
@@ -739,7 +740,7 @@ export default function AppDevShowcase() {
                   <div className="flex -space-x-2">
                     <Image src={$t("AppDevShowcase__avatars", "/trusted-clients.webp")} alt={$t("AppDevShowcase__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
                   </div>
-                  <p className="text-[10px] text-slate-500 leading-tight">{rich($t("AppDevShowcase__t52m", "50+ businesses<br>transformed with ProManage"))}</p>
+                  <p className="text-[14px] text-slate-500 leading-tight">{rich($t("AppDevShowcase__t52m", "50+ businesses<br>transformed with ProManage"))}</p>
                 </div>
               </motion.div>
 
@@ -752,18 +753,17 @@ export default function AppDevShowcase() {
                 align="right"
               />
             </div>
-          </div>
-
-          {/* Testimonial + CTA banner */}
+            {/* Testimonial + CTA: starts at the left edge, spans left + centre columns from lg */}
+            <div className="order-4 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mt-3">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="mt-10 w-full bg-[#FEFEFC] rounded-[24px] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.06)] border border-slate-100 p-6 lg:px-10 lg:py-8 flex flex-col xl:flex-row items-center gap-8 xl:gap-0"
+            className="w-full bg-[#FEFEFC] rounded-[24px] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.06)] border border-slate-100 p-6 lg:px-10 lg:py-8 flex flex-col xl:flex-row items-center gap-8 xl:gap-0"
           >
             <div className="flex-1 w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 xl:pr-10">
-              <div className="flex items-start gap-3 sm:gap-4 max-w-[320px]">
+              <div className="flex items-start gap-3 sm:gap-4 max-w-[320px] lg:max-w-[420px]">
                 <QuoteIcon />
                 <p className="text-small font-medium text-slate-700">
                   {rich($t("AppDevShowcase__t56", "ProManage didn't just build our app, they became our product partners. The results have been exceptional."))}</p>
@@ -773,8 +773,8 @@ export default function AppDevShowcase() {
                   <Image src={$t("AppDevShowcase__t57", "/ravi-sharma-avatar.webp")} alt={$t("AppDevShowcase__t58", "Rohit Sharma")} fill className="object-cover" />
                 </div>
                 <div>
-                  <h4 className="text-[12px] sm:text-[13px] font-bold text-slate-900 leading-tight mb-0.5">{html($t("AppDevShowcase__t59", "Rohit Sharma"))}</h4>
-                  <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">{rich($t("AppDevShowcase__t60", "Co-founder, FitLife"))}</p>
+                  <h4 className="text-[15px] sm:text-[16px] font-bold text-slate-900 leading-tight mb-0.5">{html($t("AppDevShowcase__t59", "Rohit Sharma"))}</h4>
+                  <p className="text-[14px] sm:text-[14px] text-slate-500 font-medium leading-tight">{rich($t("AppDevShowcase__t60", "Co-founder, FitLife"))}</p>
                 </div>
               </div>
             </div>
@@ -790,16 +790,18 @@ export default function AppDevShowcase() {
                   {rich($t("AppDevShowcase__t62", "Let's turn your idea into the next big thing."))}</p>
               </div>
               <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
-                <Link href={$t("AppDevShowcase__t63", "/testimonials")} className="bg-[#0b3b35] hover:bg-[#132a43] text-white text-[12px] font-semibold py-3 px-5 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
+                <Link href={$t("AppDevShowcase__t63", "/testimonials")} className="bg-[#0b3b35] hover:bg-[#132a43] text-white text-[15px] font-semibold py-3 px-5 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
                   {$t("AppDevShowcase__t64", "View More Success Stories")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="M12 5l7 7-7 7" /></svg>
                 </Link>
                 <div className="flex items-center gap-1.5 text-[#0d9488]/80 sm:mr-1 mt-0.5">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 15c0-4.4 3.6-8 8-8s8 3.6 8 8" /><polyline points="17 11 21 15 17 19" /></svg>
-                  <span className="text-[9px] font-bold tracking-wide">{html($t("AppDevShowcase__t65", "Explore more transformations"))}</span>
+                  <span className="text-[14px] font-bold tracking-wide">{html($t("AppDevShowcase__t65", "Explore more transformations"))}</span>
                 </div>
               </div>
             </div>
           </motion.div>
+            </div>
+          </div>
 
           {/* Stats */}
           <div className="mt-6">
@@ -837,14 +839,14 @@ export default function AppDevShowcase() {
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border" style={{ borderColor: "rgba(20,184,166,0.4)" }}>
                     <CheckIcon color="#14b8a6" size={9} />
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-200 whitespace-nowrap">{f.title}</span>
+                  <span className="text-[14px] font-semibold text-slate-200 whitespace-nowrap">{f.title}</span>
                 </div>
               ))}
             </div>
 
             <Link
               href={$t("AppDevShowcase__t67", "/contact")}
-              className="relative z-10 shrink-0 inline-flex items-center gap-2 rounded-lg px-6 py-3 text-[13px] font-bold whitespace-nowrap transition-colors"
+              className="relative z-10 shrink-0 inline-flex items-center gap-2 rounded-lg px-6 py-3 text-[16px] font-bold whitespace-nowrap transition-colors"
               style={{ backgroundColor: "#fbbf24", color: NAVY }}
             >
               {$t("AppDevShowcase__t68", "Let's Build Your App")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>

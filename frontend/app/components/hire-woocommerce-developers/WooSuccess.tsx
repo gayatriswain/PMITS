@@ -132,7 +132,7 @@ function GrowthCard({ label, value, color, icon, delay }: { label: string; value
       className="flex w-[152px] items-center justify-between gap-2 rounded-2xl bg-white px-4 py-3.5 shadow-[0_22px_40px_-18px_rgba(15,40,60,0.35)] ring-1 ring-slate-100"
     >
       <div>
-        <p className="text-[12px] font-semibold" style={{ color: NAVY }}>{label}</p>
+        <p className="text-[15px] font-semibold" style={{ color: NAVY }}>{label}</p>
         <p className="mt-1 text-[21px] font-extrabold leading-none" style={{ color }}>{value}</p>
       </div>
       {icon}
@@ -178,8 +178,8 @@ function TopVisual() {
               <div className="h-[220px] overflow-hidden rounded-[9px] bg-white px-3 pt-3">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <WooBadge className="h-[22px] w-[42px] rounded-[6px]" text="text-[12px]" />
-                    <span className="text-[14px] font-extrabold tracking-tight" style={{ color: NAVY }}>{html($t("WooSuccess__t1", "COMMERCE"))}</span>
+                    <WooBadge className="h-[22px] w-[42px] rounded-[6px]" text="text-[15px]" />
+                    <span className="text-[17px] font-extrabold tracking-tight" style={{ color: NAVY }}>{html($t("WooSuccess__t1", "COMMERCE"))}</span>
                   </span>
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-50 ring-1 ring-slate-100">
                     <svg {...base(14, STAR_BLUE, 2)}><path d="M3 4h2.5l2.2 11h10.8l2-8H7" /><circle cx="9.5" cy="19" r="1.2" /><circle cx="17" cy="19" r="1.2" /></svg>
@@ -201,7 +201,7 @@ function TopVisual() {
                           {/* eslint-disable-next-line @next/next/no-img-element -- small artwork, often SVG */}
                           <img src={p.src} alt={p.alt} className="max-h-full max-w-full object-contain" />
                         </div>
-                        <p className="mt-2 text-center text-[9px] leading-none tracking-[0.1em]" style={{ color: STAR_BLUE }}>★★★★<span className="text-slate-300">★</span></p>
+                        <p className="mt-2 text-center text-[14px] leading-none tracking-[0.1em]" style={{ color: STAR_BLUE }}>★★★★<span className="text-slate-300">★</span></p>
                         <span className="mx-auto mt-2 block h-1 w-3/4 rounded-full bg-slate-200" />
                         <span className="mt-2 flex h-[17px] items-center justify-center rounded-[5px]" style={{ backgroundColor: PURPLE }}>
                           <span className="h-[3px] w-6 rounded-full bg-white/80" />

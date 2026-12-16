@@ -284,14 +284,14 @@ export default function PortfolioShowcase({
           {showMoreFilters && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-1.5 pt-3">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="mr-1 text-[14px] font-bold uppercase tracking-wider text-slate-400">
                   {html($t("PortfolioShowcase__t10", "Tech:"))}</span>
                 {allTechs.map((tech) => (
                   <button
                     key={tech}
                     type="button"
                     onClick={() => setSelectedTech(tech)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                    className={`rounded-full px-2.5 py-1 text-[14px] font-medium transition cursor-pointer ${
                       selectedTech === tech
                         ? "bg-[#132a43] text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
@@ -303,14 +303,14 @@ export default function PortfolioShowcase({
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="mr-1 text-[14px] font-bold uppercase tracking-wider text-slate-400">
                   {html($t("PortfolioShowcase__t11", "Year:"))}</span>
                 {allYears.map((yr) => (
                   <button
                     key={yr}
                     type="button"
                     onClick={() => setSelectedYear(yr)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                    className={`rounded-full px-2.5 py-1 text-[14px] font-medium transition cursor-pointer ${
                       selectedYear === yr
                         ? "bg-[#132a43] text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
@@ -323,7 +323,7 @@ export default function PortfolioShowcase({
                   <button
                     type="button"
                     onClick={resetAll}
-                    className="ml-2 text-[11px] font-semibold text-[#0d7d71] underline underline-offset-2 cursor-pointer"
+                    className="ml-2 text-[14px] font-semibold text-[#0d7d71] underline underline-offset-2 cursor-pointer"
                   >
                     {html($t("PortfolioShowcase__t12", "Reset all"))}</button>
                 )}
@@ -400,7 +400,7 @@ export default function PortfolioShowcase({
                           {p.year}
                         </p>
                       )}
-                      <p className="mt-0.5 text-[11px] font-medium text-slate-400">
+                      <p className="mt-0.5 text-[14px] font-medium text-slate-400">
                         {p.category}
                       </p>
                     </div>

@@ -165,7 +165,7 @@ export default function ContactHero({
             {/* Display Headline */}
             <div className="relative mt-5 w-fit">
               <h1
-                className="text-[42px] font-extrabold leading-[1.03] tracking-[-0.03em] sm:text-[56px] lg:text-[64px] xl:text-[72px]"
+                className="text-h1 font-extrabold tracking-[-0.03em]"
                 style={{ color: NAVY }}
               >
                 {rich(
@@ -310,24 +310,24 @@ export default function ContactHero({
             className="relative"
           >
             {/* Floating top-left KPI badge ("100+ Projects Delivered") */}
-            <div className="pointer-events-none absolute -left-16 top-6 z-20 hidden -rotate-3 flex-col rounded-2xl border border-slate-100 bg-white/95 px-4 py-3.5 shadow-[0_18px_40px_-14px_rgba(15,35,62,0.2)] backdrop-blur-xs lg:-left-20 lg:flex xl:-left-24">
+            <div className="pointer-events-none absolute -left-16 top-6 z-20 hidden -rotate-3 flex-col rounded-2xl border border-slate-100 bg-white/95 px-4 py-3.5 shadow-[0_18px_40px_-14px_rgba(15,35,62,0.2)] backdrop-blur-xs xl:flex xl:-left-32">
               <CmsIcon k="ContactHero__i5" icon={BarChart3} className="h-4 w-4 text-[#0d7d71]" />
               <span className="mt-1.5 text-xl font-extrabold leading-none text-[#0f233e]">
                 100+
               </span>
-              <span className="mt-0.5 text-[11px] font-medium text-slate-500">
+              <span className="mt-0.5 text-[12px] font-medium text-slate-500">
                 Projects Delivered
               </span>
             </div>
 
             {/* Floating bottom-left Review badge ("4.9/5 Client Satisfaction") */}
-            <div className="pointer-events-none absolute -bottom-3 -left-14 z-20 hidden -rotate-6 items-center gap-3 rounded-2xl border border-slate-100 bg-white/95 px-5 py-3.5 shadow-[0_20px_48px_-14px_rgba(15,35,62,0.22)] backdrop-blur-xs lg:-left-18 lg:flex xl:-left-24">
+            <div className="pointer-events-none absolute -bottom-3 -left-14 z-20 hidden -rotate-6 items-center gap-3 rounded-2xl border border-slate-100 bg-white/95 px-5 py-3.5 shadow-[0_20px_48px_-14px_rgba(15,35,62,0.22)] backdrop-blur-xs xl:flex xl:-left-32">
               <CmsIcon k="ContactHero__i6" icon={Star} className="h-5 w-5 fill-amber-400 text-amber-400" />
               <div>
                 <p className="text-lg font-extrabold leading-none text-[#0f233e]">
                   4.9/5
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                <p className="mt-0.5 text-[12px] font-medium text-slate-500">
                   Client Satisfaction
                 </p>
               </div>
@@ -403,8 +403,8 @@ export default function ContactHero({
                   </div>
 
                   {/* Row 2: Phone (+country code) & Company */}
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div className={inputWrap}>
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:max-xl:grid-cols-1">
+                    <div className={`${inputWrap} !gap-2`}>
                       <CmsIcon k="ContactHero__i9" icon={Phone} className="h-4 w-4 shrink-0 text-slate-400" />
                       <select
                         aria-label="Country code"
@@ -508,7 +508,7 @@ export default function ContactHero({
                     <CmsIcon k="ContactHero__i14" icon={ArrowRight} className="h-4 w-4" />
                   </button>
 
-                  <p className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-slate-500">
+                  <p className="flex items-center justify-center gap-1.5 pt-1 text-[14px] text-slate-500">
                     <CmsIcon k="ContactHero__i15" icon={Lock} className="h-3 w-3 text-slate-400" />
                     {rich(
                       $t(

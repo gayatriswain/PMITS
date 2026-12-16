@@ -71,7 +71,7 @@ export default function WhyChooseUsProposalForm() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal-100 bg-white mb-8 shadow-sm">
                 <CmsIcon k="WhyChooseUsProposalForm__i1" icon={Rocket} size={14} style={{ color: TEAL }} />
-                <span className="text-[13px] font-extrabold tracking-widest uppercase" style={{ color: TEAL }}>
+                <span className="text-[16px] font-extrabold tracking-widest uppercase" style={{ color: TEAL }}>
                   {html($t("WhyChooseUsProposalForm__t1", "LET'S TURN YOUR IDEA INTO REALITY"))}</span>
               </div>
 
@@ -157,9 +157,9 @@ export default function WhyChooseUsProposalForm() {
                   <UsersIcon className="text-teal-600" />
                 </div>
                 <div>
-                  <p className="text-[12px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{rich($t("WhyChooseUsProposalForm__t16", "Trusted by"))}</p>
+                  <p className="text-[15px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{rich($t("WhyChooseUsProposalForm__t16", "Trusted by"))}</p>
                   <h4 className="text-lg font-black text-[#0f2333] leading-none mb-1">{html($t("WhyChooseUsProposalForm__t17", "100+"))}</h4>
-                  <p className="text-[13px] text-slate-500 font-semibold">{rich($t("WhyChooseUsProposalForm__t18", "Businesses Worldwide"))}</p>
+                  <p className="text-[16px] text-slate-500 font-semibold">{rich($t("WhyChooseUsProposalForm__t18", "Businesses Worldwide"))}</p>
                 </div>
                 <div className="ml-2 w-8 h-8 rounded bg-teal-50 flex items-end justify-between p-1">
                   <div className="w-1.5 h-3 bg-teal-300 rounded-sm"></div>

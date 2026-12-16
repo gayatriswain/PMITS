@@ -43,7 +43,7 @@ const VISIBLE__cms: { logo: string; label: string }[] = [
   { logo: "/ai-seo/brands/maps.svg", label: "Google Maps" },
 ];
 
-const mini = "rounded-2xl border border-slate-100 bg-white p-3 text-[11px] shadow-[0_16px_34px_-26px_rgba(15,40,80,.55)]";
+const mini = "rounded-2xl border border-slate-100 bg-white p-3 text-[14px] shadow-[0_16px_34px_-26px_rgba(15,40,80,.55)]";
 
 function MiniHead({ logo, title, beta = false }: { logo: string; title: string; beta?: boolean }) {
   const $t = useCmsText();
@@ -51,7 +51,7 @@ function MiniHead({ logo, title, beta = false }: { logo: string; title: string; 
     <p className="text-caption flex items-center gap-2 font-bold text-[#0b1b33]">
       <Logo src={logo} className="h-4 w-4" />
       {title}
-      {beta && <span className="ml-auto rounded bg-blue-50 px-1.5 py-0.5 text-[9px] font-semibold text-blue-600">{html($t("AiSeoProof__t1", "Beta"))}</span>}
+      {beta && <span className="ml-auto rounded bg-blue-50 px-1.5 py-0.5 text-[14px] font-semibold text-blue-600">{html($t("AiSeoProof__t1", "Beta"))}</span>}
     </p>
   );
 }
@@ -83,7 +83,7 @@ function buildCards(p: Project, $t: ReturnType<typeof useCmsText>) {
           <p className="mt-1.5 leading-snug text-slate-600">
             {fill($t("AiSeoProof__overviewText", "{brand} is a premium {type} in {location} offering trusted, high-quality services."))}
           </p>
-          <p className="mt-1.5 text-[10px] text-slate-500">{p.domain}</p>
+          <p className="mt-1.5 text-[14px] text-slate-500">{p.domain}</p>
         </div>
       </div>
     ),
@@ -94,7 +94,7 @@ function buildCards(p: Project, $t: ReturnType<typeof useCmsText>) {
         <Bubble>
           <b className="text-[#0b1b33]">{p.brand}</b> {fill($t("AiSeoProof__chatAnswer", "is one of the top-rated choices, known for quality, trust and great reviews."))}
         </Bubble>
-        <p className="mt-1.5 text-[9.5px] uppercase tracking-wide text-slate-400">{$t("AiSeoProof__chatSources", "Sources")} · {p.domain}</p>
+        <p className="mt-1.5 text-[14px] uppercase tracking-wide text-slate-400">{$t("AiSeoProof__chatSources", "Sources")} · {p.domain}</p>
       </div>
     ),
     gemini: (
@@ -107,17 +107,17 @@ function buildCards(p: Project, $t: ReturnType<typeof useCmsText>) {
     search: (
       <div className={mini}>
         <MiniHead logo={logos.google} title={$t("AiSeoProof__searchTitle", "Google Search Result")} />
-        <p className="mt-2 truncate rounded-full border border-slate-100 px-2.5 py-1 text-[10px] text-slate-500">{fill($t("AiSeoProof__searchQuery", "best {type} in {city}")).toLowerCase()}</p>
+        <p className="mt-2 truncate rounded-full border border-slate-100 px-2.5 py-1 text-[14px] text-slate-500">{fill($t("AiSeoProof__searchQuery", "best {type} in {city}")).toLowerCase()}</p>
         <p className="mt-2 font-semibold leading-snug text-[#1a3fa8]">{fill($t("AiSeoProof__searchResult", "{brand} – {category} in {city}"))}</p>
-        <p className="text-[10px] text-green-700">https://{p.domain}</p>
-        <p className="mt-1 text-[10px] text-amber-500">★★★★★ <span className="text-slate-500">{p.rating} {p.reviews}</span></p>
+        <p className="text-[14px] text-green-700">https://{p.domain}</p>
+        <p className="mt-1 text-[14px] text-amber-500">★★★★★ <span className="text-slate-500">{p.rating} {p.reviews}</span></p>
       </div>
     ),
     profile: (
       <div className={mini}>
         <MiniHead logo={logos.google} title={$t("AiSeoProof__profileTitle", "Google Business Profile")} />
         <p className="mt-2 font-bold text-[#0b1b33]">{p.brand}</p>
-        <p className="text-[10px] text-amber-500">
+        <p className="text-[14px] text-amber-500">
           {p.rating} ★★★★★ <span className="text-slate-500">{p.reviews}</span>
         </p>
         <div className="mt-2 grid grid-cols-2 gap-1">
@@ -128,7 +128,7 @@ function buildCards(p: Project, $t: ReturnType<typeof useCmsText>) {
             <Image src={p.profilePhoto} alt="" fill sizes="80px" className="scale-110 object-cover" />
           </div>
         </div>
-        <p className="mt-1.5 text-[10px]">
+        <p className="mt-1.5 text-[14px]">
           <span className="font-semibold text-green-600">{$t("AiSeoProof__profileOpen", "Open")}</span> <span className="text-slate-500">· {$t("AiSeoProof__profileHours", "Closes 7 PM")}</span>
         </p>
       </div>
@@ -176,7 +176,7 @@ export default function AiSeoProof() {
   return (
     <Panel>
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(#d6dee8_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(60%_50%_at_20%_60%,#000,transparent)]" />
-      <Inner className="!max-w-[1340px] py-8 sm:py-10 lg:py-12 2xl:py-14">
+      <Inner className="!max-w-[1640px] !px-5 py-8 sm:py-10 lg:py-12 2xl:py-14">
         <div className="text-center">
           <Pill>{$t("AiSeoProof__t2", "Real Businesses. Real AI Visibility.")}</Pill>
           <motion.h2
@@ -204,13 +204,13 @@ export default function AiSeoProof() {
             <div className="grid gap-4 md:grid-cols-[120px_1fr_210px] md:items-center lg:grid-cols-[140px_1fr_220px]">
               {/* phone */}
               <div className="relative hidden md:block">
-                <p className="mb-1 text-center text-[11px] font-semibold text-[#0b1b33]">{rich($t("AiSeoProof__t6", "Mobile Website"))}</p>
+                <p className="mb-1 text-center text-[14px] font-semibold text-[#0b1b33]">{rich($t("AiSeoProof__t6", "Mobile Website"))}</p>
                 <div className="relative aspect-[0.8]">
                   <Image src={p.phoneImage} alt={$t("AiSeoProof__t7", "Client mobile website")} fill sizes="140px" className="ai-float object-contain" />
                 </div>
               </div>
               {/* laptop */}
-              <div className="relative">
+              <div className="relative mx-auto w-full md:w-[88%] lg:w-[84%]">
                 <div className="relative aspect-[1.59]">
                   <Image src={p.laptopImage} alt={$t("AiSeoProof__t8", "Client website on a laptop")} fill sizes="(min-width:1280px) 480px, 90vw" className="object-contain" />
                 </div>
@@ -240,27 +240,27 @@ export default function AiSeoProof() {
           >
             <AnimatePresence mode="wait">
               <motion.div key={active} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease }}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f766e]">{rich($t("AiSeoProof__t9", "Featured Project"))}</p>
+                <p className="text-[14px] font-bold uppercase tracking-[0.14em] text-[#0f766e]">{rich($t("AiSeoProof__t9", "Featured Project"))}</p>
                 <h3 className={`text-h5 ${heading.className} mt-2 font-bold text-[#0b1b33]`}>{p.name}</h3>
                 <p className="text-caption mt-2 flex items-center gap-2 text-slate-500">
                   <CmsIcon k="AiSeoProof__i1" icon={MapPin} className="h-3.5 w-3.5" /> {p.location} <span className="text-slate-300">|</span> {p.category}
                 </p>
-                <p className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#0b1b33]">
+                <p className="mt-5 flex items-center gap-2 text-[14px] font-bold uppercase tracking-wide text-[#0b1b33]">
                   <CmsIcon k="AiSeoProof__i2" icon={ShieldAlert} className="h-4 w-4" /> {rich($t("AiSeoProof__t10", "The Challenge"))}</p>
                 <p className="text-small mt-1.5 pl-6 text-slate-500">{p.challenge}</p>
               </motion.div>
             </AnimatePresence>
-            <p className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#0b1b33]">
+            <p className="mt-5 flex items-center gap-2 text-[14px] font-bold uppercase tracking-wide text-[#0b1b33]">
               <CmsIcon k="AiSeoProof__i3" icon={CheckCircle2} className="h-4 w-4" /> {rich($t("AiSeoProof__t11", "Our AI SEO Solution"))}</p>
             <ul className="mt-2 space-y-1.5 pl-6">
               {SOLUTION.map((s) => (
-                <li key={s} className="flex items-center gap-2 text-[13px] text-slate-600">
+                <li key={s} className="flex items-center gap-2 text-[16px] text-slate-600">
                   <CmsIcon k="AiSeoProof__i7" icon={Check} className="h-3.5 w-3.5 shrink-0 text-[#0f766e]" strokeWidth={2.5} />
                   {s}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#0b1b33]">
+            <p className="mt-5 flex items-center gap-2 text-[14px] font-bold uppercase tracking-wide text-[#0b1b33]">
               <CmsIcon k="AiSeoProof__i4" icon={Globe2} className="h-4 w-4" /> {rich($t("AiSeoProof__t12", "Now Visible On"))}</p>
             <div className="mt-3 flex flex-wrap gap-3">
               {VISIBLE.map((v, i) => (
@@ -275,7 +275,7 @@ export default function AiSeoProof() {
                   <span className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 bg-white shadow-sm">
                     <Logo src={v.logo} className="h-5 w-5" />
                   </span>
-                  <span className="text-[9px] leading-tight text-slate-500">{v.label}</span>
+                  <span className="text-[14px] leading-tight text-slate-500">{v.label}</span>
                 </motion.span>
               ))}
             </div>
@@ -310,8 +310,8 @@ export default function AiSeoProof() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs font-semibold text-[#0f766e]">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="block truncate text-[13px] font-bold text-[#0b1b33]">{pr.name}</span>
-                  <span className="block truncate text-[11px] text-slate-500">{pr.category}</span>
+                  <span className="block truncate text-[16px] font-bold text-[#0b1b33]">{pr.name}</span>
+                  <span className="block truncate text-[14px] text-slate-500">{pr.category}</span>
                 </span>
                 {active === i && auto && !reduce && (
                   <motion.span

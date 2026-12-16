@@ -156,7 +156,7 @@ function IndustryList() {
             <ArtIcon icon={Icon} art={<Art size={26} color={DEEP_TEAL} />} className="h-[26px] w-[26px]" color={DEEP_TEAL} />
           </span>
           <span className="h-7 w-px bg-slate-200" />
-          <span className="text-[13.5px] font-semibold" style={{ color: INK }}>
+          <span className="text-[16.5px] font-semibold" style={{ color: INK }}>
             {label}
           </span>
           {/* dotted link down to the next card, under the icon, with a dot at each end */}

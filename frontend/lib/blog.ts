@@ -3,7 +3,7 @@ import "server-only";
 import { displayUrl, getCollection } from "./cms";
 import { categorySlug } from "./blog-slug";
 
-export { categorySlug, categoryHref } from "./blog-slug";
+export { categorySlug, categoryHref, tagHref } from "./blog-slug";
 
 type PublicPost = {
   _id: string;
@@ -15,12 +15,20 @@ type PublicPost = {
   author?: string;
   authorImage?: string;
   categories?: { name: string; slug?: string }[];
+  tags?: string[];
 };
 
 /** Published posts from the CMS, shaped for the grid. */
 export async function cmsPosts(): Promise<BlogCard[]> {
-  const res = await getCollection<PublicPost>("blogs", { limit: 100 });
-  return (res?.items ?? []).map((p) => ({
+  // the CMS answers at most 100 posts a request: read every page
+  const items: PublicPost[] = [];
+  for (let page = 1; page <= 20; page++) {
+    const res = await getCollection<PublicPost>("blogs", { limit: 100, page });
+    if (!res) break;
+    items.push(...res.items);
+    if (page >= (res.pages ?? 1)) break;
+  }
+  return items.map((p) => ({
     id: p._id,
     href: `/blog/${p.slug}`,
     category: p.categories?.[0]?.name ?? "Insights",
@@ -29,7 +37,15 @@ export async function cmsPosts(): Promise<BlogCard[]> {
     readTime: `${p.readingTime || 1} min read`,
     title: p.title,
     author: { name: p.author || "ProManage Team", role: "ProManage", avatar: displayUrl(p.authorImage) ?? "" },
+    tags: (p.tags ?? []).filter(Boolean),
   }));
+}
+
+/** How many published posts carry each tag (tags are stored lower-case). */
+export function tagCounts(posts: BlogCard[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const p of posts) for (const t of new Set(p.tags ?? [])) counts[t] = (counts[t] ?? 0) + 1;
+  return counts;
 }
 
 /** Categories from the CMS, in their admin order ("Uncategorized" is not offered as a topic). */

@@ -35,10 +35,11 @@ export type BlogCard = {
   title: string;
   author: { name: string; role: string; avatar: string };
   href?: string;
+  tags?: string[];
 };
 
 /** activeCategory: set on /blog/category/<slug>; the category chips are real links, so every topic has its own crawlable URL. */
-export default function BlogGrid({ posts, categories, activeCategory = 'All' }: { posts?: BlogCard[]; categories?: BlogChip[]; activeCategory?: string }) {
+export default function BlogGrid({ posts, categories, activeCategory = 'All', activeTag }: { posts?: BlogCard[]; categories?: BlogChip[]; activeCategory?: string; activeTag?: string }) {
   const $t = useCmsText();
   const CATEGORIES = [
     { id: 'All', label: $t("BlogGrid__t14", "All"), icon: cmsIcon("BlogGrid__i10", Grid) },
@@ -82,6 +83,8 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
       result = result.filter(a => categorySlug(a.category) === slug);
     }
 
+    if (activeTag) result = result.filter(a => a.tags?.includes(activeTag));
+
     const q = query.trim().toLowerCase();
     if (q) result = result.filter(a => `${a.title} ${a.category}`.toLowerCase().includes(q));
 
@@ -91,7 +94,7 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
       result.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
     }
     return result;
-  }, [activeCategory, sortBy, articles, query]);
+  }, [activeCategory, activeTag, sortBy, articles, query]);
 
   // Pagination Logic
   // 1 2 3 … 13: the first and last page, the current one with its neighbours, and "…" for the rest
@@ -114,7 +117,7 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
         {/* Top Header Label */}
         <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
           <div className="h-px bg-gradient-to-r from-transparent to-[#14b8a6]/40 w-16"></div>
-          <span className="text-[#0f766e] text-[10px] font-extrabold uppercase tracking-widest">
+          <span className="text-[#0f766e] text-[14px] font-extrabold uppercase tracking-widest">
             {html($t("BlogGrid__t1", "EXPLORE INSIGHTS BY TOPIC"))}</span>
           <div className="h-px bg-gradient-to-l from-transparent to-[#14b8a6]/40 w-16"></div>
         </div>
@@ -176,8 +179,13 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div className="max-w-2xl">
             <h2 className="text-h2 font-extrabold text-[#0f2923] mb-4">
-              {activeCategory === 'All' ? $t("BlogGrid__t3", 'All Insights') : `${activeCategory} Insights`}
+              {activeTag ? `${$t("BlogGrid__t21", "Articles tagged")} #${activeTag}` : activeCategory === 'All' ? $t("BlogGrid__t3", 'All Insights') : `${activeCategory} Insights`}
             </h2>
+            {activeTag && (
+              <Link href="/blog#all-articles" className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[16px] font-semibold text-[#0f766e] hover:border-[#0f766e]">
+                {$t("BlogGrid__t22", "Clear tag filter")} <span aria-hidden>×</span>
+              </Link>
+            )}
             <p className="text-body text-slate-500">
               {rich($t("BlogGrid__t4", "In-depth articles, expert opinions, and practical guides to help your business grow with SEO, AI, and digital strategies."))}</p>
           </div>
@@ -217,20 +225,20 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
               >
                 {/* Image Area */}
                 {article.href && <Link href={article.href} className="absolute inset-0 z-20" aria-label={article.title} />}
-                <div className="relative h-48 w-full overflow-hidden bg-slate-100">
-                  <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-[#0f766e] uppercase tracking-wider shadow-sm">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-50">
+                  <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-[14px] font-extrabold text-[#0f766e] uppercase tracking-wider shadow-sm">
                     {article.category}
                   </div>
                   <img 
                     src={article.image} 
                     alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700" 
                   />
                 </div>
 
                 {/* Content Area */}
                 <div className="p-5 flex flex-col flex-grow">
-                  <div className="flex items-center gap-4 text-[13px] text-slate-500 font-medium mb-3">
+                  <div className="flex items-center gap-4 text-[16px] text-slate-500 font-medium mb-3">
                     <div className="flex items-center gap-1.5">
                       <CmsIcon k="BlogGrid__i4" icon={Calendar} size={14} />
                       {formatDate(article.date)}
@@ -250,13 +258,13 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
                     {article.author.avatar ? (
                       <img src={article.author.avatar} alt={article.author.name} className="w-9 h-9 rounded-full bg-slate-200" />
                     ) : (
-                      <span className="w-9 h-9 rounded-full bg-[#e6f4f1] text-[#0f766e] text-[14px] font-extrabold flex items-center justify-center">
+                      <span className="w-9 h-9 rounded-full bg-[#e6f4f1] text-[#0f766e] text-[17px] font-extrabold flex items-center justify-center">
                         {article.author.name.charAt(0).toUpperCase()}
                       </span>
                     )}
                     <div>
-                      <p className="text-[14px] font-extrabold text-slate-700">{article.author.name}</p>
-                      <p className="text-[12px] text-slate-500">{article.author.role}</p>
+                      <p className="text-[17px] font-extrabold text-slate-700">{article.author.name}</p>
+                      <p className="text-[15px] text-slate-500">{article.author.role}</p>
                     </div>
                   </div>
                 </div>
@@ -273,13 +281,13 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
               <button 
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[13px] font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[16px] font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
               >
                 <CmsIcon k="BlogGrid__i6" icon={ChevronLeft} size={14} /> {html($t("BlogGrid__t8", "Previous"))}</button>
               
               <div className="flex items-center gap-1">
                 {pageItems(currentPage, totalPages).map((page, i) => {
-                  if (page === "gap") return <span key={`gap-${i}`} aria-hidden className="w-6 text-center text-[13px] font-bold text-slate-400">…</span>;
+                  if (page === "gap") return <span key={`gap-${i}`} aria-hidden className="w-6 text-center text-[16px] font-bold text-slate-400">…</span>;
                   const isActive = page === currentPage;
                   return (
                     <button
@@ -287,7 +295,7 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
                       onClick={() => setCurrentPage(page)}
                       aria-label={`Page ${page}`}
                       aria-current={isActive ? "page" : undefined}
-                      className={`w-8 h-8 rounded-lg text-[13px] font-bold flex items-center justify-center transition-all ${
+                      className={`w-8 h-8 rounded-lg text-[16px] font-bold flex items-center justify-center transition-all ${
                         isActive 
                         ? 'bg-[#0f766e] text-white shadow-md' 
                         : 'text-slate-600 hover:bg-slate-100'
@@ -302,13 +310,13 @@ export default function BlogGrid({ posts, categories, activeCategory = 'All' }: 
               <button 
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[13px] font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[16px] font-bold border border-slate-200 text-slate-500 hover:border-[#14b8a6] hover:text-[#0f766e] disabled:opacity-50 disabled:pointer-events-none transition-all"
               >
                 {html($t("BlogGrid__t9", "Next "))}<CmsIcon k="BlogGrid__i7" icon={ChevronRight} size={14} />
               </button>
             </div>
             
-            <p className="text-[12px] text-slate-500 font-medium">
+            <p className="text-[15px] text-slate-500 font-medium">
               {rich(
                 $t("BlogGrid__t10m", "Showing {from} to {to} of {total} articles")
                   .replace("{from}", String((currentPage - 1) * ITEMS_PER_PAGE + 1))

@@ -252,8 +252,8 @@ export default function EcommerceSeoLayers() {
               <CmsIcon k="EcommerceSeoLayers__ic20" icon={Search} size={20} strokeWidth={2.5} color="#00897b" />
             </div>
             <div>
-              <h5 className="font-bold text-[13px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t53", "Stronger Structure"))}</h5>
-              <p className="text-[11px] text-slate-500">{rich($t("EcommerceSeoLayers__t54", "Search engines can crawl, understand and trust your store."))}</p>
+              <h5 className="font-bold text-[16px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t53", "Stronger Structure"))}</h5>
+              <p className="text-[14px] text-slate-500">{rich($t("EcommerceSeoLayers__t54", "Search engines can crawl, understand and trust your store."))}</p>
             </div>
           </div>
 
@@ -264,8 +264,8 @@ export default function EcommerceSeoLayers() {
               <CmsIcon k="EcommerceSeoLayers__ic22" icon={ChartNoAxesColumnIncreasing} size={20} strokeWidth={2.5} color="#00897b" />
             </div>
             <div>
-              <h5 className="font-bold text-[13px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t55", "Better Visibility"))}</h5>
-              <p className="text-[11px] text-slate-500">{rich($t("EcommerceSeoLayers__t56", "Your products rank higher across more searches."))}</p>
+              <h5 className="font-bold text-[16px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t55", "Better Visibility"))}</h5>
+              <p className="text-[14px] text-slate-500">{rich($t("EcommerceSeoLayers__t56", "Your products rank higher across more searches."))}</p>
             </div>
           </div>
 
@@ -276,8 +276,8 @@ export default function EcommerceSeoLayers() {
               <CmsIcon k="EcommerceSeoLayers__ic24" icon={Users} size={20} strokeWidth={2.5} color="#00897b" />
             </div>
             <div>
-              <h5 className="font-bold text-[13px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t57", "Qualified Shoppers"))}</h5>
-              <p className="text-[11px] text-slate-500">{rich($t("EcommerceSeoLayers__t58", "You attract people who are ready to compare and buy."))}</p>
+              <h5 className="font-bold text-[16px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t57", "Qualified Shoppers"))}</h5>
+              <p className="text-[14px] text-slate-500">{rich($t("EcommerceSeoLayers__t58", "You attract people who are ready to compare and buy."))}</p>
             </div>
           </div>
 
@@ -288,8 +288,8 @@ export default function EcommerceSeoLayers() {
               <CmsIcon k="EcommerceSeoLayers__ic26" icon={ShoppingCart} size={20} strokeWidth={2.5} color="#00897b" />
             </div>
             <div>
-              <h5 className="font-bold text-[13px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t59", "More Sales"))}</h5>
-              <p className="text-[11px] text-slate-500">{rich($t("EcommerceSeoLayers__t60", "More visibility. More clicks. More revenue for your business."))}</p>
+              <h5 className="font-bold text-[16px] text-[#132a43] mb-0.5">{html($t("EcommerceSeoLayers__t59", "More Sales"))}</h5>
+              <p className="text-[14px] text-slate-500">{rich($t("EcommerceSeoLayers__t60", "More visibility. More clicks. More revenue for your business."))}</p>
             </div>
           </div>
 

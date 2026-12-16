@@ -243,7 +243,7 @@ function OrbitItem({ item, i }: { item: Item; i: number }) {
           <h3 className="text-[15.5px] font-bold leading-tight" style={{ color: INK }}>
             {item.title}
           </h3>
-          <p className="mt-0.5 text-[12.5px] leading-[1.42] text-slate-500">
+          <p className="mt-0.5 text-[15.5px] leading-[1.42] text-slate-500">
             {item.text}
           </p>
         </div>
@@ -257,7 +257,7 @@ function OrbitItem({ item, i }: { item: Item; i: number }) {
           <h3 className="text-[15.5px] font-bold leading-tight" style={{ color: INK }}>
             {item.title}
           </h3>
-          <p className="mt-0.5 text-[12.5px] leading-[1.42] text-slate-500">
+          <p className="mt-0.5 text-[15.5px] leading-[1.42] text-slate-500">
             {item.text}
           </p>
         </div>
@@ -308,7 +308,7 @@ export default function HireCakePhpWhy() {
             className="relative z-10 flex flex-col items-start"
           >
             <motion.div variants={fadeUp} custom={0} className="flex items-center gap-2.5">
-              <span className="text-[14px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
+              <span className="text-[17px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
                 {html($t("HireCakePhpWhy__t1", "WHY PROMANAGE"))}</span>
               <span className="h-[1.5px] w-6 opacity-60" style={{ background: RED }} />
             </motion.div>
@@ -452,7 +452,7 @@ export default function HireCakePhpWhy() {
               </span>
               <h3 className="mt-1 text-[16px] font-bold leading-tight" style={{ color: INK }}>
                 {html($t("HireCakePhpWhy__t9", "CakePHP"))}</h3>
-              <p className="mt-0.5 text-[12.5px] leading-snug text-slate-500">
+              <p className="mt-0.5 text-[15.5px] leading-snug text-slate-500">
                 {rich($t("HireCakePhpWhy__t10", "The solid foundation for your next big idea."))}</p>
             </motion.div>
 
@@ -523,7 +523,7 @@ export default function HireCakePhpWhy() {
                   <h3 className="text-[16.5px] font-bold" style={{ color: INK }}>
                     {it.title}
                   </h3>
-                  <p className="mt-0.5 text-[14.5px] leading-relaxed text-slate-500">{it.text}</p>
+                  <p className="mt-0.5 text-[17.5px] leading-relaxed text-slate-500">{it.text}</p>
                 </div>
               </div>
             ))}
@@ -545,7 +545,7 @@ export default function HireCakePhpWhy() {
               {COUNTRIES.map((c, i) => (
                 <motion.li
                   key={c}
-                  className="flex items-center gap-1 text-[13.5px] font-medium text-slate-600"
+                  className="flex items-center gap-1 text-[16.5px] font-medium text-slate-600"
                   initial={{ opacity: 0, y: 6 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -575,7 +575,7 @@ export default function HireCakePhpWhy() {
                   <p className="text-body font-extrabold" style={{ color: INK }}>
                     <CountUp to={s.n} suffix={s.s} />
                   </p>
-                  <p className="mt-1 text-[13px] text-slate-500">{s.l}</p>
+                  <p className="mt-1 text-[16px] text-slate-500">{s.l}</p>
                 </div>
               </div>
             ))}
@@ -585,10 +585,10 @@ export default function HireCakePhpWhy() {
           <div className="relative overflow-hidden rounded-xl bg-[linear-gradient(110deg,#fff2f2_0%,#ffe8e8_100%)] px-5 py-4">
             <h3 className="font-playfair text-[15.5px] font-bold" style={{ color: INK }}>
               {html($t("HireCakePhpWhy__t19", "Have a project in mind?"))}</h3>
-            <p className="mt-0.5 text-[14px] text-slate-500">{rich($t("HireCakePhpWhy__t20", "Let's build something great together."))}</p>
+            <p className="mt-0.5 text-[17px] text-slate-500">{rich($t("HireCakePhpWhy__t20", "Let's build something great together."))}</p>
             <Link
               href={$t("HireCakePhpWhy__t21", "#cakephp-contact")}
-              className="group relative mt-3 inline-flex items-center gap-1.5 overflow-hidden rounded-lg px-4 py-2 text-[14.5px] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(217,43,50,0.7)] transition-transform hover:-translate-y-0.5 active:scale-95"
+              className="group relative mt-3 inline-flex items-center gap-1.5 overflow-hidden rounded-lg px-4 py-2 text-[17.5px] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(217,43,50,0.7)] transition-transform hover:-translate-y-0.5 active:scale-95"
               style={{ background: RED }}
             >
               <span className="relative">{html($t("HireCakePhpWhy__t22", "Get In Touch"))}</span>

@@ -150,8 +150,8 @@ export default function GoogleAdsIntent() {
                   <UsersGroupIcon />
                 </div>
                 <div>
-                  <p className="text-[10px] text-slate-500 font-medium leading-tight mb-0.5">{rich($t("GoogleAdsIntent__t10", "Be the business they choose."))}</p>
-                  <p className="text-[11px] font-bold text-teal-600">{rich($t("GoogleAdsIntent__t11", "Every single time."))}</p>
+                  <p className="text-[14px] text-slate-500 font-medium leading-tight mb-0.5">{rich($t("GoogleAdsIntent__t10", "Be the business they choose."))}</p>
+                  <p className="text-[14px] font-bold text-teal-600">{rich($t("GoogleAdsIntent__t11", "Every single time."))}</p>
                 </div>
               </motion.div>
             </div>
@@ -228,7 +228,7 @@ export default function GoogleAdsIntent() {
                     <h3 className="text-lg font-bold text-[#132a43] mb-2">{html($t("GoogleAdsIntent__t22", "High Intent"))}</h3>
                     <p className="text-caption text-slate-500 mb-3 sm:mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t23", "They are actively looking for a solution like yours."))}</p>
                     <div className="bg-slate-50 rounded-xl p-4 w-full text-left">
-                      <div className="inline-block bg-teal-50 text-teal-600 text-[10px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t24", "Example Searches"))}</div>
+                      <div className="inline-block bg-teal-50 text-teal-600 text-[14px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t24", "Example Searches"))}</div>
                       <ul className="flex flex-col gap-3">
                         {[$t("GoogleAdsIntent__t25", 'dentist near me'), $t("GoogleAdsIntent__t26", 'interior designer in delhi'), $t("GoogleAdsIntent__t27", 'erp software for business')].map(q => (
                           <li key={q} className="flex items-center gap-2 text-xs text-slate-600"><SearchIcon />{q}</li>
@@ -262,7 +262,7 @@ export default function GoogleAdsIntent() {
                     <h3 className="text-lg font-bold text-[#132a43] mb-2">{html($t("GoogleAdsIntent__t31", "Decision Intent"))}</h3>
                     <p className="text-caption text-slate-500 mb-3 sm:mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t32", "They compare, evaluate and decide."))}</p>
                     <div className="bg-slate-50 rounded-xl p-4 w-full text-left">
-                      <div className="inline-block bg-green-50 text-green-600 text-[10px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t33", "Example Searches"))}</div>
+                      <div className="inline-block bg-green-50 text-green-600 text-[14px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t33", "Example Searches"))}</div>
                       <ul className="flex flex-col gap-3">
                         {[$t("GoogleAdsIntent__t34", 'best immigration consultant'), $t("GoogleAdsIntent__t35", 'top digital marketing agency'), $t("GoogleAdsIntent__t36", 'compare crm software')].map(q => (
                           <li key={q} className="flex items-center gap-2 text-xs text-slate-600"><SearchIcon />{q}</li>
@@ -296,7 +296,7 @@ export default function GoogleAdsIntent() {
                     <h3 className="text-lg font-bold text-[#132a43] mb-2">{html($t("GoogleAdsIntent__t40", "Solution Intent"))}</h3>
                     <p className="text-caption text-slate-500 mb-3 sm:mb-6 max-w-[200px] mx-auto">{rich($t("GoogleAdsIntent__t41", "They're ready to take action and invest."))}</p>
                     <div className="bg-slate-50 rounded-xl p-4 w-full text-left">
-                      <div className="inline-block bg-purple-50 text-purple-600 text-[10px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t42", "Example Searches"))}</div>
+                      <div className="inline-block bg-purple-50 text-purple-600 text-[14px] font-bold px-3 py-1 rounded-full mb-4">{html($t("GoogleAdsIntent__t42", "Example Searches"))}</div>
                       <ul className="flex flex-col gap-3">
                         {[$t("GoogleAdsIntent__t43", 'hire interior designer'), $t("GoogleAdsIntent__t44", 'buy crm software'), $t("GoogleAdsIntent__t45", 'google ads expert near me')].map(q => (
                           <li key={q} className="flex items-center gap-2 text-xs text-slate-600"><SearchIcon />{q}</li>

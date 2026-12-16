@@ -195,7 +195,7 @@ export default function ClientStoriesView({ cms, maxWritten = Infinity, maxVideo
                 {avatarStack.map((t) => (
                   <span
                     key={t.name}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-white"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[14px] font-bold text-white ring-2 ring-white"
                     style={{ backgroundImage: t.gradient }}
                   >
                     {t.initials}
@@ -228,7 +228,7 @@ export default function ClientStoriesView({ cms, maxWritten = Infinity, maxVideo
                   </span>
                   <span className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 shadow-sm">
                     <span className="h-2 w-2 shrink-0 rounded-sm" style={{ backgroundImage: t.gradient }} />
-                    <span className="text-[10px] font-bold tracking-wide text-slate-500">{t.brand}</span>
+                    <span className="text-[14px] font-bold tracking-wide text-slate-500">{t.brand}</span>
                   </span>
                 </div>
 
@@ -236,7 +236,7 @@ export default function ClientStoriesView({ cms, maxWritten = Infinity, maxVideo
                   <p className="text-small font-bold" style={{ color: NAVY }}>
                     {t.name}
                   </p>
-                  <p className="text-[11px] uppercase tracking-wide text-slate-400">{t.role}</p>
+                  <p className="text-[14px] uppercase tracking-wide text-slate-400">{t.role}</p>
                 </div>
               </div>
             ))}
@@ -283,7 +283,7 @@ export default function ClientStoriesView({ cms, maxWritten = Infinity, maxVideo
                     <p className="text-small font-bold" style={{ color: NAVY }}>
                       {v.name}
                     </p>
-                    <p className="text-[11px] uppercase tracking-wide text-slate-400">{v.role}</p>
+                    <p className="text-[14px] uppercase tracking-wide text-slate-400">{v.role}</p>
                   </div>
                 </button>
               );
@@ -327,7 +327,7 @@ export default function ClientStoriesView({ cms, maxWritten = Infinity, maxVideo
             })()}
             <div className="p-4">
               <p className="text-small font-bold text-white">{videoStories[openVideo].name}</p>
-              <p className="text-[11px] uppercase tracking-wide text-white/60">
+              <p className="text-[14px] uppercase tracking-wide text-white/60">
                 {videoStories[openVideo].role}
               </p>
             </div>

@@ -382,7 +382,7 @@ export default function GoogleAdsFunnel() {
                 <div>
                   <span className="text-sm font-bold" style={{ color: item.color }}>{item.num}</span>
                   <h3 className="text-base font-bold" style={{ color: NAVY }}>{item.title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{item.desc}</p>
+                  <p className="mt-1 text-[16px] leading-relaxed text-slate-600">{item.desc}</p>
                   <span className="mt-3 block h-[3px] w-8 rounded-full" style={{ background: item.color }} />
                 </div>
               </motion.li>
@@ -403,7 +403,7 @@ export default function GoogleAdsFunnel() {
               {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#0b8a92]/25" />}
               <span className="relative h-9 w-9"><TargetIcon /></span>
             </span>
-            <p className="leading-snug">{rich($t("GoogleAdsFunnel__t11m", "<span class=\"block text-[17px] font-extrabold text-[#0e1b30]\">One Goal.</span><span class=\"block text-[13.5px] font-medium text-[#0e1b30]\">Sustainable Business</span><span class=\"block text-[13.5px] font-bold text-[#0b8a92]\">Growth For You.</span>"))}</p>
+            <p className="leading-snug">{rich($t("GoogleAdsFunnel__t11m", "<span class=\"block text-[17px] font-extrabold text-[#0e1b30]\">One Goal.</span><span class=\"block text-[16.5px] font-medium text-[#0e1b30]\">Sustainable Business</span><span class=\"block text-[16.5px] font-bold text-[#0b8a92]\">Growth For You.</span>"))}</p>
           </div>
 
           <ul className="grid flex-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
@@ -419,7 +419,7 @@ export default function GoogleAdsFunnel() {
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eaf5f6] shadow-[0_10px_18px_-12px_rgba(40,80,120,0.55)] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#0b8a92] group-hover:text-white">
                   <span className="h-6 w-6 text-[#0b7a83] transition-colors group-hover:text-white"><b.Icon /></span>
                 </span>
-                <span className="max-w-[130px] text-[13px] font-medium leading-snug text-slate-700">{b.text}</span>
+                <span className="max-w-[130px] text-[16px] font-medium leading-snug text-slate-700">{b.text}</span>
               </motion.li>
             ))}
           </ul>

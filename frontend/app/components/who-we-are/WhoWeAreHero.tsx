@@ -573,7 +573,7 @@ export default function WhoWeAreHero() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-teal-100 bg-teal-50/80">
                     <ArtIcon icon={h.Icon} art={<h.Art />} className="h-[22px] w-[22px]" color={TEAL} />
                   </span>
-                  <span className="text-[13px] font-semibold leading-snug" style={{ color: NAVY }}>
+                  <span className="text-[16px] font-semibold leading-snug" style={{ color: NAVY }}>
                     {h.label[0]}
                     <br />
                     {h.label[1]}

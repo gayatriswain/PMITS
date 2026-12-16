@@ -65,7 +65,7 @@ export default function NotFoundView() {
           </div>
 
           <motion.p
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#0d9488]/25 bg-white px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em]"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#0d9488]/25 bg-white px-4 py-1.5 text-[15px] font-bold uppercase tracking-[0.16em]"
             style={{ color: TEAL }}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,7 +100,7 @@ export default function NotFoundView() {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(11,59,53,0.7)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[17px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(11,59,53,0.7)] transition-transform hover:-translate-y-0.5"
               style={{ backgroundImage: `linear-gradient(135deg, ${TEAL}, ${DEEP})` }}
             >
               <CmsIcon k="NotFoundView__i5" icon={Home} className="h-4 w-4" />
@@ -108,7 +108,7 @@ export default function NotFoundView() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-[14px] font-semibold transition-colors hover:border-[#0d9488]/50"
+              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-[17px] font-semibold transition-colors hover:border-[#0d9488]/50"
               style={{ color: NAVY }}
             >
               <CmsIcon k="NotFoundView__i6" icon={MessageSquareText} className="h-4 w-4" style={{ color: TEAL }} />
@@ -117,7 +117,7 @@ export default function NotFoundView() {
             <button
               type="button"
               onClick={() => history.back()}
-              className="inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[14px] font-semibold text-slate-600 transition-colors hover:text-[#0d9488]"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[17px] font-semibold text-slate-600 transition-colors hover:text-[#0d9488]"
             >
               <CmsIcon k="NotFoundView__i7" icon={ArrowLeft} className="h-4 w-4" />
               Go back
@@ -127,7 +127,7 @@ export default function NotFoundView() {
 
         {/* popular pages */}
         <div className="mx-auto mt-14 max-w-[1000px]">
-          <p className="text-center text-[12px] font-bold uppercase tracking-[0.18em]" style={{ color: TEAL }}>Popular pages</p>
+          <p className="text-center text-[15px] font-bold uppercase tracking-[0.18em]" style={{ color: TEAL }}>Popular pages</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {LINKS.map((l, i) => (
               <motion.li key={l.href} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.8 + i * 0.1, ease: EASE }}>
@@ -138,7 +138,7 @@ export default function NotFoundView() {
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e6f6f4] transition-colors group-hover:bg-[#0d9488]">
                     <l.icon className="h-5 w-5 text-[#0d9488] transition-colors group-hover:text-white" />
                   </span>
-                  <span className="flex-1 text-[14px] font-semibold" style={{ color: NAVY }}>{l.label}</span>
+                  <span className="flex-1 text-[17px] font-semibold" style={{ color: NAVY }}>{l.label}</span>
                   <CmsIcon k="NotFoundView__i8" icon={ArrowRight} className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#0d9488]" />
                 </Link>
               </motion.li>

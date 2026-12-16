@@ -91,7 +91,7 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
           </motion.div>
         ) : (
           <motion.form key="f" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col">
-            <span className="w-fit rounded-full border border-[#0d8f9a]/30 bg-[#0d8f9a]/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0d8f9a]">{html($t("BigCommerceContact__t4", "Free consultation"))}</span>
+            <span className="w-fit rounded-full border border-[#0d8f9a]/30 bg-[#0d8f9a]/5 px-3 py-1 text-[14px] font-bold uppercase tracking-[0.2em] text-[#0d8f9a]">{html($t("BigCommerceContact__t4", "Free consultation"))}</span>
             <h3 className={`text-h5 ${heading.className} mt-4 font-bold text-[#0b1a4a] xl:mt-3 2xl:mt-4`}>{rich($t("BigCommerceContact__t5m", "Let’s Talk About<br><span class=\"text-[#2348e6]\">Your Goals</span>"))}</h3>
             <p className="text-small mt-3 text-slate-600">{rich($t("BigCommerceContact__t7", "Share a few details and our team will get back to you with the best solution for your business."))}</p>
             <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -102,7 +102,7 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
                   <CmsIcon k="BigCommerceContact__i1" icon={User} className="h-4 w-4 text-slate-400"><Icon name="user" className="h-4 w-4 text-slate-400" /></CmsIcon>
                   <input value={name} onChange={(e) => setName(e.target.value)} placeholder={$t("BigCommerceContact__t9", "Your Name *")} autoComplete="name" className={input} />
                 </span>
-                {err.name && <span className="mt-1 block text-[11px] text-rose-500">{err.name}</span>}
+                {err.name && <span className="mt-1 block text-[14px] text-rose-500">{err.name}</span>}
               </label>
               <label className="block">
                 <span className="sr-only">{html($t("BigCommerceContact__t10", "Your email address"))}</span>
@@ -110,7 +110,7 @@ function QuoteForm({ fill = false }: { fill?: boolean }) {
                   <CmsIcon k="BigCommerceContact__i2" icon={Mail} className="h-4 w-4 text-slate-400"><Icon name="mail" className="h-4 w-4 text-slate-400" /></CmsIcon>
                   <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={$t("BigCommerceContact__t11", "Your Email Address *")} autoComplete="email" className={input} />
                 </span>
-                {err.email && <span className="mt-1 block text-[11px] text-rose-500">{err.email}</span>}
+                {err.email && <span className="mt-1 block text-[14px] text-rose-500">{err.email}</span>}
               </label>
               <label className="block">
                 <span className="sr-only">{html($t("BigCommerceContact__t12", "Phone number (optional)"))}</span>
@@ -204,8 +204,8 @@ function StatCards() {
               {c.icon}
             </span>
             <span>
-              <span className="block text-[11px] text-slate-500">{c.label}</span>
-              <span className={`block font-bold ${i === 2 ? "text-[11px] tracking-widest text-emerald-500" : `${heading.className} text-lg text-emerald-600`}`}>{c.value}</span>
+              <span className="block text-[14px] text-slate-500">{c.label}</span>
+              <span className={`block font-bold ${i === 2 ? "text-[14px] tracking-widest text-emerald-500" : `${heading.className} text-lg text-emerald-600`}`}>{c.value}</span>
             </span>
           </motion.div>
         </motion.div>
@@ -242,7 +242,7 @@ export default function BigCommerceContact() {
         {perks.map((p, i) => (
           <motion.li key={p.title} variants={fadeUp} custom={2.5 + i * 0.4} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#2348e6] shadow-sm"><Icon name={p.icon} pick={p.Icon} className="h-4 w-4" /></span>
-            <span className="text-[12px] leading-tight">
+            <span className="text-[15px] leading-tight">
               <span className="block font-semibold text-[#0b1a4a]">{p.title}</span>
               <span className="text-slate-500">{p.sub}</span>
             </span>

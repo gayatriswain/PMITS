@@ -95,7 +95,7 @@ const proof__cms = [
 
 function FeatureItem({ icon, label }: { icon: string; label: string }) {
   return (
-    <div className="flex items-center gap-2.5 text-[11.5px] leading-snug font-medium text-slate-700">
+    <div className="flex items-center gap-2.5 text-[14.5px] leading-snug font-medium text-slate-700">
       <span className="w-8 h-8 rounded-lg bg-[#eaf4fb] text-[#1b6fa8] flex items-center justify-center shrink-0">
         <Icon d={icon} className="w-4 h-4" />
       </span>
@@ -215,11 +215,11 @@ function PlatformHub() {
 function Tag({ children, tone }: { children: React.ReactNode; tone: "teal" | "purple" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8.5px] font-bold tracking-[0.1em] uppercase border ${
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[14px] font-bold tracking-[0.1em] uppercase border ${
         tone === "teal" ? "bg-[#e6f6f5] text-[#0f6f78] border-[#c9ebe9]" : "bg-[#f0eaff] text-[#6d4bd0] border-[#ded3fb]"
       }`}
     >
-      <span className="text-[9px]">#</span>
+      <span className="text-[14px]">#</span>
       {children}
     </span>
   );
@@ -247,7 +247,7 @@ export default function AgenticAiPlatform() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sky-200 px-3 py-1 text-[9.5px] font-extrabold tracking-[0.14em] text-[#0f6f78] uppercase shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sky-200 px-3 py-1 text-[14px] font-extrabold tracking-[0.14em] text-[#0f6f78] uppercase shadow-sm">
             <span>#</span> {html($t("AgenticAiPlatform__t5", "Custom Agentic AI Solutions"))}</span>
           <h2 className="text-h2 mt-4 font-black tracking-tight text-[#0b1f4a]">{rich($t("AgenticAiPlatform__t6m", "Intelligent Agents. <span class=\"bg-gradient-to-r from-[#0f8a83] to-[#1b6fa8] bg-clip-text text-transparent\">Real Results.</span>"))}</h2>
           <p className="text-body mt-3 text-slate-600">{rich($t("AgenticAiPlatform__t8m", "Custom-built AI agents that automate work, optimize operations,<br class=\"hidden sm:inline\"> and deliver measurable impact across your business."))}</p>
@@ -268,8 +268,8 @@ export default function AgenticAiPlatform() {
                 <Icon d={b.icon} className="w-5 h-5" />
               </span>
               <div>
-                <div className="text-[13px] font-bold text-[#0b1f4a]">{b.title}</div>
-                <div className="text-[11px] text-slate-500 leading-snug mt-0.5">{b.desc}</div>
+                <div className="text-[16px] font-bold text-[#0b1f4a]">{b.title}</div>
+                <div className="text-[14px] text-slate-500 leading-snug mt-0.5">{b.desc}</div>
               </div>
             </motion.div>
           ))}
@@ -302,7 +302,7 @@ export default function AgenticAiPlatform() {
             <h3 className="mt-3 text-[17px] font-black leading-tight text-[#0b1f4a]">{rich($t("AgenticAiPlatform__t14m", "Delight Customers.<br><span class=\"text-[#7c4dff]\">Build Loyalty.</span>"))}</h3>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3.5">
               {b2c.map((f) => (
-                <div key={f.label} className="flex items-center gap-2.5 text-[11.5px] leading-snug font-medium text-slate-700">
+                <div key={f.label} className="flex items-center gap-2.5 text-[14.5px] leading-snug font-medium text-slate-700">
                   <span className="w-8 h-8 rounded-lg bg-[#f1ebff] text-[#7c4dff] flex items-center justify-center shrink-0">
                     <Icon d={f.icon} className="w-4 h-4" />
                   </span>
@@ -325,7 +325,7 @@ export default function AgenticAiPlatform() {
             <span className="w-14 h-14 rounded-full bg-white text-[#0e6a73] flex items-center justify-center shrink-0">
               <Icon d={I.rocket} className="w-7 h-7" />
             </span>
-            <div className="text-[14px] font-bold leading-snug">
+            <div className="text-[17px] font-bold leading-snug">
               {rich($t("AgenticAiPlatform__t16", "Ready to transform your business with AI agents that deliver?"))}</div>
           </div>
 
@@ -336,8 +336,8 @@ export default function AgenticAiPlatform() {
                   <Icon d={p.icon} className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-[11px] font-bold leading-tight">{p.title}</div>
-                  <div className="text-[10px] text-white/70 leading-snug">{p.desc}</div>
+                  <div className="text-[14px] font-bold leading-tight">{p.title}</div>
+                  <div className="text-[14px] text-white/70 leading-snug">{p.desc}</div>
                 </div>
               </div>
             ))}
@@ -346,11 +346,11 @@ export default function AgenticAiPlatform() {
           <div className="flex flex-col items-center lg:items-start shrink-0">
             <Link
               href={$t("AgenticAiPlatform__t17", "#contact")}
-              className="group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-white text-[#0b1f4a] text-[13px] font-bold shadow-md hover:shadow-lg transition"
+              className="group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-white text-[#0b1f4a] text-[16px] font-bold shadow-md hover:shadow-lg transition"
             >
               {$t("AgenticAiPlatform__t18", "Book a Free Consultation")}<Icon d={I.arrow} className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
-            <span className="mt-2 text-[10px] text-white/70">{html($t("AgenticAiPlatform__t19", "No commitment. Just possibilities."))}</span>
+            <span className="mt-2 text-[14px] text-white/70">{html($t("AgenticAiPlatform__t19", "No commitment. Just possibilities."))}</span>
           </div>
         </motion.div>
 
@@ -367,8 +367,8 @@ export default function AgenticAiPlatform() {
                 <Icon d={p.icon} className="w-[18px] h-[18px]" />
               </span>
               <div>
-                <div className="text-[12px] font-bold text-[#0b1f4a]">{p.title}</div>
-                <div className="text-[10.5px] text-slate-500 leading-snug">{p.desc}</div>
+                <div className="text-[15px] font-bold text-[#0b1f4a]">{p.title}</div>
+                <div className="text-[14px] text-slate-500 leading-snug">{p.desc}</div>
               </div>
             </div>
           ))}

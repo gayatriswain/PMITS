@@ -188,7 +188,7 @@ function PoweredVisual() {
           </span>
           <div className="leading-tight">
             <p className="text-caption font-bold" style={{ color: NAVY }}>{rich($t("WooPowered__t3", "More Sales"))}</p>
-            <p className="text-[9.5px] text-slate-500">{rich($t("WooPowered__t4", "Higher Conversions"))}</p>
+            <p className="text-[14px] text-slate-500">{rich($t("WooPowered__t4", "Higher Conversions"))}</p>
           </div>
           <CmsIcon k="WooPowered__trendIcon" icon={TrendingUp} className="h-[30px] w-[30px]" color="#0d9488"><TrendIcon /></CmsIcon>
         </motion.div>
@@ -235,7 +235,7 @@ export default function WooPowered() {
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-purple-100 py-1 pl-1 pr-3.5 text-[12.5px] font-semibold"
+              className="inline-flex items-center gap-2 rounded-full border border-purple-100 py-1 pl-1 pr-3.5 text-[15.5px] font-semibold"
               style={{ backgroundColor: PURPLE_SOFT, color: PURPLE_DARK }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE }}>
@@ -273,8 +273,8 @@ export default function WooPowered() {
                     <ArtIcon icon={f.Icon} art={<f.Art />} className="h-[22px] w-[22px]" color={PURPLE} />
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span className="block text-[12.5px] font-bold" style={{ color: NAVY }}>{f.title}</span>
-                    <span className="mt-0.5 block text-[10.5px] text-slate-500">{f.desc}</span>
+                    <span className="block text-[15.5px] font-bold" style={{ color: NAVY }}>{f.title}</span>
+                    <span className="mt-0.5 block text-[14px] text-slate-500">{f.desc}</span>
                   </span>
                 </motion.li>
               ))}

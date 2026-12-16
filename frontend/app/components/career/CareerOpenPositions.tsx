@@ -218,11 +218,11 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
           {/* Subtitle / Tag */}
           <motion.div variants={fadeUp} className="inline-flex flex-col items-center">
             <span
-              className="text-[13px] font-bold tracking-[0.22em] uppercase flex items-center gap-1.5"
+              className="text-[16px] font-bold tracking-[0.22em] uppercase flex items-center gap-1.5"
               style={{ color: TEAL }}
             >
-              <span className="text-[9px]">•</span>
-              {html($t("CareerOpenPositions__t1", "OPEN POSITIONS"))}<span className="text-[9px]">•</span>
+              <span className="text-[14px]">•</span>
+              {html($t("CareerOpenPositions__t1", "OPEN POSITIONS"))}<span className="text-[14px]">•</span>
             </span>
             <span
               className="mt-1.5 h-[2.5px] w-12 rounded-full"
@@ -295,7 +295,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                   </div>
 
                   {/* Category Pill Tag */}
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-teal-50/80 text-[#008f9c] text-[10px] font-bold tracking-wider uppercase mb-2">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-teal-50/80 text-[#008f9c] text-[14px] font-bold tracking-wider uppercase mb-2">
                     {role.category}
                   </span>
 
@@ -308,7 +308,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                   <div className="w-5 h-[2px] rounded-full bg-[#00a8b5] mb-3.5" />
 
                   {/* Metadata List */}
-                  <div className="space-y-1.5 mb-5 text-[12px] text-slate-500">
+                  <div className="space-y-1.5 mb-5 text-[15px] text-slate-500">
                     <div className="flex items-center gap-2">
                       <CmsIcon k="CareerOpenPositions__i7" icon={Briefcase} size={13} className="text-[#00a8b5] shrink-0" />
                       <span>{role.experience}</span>
@@ -334,7 +334,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
 
                 {/* Card Footer: View Role */}
                 <div className="pt-2 border-t border-slate-100/80 flex items-center justify-between">
-                  <span className="text-[13px] font-bold text-[#0a1f2c] group-hover:text-[#00a8b5] transition-colors">
+                  <span className="text-[16px] font-bold text-[#0a1f2c] group-hover:text-[#00a8b5] transition-colors">
                     {html($t("CareerOpenPositions__t8", "View Role"))}</span>
                   <div className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-[#00a8b5] group-hover:text-white group-hover:border-[#00a8b5] transition-all">
                     <CmsIcon k="CareerOpenPositions__i10" icon={ArrowRight} size={14} strokeWidth={2.2} />
@@ -359,7 +359,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
               whileTap={{ scale: 0.98 }}
               className="group inline-flex items-center gap-3.5 px-6 py-2.5 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(10,31,44,0.08)] border border-slate-150 hover:border-teal-300 hover:shadow-[0_12px_28px_-6px_rgba(0,168,181,0.2)] transition-all cursor-pointer"
             >
-              <span className="text-[14px] font-bold text-[#0a1f2c] group-hover:text-[#00a8b5] transition-colors">
+              <span className="text-[17px] font-bold text-[#0a1f2c] group-hover:text-[#00a8b5] transition-colors">
                 {showAll
                   ? $t("CareerOpenPositions__t16", "Show Fewer Openings")
                   : `${$t("CareerOpenPositions__t9", "View More Openings")} (${OPEN_POSITIONS.length - VISIBLE})`}
@@ -438,7 +438,7 @@ export default function CareerOpenPositions({ jobs }: { jobs?: CmsJob[] }) {
                 href={$t("CareerOpenPositions__href1", "#send-profile")}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-[#0a1f2c] font-bold text-[13px] shadow-md hover:bg-slate-50 transition-all w-fit cursor-pointer"
+                className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-[#0a1f2c] font-bold text-[16px] shadow-md hover:bg-slate-50 transition-all w-fit cursor-pointer"
               >
                 <span>{html($t("CareerOpenPositions__t15", "Send Your Profile"))}</span>
                 <span className="w-6 h-6 rounded-full bg-[#00a8b5] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
@@ -595,7 +595,7 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
             </span>
             <div>
               {role.category && (
-                <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-100">
+                <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[14px] font-bold uppercase tracking-wider text-cyan-100">
                   {role.category}
                 </span>
               )}
@@ -607,7 +607,7 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
           {facts.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2">
               {facts.map((f) => (
-                <span key={f.label} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px]">
+                <span key={f.label} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[15px]">
                   <f.icon size={13} className="text-cyan-300" />
                   <span className="text-slate-300">{f.label}:</span>
                   <b className="font-semibold">{f.value}</b>
@@ -621,14 +621,14 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
         <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
           {role.description?.trim() && (
             // sanitized by the CMS when the job is saved (allow-listed tags and attributes)
-            <div className="cms-prose text-[14px] text-slate-600" dangerouslySetInnerHTML={{ __html: role.description }} />
+            <div className="cms-prose text-[17px] text-slate-600" dangerouslySetInnerHTML={{ __html: role.description }} />
           )}
           {lists.map((l) => (
             <div key={l.title} className="mt-6 first:mt-0">
               <h4 className="text-[15px] font-bold text-[#0a1f2c]">{l.title}</h4>
               <ul className="mt-3 space-y-2">
                 {l.items!.map((it, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-[14px] text-slate-600">
+                  <li key={i} className="flex items-start gap-2.5 text-[17px] text-slate-600">
                     <CmsIcon k="CareerOpenPositions__i20" icon={CheckCircle2} size={16} className="mt-0.5 shrink-0 text-[#00a8b5]" />
                     <span>{it}</span>
                   </li>
@@ -637,7 +637,7 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
             </div>
           ))}
           {!hasDetails && (
-            <p className="rounded-xl bg-teal-50/60 px-4 py-3 text-[14px] text-slate-600">
+            <p className="rounded-xl bg-teal-50/60 px-4 py-3 text-[17px] text-slate-600">
               {rich($t("CareerOpenPositions__t26", "Interested in this role? Send us your profile and our team will share the full role details with you."))}
             </p>
           )}
@@ -645,13 +645,13 @@ function RoleDialog({ role, onClose }: { role: Role; onClose: () => void }) {
 
         {/* footer */}
         <div className="flex flex-col-reverse gap-3 border-t border-slate-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-8">
-          <button type="button" onClick={onClose} className="rounded-full px-5 py-2.5 text-[14px] font-semibold text-slate-600 hover:text-[#0a1f2c]">
+          <button type="button" onClick={onClose} className="rounded-full px-5 py-2.5 text-[17px] font-semibold text-slate-600 hover:text-[#0a1f2c]">
             {html($t("CareerOpenPositions__t27", "Maybe later"))}
           </button>
           <button
             type="button"
             onClick={apply}
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#0a1f2c] px-6 py-3 text-[14px] font-bold text-white shadow-lg transition-colors hover:bg-[#073646]"
+            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#0a1f2c] px-6 py-3 text-[17px] font-bold text-white shadow-lg transition-colors hover:bg-[#073646]"
           >
             <CmsIcon k="CareerOpenPositions__i21" icon={Send} size={15} />
             {html($t("CareerOpenPositions__t28", "Apply for this role"))}

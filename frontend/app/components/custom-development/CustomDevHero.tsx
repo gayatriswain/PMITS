@@ -78,8 +78,8 @@ const FeatureBox = ({ icon: Icon, title, desc, delay, align }: any) => (
       <Icon />
     </div>
     <div className="pt-1">
-      <h3 className="font-bold text-slate-800 text-[14px] lg:text-[13px] mb-1.5">{title}</h3>
-      <p className="text-[12.5px] lg:text-[11px] text-slate-500 leading-relaxed font-medium">{desc}</p>
+      <h3 className="font-bold text-slate-800 text-[17px] lg:text-[16px] mb-1.5">{title}</h3>
+      <p className="text-[15.5px] lg:text-[14px] text-slate-500 leading-relaxed font-medium">{desc}</p>
     </div>
   </motion.div>
 );
@@ -90,8 +90,8 @@ const TrustItem = ({ icon, title, sub }: any) => (
       {icon}
     </div>
     <div className="text-center lg:text-left">
-      <h4 className="font-bold text-slate-800 text-[12px] lg:whitespace-nowrap">{title}</h4>
-      <p className="text-[10.5px] lg:text-[10px] text-slate-500 mt-0.5 lg:whitespace-nowrap">{sub}</p>
+      <h4 className="font-bold text-slate-800 text-[15px] lg:whitespace-nowrap">{title}</h4>
+      <p className="text-[14px] lg:text-[14px] text-slate-500 mt-0.5 lg:whitespace-nowrap">{sub}</p>
     </div>
   </div>
 );
@@ -247,7 +247,7 @@ const CentralIsometric = () => {
           <svg viewBox="0 0 300 150" className="w-full h-auto overflow-visible">
             {/* Mathematically precise isometric contour for a rounded square */}
             <path id="curve" d="M 10,20 L 115,72 Q 150,90 185,72 L 290,20" fill="transparent" />
-            <text className="text-[10px] sm:text-[10.5px] font-bold tracking-[0.4em] fill-teal-800 uppercase" style={{ filter: 'drop-shadow(0px 1px 0px rgba(255,255,255,0.7))' }}>
+            <text className="text-[14px] sm:text-[14px] font-bold tracking-[0.4em] fill-teal-800 uppercase" style={{ filter: 'drop-shadow(0px 1px 0px rgba(255,255,255,0.7))' }}>
               <textPath href="#curve" startOffset="50%" textAnchor="middle">{$t("CustomDevHero__t1", "Built Exactly Your Way")}</textPath>
             </text>
           </svg>
@@ -260,7 +260,7 @@ const CentralIsometric = () => {
 export default function CustomDevHero() {
   const $t = useCmsText();
   return (
-    <section className="relative w-full bg-[#f8fafc] pt-10 pb-2 sm:pb-10 md:pt-16 lg:pt-20 lg:pb-16 overflow-hidden">
+    <section className="relative w-full bg-[#f8fafc] pt-10 pb-2 sm:pb-6 md:pt-14 lg:pt-16 lg:pb-8 overflow-hidden">
       {/* Decorative background gradients */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-teal-100/30 blur-[100px]" />
@@ -274,7 +274,7 @@ export default function CustomDevHero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-sm border border-teal-100 text-[10px] font-bold tracking-widest text-teal-700 uppercase mb-6"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-sm border border-teal-100 text-[14px] font-bold tracking-widest text-teal-700 uppercase mb-6"
           >
             <span className="text-teal-500 font-black text-sm">&lt;/&gt;</span> {html($t("CustomDevHero__t2", "CUSTOM DEVELOPMENT"))}</motion.div>
 
@@ -282,7 +282,7 @@ export default function CustomDevHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-h1 max-sm:text-[32px] font-extrabold text-slate-800 tracking-tight mb-6"
+            className="text-h1 font-extrabold text-slate-800 tracking-tight mb-6"
           >
             {$t("CustomDevHero__t3", "Your Vision, Our Code.")}<br />
             {$t("CustomDevHero__t4", "100% Custom. ")}<span className="text-teal-600 relative inline-block">{html($t("CustomDevHero__t5", "100% Yours."))}<svg className="absolute w-full h-3 -bottom-1 left-0 text-teal-300 opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 8 Q 50 0 100 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg></span>

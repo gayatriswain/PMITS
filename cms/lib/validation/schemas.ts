@@ -284,6 +284,7 @@ export const settingsSchema = z
         metaPixelId: z.string().trim().regex(/^$|^[0-9]{6,20}$/, "Digits only").optional(),
       })
       .partial(),
+    allowIndexing: z.boolean(),
     notificationEmails: z.array(z.string().trim().email()).max(10),
     // CSS only: a closing </style> (or an HTML comment) could break out of the style tag
     customCss: z.string().max(200000, "Too long (200,000 characters at most)").transform((v) => v.replace(/<\/?\s*style[^>]*>/gi, "").replace(/<!--|-->/g, "")),

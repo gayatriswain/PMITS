@@ -227,7 +227,7 @@ export default function AnimationOurWork() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           {/* Left: Heading block */}
           <div className="lg:col-span-6">
-            <span className="text-[11px] font-black tracking-[0.22em] text-[#0d9488] uppercase block mb-3">
+            <span className="text-[14px] font-black tracking-[0.22em] text-[#0d9488] uppercase block mb-3">
               {html($t("AnimationOurWork__t8", "Our Work"))}</span>
             <h2 className="text-h2 font-extrabold text-[#0f2333] tracking-tight">{rich($t("AnimationOurWork__t9m", "Real Projects.<br>Real <span class=\"text-[#0d9488]\">Impact.</span>"))}</h2>
             <div className="w-14 h-[3px] bg-[#0d9488] rounded-full mt-5 mb-5" />
@@ -283,7 +283,7 @@ export default function AnimationOurWork() {
                   <button
                     key={filter}
                     onClick={() => handleFilterChange(filter)}
-                    className={`relative flex-shrink-0 whitespace-nowrap px-3 xl:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`relative flex-shrink-0 whitespace-nowrap px-3 xl:px-4 py-1.5 rounded-full text-[14px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                       isActive ? "bg-[#0f2333] text-white" : "text-slate-600 hover:text-[#0d9488]"
                     }`}
                   >
@@ -395,7 +395,7 @@ export default function AnimationOurWork() {
                   {/* Text: dark on the white side cards, white on the dark centre card */}
                   <div className={`relative pr-3 transition-[padding] duration-700 ${isActive ? "pt-2.5 pl-5" : "pt-3 pl-4"}`}>
                     <span
-                      className={`text-[9.5px] font-black tracking-[0.16em] uppercase transition-colors duration-700 ${
+                      className={`text-[14px] font-black tracking-[0.16em] uppercase transition-colors duration-700 ${
                         isActive ? "text-[#2dd4bf]" : item.categoryColor
                       }`}
                     >
@@ -504,7 +504,7 @@ export default function AnimationOurWork() {
             >
               <div className="flex items-end justify-between mb-3 text-white">
                 <div>
-                  <span className="text-[10px] font-black tracking-[0.18em] text-[#2dd4bf] uppercase">
+                  <span className="text-[14px] font-black tracking-[0.18em] text-[#2dd4bf] uppercase">
                     {playingItem.category}
                   </span>
                   <h3 className="text-h6 font-bold">{playingItem.title}</h3>

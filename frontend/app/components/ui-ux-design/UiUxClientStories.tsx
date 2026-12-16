@@ -224,7 +224,7 @@ export default function UiUxClientStories() {
             transition={{ duration: 0.5 }}
           >
             <span className="w-8 sm:w-12 h-px bg-teal-500/40" />
-            <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.25em] text-[#0d9488] uppercase">
+            <span className="text-[14px] sm:text-[15px] font-bold tracking-[0.25em] text-[#0d9488] uppercase">
               {html($t("UiUxClientStories__t1", "CLIENT STORIES"))}</span>
             <span className="w-8 sm:w-12 h-px bg-teal-500/40" />
           </motion.div>
@@ -305,7 +305,7 @@ export default function UiUxClientStories() {
                         <div className="text-[15px] font-bold text-[#0c1e3d]">
                           {story.author}
                         </div>
-                        <div className="text-[12px] text-slate-500">
+                        <div className="text-[15px] text-slate-500">
                           {story.role}
                         </div>
                       </div>
@@ -315,10 +315,10 @@ export default function UiUxClientStories() {
                     <div className="flex items-center gap-2 text-right">
                       {story.companyIcon}
                       <div className="text-left leading-none">
-                        <div className="text-[12px] font-black tracking-wider text-[#0c1e3d]">
+                        <div className="text-[15px] font-black tracking-wider text-[#0c1e3d]">
                           {story.company}
                         </div>
-                        <div className="text-[7.5px] font-bold tracking-[0.18em] text-slate-400 uppercase mt-0.5">
+                        <div className="text-[14px] font-bold tracking-[0.18em] text-slate-400 uppercase mt-0.5">
                           {story.companySub}
                         </div>
                       </div>

@@ -194,7 +194,7 @@ export default function ShopifyWhatWeOffer() {
           className="text-center mb-16"
         >
           <div className="flex flex-col items-center justify-center gap-2 mb-4">
-            <span className="text-[12px] font-black tracking-widest text-[#0d9488] uppercase">{html($t("ShopifyWhatWeOffer__t17", "What We Offer"))}</span>
+            <span className="text-[15px] font-black tracking-widest text-[#0d9488] uppercase">{html($t("ShopifyWhatWeOffer__t17", "What We Offer"))}</span>
             <div className="flex items-center gap-1 opacity-60">
               <span className="w-4 h-[1.5px] bg-[#0d9488]" />
               <span className="w-1.5 h-1.5 rounded-full bg-[#0d9488]" />
@@ -254,7 +254,7 @@ export default function ShopifyWhatWeOffer() {
 
                   {/* Number Badge */}
                   <div className="px-3 py-1 bg-[#eaf5f2] rounded-full mb-4 transition-colors duration-300 group-hover:bg-[#0d9488]">
-                    <span className="text-[11px] font-bold text-[#0b3b35] transition-colors duration-300 group-hover:text-white">{offer.id}</span>
+                    <span className="text-[14px] font-bold text-[#0b3b35] transition-colors duration-300 group-hover:text-white">{offer.id}</span>
                   </div>
 
                   {/* Title */}
@@ -263,7 +263,7 @@ export default function ShopifyWhatWeOffer() {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-caption text-slate-500 font-medium px-2">
+                  <p className="text-[12px] text-slate-500 font-medium px-2">
                     {offer.desc}
                   </p>
                 </motion.div>

@@ -454,7 +454,7 @@ export default function SeoHero() {
         {/* Left content */}
         <motion.div variants={container} initial="hidden" animate="show" className="relative z-10 max-w-xl lg:-translate-y-10">
           <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6">
-            <span className="text-[11px] lg:text-xs font-bold tracking-[0.15em] uppercase" style={{ color: ORANGE }}>
+            <span className="text-[14px] lg:text-xs font-bold tracking-[0.15em] uppercase" style={{ color: ORANGE }}>
               {html($t("SeoHero__t10", "Premium SEO Services"))}</span>
             <span className="flex items-center gap-1" aria-hidden>
               <span className="w-10 h-px" style={{ backgroundColor: ORANGE }} />
@@ -536,7 +536,7 @@ export default function SeoHero() {
                   ))}
                 </div>
                 <p className="text-caption font-semibold" style={{ color: NAVY }}>{rich($t("SeoHero__t22", "4.9/5 Rating"))}</p>
-                <p className="text-[11px] text-slate-500 leading-snug">{rich($t("SeoHero__t23", "120+ Reviews"))}</p>
+                <p className="text-[14px] text-slate-500 leading-snug">{rich($t("SeoHero__t23", "120+ Reviews"))}</p>
               </div>
             </div>
 
@@ -621,10 +621,10 @@ export default function SeoHero() {
                   <span className="text-2xl lg:text-[28px] font-bold leading-tight" style={{ color: DEEP_TEAL }}>
                     {stat.value}
                   </span>
-                  <span className="text-[13px] lg:text-[14px] text-slate-700 font-medium leading-snug mt-1">
+                  <span className="text-[16px] lg:text-[17px] text-slate-700 font-medium leading-snug mt-1">
                     {stat.title}
                   </span>
-                  <span className="text-[11px] lg:text-[12px] text-slate-500 leading-snug mt-0.5">
+                  <span className="text-[14px] lg:text-[15px] text-slate-500 leading-snug mt-0.5">
                     {stat.subtitle}
                   </span>
                 </div>

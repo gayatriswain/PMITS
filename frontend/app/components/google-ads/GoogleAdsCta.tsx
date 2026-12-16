@@ -18,7 +18,7 @@ export default function GoogleAdsCta() {
           
           <div className="mb-4 flex items-center gap-2">
             <span className="text-[#00897b] text-xl leading-none">✦</span>
-            <span className="text-[#00897b] text-[10px] font-bold tracking-[0.2em] uppercase relative">
+            <span className="text-[#00897b] text-[14px] font-bold tracking-[0.2em] uppercase relative">
               <span className="absolute -left-8 top-1/2 -translate-y-1/2 w-6 h-px bg-[#00897b]/30"></span>
               {html($t("GoogleAdsCta__t1", "Ready to grow?"))}</span>
           </div>
@@ -47,7 +47,7 @@ export default function GoogleAdsCta() {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-[#132a43] mb-1">{html($t("GoogleAdsCta__t8", "Custom Strategy"))}</h4>
-                <p className="text-[10px] text-slate-500 leading-tight">{rich($t("GoogleAdsCta__t9", "Tailored to your business goals and market."))}</p>
+                <p className="text-[14px] text-slate-500 leading-tight">{rich($t("GoogleAdsCta__t9", "Tailored to your business goals and market."))}</p>
               </div>
             </div>
             
@@ -57,7 +57,7 @@ export default function GoogleAdsCta() {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-[#132a43] mb-1">{html($t("GoogleAdsCta__t10", "Transparent Results"))}</h4>
-                <p className="text-[10px] text-slate-500 leading-tight">{rich($t("GoogleAdsCta__t11", "Clear reporting. Real numbers. No hidden surprises."))}</p>
+                <p className="text-[14px] text-slate-500 leading-tight">{rich($t("GoogleAdsCta__t11", "Clear reporting. Real numbers. No hidden surprises."))}</p>
               </div>
             </div>
             
@@ -67,7 +67,7 @@ export default function GoogleAdsCta() {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-[#132a43] mb-1">{html($t("GoogleAdsCta__t12", "No Lock-in Contracts"))}</h4>
-                <p className="text-[10px] text-slate-500 leading-tight">{rich($t("GoogleAdsCta__t13", "Work with us because you want to."))}</p>
+                <p className="text-[14px] text-slate-500 leading-tight">{rich($t("GoogleAdsCta__t13", "Work with us because you want to."))}</p>
               </div>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function GoogleAdsCta() {
           <div className="relative -mt-12 mx-4 mb-8 sm:mx-6 lg:absolute lg:m-0 lg:bottom-8 lg:right-[max(1.25rem,calc((100vw-1640px)/2+1.25rem))] lg:left-12 bg-white/95 backdrop-blur-xl rounded-3xl p-4 sm:p-5 lg:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.2)] border border-white/50 z-30">
             
             <div className="text-center mb-4 lg:mb-5">
-              <p className="text-[#004e48] text-[9px] lg:text-[10px] font-bold tracking-widest uppercase">{rich($t("GoogleAdsCta__t22", "Average Results Our Clients Achieve"))}</p>
+              <p className="text-[#004e48] text-[14px] lg:text-[14px] font-bold tracking-widest uppercase">{rich($t("GoogleAdsCta__t22", "Average Results Our Clients Achieve"))}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-4 lg:px-4">
@@ -119,7 +119,7 @@ export default function GoogleAdsCta() {
                 </div>
                 <div>
                   <h4 className="text-h5 font-bold text-[#132a43] mb-1">{html($t("GoogleAdsCta__t23", "+186%"))}</h4>
-                  <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t24", "Qualified Leads"))}</p>
+                  <p className="text-[14px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t24", "Qualified Leads"))}</p>
                 </div>
               </div>
 
@@ -131,7 +131,7 @@ export default function GoogleAdsCta() {
                 </div>
                 <div>
                   <h4 className="text-h5 font-bold text-[#132a43] mb-1">-40%</h4>
-                  <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t25", "Cost Per Lead"))}</p>
+                  <p className="text-[14px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t25", "Cost Per Lead"))}</p>
                 </div>
               </div>
 
@@ -143,7 +143,7 @@ export default function GoogleAdsCta() {
                 </div>
                 <div>
                   <h4 className="text-h5 font-bold text-[#132a43] mb-1">{html($t("GoogleAdsCta__t26", "6.2x"))}</h4>
-                  <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t27", "ROAS Improved"))}</p>
+                  <p className="text-[14px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t27", "ROAS Improved"))}</p>
                 </div>
               </div>
 
@@ -155,7 +155,7 @@ export default function GoogleAdsCta() {
                 </div>
                 <div>
                   <h4 className="text-h5 font-bold text-[#132a43] mb-1">{html($t("GoogleAdsCta__t28", "100+"))}</h4>
-                  <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t29", "Businesses Trust Us"))}</p>
+                  <p className="text-[14px] font-semibold text-slate-500 uppercase tracking-wider">{rich($t("GoogleAdsCta__t29", "Businesses Trust Us"))}</p>
                 </div>
               </div>
 

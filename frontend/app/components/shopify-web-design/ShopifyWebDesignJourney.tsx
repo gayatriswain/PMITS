@@ -353,7 +353,7 @@ export default function ShopifyWebDesignJourney() {
 
           <div className="inline-flex items-center gap-1.5 mb-4">
             <svg width="14" height="14" viewBox="0 0 24 24" fill={TEAL}><path d="M12 2c0 4.5 4.5 9 9 9-4.5 0-9 4.5-9 9 0-4.5-4.5-9-9-9 4.5 0 9-4.5 9-9z" /></svg>
-            <span className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{html($t("ShopifyWebDesignJourney__t1", "The Shopper Journey"))}</span>
+            <span className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>{html($t("ShopifyWebDesignJourney__t1", "The Shopper Journey"))}</span>
           </div>
 
           <h2 className="text-h2 font-serif font-bold" style={{ color: NAVY }}>{rich($t("ShopifyWebDesignJourney__t2m", "Your Store Shouldn't Make <span class=\"text-[#0d9488]\">Customers Think.</span>"))}</h2>
@@ -385,7 +385,7 @@ export default function ShopifyWebDesignJourney() {
                   </div>
 
                   {/* Title in teal */}
-                  <h3 className="text-[14px] font-black tracking-wider uppercase mb-2" style={{ color: TEAL }}>
+                  <h3 className="text-[17px] font-black tracking-wider uppercase mb-2" style={{ color: TEAL }}>
                     {step.title}
                   </h3>
 
@@ -401,7 +401,7 @@ export default function ShopifyWebDesignJourney() {
 
                   {/* Bottom fix pill */}
                   <div className="mt-4 pt-3 border-t border-slate-100">
-                    <span className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-semibold" style={{ backgroundColor: "#e6f6f4", color: TEAL }}>
+                    <span className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[15px] font-semibold" style={{ backgroundColor: "#e6f6f4", color: TEAL }}>
                       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: TEAL }}>
                         <CheckIcon size={8} />
                       </span>
@@ -452,7 +452,7 @@ export default function ShopifyWebDesignJourney() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: "#e6f6f4" }}>
                     <f.Icon size={16} color={TEAL} />
                   </span>
-                  <span className="text-[12.5px] font-semibold text-slate-600 leading-tight max-w-[90px]">{f.label}</span>
+                  <span className="text-[13px] font-semibold text-slate-600 leading-tight max-w-[100px]">{f.label}</span>
                 </span>
               ))}
             </div>
@@ -461,7 +461,7 @@ export default function ShopifyWebDesignJourney() {
           <div className="flex flex-col items-center gap-3 shrink-0">
             <Link
               href={$t("ShopifyWebDesignJourney__t10", "/contact")}
-              className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_15px_30px_-12px_rgba(15,92,86,0.6)] transition-transform hover:-translate-y-0.5 whitespace-nowrap"
+              className="group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[17px] font-semibold text-white shadow-[0_15px_30px_-12px_rgba(15,92,86,0.6)] transition-transform hover:-translate-y-0.5 whitespace-nowrap"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("ShopifyWebDesignJourney__t11", "Get Free Store Review")}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
@@ -473,7 +473,7 @@ export default function ShopifyWebDesignJourney() {
               <div className="flex -space-x-2">
                 <Image src={$t("ShopifyWebDesignJourney__avatars", "/trusted-clients.webp")} alt={$t("ShopifyWebDesignJourney__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
               </div>
-              <span className="text-[11px] text-slate-500">{html($t("ShopifyWebDesignJourney__t12", "Loved by 100+ store owners"))}</span>
+              <span className="text-[14px] text-slate-500">{html($t("ShopifyWebDesignJourney__t12", "Loved by 100+ store owners"))}</span>
             </div>
           </div>
         </motion.div>

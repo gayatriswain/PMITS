@@ -292,7 +292,7 @@ export default function WooHireHero() {
           <motion.div variants={stagger} initial="hidden" animate="show">
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50/70 px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] uppercase"
+              className="inline-flex items-center gap-2 rounded-full border border-teal-100 bg-teal-50/70 px-3 py-1.5 text-[14px] font-bold tracking-[0.08em] uppercase"
               style={{ color: NAVY }}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white border border-teal-100">
@@ -324,7 +324,7 @@ export default function WooHireHero() {
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-50 border border-teal-100">
                     <f.Icon size={20} color={TEAL} strokeWidth={1.7} />
                   </span>
-                  <span className="text-[13.5px] font-medium leading-snug" style={{ color: NAVY }}>
+                  <span className="text-[16.5px] font-medium leading-snug" style={{ color: NAVY }}>
                     {f.label[0]}
                     <br />
                     {f.label[1]}
@@ -363,8 +363,8 @@ export default function WooHireHero() {
                   </CmsIcon>
                 </span>
                 <span className="leading-tight">
-                  <span className="block text-[14px] font-semibold text-[#132a43]">{$t("WooHireHero__videoTitle", "See How We Work")}</span>
-                  <span className="block text-[11.5px] text-slate-500">{$t("WooHireHero__videoNote", "Watch 2-min video")}</span>
+                  <span className="block text-[17px] font-semibold text-[#132a43]">{$t("WooHireHero__videoTitle", "See How We Work")}</span>
+                  <span className="block text-[14.5px] text-slate-500">{$t("WooHireHero__videoNote", "Watch 2-min video")}</span>
                 </span>
               </Link>
               {video && <YouTubeModal url={video} onClose={() => setVideo(null)} />}

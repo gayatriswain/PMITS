@@ -185,7 +185,7 @@ function SolutionCard({ icon, title, text, side, delay }: CardData) {
           <p className="text-caption mt-1.5 text-slate-500">{text}</p>
           <Link
             href={$t("ArVrSolutions__t1", "#contact-form")}
-            className="group mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#5b43e8] hover:text-[#4a35cc]"
+            className="group mt-3 inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#5b43e8] hover:text-[#4a35cc]"
           >
             {$t("ArVrSolutions__t2", "Explore")}<span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
               →
@@ -217,7 +217,7 @@ export default function ArVrSolutions() {
           <motion.span
             variants={fadeUp}
             custom={0}
-            className="block text-[11px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
+            className="block text-[14px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
           >
             {html($t("ArVrSolutions__t3", "What can we build for you?"))}</motion.span>
           <motion.h2
@@ -317,7 +317,7 @@ export default function ArVrSolutions() {
                 <div className="text-xl font-extrabold leading-none text-[#0f1535] sm:text-2xl">
                   <CountUp value={st.value} suffix={st.suffix} />
                 </div>
-                <div className="mt-1 text-[11px] leading-tight text-slate-500 sm:text-xs">
+                <div className="mt-1 text-[14px] leading-tight text-slate-500 sm:text-xs">
                   {st.label}
                 </div>
               </div>

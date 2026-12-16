@@ -119,7 +119,7 @@ export default function UiUxApproach() {
             transition={{ duration: 0.5 }}
           >
             <motion.span className="h-px w-8 origin-right bg-teal-600/45 sm:w-12" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#0d9488] sm:text-[12px]">{html($t("UiUxApproach__t1", "Our Approach"))}</span>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.3em] text-[#0d9488] sm:text-[15px]">{html($t("UiUxApproach__t1", "Our Approach"))}</span>
             <motion.span className="h-px w-8 origin-left bg-teal-600/45 sm:w-12" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} />
           </motion.div>
 
@@ -311,7 +311,7 @@ export default function UiUxApproach() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="text-[14px] font-semibold tracking-wide text-[#0c1e3d] sm:text-[15px]">
+          <div className="text-[17px] font-semibold tracking-wide text-[#0c1e3d] sm:text-[15px]">
             {html($t("UiUxApproach__t6", "Great process. Great experiences."))}</div>
           <div className="relative mx-auto mt-1 inline-block">
             <motion.div

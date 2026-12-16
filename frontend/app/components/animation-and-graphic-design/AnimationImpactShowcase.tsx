@@ -244,7 +244,7 @@ export default function AnimationImpactShowcase() {
                 <div>
                   {/* Badge: LET'S CREATE IMPACT */}
                   <div className="inline-block mb-3.5">
-                    <span className="text-[11px] font-black tracking-[0.22em] text-[#0d9488] uppercase block">
+                    <span className="text-[14px] font-black tracking-[0.22em] text-[#0d9488] uppercase block">
                       {html($t("AnimationImpactShowcase__t1", "LET'S CREATE IMPACT"))}</span>
                     <div className="w-9 h-[2px] bg-[#00bcd4] rounded-full mt-1.5" />
                   </div>
@@ -294,7 +294,7 @@ export default function AnimationImpactShowcase() {
                       </div>
                       <h4 className="font-bold text-slate-900 text-xs leading-tight mb-0.5">
                         {html($t("AnimationImpactShowcase__t6", "Bold Creativity"))}</h4>
-                      <p className="text-[10px] text-slate-400 leading-snug">
+                      <p className="text-[14px] text-slate-400 leading-snug">
                         {rich($t("AnimationImpactShowcase__t7", "Ideas that stand out and spark emotion."))}</p>
                     </div>
 
@@ -309,7 +309,7 @@ export default function AnimationImpactShowcase() {
                       </div>
                       <h4 className="font-bold text-slate-900 text-xs leading-tight mb-0.5">
                         {html($t("AnimationImpactShowcase__t8", "Strategic Design"))}</h4>
-                      <p className="text-[10px] text-slate-400 leading-snug">
+                      <p className="text-[14px] text-slate-400 leading-snug">
                         {rich($t("AnimationImpactShowcase__t9", "Purpose-driven visuals that deliver results."))}</p>
                     </div>
 
@@ -324,7 +324,7 @@ export default function AnimationImpactShowcase() {
                       </div>
                       <h4 className="font-bold text-slate-900 text-xs leading-tight mb-0.5">
                         {html($t("AnimationImpactShowcase__t10", "Seamless Execution"))}</h4>
-                      <p className="text-[10px] text-slate-400 leading-snug">
+                      <p className="text-[14px] text-slate-400 leading-snug">
                         {rich($t("AnimationImpactShowcase__t11", "Pixel-perfect designs with flawless delivery."))}</p>
                     </div>
 
@@ -339,7 +339,7 @@ export default function AnimationImpactShowcase() {
                       </div>
                       <h4 className="font-bold text-slate-900 text-xs leading-tight mb-0.5">
                         {html($t("AnimationImpactShowcase__t12", "Real Impact"))}</h4>
-                      <p className="text-[10px] text-slate-400 leading-snug">
+                      <p className="text-[14px] text-slate-400 leading-snug">
                         {rich($t("AnimationImpactShowcase__t13", "Designs that engage, convert and grow."))}</p>
                     </div>
 
@@ -462,7 +462,7 @@ export default function AnimationImpactShowcase() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {/* Play button overlay with white circle outline */}
-                    <div className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md border border-white/60 flex items-center justify-center text-white text-[10px] group-hover:bg-cyan-500 transition-colors shadow-md">
+                    <div className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md border border-white/60 flex items-center justify-center text-white text-[14px] group-hover:bg-cyan-500 transition-colors shadow-md">
                       ▶
                     </div>
                   </motion.div>
@@ -522,9 +522,9 @@ export default function AnimationImpactShowcase() {
                   >
                     <span className="text-xl sm:text-2xl font-black text-slate-900 leading-none tracking-tight">
                       {html($t("AnimationImpactShowcase__t26", "200+"))}</span>
-                    <span className="text-[9.5px] sm:text-[10.5px] font-bold text-slate-700 tracking-tight leading-tight mt-1">
+                    <span className="text-[14px] sm:text-[14px] font-bold text-slate-700 tracking-tight leading-tight mt-1">
                       {html($t("AnimationImpactShowcase__t27", "Projects"))}</span>
-                    <span className="text-[9.5px] sm:text-[10.5px] font-bold text-slate-700 tracking-tight leading-tight">
+                    <span className="text-[14px] sm:text-[14px] font-bold text-slate-700 tracking-tight leading-tight">
                       {html($t("AnimationImpactShowcase__t28", "Delivered"))}</span>
                   </motion.div>
 
@@ -539,7 +539,7 @@ export default function AnimationImpactShowcase() {
               
               {/* Subheading Badge & Desktop Navigation */}
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11.5px] font-black tracking-widest text-[#0d9488] uppercase">
+                <span className="text-[14.5px] font-black tracking-widest text-[#0d9488] uppercase">
                   {html($t("AnimationImpactShowcase__t29", "— A GLIMPSE OF WHAT WE CREATE"))}</span>
               </div>
 
@@ -600,17 +600,17 @@ export default function AnimationImpactShowcase() {
                       >
                         {/* Category & Title */}
                         <div>
-                          <span className="text-[8.5px] sm:text-[9px] xl:text-[9.5px] font-bold text-slate-300 uppercase tracking-wider block truncate drop-shadow-sm">
+                          <span className="text-[14px] sm:text-[14px] xl:text-[14px] font-bold text-slate-300 uppercase tracking-wider block truncate drop-shadow-sm">
                             {project.category}
                           </span>
-                          <h4 className="text-[10.5px] sm:text-[11.5px] xl:text-xs font-bold text-white tracking-tight leading-tight mt-0.5 truncate drop-shadow-sm">
+                          <h4 className="text-[14px] sm:text-[14.5px] xl:text-xs font-bold text-white tracking-tight leading-tight mt-0.5 truncate drop-shadow-sm">
                             {project.title}
                           </h4>
                         </div>
 
                         {/* Circular Play Button Icon */}
                         <div>
-                          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/60 backdrop-blur-md border border-white/50 flex items-center justify-center text-white text-[8px] sm:text-[9px] shadow-md">
+                          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/60 backdrop-blur-md border border-white/50 flex items-center justify-center text-white text-[14px] sm:text-[14px] shadow-md">
                             ▶
                           </div>
                         </div>
@@ -672,7 +672,7 @@ export default function AnimationImpactShowcase() {
               
               {/* Top Tag & Sparkle */}
               <div className="flex items-center justify-between mb-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[10.5px] font-black tracking-wider uppercase">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-[14px] font-black tracking-wider uppercase">
                   <span>✦</span>
                   <span>{html($t("AnimationImpactShowcase__t30", "START YOUR PROJECT"))}</span>
                 </span>
@@ -820,7 +820,7 @@ export default function AnimationImpactShowcase() {
                       className="w-full px-3.5 pt-2.5 pb-6 rounded-xl bg-[#f8fafc] border border-slate-200/90 text-slate-800 text-xs placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 transition-all resize-none"
                     />
                     {/* Live Character Count */}
-                    <span className="absolute right-3 bottom-2 text-[10px] font-semibold text-slate-400">
+                    <span className="absolute right-3 bottom-2 text-[14px] font-semibold text-slate-400">
                       {charCount}{html($t("AnimationImpactShowcase__t50", "/500"))}</span>
                   </div>
 
@@ -851,7 +851,7 @@ export default function AnimationImpactShowcase() {
               )}
 
               {/* Privacy Reassurance with Lock Icon */}
-              <div className="mt-3 flex items-center justify-center gap-1.5 text-[10.5px] text-slate-400">
+              <div className="mt-3 flex items-center justify-center gap-1.5 text-[14px] text-slate-400">
                 <svg className="w-3 h-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -879,7 +879,7 @@ export default function AnimationImpactShowcase() {
               <div className="flex flex-col items-center justify-start px-2">
                 <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationImpactShowcase__t54", "200+"))}</span>
-                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
+                <span className="text-[14.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t55", "Projects Delivered"))}</span>
               </div>
 
@@ -887,16 +887,16 @@ export default function AnimationImpactShowcase() {
               <div className="flex flex-col items-center justify-start px-2 sm:border-l border-slate-200/80">
                 <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">
                   {html($t("AnimationImpactShowcase__t56", "50+"))}</span>
-                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
+                <span className="text-[14.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t57", "Happy Clients"))}</span>
               </div>
 
               {/* Stat 3: 4.9/5 */}
               <div className="flex flex-col items-center justify-start px-2 sm:border-l border-slate-200/80">
                 <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">{rich($t("AnimationImpactShowcase__t58m", "4.9<span class=\"text-base text-slate-400 font-normal\">/5</span>"))}</span>
-                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
+                <span className="text-[14.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t60", "Client Rating"))}</span>
-                <div className="text-amber-400 text-[10px] mt-1 leading-none tracking-[0.15em]">
+                <div className="text-amber-400 text-[14px] mt-1 leading-none tracking-[0.15em]">
                   ★★★★★
                 </div>
               </div>
@@ -906,7 +906,7 @@ export default function AnimationImpactShowcase() {
                 <span className="text-[26px] sm:text-[30px] font-playfair font-black text-slate-900 tracking-tight leading-none">
                   98%
                 </span>
-                <span className="text-[11.5px] font-semibold text-slate-500 mt-2 leading-tight">
+                <span className="text-[14.5px] font-semibold text-slate-500 mt-2 leading-tight">
                   {html($t("AnimationImpactShowcase__t61", "Repeat Business"))}</span>
               </div>
 
@@ -963,7 +963,7 @@ export default function AnimationImpactShowcase() {
                 </div>
                 <div className="flex items-start gap-1.5 sm:gap-2 mt-3">
                   <span className="text-base sm:text-lg font-black text-[#0d9488] leading-none">{html($t("AnimationImpactShowcase__t62", "01"))}</span>
-                  <p className="text-[10.5px] sm:text-[11.5px] font-bold text-slate-800 leading-tight">{rich($t("AnimationImpactShowcase__t63m", "We Review <br> Your Requirements"))}</p>
+                  <p className="text-[14px] sm:text-[14.5px] font-bold text-slate-800 leading-tight">{rich($t("AnimationImpactShowcase__t63m", "We Review <br> Your Requirements"))}</p>
                 </div>
               </div>
 
@@ -977,7 +977,7 @@ export default function AnimationImpactShowcase() {
                 </div>
                 <div className="flex items-start gap-1.5 sm:gap-2 mt-3">
                   <span className="text-base sm:text-lg font-black text-[#7c3aed] leading-none">{html($t("AnimationImpactShowcase__t65", "02"))}</span>
-                  <p className="text-[10.5px] sm:text-[11.5px] font-bold text-slate-800 leading-tight">{rich($t("AnimationImpactShowcase__t66m", "Get a Custom <br> Plan & Quote"))}</p>
+                  <p className="text-[14px] sm:text-[14.5px] font-bold text-slate-800 leading-tight">{rich($t("AnimationImpactShowcase__t66m", "Get a Custom <br> Plan & Quote"))}</p>
                 </div>
               </div>
 
@@ -991,7 +991,7 @@ export default function AnimationImpactShowcase() {
                 </div>
                 <div className="flex items-start gap-1.5 sm:gap-2 mt-3">
                   <span className="text-base sm:text-lg font-black text-[#2563eb] leading-none">{html($t("AnimationImpactShowcase__t68", "03"))}</span>
-                  <p className="text-[10.5px] sm:text-[11.5px] font-bold text-slate-800 leading-tight">{rich($t("AnimationImpactShowcase__t69m", "We Bring Your <br> Vision to Life"))}</p>
+                  <p className="text-[14px] sm:text-[14.5px] font-bold text-slate-800 leading-tight">{rich($t("AnimationImpactShowcase__t69m", "We Bring Your <br> Vision to Life"))}</p>
                 </div>
               </div>
 
@@ -1044,7 +1044,7 @@ export default function AnimationImpactShowcase() {
 
                 {/* Badges on Hero */}
                 <div className="absolute bottom-4 left-6 z-10">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#00bcd4] text-white text-[11px] font-extrabold tracking-wider uppercase mb-1">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#00bcd4] text-white text-[14px] font-extrabold tracking-wider uppercase mb-1">
                     {activeModalProject.category}
                   </span>
                   <h3 className="text-h5 font-bold text-white tracking-tight">
@@ -1061,14 +1061,14 @@ export default function AnimationImpactShowcase() {
 
                 <div className="grid grid-cols-2 gap-4 pb-6 border-b border-slate-100">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[14px] font-bold text-slate-400 uppercase tracking-wider block">
                       {html($t("AnimationImpactShowcase__t71", "Client"))}</span>
                     <span className="text-sm font-bold text-slate-800">
                       {activeModalProject.client}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[14px] font-bold text-slate-400 uppercase tracking-wider block">
                       {html($t("AnimationImpactShowcase__t72", "Production Timeline"))}</span>
                     <span className="text-sm font-bold text-slate-800">
                       {activeModalProject.timeline}
@@ -1078,7 +1078,7 @@ export default function AnimationImpactShowcase() {
 
                 {/* Deliverables */}
                 <div className="mt-5">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                  <span className="text-[14px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
                     {html($t("AnimationImpactShowcase__t73", "Key Deliverables:"))}</span>
                   <div className="flex flex-wrap gap-2">
                     {activeModalProject.deliverables.map((item, idx) => (

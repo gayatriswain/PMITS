@@ -197,7 +197,7 @@ export default function LocalSeoResults() {
                 </AnimatePresence>
                 <CmsIcon k="LocalSeoResults__i3" icon={X} className="h-4 w-4 text-slate-500" />
               </div>
-              <div className="mt-3 flex gap-5 border-b border-slate-100 px-1 text-[14px] text-slate-600">
+              <div className="mt-3 flex gap-5 border-b border-slate-100 px-1 text-[17px] text-slate-600">
                 {[$t("LocalSeoResults__t6", "All"), $t("LocalSeoResults__t7", "Maps"), $t("LocalSeoResults__t8", "Images"), $t("LocalSeoResults__t9", "Shopping"), $t("LocalSeoResults__t10", "News")].map((t, k) => (
                   <span key={t} className={`pb-2.5 ${k === 0 ? "rounded-t-lg border-b-2 border-[#0f766e] bg-teal-50/70 px-3 font-semibold text-[#0b1b33]" : ""}`}>
                     {t}
@@ -219,15 +219,15 @@ export default function LocalSeoResults() {
                       <span className="relative h-16 w-[72px] 2xl:h-20 2xl:w-24 shrink-0 overflow-hidden rounded-lg">
                         <Image src={b.photo} alt="" fill sizes="72px" className="object-cover" />
                       </span>
-                      <span className="min-w-0 flex-1 text-[12px] text-slate-500 2xl:text-[13.5px]">
-                        <span className="block truncate text-[14px] font-semibold text-[#0b1b33] 2xl:text-[16px]">{b.name}</span>
+                      <span className="min-w-0 flex-1 text-[15px] text-slate-500 2xl:text-[16.5px]">
+                        <span className="block truncate text-[17px] font-semibold text-[#0b1b33] 2xl:text-[16px]">{b.name}</span>
                         <span className="flex items-center gap-1">
                           {b.rating} <Stars n={Math.round(b.rating)} className="h-3 w-3" /> ({b.reviews}) · {b.category}
                         </span>
                         <span>
                           {b.distance} · <span className="text-green-600">{html($t("LocalSeoResults__t12", "Open"))}</span> {html($t("LocalSeoResults__t13", "· Closes 7 PM"))}</span>
                       </span>
-                      <span className="hidden gap-3 text-center text-[10.5px] text-slate-500 sm:flex">
+                      <span className="hidden gap-3 text-center text-[14px] text-slate-500 sm:flex">
                         {[
                           { I: cmsIcon("LocalSeoResults__i6", Phone), l: $t("LocalSeoResults__t14", "Call") },
                           { I: cmsIcon("LocalSeoResults__i7", Globe2), l: $t("LocalSeoResults__t15", "Website") },
@@ -272,8 +272,8 @@ export default function LocalSeoResults() {
                           <I className="h-4 w-4" />
                         </span>
                         <span>
-                          <span className="block text-[12px] font-bold uppercase tracking-wide text-[#0b1b33]">{h}</span>
-                          <span className="mt-0.5 block text-[14px] leading-relaxed text-slate-600 2xl:text-[15px]">{t}</span>
+                          <span className="block text-[15px] font-bold uppercase tracking-wide text-[#0b1b33]">{h}</span>
+                          <span className="mt-0.5 block text-[17px] leading-relaxed text-slate-600 2xl:text-[15px]">{t}</span>
                         </span>
                       </div>
                     ))}
@@ -281,8 +281,8 @@ export default function LocalSeoResults() {
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-[#0f766e]">
                         <CmsIcon k="LocalSeoResults__i11" icon={Trophy} className="h-4 w-4" />
                       </span>
-                      <span className="text-[14px] text-slate-700 2xl:text-[15.5px]">
-                        <span className="block text-[12px] font-bold uppercase tracking-wide text-[#0b1b33]">{html($t("LocalSeoResults__t19", "The Result"))}</span>
+                      <span className="text-[17px] text-slate-700 2xl:text-[15.5px]">
+                        <span className="block text-[15px] font-bold uppercase tracking-wide text-[#0b1b33]">{html($t("LocalSeoResults__t19", "The Result"))}</span>
                         <span className="mt-1 block"><b className="text-[#0f766e]">+{c.views}%</b> {html($t("LocalSeoResults__t20", "Profile Views"))}</span>
                         <span className="block"><b className="text-[#0f766e]">+{c.calls}%</b> {html($t("LocalSeoResults__t21", "Calls from Profile"))}</span>
                         <span className="block"><b className="text-[#0f766e]">+{c.directions}%</b> {html($t("LocalSeoResults__t22", "Direction Requests"))}</span>
@@ -293,7 +293,7 @@ export default function LocalSeoResults() {
                   <div className="relative hidden h-full min-h-[200px] sm:block">
                     <span className="absolute right-6 top-0 z-10 rounded-lg border border-slate-100 bg-white px-3 py-1.5 text-center shadow-md">
                       <span className={`${heading.className} block text-lg font-bold text-[#0f766e]`}>+{c.views}%</span>
-                      <span className="text-[10.5px] text-slate-500">{html($t("LocalSeoResults__t25", "Profile Views"))}</span>
+                      <span className="text-[14px] text-slate-500">{html($t("LocalSeoResults__t25", "Profile Views"))}</span>
                     </span>
                     <div className="absolute inset-x-0 bottom-0 top-12">
                       <Growth />
@@ -316,7 +316,7 @@ export default function LocalSeoResults() {
                           {p}
                           <CountUp to={v} suffix={s} />
                         </span>
-                        <span className="text-[11px] text-slate-500">{l}</span>
+                        <span className="text-[14px] text-slate-500">{l}</span>
                       </span>
                     </div>
                   ))}

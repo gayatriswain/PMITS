@@ -116,7 +116,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
             className="pb-6 sm:pb-10 lg:pb-36 xl:pb-40"
           >
             <span
-              className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#e6f7f2]/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] shadow-2xs"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#e6f7f2]/95 px-3.5 py-1.5 text-[14px] font-bold uppercase tracking-[0.12em] shadow-2xs"
               style={{ color: TEAL }}
             >
               <Send className="h-3 w-3" />
@@ -182,7 +182,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                 <p className="mt-2 text-xs font-bold" style={{ color: NAVY }}>
                   Quick Response
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[14px] text-slate-500">
                   Within 24 hours
                 </p>
               </div>
@@ -194,7 +194,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                 <p className="mt-2 text-xs font-bold" style={{ color: NAVY }}>
                   Expert Guidance
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[14px] text-slate-500">
                   From our specialists
                 </p>
               </div>
@@ -206,7 +206,7 @@ export default function ContactReachSection({ email }: ContactReachProps) {
                 <p className="mt-2 text-xs font-bold" style={{ color: NAVY }}>
                   Confidential &amp; Secure
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[14px] text-slate-500">
                   Your ideas are safe
                 </p>
               </div>

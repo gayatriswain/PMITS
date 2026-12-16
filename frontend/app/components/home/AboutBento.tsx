@@ -187,7 +187,7 @@ function DiscussCard({ delay }: { delay: number }) {
         {collaborators.map((c) => (
           <div key={c.name} className="group relative shrink-0 hover:z-20">
             <span
-              className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide opacity-0 shadow-md transition-all duration-300 group-hover:-translate-y-1 group-hover:opacity-100"
+              className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-[14px] font-bold uppercase tracking-wide opacity-0 shadow-md transition-all duration-300 group-hover:-translate-y-1 group-hover:opacity-100"
               style={{ color: NAVY }}
             >
               {c.name}
@@ -251,7 +251,7 @@ function CircularProgress({
           {value}%
         </div>
       </div>
-      <p className="whitespace-nowrap text-[10px] uppercase text-slate-400 sm:text-caption sm:tracking-wide">{label}</p>
+      <p className="whitespace-nowrap text-[14px] uppercase text-slate-400 sm:text-caption sm:tracking-wide">{label}</p>
     </div>
   );
 }

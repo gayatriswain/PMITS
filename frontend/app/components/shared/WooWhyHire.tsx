@@ -182,7 +182,7 @@ export default function WooWhyHire() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full border border-purple-100 py-1 pl-1 pr-4 text-[11.5px] font-bold uppercase tracking-[0.08em]"
+            className="inline-flex items-center gap-2 rounded-full border border-purple-100 py-1 pl-1 pr-4 text-[14.5px] font-bold uppercase tracking-[0.08em]"
             style={{ backgroundColor: PURPLE_SOFT, color: "#5b3a8c" }}
           >
             <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: PURPLE }}>
@@ -287,7 +287,7 @@ export default function WooWhyHire() {
             {rich($t("WooWhyHire__t11", "From stunning design to powerful functionality, we deliver optimized WooCommerce stores that drive traffic, boost sales and create happy customers."))}</p>
           <Link
             href={$t("WooWhyHire__t12", "/contact")}
-            className="group inline-flex shrink-0 items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-white shadow-[0_15px_30px_-14px_rgba(13,148,136,0.75)] transition hover:-translate-y-0.5"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[17px] font-semibold text-white shadow-[0_15px_30px_-14px_rgba(13,148,136,0.75)] transition hover:-translate-y-0.5"
             style={{ background: `linear-gradient(90deg, ${DEEP_TEAL}, ${TEAL})` }}
           >
             {$t("WooWhyHire__t13", "Let's Build Your Store")}<span className="flex h-9 w-9 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">

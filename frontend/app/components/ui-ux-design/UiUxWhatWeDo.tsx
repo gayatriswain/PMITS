@@ -194,7 +194,7 @@ export default function UiUxWhatWeDo() {
             transition={{ duration: 0.5 }}
           >
             <span className="w-8 sm:w-12 h-px bg-teal-500/40" />
-            <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.25em] text-[#0d9488] uppercase">
+            <span className="text-[14px] sm:text-[15px] font-bold tracking-[0.25em] text-[#0d9488] uppercase">
               {html($t("UiUxWhatWeDo__t1", "WHAT WE DO"))}</span>
             <span className="w-8 sm:w-12 h-px bg-teal-500/40" />
           </motion.div>
@@ -235,11 +235,11 @@ export default function UiUxWhatWeDo() {
               transition={{ duration: 0.6 }}
             >
               {/* Inner Horizontal Flex: Content on Left, 3D Stacked Layers on Right */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 h-full relative">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-between gap-4 h-full relative">
                 {/* Left Side: Text Details */}
-                <div className="flex-1 flex flex-col justify-between h-full z-10 max-w-[260px] sm:max-w-[270px]">
+                <div className="flex-1 flex flex-col justify-between h-full z-10 max-w-[260px] sm:max-w-[270px] xl:max-w-[320px]">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-[9.5px] font-bold tracking-[0.14em] text-[#0d9488] uppercase">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-[14px] font-bold tracking-[0.08em] whitespace-nowrap text-[#0d9488] uppercase">
                       {html($t("UiUxWhatWeDo__t7", "USER FIRST. IMPACT ALWAYS."))}</span>
 
                     <h3 className="text-h4 mt-4 font-bold text-[#0c1e3d] tracking-tight">{rich($t("UiUxWhatWeDo__t8m", "Great design is more<br>than how it looks.<br><span class=\"text-[#0d9488]\">It's how it works.</span>"))}</h3>
@@ -252,7 +252,7 @@ export default function UiUxWhatWeDo() {
                   <div className="mt-6 pt-3">
                     <Link
                       href={$t("UiUxWhatWeDo__t12", "#contact")}
-                      className="group inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0d9488] hover:text-[#0b766c] transition-colors"
+                      className="group inline-flex items-center gap-1.5 text-[16px] font-bold text-[#0d9488] hover:text-[#0b766c] transition-colors"
                     >
                       <span>{html($t("UiUxWhatWeDo__t13", "Let's create impact"))}</span>
                       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -264,7 +264,7 @@ export default function UiUxWhatWeDo() {
                 </div>
 
                 {/* Right Side: 3D Isometric Stacked Layers (Placed to the right of content) */}
-                <div className="flex-1 w-full h-[270px] sm:h-[310px] relative flex items-center justify-center [perspective:1200px] [transform-style:preserve-3d]">
+                <div className="flex-none sm:flex-1 lg:flex-none xl:flex-1 w-full h-[270px] sm:h-[310px] relative flex items-center justify-center [perspective:1200px] [transform-style:preserve-3d]">
                   {/* Floor Blueprint Grid lines */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
                     <div className="w-[240px] h-[170px] border border-dashed border-teal-400 rounded-2xl [transform:rotateX(56deg)_rotateZ(-40deg)]" />
@@ -291,7 +291,7 @@ export default function UiUxWhatWeDo() {
                         <span className="w-1.5 h-1.5 rounded-full bg-[#0d9488]" />
                       </div>
                       <div className="flex items-center justify-center h-8">
-                        <span className="text-teal-600/40 text-[9px] font-mono tracking-wider">{html($t("UiUxWhatWeDo__t14", "GRID 12-COL"))}</span>
+                        <span className="text-teal-600/40 text-[14px] font-mono tracking-wider">{html($t("UiUxWhatWeDo__t14", "GRID 12-COL"))}</span>
                       </div>
                       <div className="flex gap-1.5">
                         <span className="w-8 h-1 rounded bg-teal-400/40" />
@@ -323,7 +323,7 @@ export default function UiUxWhatWeDo() {
                       </div>
                       <div className="grid grid-cols-2 gap-1.5 my-1">
                         <div className="rounded-md bg-[#0d9488] p-1.5 flex items-center justify-center shadow-sm">
-                          <span className="text-[9px] font-bold text-white tracking-wide">{html($t("UiUxWhatWeDo__t15", "CTA"))}</span>
+                          <span className="text-[14px] font-bold text-white tracking-wide">{html($t("UiUxWhatWeDo__t15", "CTA"))}</span>
                         </div>
                         <div className="rounded-md bg-slate-800 p-1.5 border border-slate-700/80" />
                       </div>
@@ -349,7 +349,7 @@ export default function UiUxWhatWeDo() {
                         <span className="w-3.5 h-3.5 rounded-md bg-teal-100 border border-teal-300" />
                       </div>
                       <div className="w-full h-10 border border-dashed border-slate-300 rounded-md flex items-center justify-center">
-                        <span className="text-slate-400 text-[9px] font-medium">{html($t("UiUxWhatWeDo__t16", "✕ Wireframe"))}</span>
+                        <span className="text-slate-400 text-[14px] font-medium">{html($t("UiUxWhatWeDo__t16", "✕ Wireframe"))}</span>
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="w-10 h-1.5 rounded bg-slate-300/80" />
@@ -386,13 +386,13 @@ export default function UiUxWhatWeDo() {
                       {/* Image block with cross & teal button */}
                       <div className="rounded-lg bg-slate-50 border border-slate-100 p-1.5 flex items-center gap-1.5">
                         <div className="w-8 h-6 rounded-md bg-teal-500/20 border border-teal-300 flex items-center justify-center">
-                          <span className="text-[#0d9488] text-[8px] font-bold">{html($t("UiUxWhatWeDo__t17", "PRO"))}</span>
+                          <span className="text-[#0d9488] text-[14px] font-bold">{html($t("UiUxWhatWeDo__t17", "PRO"))}</span>
                         </div>
                         <div className="flex-1 space-y-1">
                           <span className="block w-12 h-1 rounded bg-slate-700" />
                           <span className="block w-8 h-1 rounded bg-slate-300" />
                         </div>
-                        <span className="w-4 h-4 rounded-full bg-[#0d9488] text-white flex items-center justify-center text-[8px]">
+                        <span className="w-4 h-4 rounded-full bg-[#0d9488] text-white flex items-center justify-center text-[14px]">
                           ✓
                         </span>
                       </div>
@@ -403,7 +403,7 @@ export default function UiUxWhatWeDo() {
                           <span className="w-1.5 h-1.5 rounded-full bg-[#0d9488]" />
                           <span className="w-1.5 h-1.5 rounded-full bg-[#0c1e3d]" />
                         </div>
-                        <span className="px-1.5 py-0.5 rounded-full bg-[#0d9488] text-white text-[8px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded-full bg-[#0d9488] text-white text-[14px] font-bold">
                           {html($t("UiUxWhatWeDo__t18", "Published"))}</span>
                       </div>
                     </div>
@@ -480,10 +480,10 @@ export default function UiUxWhatWeDo() {
                   <div className="text-2xl sm:text-3xl font-black text-[#0c1e3d] tracking-tight leading-none">
                     {st.value}
                   </div>
-                  <div className="mt-1 text-[13px] font-bold text-[#0c1e3d]">
+                  <div className="mt-1 text-[16px] font-bold text-[#0c1e3d]">
                     {st.label}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500 leading-tight">
+                  <div className="mt-0.5 text-[14px] text-slate-500 leading-tight">
                     {st.sub}
                   </div>
                 </div>

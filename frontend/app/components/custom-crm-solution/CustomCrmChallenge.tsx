@@ -242,7 +242,7 @@ export default function CustomCrmChallenge() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-[11px] font-black tracking-[0.2em] text-[#0f8a83] uppercase">{html($t("CustomCrmChallenge__t7", "The Challenge"))}</span>
+            <span className="text-[14px] font-black tracking-[0.2em] text-[#0f8a83] uppercase">{html($t("CustomCrmChallenge__t7", "The Challenge"))}</span>
             <h2 className="text-h2 mt-3 font-extrabold tracking-tight text-[#0f2333]">{rich($t("CustomCrmChallenge__t8m", "Your business has its own way of working.<br><span class=\"text-[#0f8a83]\">But your tools don't.</span>"))}</h2>
             <p className="text-body mt-5 text-slate-600">
               {rich($t("CustomCrmChallenge__t10", "When your teams, data and processes live in different places, work slows down and opportunities slip away."))}</p>
@@ -286,7 +286,7 @@ export default function CustomCrmChallenge() {
                 <div className="mt-4">
                   <RingDiagram variant="disconnected" />
                 </div>
-                <div className="mt-5 flex items-center justify-center gap-2.5 rounded-lg bg-[#fdeeee] px-4 py-3 text-[13px] text-[#0f2333]">
+                <div className="mt-5 flex items-center justify-center gap-2.5 rounded-lg bg-[#fdeeee] px-4 py-3 text-[16px] text-[#0f2333]">
                   <span className="text-[#ef4444]">
                     <FaceIcon happy={false} />
                   </span>
@@ -302,7 +302,7 @@ export default function CustomCrmChallenge() {
                 <div className="mt-4">
                   <RingDiagram variant="connected" />
                 </div>
-                <div className="mt-5 flex items-center justify-center gap-2.5 rounded-lg bg-[#e6f6f4] px-4 py-3 text-[13px] text-[#0f766e]">
+                <div className="mt-5 flex items-center justify-center gap-2.5 rounded-lg bg-[#e6f6f4] px-4 py-3 text-[16px] text-[#0f766e]">
                   <span className="text-[#0f8a83]">
                     <FaceIcon happy />
                   </span>

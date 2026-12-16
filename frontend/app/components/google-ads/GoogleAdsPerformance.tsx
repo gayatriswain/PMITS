@@ -33,7 +33,7 @@ export default function GoogleAdsPerformance() {
     <section className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-24">
       <Container>
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#eef6f5] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em]" style={{ color: INK }}>
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#eef6f5] px-4 py-1.5 text-[15px] font-bold uppercase tracking-[0.08em]" style={{ color: INK }}>
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-[#0f8a6e]/60" />
               <span className="relative h-2 w-2 rounded-full bg-[#0f8a6e]" />
@@ -72,17 +72,17 @@ export default function GoogleAdsPerformance() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
           >
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] lg:text-[length:clamp(12px,0.95vw,16px)]" style={{ color: INK }}>{html($t("GoogleAdsPerformance__t7", "Google Ads • Google Partner"))}</p>
+            <p className="text-[15px] font-semibold uppercase tracking-[0.18em] lg:text-[length:clamp(12px,0.95vw,16px)]" style={{ color: INK }}>{html($t("GoogleAdsPerformance__t7", "Google Ads • Google Partner"))}</p>
             <h3 className="text-h3 font-heading mt-4 font-bold leading-[1.1] tracking-[-0.02em] lg:text-[length:clamp(30px,3.15vw,60px)] xl:mt-5" style={{ color: INK }}>{rich($t("GoogleAdsPerformance__t8m", "<span class=\"block\">Stop Paying For Clicks.</span><span class=\"block text-[#0f5c5a]\">Start Paying For Customers.</span>"))}</h3>
             <i aria-hidden className="mt-4 block h-[3px] w-12 rounded-full xl:mt-6 xl:h-1 xl:w-16" style={{ background: TEAL }} />
             <p className="text-small mt-4 max-w-[380px] leading-relaxed text-slate-600 lg:max-w-[32em] lg:text-[length:clamp(13px,1.15vw,20px)] xl:mt-5">{rich($t("GoogleAdsPerformance__t10", "We build, manage and optimize Google Ads campaigns that bring qualified leads, reduce wasted spend, and deliver measurable business growth."))}</p>
             <div className="mt-6 flex flex-wrap items-center gap-5 sm:max-lg:justify-center xl:mt-8 xl:gap-7">
-              <Link href={$t("GoogleAdsPerformance__t11", "/contact")} className="group inline-flex items-center gap-2.5 rounded-md px-5 py-3.5 text-[14px] font-semibold text-white lg:text-[length:clamp(13px,1vw,17px)] xl:px-7 xl:py-4 shadow-[0_12px_24px_-12px_rgba(15,92,90,0.8)]" style={{ background: TEAL }}>
+              <Link href={$t("GoogleAdsPerformance__t11", "/contact")} className="group inline-flex items-center gap-2.5 rounded-md px-5 py-3.5 text-[17px] font-semibold text-white lg:text-[length:clamp(13px,1vw,17px)] xl:px-7 xl:py-4 shadow-[0_12px_24px_-12px_rgba(15,92,90,0.8)]" style={{ background: TEAL }}>
                 <CmsIcon k="GoogleAdsPerformance__i6" icon={TrendingUp} className="h-4 w-4" />
                 {$t("GoogleAdsPerformance__t12", "Get My Free Google Ads Strategy")}
                 <CmsIcon k="GoogleAdsPerformance__i7" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <Link href={$t("GoogleAdsPerformance__t13", "/testimonials")} className="group inline-flex items-center gap-2 border-b-2 border-[#0f5c5a]/40 pb-0.5 text-[14px] font-semibold lg:text-[length:clamp(13px,1vw,17px)] hover:border-[#0f5c5a]" style={{ color: TEAL }}>
+              <Link href={$t("GoogleAdsPerformance__t13", "/testimonials")} className="group inline-flex items-center gap-2 border-b-2 border-[#0f5c5a]/40 pb-0.5 text-[17px] font-semibold lg:text-[length:clamp(13px,1vw,17px)] hover:border-[#0f5c5a]" style={{ color: TEAL }}>
                 {$t("GoogleAdsPerformance__t14", "View Case Studies")}
                 <CmsIcon k="GoogleAdsPerformance__i8" icon={ArrowRight} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -92,7 +92,7 @@ export default function GoogleAdsPerformance() {
 
         {/* proof points */}
         <Container>
-          <ul className="relative z-10 mx-auto -mt-6 grid max-w-[1150px] grid-cols-1 gap-5 rounded-2xl bg-white px-6 py-6 shadow-[0_20px_44px_-26px_rgba(11,26,42,0.45)] ring-1 ring-slate-100 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-slate-200">
+          <ul className="relative z-10 mx-auto -mt-6 grid max-w-[1320px] grid-cols-1 gap-5 rounded-2xl bg-white px-6 py-6 shadow-[0_20px_44px_-26px_rgba(11,26,42,0.45)] ring-1 ring-slate-100 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-slate-200">
             {points.map((p, i) => {
               const Icon = POINT_ICONS[i % POINT_ICONS.length];
               return (
@@ -106,8 +106,8 @@ export default function GoogleAdsPerformance() {
                 >
                   <Icon className="mt-0.5 h-8 w-8 shrink-0" strokeWidth={1.6} style={{ color: TEAL }} />
                   <span>
-                    <span className="block text-[13px] font-bold" style={{ color: INK }}>{p.title}</span>
-                    <span className="mt-1 block text-[12px] leading-snug text-slate-600">{p.text}</span>
+                    <span className="block text-[15px] font-bold" style={{ color: INK }}>{p.title}</span>
+                    <span className="mt-1 block text-[14px] leading-snug text-slate-600">{p.text}</span>
                   </span>
                 </motion.li>
               );

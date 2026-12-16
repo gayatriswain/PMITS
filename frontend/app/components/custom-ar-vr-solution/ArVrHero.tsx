@@ -251,7 +251,7 @@ export default function ArVrHero() {
           className="relative z-[1] shrink-0"
         >
           <Container className="flex flex-col items-center text-center pt-5 sm:pt-6">
-            <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.28em] text-[#6d5ef5] uppercase mb-3">
+            <span className="text-[14px] sm:text-[14px] font-bold tracking-[0.28em] text-[#6d5ef5] uppercase mb-3">
               {html($t("ArVrHero__t2", "Custom Solutions for AR/VR"))}</span>
 
             <h1 className="text-h1 font-black text-[#0f1535] tracking-tight font-sans">{rich($t("ArVrHero__t3m", "Step Into. Experience.<br><span class=\"bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent\">Transform.</span>"))}</h1>

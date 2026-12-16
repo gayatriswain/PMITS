@@ -108,7 +108,7 @@ export function Eyebrow({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease }}
-      className={`flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0d9488] sm:text-xs ${
+      className={`flex items-center gap-3 text-[14px] font-semibold uppercase tracking-[0.22em] text-[#0d9488] sm:text-xs ${
         align === "center" ? "justify-center" : "justify-start"
       } ${className}`}
     >

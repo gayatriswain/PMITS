@@ -87,7 +87,7 @@ export default function WhyChooseUsHero() {
               {html($t("WhyChooseUsHero__t1", "Why Choose Us?"))}
             </span>
             <i aria-hidden className="mt-3 block h-[2px] w-14 rounded-full" style={{ backgroundColor: TEAL }} />
-            <h1 className="font-heading mt-8 text-[clamp(40px,4.6vw,86px)] font-bold leading-[1.08] tracking-[-0.025em]" style={{ color: NAVY }}>
+            <h1 className="font-heading text-h1 mt-8 font-bold tracking-[-0.025em]" style={{ color: NAVY }}>
               {rich($t("WhyChooseUsHero__h1m", "We Build<br>What <span class=\"text-[#0d9488]\">Grows</span><br>Your <span class=\"text-[#0d9488] hero-swoosh\">Business.</span>"))}
             </h1>
             <p className="text-body mt-8 max-w-[480px] leading-relaxed 2xl:max-w-[640px] 2xl:text-[21px] text-slate-600">{rich($t("WhyChooseUsHero__t5m", "Strategy. Design. Technology. <span class=\"font-medium text-[#0d9488]\">Growth.</span><br>Everything aligned to deliver real results that matter to you."))}</p>

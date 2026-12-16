@@ -101,7 +101,7 @@ export default function HireCorePhpWhyItMatters() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="text-[11px] font-bold tracking-[0.26em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhyItMatters__t1", "Why It Matters"))}</div>
+          <div className="text-[14px] font-bold tracking-[0.26em] text-[#0f8a83] uppercase">{html($t("HireCorePhpWhyItMatters__t1", "Why It Matters"))}</div>
           <span className="mt-2 inline-block w-1.5 h-1.5 rounded-full bg-[#0f8a83]" />
           <h2 className="text-h2 mt-4 font-black tracking-tight text-[#0c1e3d]">{rich($t("HireCorePhpWhyItMatters__t2m", "Powerful Applications.<br><span class=\"bg-gradient-to-r from-[#0f8a83] to-[#1aa6a6] bg-clip-text text-transparent\">Real Business Impact.</span>"))}</h2>
           <p className="text-body mt-5 text-slate-600">{rich($t("HireCorePhpWhyItMatters__t4m", "Our Core PHP solutions are built to perform,<br class=\"hidden sm:inline\"> scale and drive measurable results for your business."))}</p>
@@ -191,7 +191,7 @@ export default function HireCorePhpWhyItMatters() {
           <div className="relative flex items-center gap-4 flex-wrap justify-center">
             <Link
               href={$t("HireCorePhpWhyItMatters__t8", "#contact")}
-              className="group inline-flex items-center justify-center gap-3 h-[48px] px-8 rounded-lg bg-white text-[#0f6f78] text-[13.5px] font-semibold shadow-lg hover:shadow-xl transition whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-3 h-[48px] px-8 rounded-lg bg-white text-[#0f6f78] text-[16.5px] font-semibold shadow-lg hover:shadow-xl transition whitespace-nowrap"
             >
               {$t("HireCorePhpWhyItMatters__t9", "Hire Core PHP Developers")}<CmsIcon k="HireCorePhpWhyItMatters__hireIcon" icon={ArrowUpRight} className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><svg viewBox="0 0 24 24" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 17 17 7M8 7h9v9" />
@@ -199,7 +199,7 @@ export default function HireCorePhpWhyItMatters() {
             </Link>
             <Link
               href={$t("HireCorePhpWhyItMatters__t10", "#contact")}
-              className="inline-flex items-center justify-center gap-2.5 h-[48px] px-7 rounded-lg border border-white/25 text-white text-[13.5px] font-medium hover:bg-white/10 transition whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2.5 h-[48px] px-7 rounded-lg border border-white/25 text-white text-[16.5px] font-medium hover:bg-white/10 transition whitespace-nowrap"
             >
               <CmsIcon k="HireCorePhpWhyItMatters__talkIcon" icon={ArrowUpRight} className="w-4 h-4">
                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

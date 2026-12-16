@@ -41,7 +41,7 @@ export default function LocationHero() {
         {/* Left column: copy (centred on tablets and small laptops) */}
         <div className="md:max-xl:text-center">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[14px] font-bold tracking-wide"
             style={{ borderColor: "rgba(13,148,136,0.3)", color: TEAL, backgroundColor: "#e6f6f4" }}
           >
             <CmsIcon k="LocationHero__i1" icon={MapPin} className="h-3.5 w-3.5"><PinIcon /></CmsIcon> {html($t("LocationHero__t1", "NOIDA, NCR"))}</span>
@@ -68,10 +68,10 @@ export default function LocationHero() {
                   <ArtIcon icon={t.Icon} art={<t.Art />} className="h-3.5 w-3.5" strokeWidth={2.5} />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold" style={{ color: NAVY }}>
+                  <p className="text-[14px] font-bold" style={{ color: NAVY }}>
                     {t.title}
                   </p>
-                  <p className="mt-0.5 text-[10px] leading-snug text-slate-500">{t.sub}</p>
+                  <p className="mt-0.5 text-[14px] leading-snug text-slate-500">{t.sub}</p>
                 </div>
               </div>
             ))}
@@ -116,7 +116,7 @@ export default function LocationHero() {
           <div className="relative z-10 mx-auto mt-8 w-full max-w-[360px] shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-100 md:max-xl:mt-0 xl:mt-0 xl:-ml-5 xl:w-[350px]">
             {/* Header band */}
             <div className="px-6 pb-10 pt-7" style={{ backgroundImage: `linear-gradient(135deg, ${DARK}, ${TEAL})` }}>
-              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: ACCENT }}>
+              <p className="text-[14px] font-bold uppercase tracking-widest" style={{ color: ACCENT }}>
                 {rich($t("LocationHero__t13", "Let's Talk"))}</p>
               <h3 className="text-h5 mt-2 font-bold text-white">{html($t("LocationHero__t14", "Get a Free Consultation"))}</h3>
               <p className="text-small mt-2 text-white/80">
@@ -127,7 +127,7 @@ export default function LocationHero() {
             <div className="relative -mt-6 rounded-t-3xl bg-white px-6 pb-6 pt-6">
               <ConsultationForm variant="location" formType="location-consultation" />
 
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-[14px] text-slate-500">
                 <CmsIcon k="LocationHero__i4" icon={Lock} className="h-3.5 w-3.5 text-slate-400"><LockIcon className="h-3.5 w-3.5 text-slate-400" /></CmsIcon> {rich($t("LocationHero__t16", "Your information is safe with us."))}</p>
 
               <div
@@ -135,7 +135,7 @@ export default function LocationHero() {
                 style={{ backgroundColor: "#e6f6f4" }}
               >
                 <div>
-                  <p className="text-[11px] text-slate-500">{rich($t("LocationHero__t17", "Get a response within"))}</p>
+                  <p className="text-[14px] text-slate-500">{rich($t("LocationHero__t17", "Get a response within"))}</p>
                   <p className="text-small font-bold" style={{ color: TEAL }}>
                     {rich($t("LocationHero__t18", "24 Hours"))}</p>
                 </div>

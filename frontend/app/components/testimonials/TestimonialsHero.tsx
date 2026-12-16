@@ -137,7 +137,7 @@ function CodeWindow() {
             <span key={k} className="h-4 w-4 rounded border border-slate-500/70" />
           ))}
         </div>
-        <pre className="flex-1 px-3 py-3 font-mono text-[10px] leading-[1.8]">
+        <pre className="flex-1 px-3 py-3 font-mono text-[14px] leading-[1.8]">
           {CODE.map(([indent, tokens], i) => (
             <div key={i} className="flex">
               <span className="mr-3 w-4 select-none text-right text-slate-500">{i + 1}</span>
@@ -187,9 +187,9 @@ function QuoteCard() {
         ))}
       </div>
       <div className="mt-5 flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full text-[13px] font-bold text-white ring-2 ring-white" style={{ background: AVATARS[0].bg }}>
+        <span className="flex h-11 w-11 items-center justify-center rounded-full text-[16px] font-bold text-white ring-2 ring-white" style={{ background: AVATARS[0].bg }}>
           {html($t("TestimonialsHero__t2", "JC"))}</span>
-        <span>{rich($t("TestimonialsHero__t3m", "<span class=\"block text-[14px] font-semibold text-[#0d1b33]\">James Carter</span><span class=\"block text-[12px] text-slate-500\">CEO, ModuLux</span>"))}</span>
+        <span>{rich($t("TestimonialsHero__t3m", "<span class=\"block text-[17px] font-semibold text-[#0d1b33]\">James Carter</span><span class=\"block text-[15px] text-slate-500\">CEO, ModuLux</span>"))}</span>
       </div>
     </div>
   );
@@ -301,7 +301,7 @@ function StatsBar() {
             <span className="block text-[22px] font-bold" style={{ color: INK }}>
               {s.value}
             </span>
-            <span className="block text-[12.5px] text-slate-500">{s.label}</span>
+            <span className="block text-[15.5px] text-slate-500">{s.label}</span>
           </span>
         </div>
       ))}
@@ -337,7 +337,7 @@ export default function TestimonialsHero() {
                 {AVATARS.map((a) => (
                   <span
                     key={a.initials}
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-[12px] font-bold text-white ring-[3px] ring-white"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-[15px] font-bold text-white ring-[3px] ring-white"
                     style={{ background: a.bg }}
                   >
                     {a.initials}
@@ -346,11 +346,11 @@ export default function TestimonialsHero() {
               </div>
               <span className="flex items-center gap-3">
                 <span
-                  className="flex h-12 w-12 items-center justify-center rounded-full text-[13px] font-bold text-white shadow-[0_10px_20px_-10px_rgba(15,92,86,0.8)]"
+                  className="flex h-12 w-12 items-center justify-center rounded-full text-[16px] font-bold text-white shadow-[0_10px_20px_-10px_rgba(15,92,86,0.8)]"
                   style={{ background: `linear-gradient(135deg, ${DEEP_TEAL}, ${TEAL})` }}
                 >
                   {html($t("TestimonialsHero__t12", "200+"))}</span>
-                <span className="text-[14px] leading-snug text-slate-600">
+                <span className="text-[17px] leading-snug text-slate-600">
                   {rich($t("TestimonialsHero__t13m", "Happy clients<br>worldwide"))}
                 </span>
               </span>

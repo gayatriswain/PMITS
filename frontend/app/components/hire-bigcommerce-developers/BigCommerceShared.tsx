@@ -352,7 +352,7 @@ export function CtaStrip({
         <p className={`text-small mt-1 ${dark ? "text-blue-100/85" : "text-slate-600"}`}>{text}</p>
         <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
           {checks.map((c, i) => (
-            <li key={c.label} className={`flex items-center gap-2 text-[13px] ${dark ? "text-blue-50/90" : "text-slate-600"} ${i > 0 ? "md:border-l md:pl-5" : ""} ${dark ? "border-white/20" : "border-slate-200"}`}>
+            <li key={c.label} className={`flex items-center gap-2 text-[16px] ${dark ? "text-blue-50/90" : "text-slate-600"} ${i > 0 ? "md:border-l md:pl-5" : ""} ${dark ? "border-white/20" : "border-slate-200"}`}>
               <span className={`flex ${dark ? "text-cyan-200" : "text-[#2348e6]"}`}>{c.icon}</span>
               {c.label}
             </li>

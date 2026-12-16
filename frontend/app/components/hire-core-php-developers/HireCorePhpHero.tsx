@@ -382,7 +382,7 @@ export default function HireCorePhpHero() {
                 <FeatureRow key={f.id} f={f} y={ROW_Y[i]} x={RIGHT_X[i]} side="right" delay={0.3 + i * 0.12} hoveredId={hoveredId} setHoveredId={setHoveredId} />
               ))}
 
-              <BottomBanner className="absolute left-[125px] top-[525px] w-[778px] h-[72px]" />
+              <BottomBanner className="absolute left-[43px] top-[525px] w-[940px] h-[72px]" />
             </div>
           </ScaleBox>
         </div>
@@ -390,7 +390,7 @@ export default function HireCorePhpHero() {
         {/* ======================= MOBILE / TABLET ======================= */}
         <div className="lg:hidden text-center">
           <div className="text-[11px] font-bold tracking-[0.22em] text-[#0f8a83] uppercase">{html($t("HireCorePhpHero__t11", "Core PHP Development"))}</div>
-          <Heading className="mt-3 text-4xl sm:text-5xl leading-[1.08]" />
+          <Heading className="mt-3 text-h1" />
           <p className="text-body mt-4 mx-auto max-w-md text-slate-600">{subtitle}</p>
 
           <div className="relative mt-4 mx-auto w-[300px] sm:w-[380px] h-[195px] sm:h-[246px]">

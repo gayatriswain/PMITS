@@ -31,10 +31,10 @@ const services__cms: Svc[] = [
   { n: "01", title: "Magento Store\nDevelopment", icon: "store", Icon: Store, x: 340, y: 298, label: "l", spoke: [430, 297, 556, 297], text: "End-to-end store builds — catalog, checkout, payments and shipping set up right." },
   { n: "02", title: "Theme & Frontend\nDevelopment", icon: "layout", Icon: LayoutTemplate, x: 490, y: 128, label: "l", spoke: [547, 177, 588, 205], text: "Pixel-perfect, mobile-first themes (Luma, Hyvä or custom) that load fast." },
   { n: "03", title: "Custom\nDevelopment", icon: "code", Icon: Code, x: 700, y: 67, label: "t", spoke: [703, 133, 705, 162], text: "Custom modules and business logic built to Magento coding standards." },
-  { n: "04", title: "Extension\nDevelopment", icon: "puzzle", Icon: Puzzle, x: 990, y: 128, label: "r", spoke: [920, 172, 858, 207], text: "Marketplace-grade extensions, or fixes and tweaks to the ones you already use." },
-  { n: "05", title: "Magento\nIntegrations", icon: "network", Icon: Network, x: 1070, y: 298, label: "r", spoke: [980, 297, 872, 297], text: "ERP, CRM, PIM, payment and shipping integrations that keep data in sync." },
+  { n: "04", title: "Extension\nDevelopment", icon: "puzzle", Icon: Puzzle, x: 940, y: 128, label: "r", spoke: [883, 177, 842, 205], text: "Marketplace-grade extensions, or fixes and tweaks to the ones you already use." },
+  { n: "05", title: "Magento\nIntegrations", icon: "network", Icon: Network, x: 1090, y: 298, label: "r", spoke: [1000, 297, 874, 297], text: "ERP, CRM, PIM, payment and shipping integrations that keep data in sync." },
   { n: "06", title: "Upgrade &\nMigration", icon: "arrowUpBox", Icon: SquareArrowUp, x: 430, y: 463, label: "l", spoke: [515, 434, 586, 392], text: "Magento 1 → 2 migrations and version upgrades without losing data or SEO." },
-  { n: "07", title: "Performance\nOptimization", icon: "gauge", Icon: Gauge, x: 1000, y: 463, label: "r", spoke: [912, 434, 845, 392], text: "Caching, indexing, image and query tuning for faster pages and better CWV." },
+  { n: "07", title: "Performance\nOptimization", icon: "gauge", Icon: Gauge, x: 1000, y: 463, label: "r", spoke: [915, 434, 844, 392], text: "Caching, indexing, image and query tuning for faster pages and better CWV." },
 ];
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -203,7 +203,7 @@ export default function MagentoServices() {
                   <Icon name={s.icon} pick={s.Icon} className="h-[46%] w-[46%]" />
                 </motion.span>
                 <span
-                  className={`absolute ${s.label === "t" ? "bottom-[calc(100%+14px)] left-1/2 w-[220px] -translate-x-1/2 text-center" : `top-1/2 w-[170px] -translate-y-1/2 text-left ${s.label === "l" ? "right-[calc(100%+22px)]" : "left-[calc(100%+20px)]"}`}`}
+                  className={`absolute ${s.label === "t" ? "bottom-[calc(100%+14px)] left-1/2 w-[220px] -translate-x-1/2 text-center" : `top-1/2 w-[170px] -translate-y-1/2 ${s.label === "l" ? "right-[calc(100%+20px)] text-right" : "left-[calc(100%+20px)] text-left"}`}`}
                 >
                   <span className={`block text-[22px] font-bold leading-none transition-colors ${on ? "text-[#0d9488]" : "text-[#0d9488]/85"}`}>{s.n}</span>
                   <span className="mt-1.5 block text-[15px] font-medium leading-snug text-[#0c1e3d]">

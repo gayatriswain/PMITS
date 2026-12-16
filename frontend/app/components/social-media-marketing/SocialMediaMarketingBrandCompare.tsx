@@ -248,7 +248,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <span className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
+            <span className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
               {html($t("SocialMediaMarketingBrandCompare__t1", "Why Some Brands Get Remembered"))}</span>
             <h2 className="text-h2 font-serif font-bold mt-3" style={{ color: NAVY }}>
               {html($t("SocialMediaMarketingBrandCompare__t2", "While Others Get Scrolled Past."))}</h2>
@@ -256,7 +256,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
               {rich($t("SocialMediaMarketingBrandCompare__t3", "A beautiful social presence isn't about posting more. It's about creating a brand people instantly recognize, trust and remember every time they scroll."))}</p>
             <Link
               href={$t("SocialMediaMarketingBrandCompare__t4", "/contact")}
-              className="inline-flex items-center gap-2.5 mt-6 rounded-lg px-5 py-3 text-[13px] font-semibold text-white shadow-lg shadow-teal-900/15 transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 mt-6 rounded-lg px-5 py-3 text-[16px] font-semibold text-white shadow-lg shadow-teal-900/15 transition-transform hover:-translate-y-0.5"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("SocialMediaMarketingBrandCompare__t5", "Let's Build a Brand That Stands Out")}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -276,8 +276,8 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
               transition={{ duration: 0.6, ease: EASE }}
               className="flex flex-col items-center"
             >
-              <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-slate-400 text-center">{html($t("SocialMediaMarketingBrandCompare__t6", "Ordinary Brand"))}</span>
-              <span className="text-[11px] text-slate-400 mb-3 text-center">{html($t("SocialMediaMarketingBrandCompare__t7", "Just Another Feed"))}</span>
+              <span className="text-[14px] font-bold tracking-[0.12em] uppercase text-slate-400 text-center">{html($t("SocialMediaMarketingBrandCompare__t6", "Ordinary Brand"))}</span>
+              <span className="text-[14px] text-slate-400 mb-3 text-center">{html($t("SocialMediaMarketingBrandCompare__t7", "Just Another Feed"))}</span>
               <div className="relative w-[120px] sm:w-[170px]" style={{ aspectRatio: "501/970" }}>
                 <Image src={$t("SocialMediaMarketingBrandCompare__t8", "/social-media.webp")} alt={$t("SocialMediaMarketingBrandCompare__t9", "Ordinary brand's inconsistent social feed")} fill sizes="170px" className="object-contain" />
               </div>
@@ -293,7 +293,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100">
                       <it.Icon size={12} />
                     </span>
-                    <span className="text-[11px] font-medium text-slate-500">{it.label}</span>
+                    <span className="text-[14px] font-medium text-slate-500">{it.label}</span>
                   </motion.li>
                 ))}
               </motion.ul>
@@ -306,8 +306,8 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
               transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
               className="flex flex-col items-center"
             >
-              <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-center" style={{ color: TEAL }}>{html($t("SocialMediaMarketingBrandCompare__t10", "ProManage Brand"))}</span>
-              <span className="text-[11px] text-slate-400 mb-3 text-center">{html($t("SocialMediaMarketingBrandCompare__t11", "Built to Stand Out"))}</span>
+              <span className="text-[14px] font-bold tracking-[0.12em] uppercase text-center" style={{ color: TEAL }}>{html($t("SocialMediaMarketingBrandCompare__t10", "ProManage Brand"))}</span>
+              <span className="text-[14px] text-slate-400 mb-3 text-center">{html($t("SocialMediaMarketingBrandCompare__t11", "Built to Stand Out"))}</span>
               <div className="relative w-[120px] sm:w-[170px]" style={{ aspectRatio: "501/970" }}>
                 <Image src={$t("SocialMediaMarketingBrandCompare__t12", "/social media2.webp")} alt={$t("SocialMediaMarketingBrandCompare__t13", "ProManage's consistent, branded social feed")} fill sizes="170px" className="object-fill" />
               </div>
@@ -321,7 +321,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
                 {RIGHT_WINS.map((label) => (
                   <motion.li key={label} variants={listItemRight} className="flex min-h-9 items-center gap-2">
                     <CheckMark />
-                    <span className="text-[11px] font-bold" style={{ color: NAVY }}>{label}</span>
+                    <span className="text-[14px] font-bold" style={{ color: NAVY }}>{label}</span>
                   </motion.li>
                 ))}
               </motion.ul>
@@ -343,7 +343,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100">
                     <it.Icon />
                   </span>
-                  <span className="text-[12px] font-medium text-slate-500 whitespace-nowrap">{it.label}</span>
+                  <span className="text-[15px] font-medium text-slate-500 whitespace-nowrap">{it.label}</span>
                 </motion.li>
               ))}
             </motion.ul>
@@ -357,8 +357,8 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
                 transition={{ duration: 0.6, ease: EASE }}
                 className="flex flex-col items-center"
               >
-                <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-slate-400">{html($t("SocialMediaMarketingBrandCompare__t6", "Ordinary Brand"))}</span>
-                <span className="text-[11px] text-slate-400 mb-3">{html($t("SocialMediaMarketingBrandCompare__t7", "Just Another Feed"))}</span>
+                <span className="text-[14px] font-bold tracking-[0.12em] uppercase text-slate-400">{html($t("SocialMediaMarketingBrandCompare__t6", "Ordinary Brand"))}</span>
+                <span className="text-[14px] text-slate-400 mb-3">{html($t("SocialMediaMarketingBrandCompare__t7", "Just Another Feed"))}</span>
                 <div className="relative w-[170px]" style={{ aspectRatio: "501/970" }}>
                   <Image src={$t("SocialMediaMarketingBrandCompare__t8", "/social-media.webp")} alt={$t("SocialMediaMarketingBrandCompare__t9", "Ordinary brand's inconsistent social feed")} fill sizes="170px" className="object-contain" />
                 </div>
@@ -369,7 +369,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.2 }}
-                className="mt-24 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[12px] font-extrabold text-white ring-4 ring-white"
+                className="mt-24 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[15px] font-extrabold text-white ring-4 ring-white"
                 style={{ backgroundColor: DEEP_TEAL }}
               >
                 {html($t("SocialMediaMarketingBrandCompare__t18", "VS"))}</motion.span>
@@ -381,8 +381,8 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
                 transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
                 className="flex flex-col items-center"
               >
-                <span className="text-[10px] font-bold tracking-[0.12em] uppercase" style={{ color: TEAL }}>{html($t("SocialMediaMarketingBrandCompare__t10", "ProManage Brand"))}</span>
-                <span className="text-[11px] text-slate-400 mb-3">{html($t("SocialMediaMarketingBrandCompare__t11", "Built to Stand Out"))}</span>
+                <span className="text-[14px] font-bold tracking-[0.12em] uppercase" style={{ color: TEAL }}>{html($t("SocialMediaMarketingBrandCompare__t10", "ProManage Brand"))}</span>
+                <span className="text-[14px] text-slate-400 mb-3">{html($t("SocialMediaMarketingBrandCompare__t11", "Built to Stand Out"))}</span>
                 <div className="relative w-[170px]" style={{ aspectRatio: "500/941" }}>
                   <Image src={$t("SocialMediaMarketingBrandCompare__t12", "/social media2.webp")} alt={$t("SocialMediaMarketingBrandCompare__t13", "ProManage's consistent, branded social feed")} fill sizes="170px" className="object-contain" />
                 </div>
@@ -400,7 +400,7 @@ export default function SocialMediaMarketingBrandCompare({ trustedSlot }: { trus
               {RIGHT_WINS.map((label) => (
                 <motion.li key={label} variants={listItemRight} className="flex items-center gap-2.5">
                   <CheckMark />
-                  <span className="text-[12px] font-bold whitespace-nowrap" style={{ color: NAVY }}>{label}</span>
+                  <span className="text-[15px] font-bold whitespace-nowrap" style={{ color: NAVY }}>{label}</span>
                 </motion.li>
               ))}
             </motion.ul>

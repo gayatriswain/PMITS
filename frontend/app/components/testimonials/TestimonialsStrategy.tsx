@@ -183,7 +183,7 @@ function Field({ id, icon, error, children }: { id: string; icon: React.ReactNod
         {children}
       </div>
       {error && (
-        <p id={`${id}-err`} className="mt-1 text-[11px] text-red-500">
+        <p id={`${id}-err`} className="mt-1 text-[14px] text-red-500">
           {error}
         </p>
       )}
@@ -248,11 +248,11 @@ function StrategyForm() {
     }
   }
 
-  const input = "h-[46px] w-full bg-transparent text-[13.5px] text-slate-800 placeholder:text-slate-400 outline-none";
+  const input = "h-[46px] w-full bg-transparent text-[16.5px] text-slate-800 placeholder:text-slate-400 outline-none";
 
   return (
     <div className="relative rounded-[22px] bg-white p-6 shadow-[0_30px_70px_-30px_rgba(13,27,51,0.45)] ring-1 ring-slate-100 sm:p-8">
-      <span className="inline-flex items-center gap-2 rounded-full bg-teal-50 py-1 pl-1 pr-3 text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: DEEP_TEAL }}>
+      <span className="inline-flex items-center gap-2 rounded-full bg-teal-50 py-1 pl-1 pr-3 text-[14px] font-bold uppercase tracking-[0.08em]" style={{ color: DEEP_TEAL }}>
         <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ backgroundColor: TEAL }}>
           <CmsIcon k="TestimonialsStrategy__i1" icon={Send} className="h-[13px] w-[13px]" color="#fff"><PlaneIcon size={13} /></CmsIcon>
         </span>
@@ -274,7 +274,7 @@ function StrategyForm() {
           <p className="text-body font-bold" style={{ color: INK }}>
             {rich($t("TestimonialsStrategy__t6", "Thank you! Your request is in."))}</p>
           <p className="text-small max-w-sm text-slate-600">{rich($t("TestimonialsStrategy__t7", "Our team will reach out within 24 hours to schedule your free strategy session."))}</p>
-          <button type="button" onClick={() => setStatus("idle")} className="mt-1 text-[13px] font-semibold underline underline-offset-4" style={{ color: TEAL }}>
+          <button type="button" onClick={() => setStatus("idle")} className="mt-1 text-[16px] font-semibold underline underline-offset-4" style={{ color: TEAL }}>
             {html($t("TestimonialsStrategy__t8", "Submit another request"))}</button>
         </motion.div>
       ) : (
@@ -311,18 +311,18 @@ function StrategyForm() {
               rows={4}
               maxLength={MESSAGE_MAX}
               placeholder={$t("TestimonialsStrategy__t14", "Tell us about your project...")}
-              className={`w-full resize-y rounded-xl border bg-white px-3.5 py-3 text-[13.5px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 ${
+              className={`w-full resize-y rounded-xl border bg-white px-3.5 py-3 text-[16.5px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 ${
                 show("message") ? "border-red-400" : "border-slate-200"
               }`}
             />
             {show("message") && (
-              <p id="tss-message-err" className="mt-1 text-[11px] text-red-500">
+              <p id="tss-message-err" className="mt-1 text-[14px] text-red-500">
                 {show("message")}
               </p>
             )}
           </div>
 
-          <ul className="mt-1 grid grid-cols-3 gap-2 text-[11px] leading-tight">
+          <ul className="mt-1 grid grid-cols-3 gap-2 text-[14px] leading-tight">
             {[
               {
                 icon: <CmsIcon k="TestimonialsStrategy__i9" icon={Check} className="h-3.5 w-3.5" color={TEAL}><CheckIcon size={14} /></CmsIcon>,
@@ -422,7 +422,7 @@ export default function TestimonialsStrategy() {
               <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
                 <motion.span
                   variants={fadeUp}
-                  className="inline-flex rounded-full bg-teal-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em]"
+                  className="inline-flex rounded-full bg-teal-50 px-3 py-1.5 text-[14px] font-bold uppercase tracking-[0.1em]"
                   style={{ color: DEEP_TEAL }}
                 >
                   {html($t("TestimonialsStrategy__t23", "Let's build your next big thing"))}</motion.span>
@@ -478,7 +478,7 @@ export default function TestimonialsStrategy() {
                   <p className="text-small mt-4 font-bold" style={{ color: INK }}>
                     {title}
                   </p>
-                  <p className="mx-auto mt-1.5 max-w-[140px] text-[11.5px] leading-[1.5] text-slate-500">{desc}</p>
+                  <p className="mx-auto mt-1.5 max-w-[140px] text-[14.5px] leading-[1.5] text-slate-500">{desc}</p>
                 </motion.li>
               ))}
             </motion.ul>
@@ -497,7 +497,7 @@ export default function TestimonialsStrategy() {
                 <div>
                   <p className="text-small font-semibold" style={{ color: INK }}>
                     {rich($t("TestimonialsStrategy__t30", "Businesses that work with us see real results."))}</p>
-                  <a href={$t("TestimonialsStrategy__t31", "#client-stories")} className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-semibold" style={{ color: TEAL }}>
+                  <a href={$t("TestimonialsStrategy__t31", "#client-stories")} className="mt-1.5 inline-flex items-center gap-1 text-[15px] font-semibold" style={{ color: TEAL }}>
                     {html($t("TestimonialsStrategy__t32", "— And our results speak for themselves."))}</a>
                 </div>
               </div>
@@ -506,7 +506,7 @@ export default function TestimonialsStrategy() {
                   <p className="text-[26px] font-bold leading-none" style={{ color: INK }}>
                     {n.value}
                   </p>
-                  <p className="mt-1.5 text-[11.5px] leading-tight text-slate-500">{n.label}</p>
+                  <p className="mt-1.5 text-[14.5px] leading-tight text-slate-500">{n.label}</p>
                 </div>
               ))}
             </motion.div>

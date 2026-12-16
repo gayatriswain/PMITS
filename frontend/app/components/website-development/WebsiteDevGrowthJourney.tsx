@@ -97,8 +97,8 @@ export default function WebsiteDevGrowthJourney() {
             <div key={f.title} className="flex items-start gap-3 lg:px-4 lg:border-r border-slate-100">
               <span className="shrink-0 w-11 h-11 rounded-full bg-[#F1F4F6] flex items-center justify-center">{f.icon}</span>
               <div>
-                <h3 className="text-[13px] font-bold mb-1" style={{ color: NAVY }}>{f.title}</h3>
-                <p className="text-[11px] text-slate-500 leading-relaxed">{f.text}</p>
+                <h3 className="text-[16px] font-bold mb-1" style={{ color: NAVY }}>{f.title}</h3>
+                <p className="text-[14px] text-slate-500 leading-relaxed">{f.text}</p>
               </div>
             </div>
           ))}

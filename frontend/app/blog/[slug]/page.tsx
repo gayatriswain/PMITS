@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { absoluteUrl, getCollection, getItem, getSettings, type SeoData } from "@/lib/cms";
-import { categoryHref } from "@/lib/blog-slug";
+import { categoryHref, tagHref } from "@/lib/blog-slug";
+import { cmsPosts, tagCounts } from "@/lib/blog";
+import { siteIndexable } from "@/lib/seo";
 import { LdScripts } from "@/components/cms/JsonLd";
 import CtaSection from "../../components/shared/CtaSection";
 import { GlobalSlot } from "@/components/cms/CmsSections";
@@ -77,7 +79,9 @@ const plain = (html: string) =>
 /** Gives every H2/H3 of the article an id and lists them for "In this article". */
 function withToc(html: string) {
   const toc: TocItem[] = [];
-  const out = html.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (whole, level: string, attrs: string, inner: string) => {
+  // the headline inside a call-to-action banner is not a section of the article: keep it out of the contents list
+  const out = html.replace(/<section class="audit-banner">[\s\S]*?<\/section>|<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (whole, level: string | undefined, attrs: string, inner: string) => {
+    if (!level) return whole;
     const text = plain(inner);
     if (!text) return whole;
     const id = `section-${toc.length + 1}`;
@@ -99,6 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [post, settings] = await Promise.all([load(slug), getSettings()]);
   if (!post) return { title: "Article not found", robots: { index: false } };
   const seo = post.seo ?? {};
+  const siteOk = await siteIndexable();
   const title = seo.title || post.title;
   const description = seo.description || post.excerpt || settings?.defaultSeo?.description;
   const canonical = seo.canonical ? (seo.canonical.startsWith("/") ? `${SITE}${seo.canonical}` : seo.canonical) : `${SITE}/blog/${post.slug}`;
@@ -107,7 +112,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical },
-    robots: { index: seo.robotsIndex !== false, follow: seo.robotsFollow !== false },
+    robots: { index: siteOk && seo.robotsIndex !== false, follow: siteOk && seo.robotsFollow !== false },
     openGraph: {
       type: "article",
       url: canonical,
@@ -171,6 +176,7 @@ export default async function BlogPostPage({ params }: Props) {
     }
   }
 
+  const counts = post.tags?.length ? tagCounts(await cmsPosts()) : {};
   const { html, toc } = withToc(post.content ?? "");
   const updated = post.updatedAt && post.publishedAt && Date.parse(post.updatedAt) - Date.parse(post.publishedAt) > 7 * 864e5;
   const data: BlogPostData = {
@@ -181,7 +187,7 @@ export default async function BlogPostPage({ params }: Props) {
     toc,
     hero,
     categories: (post.categories ?? []).map((c) => ({ name: c.name, href: categoryHref(c.name) })),
-    tags: post.tags ?? [],
+    tags: (post.tags ?? []).filter(Boolean).map((t) => ({ name: t, count: counts[t] ?? 1, href: tagHref(t) })),
     author: post.author,
     authorRole: post.authorRole,
     authorBio: post.authorBio,

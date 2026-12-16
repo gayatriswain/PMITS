@@ -102,7 +102,7 @@ export default function HireCakePhpFinalStep() {
             className="flex flex-col items-start"
           >
             <motion.div variants={fadeUp} custom={0} className="flex items-center gap-2.5">
-              <span className="text-[14px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
+              <span className="text-[17px] font-bold uppercase tracking-[0.22em]" style={{ color: RED }}>
                 {html($t("HireCakePhpFinalStep__t1", "FINAL STEP"))}</span>
               <span className="h-[1.5px] w-7 opacity-60" style={{ background: RED }} />
             </motion.div>
@@ -229,8 +229,8 @@ export default function HireCakePhpFinalStep() {
                 </CmsIcon>
               </span>
               <div className="text-left">
-                <p className="text-[14px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t6", "Secure"))}</p>
-                <p className="text-[12.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t7", "by design"))}</p>
+                <p className="text-[17px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t6", "Secure"))}</p>
+                <p className="text-[15.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t7", "by design"))}</p>
               </div>
             </motion.div>
 
@@ -250,8 +250,8 @@ export default function HireCakePhpFinalStep() {
                   </svg>
                 </CmsIcon>
               </span>
-              <p className="mt-1 text-[13.5px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t8", "Built for"))}</p>
-              <p className="text-[12.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__performance", "performance"))}</p>
+              <p className="mt-1 text-[16.5px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t8", "Built for"))}</p>
+              <p className="text-[15.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__performance", "performance"))}</p>
             </motion.div>
 
             {/* Badge 3: Bottom-Right "Developed to scale" */}
@@ -272,8 +272,8 @@ export default function HireCakePhpFinalStep() {
                 </CmsIcon>
               </span>
               <div className="text-left">
-                <p className="text-[14px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t9", "Developed"))}</p>
-                <p className="text-[12.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t10", "to scale"))}</p>
+                <p className="text-[17px] font-bold leading-tight" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t9", "Developed"))}</p>
+                <p className="text-[15.5px] leading-tight text-slate-500">{rich($t("HireCakePhpFinalStep__t10", "to scale"))}</p>
               </div>
             </motion.div>
           </div>
@@ -317,7 +317,7 @@ export default function HireCakePhpFinalStep() {
                         <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] font-bold" style={{ color: INK }}>
                           {act.title}
                         </p>
-                        <p className="mt-0.5 text-[14px] leading-tight text-slate-500">
+                        <p className="mt-0.5 text-[17px] leading-tight text-slate-500">
                           {act.sub}
                         </p>
                       </div>
@@ -336,7 +336,7 @@ export default function HireCakePhpFinalStep() {
             </div>
 
             {/* Security Guarantee Note */}
-            <div className="mt-4 flex items-center justify-center gap-1.5 pt-1 text-[14px] font-medium text-slate-400">
+            <div className="mt-4 flex items-center justify-center gap-1.5 pt-1 text-[17px] font-medium text-slate-400">
               <CmsIcon k="HireCakePhpFinalStep__lockIcon" icon={Lock} className="h-3.5 w-3.5 text-slate-400">
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="4" y="11" width="16" height="11" rx="2" />
@@ -374,7 +374,7 @@ export default function HireCakePhpFinalStep() {
 
             <div>
               <p className="text-body font-playfair font-bold" style={{ color: INK }}>{rich($t("HireCakePhpFinalStep__t15m", "Let's build it <span class=\"text-[#d92b32]\">the right way.</span>"))}</p>
-              <p className="mt-0.5 text-[14px] text-slate-500">
+              <p className="mt-0.5 text-[17px] text-slate-500">
                 {rich($t("HireCakePhpFinalStep__t17", "Simple conversation. Real solutions."))}</p>
             </div>
           </div>

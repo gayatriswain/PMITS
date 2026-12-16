@@ -262,7 +262,7 @@ export default function UiUxHero() {
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               />
-              <span className="text-[10.5px] font-semibold uppercase tracking-[0.3em] text-[#0d9488] sm:text-[11.5px]">
+              <span className="text-[14px] font-semibold uppercase tracking-[0.3em] text-[#0d9488] sm:text-[14.5px]">
                 {html($t("UiUxHero__t2", "UI / UX Design"))}</span>
               <motion.span
                 className="h-px w-8 origin-left bg-teal-600/50 sm:w-14"
@@ -278,7 +278,7 @@ export default function UiUxHero() {
             />
 
             <h1
-              className={`${serif.className} mt-4 text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0c1e3d] sm:text-[48px] md:text-[52px] lg:text-[44px] xl:text-[56px]`}
+              className={`${serif.className} text-h1 mt-4 font-bold tracking-[-0.02em] text-[#0c1e3d]`}
               aria-label={[...line1, ...line2].join(" ")}
             >
               <RevealLine words={line1} />
@@ -304,7 +304,7 @@ export default function UiUxHero() {
             >
               <Link
                 href={$t("UiUxHero__t9", "#contact")}
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#0c1e3d] px-7 py-3.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_14px_28px_-10px_rgba(12,30,61,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-10px_rgba(12,30,61,0.65)] active:scale-95"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#0c1e3d] px-7 py-3.5 text-[14.5px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_14px_28px_-10px_rgba(12,30,61,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-10px_rgba(12,30,61,0.65)] active:scale-95"
               >
                 <span
                   aria-hidden
@@ -318,7 +318,7 @@ export default function UiUxHero() {
               </Link>
               <Link
                 href={$t("UiUxHero__t11", "#work")}
-                className="inline-flex items-center rounded-full border border-slate-200/90 bg-white/70 px-7 py-3.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0c1e3d] shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-teal-300 hover:bg-white hover:shadow-md active:scale-95"
+                className="inline-flex items-center rounded-full border border-slate-200/90 bg-white/70 px-7 py-3.5 text-[14.5px] font-bold uppercase tracking-[0.14em] text-[#0c1e3d] shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-teal-300 hover:bg-white hover:shadow-md active:scale-95"
               >
                 {$t("UiUxHero__t12", "Explore Our Work")}</Link>
             </motion.div>
@@ -465,18 +465,18 @@ export default function UiUxHero() {
                           transition={{ duration: 0.6 }}
                         >
                           {html($t("UiUxHero__t13", "Aa"))}</motion.span>
-                        <div className="mt-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">{html($t("UiUxHero__t14", "Typography"))}</div>
-                        <div className="text-[12px] font-semibold text-[#0c1e3d]">{html($t("UiUxHero__t15", "DM Serif Display"))}</div>
+                        <div className="mt-3 text-[14px] font-semibold uppercase tracking-[0.16em] text-slate-400">{html($t("UiUxHero__t14", "Typography"))}</div>
+                        <div className="text-[15px] font-semibold text-[#0c1e3d]">{html($t("UiUxHero__t15", "DM Serif Display"))}</div>
                       </div>
                     </div>
 
                     <div className="mt-3.5 border-t border-slate-200/70 pt-3">
-                      <div className="text-[13px] font-bold text-[#0c1e3d]">{html($t("UiUxHero__t16", "Inter"))}</div>
-                      <div className="text-[10.5px] font-medium text-slate-400">{html($t("UiUxHero__t17", "Regular / Medium / Semibold"))}</div>
+                      <div className="text-[16px] font-bold text-[#0c1e3d]">{html($t("UiUxHero__t16", "Inter"))}</div>
+                      <div className="text-[14px] font-medium text-slate-400">{html($t("UiUxHero__t17", "Regular / Medium / Semibold"))}</div>
                     </div>
 
                     <div className="mt-3.5 border-t border-slate-200/70 pt-3">
-                      <div className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">{html($t("UiUxHero__t18", "Colors"))}</div>
+                      <div className="text-[14px] font-semibold uppercase tracking-[0.16em] text-slate-400">{html($t("UiUxHero__t18", "Colors"))}</div>
                       <div className="mt-2 flex items-center gap-2.5">
                         {swatches.map((s, i) => (
                           <motion.button
@@ -512,8 +512,8 @@ export default function UiUxHero() {
                         </svg>
                       </span>
                       <div>
-                        <div className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">{html($t("UiUxHero__t19", "Components"))}</div>
-                        <div className="text-[10.5px] font-medium text-slate-600">{html($t("UiUxHero__t20", "Button / Input / Card"))}</div>
+                        <div className="text-[14px] font-semibold uppercase tracking-[0.16em] text-slate-400">{html($t("UiUxHero__t19", "Components"))}</div>
+                        <div className="text-[14px] font-medium text-slate-600">{html($t("UiUxHero__t20", "Button / Input / Card"))}</div>
                       </div>
                     </div>
                   </motion.div>
@@ -599,7 +599,7 @@ export default function UiUxHero() {
                             <polyline points="12 5 19 12 12 19" />
                           </svg>
                         </motion.button>
-                        <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-slate-400">
+                        <div className="flex items-center gap-2 text-[14px] font-bold tracking-wider text-slate-400">
                           <span className="tabular-nums text-[#0c1e3d]">{html($t("UiUxHero__t24", "0"))}{slide + 1}</span>
                           <span className="relative h-[2px] w-10 overflow-hidden rounded-full bg-slate-200">
                             <motion.span
@@ -648,8 +648,8 @@ export default function UiUxHero() {
                     {st.icon}
                   </span>
                   <span>
-                    <span className="block text-[13px] font-semibold text-[#0c1e3d]">{st.title}</span>
-                    <span className="block text-[11px] text-slate-500">{st.sub}</span>
+                    <span className="block text-[16px] font-semibold text-[#0c1e3d]">{st.title}</span>
+                    <span className="block text-[14px] text-slate-500">{st.sub}</span>
                   </span>
                   {active && !reduce && (
                     <motion.span
@@ -665,8 +665,8 @@ export default function UiUxHero() {
             })}
 
             <div className="col-span-2 border-slate-200 md:col-span-4 lg:col-span-1 lg:border-l lg:pl-6">
-              <div className="text-[12px] text-slate-500">{html($t("UiUxHero__t26", "Every detail has a purpose."))}</div>
-              <div className="text-[12.5px] font-bold text-[#0d9488]">{html($t("UiUxHero__t27", "Every experience creates value."))}</div>
+              <div className="text-[15px] text-slate-500">{html($t("UiUxHero__t26", "Every detail has a purpose."))}</div>
+              <div className="text-[15.5px] font-bold text-[#0d9488]">{html($t("UiUxHero__t27", "Every experience creates value."))}</div>
             </div>
           </div>
         </motion.div>

@@ -492,6 +492,8 @@ const WebsiteSettingsSchema = new Schema(
     analytics: { googleAnalyticsId: String, googleTagManagerId: String, metaPixelId: String },
     notificationEmails: [{ type: String, trim: true, lowercase: true }],
     /** Settings -> Additional CSS: written by the admin, added to every page of the website. */
+    /** Settings -> SEO & Tracking: false = the whole website is noindex, nofollow and robots.txt blocks crawlers. Unset = ALLOW_INDEXING env var. */
+    allowIndexing: Boolean,
     customCss: { type: String, default: "" },
   },
   { timestamps: true },

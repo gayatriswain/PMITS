@@ -23,8 +23,8 @@ const loop = (duration: number, delay = 0) => ({ duration, delay, repeat: Infini
 function SiteNav({ dark = false }: { dark?: boolean }) {
   const $t = useCmsText();
   return (
-    <div className={`flex h-[26px] items-center gap-3 px-3 text-[6.5px] font-semibold ${dark ? "text-slate-300" : "text-slate-500"}`}>
-      <span className="flex items-center gap-1 text-[7px] font-extrabold" style={{ color: dark ? "#fff" : NAVY }}>
+    <div className={`flex h-[26px] items-center gap-3 px-3 text-[14px] font-semibold ${dark ? "text-slate-300" : "text-slate-500"}`}>
+      <span className="flex items-center gap-1 text-[14px] font-extrabold" style={{ color: dark ? "#fff" : NAVY }}>
         <span className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: TEAL }} />
         {html($t("ServiceVisual__t1", "PROMANAGE"))}</span>
       <span className="ml-auto">{html($t("ServiceVisual__t2", "Home"))}</span>
@@ -44,10 +44,10 @@ function WebScreen() {
       <SiteNav />
       <div className="relative flex flex-1 items-center gap-3 px-4">
         <div className="w-[48%]">
-          <p className="text-[6px] font-bold tracking-[0.18em] text-slate-400">{html($t("ServiceVisual__t7", "DIGITAL SOLUTIONS"))}</p>
+          <p className="text-[14px] font-bold tracking-[0.18em] text-slate-400">{html($t("ServiceVisual__t7", "DIGITAL SOLUTIONS"))}</p>
           <p className="mt-1 text-[19px] font-extrabold leading-[1.05]" style={{ color: NAVY }}>{rich($t("ServiceVisual__t8m", "Build, Scale &amp;<br><span class=\"text-[#0d9488]\">Grow Online</span>"))}</p>
-          <p className="mt-2 text-[6.5px] leading-relaxed text-slate-500">{html($t("ServiceVisual__t10", "Custom websites and apps built for speed, security and results."))}</p>
-          <span className="mt-2.5 inline-flex rounded-full px-2.5 py-1 text-[6.5px] font-bold text-white" style={{ backgroundColor: TEAL }}>
+          <p className="mt-2 text-[14px] leading-relaxed text-slate-500">{html($t("ServiceVisual__t10", "Custom websites and apps built for speed, security and results."))}</p>
+          <span className="mt-2.5 inline-flex rounded-full px-2.5 py-1 text-[14px] font-bold text-white" style={{ backgroundColor: TEAL }}>
             {html($t("ServiceVisual__t11", "Get Started →"))}</span>
         </div>
         {/* glass building */}
@@ -86,7 +86,7 @@ function DesignScreen() {
       <SiteNav />
       <div className="flex flex-1 gap-3 px-4 pb-3 pt-1">
         <div className="flex w-[44%] flex-col justify-center">
-          <p className="text-[6px] font-bold tracking-[0.18em] text-slate-400">{html($t("ServiceVisual__t12", "UI/UX & BRANDING"))}</p>
+          <p className="text-[14px] font-bold tracking-[0.18em] text-slate-400">{html($t("ServiceVisual__t12", "UI/UX & BRANDING"))}</p>
           <p className="mt-1 text-[17px] font-extrabold leading-[1.08]" style={{ color: NAVY }}>{rich($t("ServiceVisual__t13m", "Design<br>Experiences<br><span class=\"text-[#0d9488]\">People Love</span>"))}</p>
           <div className="mt-2.5 flex gap-1">
             {swatches.map((c) => (
@@ -112,7 +112,7 @@ function DesignScreen() {
           <motion.svg viewBox="0 0 24 24" className="absolute h-4 w-4" style={{ left: "62%", top: "46%" }} animate={{ x: [0, 22, 8, 0], y: [0, -14, 10, 0] }} transition={loop(5)} aria-hidden>
             <path d="M4 3l14 7-6 1.5L9.5 18Z" fill={NAVY} stroke="#fff" strokeWidth="1.2" />
           </motion.svg>
-          <span className="absolute right-2 top-2 rounded bg-white px-1 text-[5.5px] font-bold text-slate-500 shadow-sm ring-1 ring-slate-200">{html($t("ServiceVisual__t16", "Frame 01"))}</span>
+          <span className="absolute right-2 top-2 rounded bg-white px-1 text-[14px] font-bold text-slate-500 shadow-sm ring-1 ring-slate-200">{html($t("ServiceVisual__t16", "Frame 01"))}</span>
         </div>
       </div>
     </div>
@@ -130,14 +130,14 @@ function MarketingScreen() {
     <div className="flex h-full flex-col bg-white">
       <SiteNav />
       <div className="flex flex-1 flex-col px-4 pb-3">
-        <p className="text-[9px] font-extrabold" style={{ color: NAVY }}>
-          {html($t("ServiceVisual__t23", "Growth Overview "))}<span className="ml-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[6px] font-bold text-emerald-600">{html($t("ServiceVisual__t24", "Live"))}</span>
+        <p className="text-[14px] font-extrabold" style={{ color: NAVY }}>
+          {html($t("ServiceVisual__t23", "Growth Overview "))}<span className="ml-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[14px] font-bold text-emerald-600">{html($t("ServiceVisual__t24", "Live"))}</span>
         </p>
         <div className="mt-1.5 grid grid-cols-3 gap-1.5">
           {kpis.map((k) => (
             <div key={k.label} className="rounded-md bg-slate-50 px-2 py-1.5 ring-1 ring-slate-200">
-              <p className="text-[5.5px] text-slate-500">{k.label}</p>
-              <p className="text-[11px] font-extrabold" style={{ color: TEAL }}>{k.value}</p>
+              <p className="text-[14px] text-slate-500">{k.label}</p>
+              <p className="text-[14px] font-extrabold" style={{ color: TEAL }}>{k.value}</p>
             </div>
           ))}
         </div>
@@ -184,16 +184,16 @@ function CodeScreen() {
   return (
     <div className="flex h-full bg-[#0b1220]">
       {/* file tree */}
-      <div className="w-[24%] border-r border-white/10 px-2 py-2 text-[6px] text-slate-400">
+      <div className="w-[24%] border-r border-white/10 px-2 py-2 text-[14px] text-slate-400">
         <p className="font-bold text-slate-200">{html($t("ServiceVisual__t31", "PROJECT"))}</p>
         {["app", "components", "api", "styles", "tests"].map((f, k) => (
           <p key={f} className={`mt-1.5 ${k === 1 ? "text-teal-300" : ""}`}>▸ {f}</p>
         ))}
       </div>
-      <div className="flex-1 px-3 py-2 font-mono text-[7.5px] leading-[1.9]">
+      <div className="flex-1 px-3 py-2 font-mono text-[14px] leading-[1.9]">
         <div className="mb-1.5 flex gap-1">
-          <span className="rounded-t bg-white/10 px-2 py-0.5 text-[6px] text-slate-200">{html($t("ServiceVisual__t32", "team.ts"))}</span>
-          <span className="px-2 py-0.5 text-[6px] text-slate-500">{html($t("ServiceVisual__t33", "deploy.ts"))}</span>
+          <span className="rounded-t bg-white/10 px-2 py-0.5 text-[14px] text-slate-200">{html($t("ServiceVisual__t32", "team.ts"))}</span>
+          <span className="px-2 py-0.5 text-[14px] text-slate-500">{html($t("ServiceVisual__t33", "deploy.ts"))}</span>
         </div>
         {lines.map(([indent, color, text], k) => (
           <p key={k} style={{ paddingLeft: indent * 12, color }}>
@@ -216,20 +216,20 @@ function PhoneScreen({ variant }: { variant: number }) {
   if (variant === 1)
     return (
       <div className="flex h-full flex-col bg-white px-2.5 py-3">
-        <p className="text-[7px] font-extrabold" style={{ color: NAVY }}>{html($t("ServiceVisual__t34", "Palette"))}</p>
+        <p className="text-[14px] font-extrabold" style={{ color: NAVY }}>{html($t("ServiceVisual__t34", "Palette"))}</p>
         {["#0f2340", "#0d9488", "#5eead4", "#f59e0b"].map((c) => (
           <div key={c} className="mt-1.5 flex items-center gap-1.5">
             <span className="h-5 w-5 rounded-md" style={{ backgroundColor: c }} />
-            <span className="text-[5.5px] font-semibold text-slate-500">{c.toUpperCase()}</span>
+            <span className="text-[14px] font-semibold text-slate-500">{c.toUpperCase()}</span>
           </div>
         ))}
-        <div className="mt-auto rounded-md bg-teal-50 py-1.5 text-center text-[6px] font-bold" style={{ color: TEAL }}>{html($t("ServiceVisual__t35", "Aa Typography"))}</div>
+        <div className="mt-auto rounded-md bg-teal-50 py-1.5 text-center text-[14px] font-bold" style={{ color: TEAL }}>{html($t("ServiceVisual__t35", "Aa Typography"))}</div>
       </div>
     );
   if (variant === 2)
     return (
       <div className="flex h-full flex-col bg-white px-2.5 py-3">
-        <p className="text-[6px] text-slate-500">{html($t("ServiceVisual__t36", "Organic Traffic"))}</p>
+        <p className="text-[14px] text-slate-500">{html($t("ServiceVisual__t36", "Organic Traffic"))}</p>
         <p className="text-[15px] font-extrabold" style={{ color: TEAL }}>{html($t("ServiceVisual__t37", "+247%"))}</p>
         <div className="mt-2 flex flex-1 items-end gap-1">
           {[30, 42, 38, 55, 64, 72, 90].map((h, k) => (
@@ -250,15 +250,15 @@ function PhoneScreen({ variant }: { variant: number }) {
     return (
       <div className="flex h-full flex-col items-center bg-white px-2.5 py-3 text-center">
         <span className="h-9 w-9 rounded-full bg-gradient-to-br from-teal-300 to-sky-500 ring-2 ring-teal-100" />
-        <p className="mt-1.5 text-[7px] font-extrabold" style={{ color: NAVY }}>{html($t("ServiceVisual__t38", "Senior Developer"))}</p>
-        <p className="text-[5.5px] text-slate-500">{html($t("ServiceVisual__t39", "React · PHP · .NET"))}</p>
-        <p className="mt-1 text-[7px] text-amber-400">★★★★★</p>
+        <p className="mt-1.5 text-[14px] font-extrabold" style={{ color: NAVY }}>{html($t("ServiceVisual__t38", "Senior Developer"))}</p>
+        <p className="text-[14px] text-slate-500">{html($t("ServiceVisual__t39", "React · PHP · .NET"))}</p>
+        <p className="mt-1 text-[14px] text-amber-400">★★★★★</p>
         <div className="mt-1.5 flex flex-wrap justify-center gap-0.5">
           {[$t("ServiceVisual__t40", "8+ yrs"), $t("ServiceVisual__t41", "Full-time")].map((t) => (
-            <span key={t} className="rounded bg-slate-100 px-1 py-0.5 text-[5px] font-semibold text-slate-600">{t}</span>
+            <span key={t} className="rounded bg-slate-100 px-1 py-0.5 text-[14px] font-semibold text-slate-600">{t}</span>
           ))}
         </div>
-        <span className="mt-auto w-full rounded-full py-1 text-[6px] font-bold text-white" style={{ backgroundColor: TEAL }}>{html($t("ServiceVisual__t42", "Hire Now"))}</span>
+        <span className="mt-auto w-full rounded-full py-1 text-[14px] font-bold text-white" style={{ backgroundColor: TEAL }}>{html($t("ServiceVisual__t42", "Hire Now"))}</span>
       </div>
     );
   return (

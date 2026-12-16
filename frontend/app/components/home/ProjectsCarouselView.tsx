@@ -166,7 +166,7 @@ export default function ProjectsCarouselView({ cms }: { cms?: CmsProject[] }) {
                         <div className="relative flex h-full flex-col justify-between p-5">
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-extrabold tracking-wide text-white">{project.brand}</span>
-                            <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
+                            <span className="rounded-full bg-white/15 px-3 py-1 text-[14px] font-semibold text-white backdrop-blur-sm">
                               {project.cta}
                             </span>
                           </div>

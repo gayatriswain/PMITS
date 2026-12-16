@@ -268,7 +268,7 @@ function SearchMockup() {
             >
               <motion.div variants={revealContainer} initial="hidden" animate="show" className="pt-2">
               {/* Tabs */}
-              <motion.div variants={revealItem} className="flex items-center gap-4 border-b border-slate-100 pb-2.5 mb-4 text-[11px] sm:text-[12px] text-slate-500 overflow-x-auto">
+              <motion.div variants={revealItem} className="flex items-center gap-4 border-b border-slate-100 pb-2.5 mb-4 text-[14px] sm:text-[15px] text-slate-500 overflow-x-auto">
                 <span className="font-semibold pb-2.5 -mb-[11px] border-b-2 whitespace-nowrap" style={{ color: G_BLUE, borderColor: G_BLUE }}>{html($t("GoogleAdsHero__t1", "All"))}</span>
                 <span className="whitespace-nowrap">{html($t("GoogleAdsHero__t2", "Maps"))}</span>
                 <span className="whitespace-nowrap">{html($t("GoogleAdsHero__t3", "Images"))}</span>
@@ -286,29 +286,29 @@ function SearchMockup() {
                   animate={{ opacity: 1 }} 
                   transition={{ delay: 1.4, duration: 0.6 }} 
                 />
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{html($t("GoogleAdsHero__t7", "Sponsored"))}</span>
+                <span className="text-[14px] font-semibold uppercase tracking-wide text-slate-400">{html($t("GoogleAdsHero__t7", "Sponsored"))}</span>
                 <div className="flex items-start gap-2.5 mt-1.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: G_BLUE }}>
                     <GlobeIcon size={14} color="#fff" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-small font-bold" style={{ color: G_BLUE }}>{rich($t("GoogleAdsHero__t8", "ProManage IT Solution"))}</p>
-                    <p className="text-[11px] text-slate-500 truncate">{rich($t("GoogleAdsHero__t9", "www.promanageitsolution.com"))}</p>
+                    <p className="text-[14px] text-slate-500 truncate">{rich($t("GoogleAdsHero__t9", "www.promanageitsolution.com"))}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 mt-2">
-                  <span className="text-[12px] font-semibold text-slate-700">{html($t("GoogleAdsHero__t10", "5.0"))}</span>
+                  <span className="text-[15px] font-semibold text-slate-700">{html($t("GoogleAdsHero__t10", "5.0"))}</span>
                   <span className="flex gap-0.5">{[0, 1, 2, 3, 4].map((s) => <StarIcon key={s} />)}</span>
-                  <span className="text-[11px] text-slate-400">{html($t("GoogleAdsHero__t11", "(120+ reviews)"))}</span>
+                  <span className="text-[14px] text-slate-400">{html($t("GoogleAdsHero__t11", "(120+ reviews)"))}</span>
                 </div>
                 <p className="text-caption text-slate-500 mt-2">
                   {rich($t("GoogleAdsHero__t12", "Professional Web Design Services. Get a Free Consultation Today."))}</p>
                 <div className="flex flex-wrap items-center gap-2 mt-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[14px] font-medium text-slate-600">
                     <PhoneIcon /> {html($t("GoogleAdsHero__t13", "Call Us"))}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[14px] font-medium text-slate-600">
                     <QuoteIcon /> {html($t("GoogleAdsHero__t14", "Get Quote"))}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[14px] font-medium text-slate-600">
                     <GlobeIcon /> {html($t("GoogleAdsHero__t15", "Visit Website"))}</span>
                 </div>
               </motion.div>
@@ -356,8 +356,8 @@ function SearchMockup() {
             </span>
             <div>
               <p className="text-caption font-bold" style={{ color: NAVY }}>{rich($t("GoogleAdsHero__t16", "New Lead"))}</p>
-              <p className="text-[10.5px] text-slate-500 leading-tight">{rich($t("GoogleAdsHero__t17", "Phone Call"))}</p>
-              <p className="text-[10px] text-slate-400 leading-tight">{rich($t("GoogleAdsHero__t18", "Just now"))}</p>
+              <p className="text-[14px] text-slate-500 leading-tight">{rich($t("GoogleAdsHero__t17", "Phone Call"))}</p>
+              <p className="text-[14px] text-slate-400 leading-tight">{rich($t("GoogleAdsHero__t18", "Just now"))}</p>
             </div>
             <TrendUpIcon />
           </motion.div>
@@ -376,16 +376,16 @@ export default function GoogleAdsHero() {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-10 items-center">
           {/* Left content */}
-          <motion.div variants={container} initial="hidden" animate="show" className="relative z-10 max-w-xl">
+          <motion.div variants={container} initial="hidden" animate="show" className="relative z-10 max-w-xl lg:max-w-none">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 rounded-full border border-slate-200 pl-2.5 pr-4 py-1.5 mb-5">
               <GoogleGIcon size={16} />
-              <span className="text-[11px] font-semibold text-slate-500">{html($t("GoogleAdsHero__t19", "Google Partner"))}</span>
+              <span className="text-[14px] font-semibold text-slate-500">{html($t("GoogleAdsHero__t19", "Google Partner"))}</span>
               <span className="text-slate-300">|</span>
-              <span className="text-[11px] font-semibold text-slate-500">{html($t("GoogleAdsHero__t20", "5-Star Rated"))}</span>
+              <span className="text-[14px] font-semibold text-slate-500">{html($t("GoogleAdsHero__t20", "5-Star Rated"))}</span>
               <span className="flex gap-0.5">{[0, 1, 2, 3, 4].map((s) => <StarIcon key={s} size={10} />)}</span>
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="text-h1 font-serif font-bold tracking-tight mb-6" style={{ color: NAVY }}>
+            <motion.h1 variants={fadeUp} className="text-h1 font-extrabold tracking-tight mb-6" style={{ color: NAVY }}>
               {$t("GoogleAdsHero__t21", "Be Found.")}<br />
               {$t("GoogleAdsHero__t22", "Get ")}<span style={{ color: G_BLUE }}>{html($t("GoogleAdsHero__t23", "More Customers."))}</span>
             </motion.h1>
@@ -396,7 +396,7 @@ export default function GoogleAdsHero() {
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 mb-9">
               <Link
                 href={$t("GoogleAdsHero__t25", "/contact")}
-                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-lg text-white text-[14px] font-semibold shadow-[0_15px_30px_-12px_rgba(66,133,244,0.6)] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-lg text-white text-[17px] font-semibold shadow-[0_15px_30px_-12px_rgba(66,133,244,0.6)] transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: G_BLUE }}
               >
                 {$t("GoogleAdsHero__t26", "Get Free Google Ads Audit")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
@@ -406,7 +406,7 @@ export default function GoogleAdsHero() {
               </Link>
               <Link
                 href={$t("GoogleAdsHero__t27", "/portfolio")}
-                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-lg bg-white border border-slate-300 text-[14px] font-semibold transition-colors hover:border-slate-400"
+                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-lg bg-white border border-slate-300 text-[17px] font-semibold transition-colors hover:border-slate-400"
                 style={{ color: NAVY }}
               >
                 <span className="w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center" style={{ borderColor: NAVY }}>
@@ -420,7 +420,7 @@ export default function GoogleAdsHero() {
               {FEATURES.map((f) => (
                 <div key={f.label} className="flex items-center gap-2">
                   <f.Icon />
-                  <span className="text-[12.5px] font-medium text-slate-600">{f.label}</span>
+                  <span className="text-[15.5px] font-medium text-slate-600">{f.label}</span>
                 </div>
               ))}
             </motion.div>
@@ -450,7 +450,7 @@ export default function GoogleAdsHero() {
                   {stat.value === "24/7" ? stat.value : <Counter targetValue={stat.value} />}
                 </p>
                 <p className="text-caption font-semibold text-slate-700 mt-1">{stat.label}</p>
-                <p className="text-[11px] text-slate-400">{stat.sub}</p>
+                <p className="text-[14px] text-slate-400">{stat.sub}</p>
               </div>
             </div>
           ))}

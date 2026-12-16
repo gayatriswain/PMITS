@@ -218,8 +218,8 @@ function ServiceItem({ i }: { i: number }) {
         <ArtIcon icon={s.Icon} art={<s.Art />} className="h-[30px] w-[30px]" color={DEEP_TEAL} />
       </span>
       <div>
-        <p className="text-body font-extrabold" style={{ color: TEAL }}>{String(i + 1).padStart(2, "0")}</p>
-        <p className="text-small font-semibold" style={{ color: NAVY }}>
+        <p className="text-[17px] font-extrabold" style={{ color: TEAL }}>{String(i + 1).padStart(2, "0")}</p>
+        <p className="text-[15px] leading-snug font-semibold" style={{ color: NAVY }}>
           {s.title[0]}
           <br />
           {s.title[1]}
@@ -445,7 +445,7 @@ export default function WooExpertise() {
         >
           <motion.div
             variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-            className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.12em]"
+            className="flex items-center gap-3 text-[16px] font-bold uppercase tracking-[0.12em]"
             style={{ color: DEEP_TEAL }}
           >
             <span className="h-px w-12 bg-teal-400" />

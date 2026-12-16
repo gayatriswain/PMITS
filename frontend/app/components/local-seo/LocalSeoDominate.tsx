@@ -78,7 +78,7 @@ function ProfileCard() {
             {rich($t("LocalSeoDominate__t3", "4.9 "))}<Stars className="h-4 w-4" /> <span className="text-slate-400">{html($t("LocalSeoDominate__t4", "(256)"))}</span>
           </p>
           <p className="text-small mt-0.5">{rich($t("LocalSeoDominate__t5m", "<span class=\"text-slate-700\">Open</span> <span class=\"text-slate-500\">· Closes 9 PM</span>"))}</p>
-          <div className="mt-3 grid grid-cols-4 text-center text-[11px] text-slate-600">
+          <div className="mt-3 grid grid-cols-4 text-center text-[14px] text-slate-600">
             {[
               { I: cmsIcon("LocalSeoDominate__i2", Phone), l: $t("LocalSeoDominate__t7", "Call") },
               { I: cmsIcon("LocalSeoDominate__i3", CornerUpRight), l: $t("LocalSeoDominate__t8", "Directions") },
@@ -93,14 +93,14 @@ function ProfileCard() {
               </span>
             ))}
           </div>
-          <div className="mt-3 flex justify-between gap-2 overflow-hidden border-b border-slate-100 pb-2 text-[9px] font-semibold text-slate-500 sm:text-[11px]">
+          <div className="mt-3 flex justify-between gap-2 overflow-hidden border-b border-slate-100 pb-2 text-[14px] font-semibold text-slate-500 sm:text-[14px]">
             {[$t("LocalSeoDominate__t11", "OVERVIEW"), $t("LocalSeoDominate__t12", "SERVICES"), $t("LocalSeoDominate__t13", "REVIEWS"), $t("LocalSeoDominate__t14", "PHOTOS"), $t("LocalSeoDominate__t15", "UPDATES")].map((t, i) => (
               <span key={t} className={i === 0 ? "relative text-[#0f766e] after:absolute after:-bottom-2 after:left-0 after:right-0 after:h-0.5 after:bg-[#0f766e]" : ""}>
                 {t}
               </span>
             ))}
           </div>
-          <ul className="mt-3 space-y-2.5 text-[13px] text-slate-700">
+          <ul className="mt-3 space-y-2.5 text-[16px] text-slate-700">
             <li className="flex items-center gap-3">
               <CmsIcon k="LocalSeoDominate__i6" icon={MapPin} className="h-4 w-4 text-slate-500" /> {html($t("LocalSeoDominate__t16", "123 Main Street, Your City, ST 10001"))}</li>
             <li className="flex items-center gap-3">
@@ -137,7 +137,7 @@ function ProfileCard() {
         >
           <div className="ai-float flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-[0_14px_30px_-18px_rgba(15,40,80,.45)]" style={{ animationDelay: `${i * 0.7}s` }}>
             <Icon className="h-4 w-4 text-[#0f766e]" />
-            <span className="text-[11px] leading-tight">
+            <span className="text-[14px] leading-tight">
               <span className="block font-semibold text-[#0b1b33]">{line1}</span>
               <span className="block text-[#0f766e]">{line2}</span>
             </span>
@@ -162,12 +162,12 @@ function ProfileCard() {
         transition={{ delay: 0.7, duration: 0.6, ease }}
         className="absolute bottom-[-4%] left-[42%] hidden w-[30%] rounded-xl border border-slate-100 bg-white p-3 shadow-[0_18px_40px_-20px_rgba(15,40,80,.5)] sm:block"
       >
-        <p className="text-[11px] text-slate-500">{rich($t("LocalSeoDominate__t20", "Profile Views"))}</p>
+        <p className="text-[14px] text-slate-500">{rich($t("LocalSeoDominate__t20", "Profile Views"))}</p>
         <p className={`text-body ${heading.className} font-bold text-[#0f766e]`}>
           +<CountUp to={Number($t("LocalSeoDominate__views", "215")) || 0} suffix="%" />
         </p>
         <Spark className="h-8 w-full" color="#0f766e" />
-        <p className="text-[10px] text-slate-400">{rich($t("LocalSeoDominate__t21", "vs last 6 months"))}</p>
+        <p className="text-[14px] text-slate-400">{rich($t("LocalSeoDominate__t21", "vs last 6 months"))}</p>
       </motion.div>
     </div>
   );
@@ -208,8 +208,8 @@ export default function LocalSeoDominate() {
                     <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                   </span>
                   <span>
-                    <span className="block text-[14px] font-semibold text-[#0b1b33] 2xl:text-[15.5px]">{title}</span>
-                    <span className="block text-[13px] leading-relaxed text-slate-500 2xl:text-[14px]">{text}</span>
+                    <span className="block text-[17px] font-semibold text-[#0b1b33] 2xl:text-[15.5px]">{title}</span>
+                    <span className="block text-[16px] leading-relaxed text-slate-500 2xl:text-[17px]">{text}</span>
                   </span>
                 </motion.li>
               ))}
@@ -247,13 +247,13 @@ export default function LocalSeoDominate() {
                 { I: cmsIcon("LocalSeoDominate__i15", Navigation), l: $t("LocalSeoDominate__t37", "Calls from Profile"), v: Number($t("LocalSeoDominate__stat2", "160")) || 0 },
               ].map(({ I, l, v }) => (
                 <div key={l} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-                  <p className="flex items-center gap-1.5 text-[10.5px] text-slate-500">
+                  <p className="flex items-center gap-1.5 text-[14px] text-slate-500">
                     <I className="h-3.5 w-3.5 text-[#0f766e]" /> {l}
                   </p>
                   <p className={`text-body ${heading.className} mt-1 font-bold text-[#0f766e]`}>
                     +<CountUp to={v} suffix="%" />
                   </p>
-                  <p className="text-[10px] text-slate-400">{rich($t("LocalSeoDominate__t38", "vs last 6 months"))}</p>
+                  <p className="text-[14px] text-slate-400">{rich($t("LocalSeoDominate__t38", "vs last 6 months"))}</p>
                   <Spark className="mt-1 h-8 w-full" color="#0f766e" />
                 </div>
               ))}

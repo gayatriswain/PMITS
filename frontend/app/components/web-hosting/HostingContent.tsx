@@ -151,7 +151,7 @@ export default function HostingContent() {
                 <Icon />
               </span>
               <span>
-                <span className="block text-[10px] font-bold tracking-wide" style={{ color: labelColor }}>
+                <span className="block text-[14px] font-bold tracking-wide" style={{ color: labelColor }}>
                   {label}
                 </span>
                 <span className="mt-1 flex items-center gap-1.5 text-sm font-bold leading-snug" style={{ color: NAVY }}>

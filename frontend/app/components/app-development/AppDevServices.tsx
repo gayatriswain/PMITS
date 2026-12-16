@@ -180,7 +180,7 @@ function FloatingBadge({
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: "#e6f6f4", color: DEEP_TEAL }}>
           <Icon color={DEEP_TEAL} size={17} />
         </span>
-        <span className="text-[11px] font-bold leading-tight whitespace-nowrap" style={{ color: NAVY }}>
+        <span className="text-[14px] font-bold leading-tight whitespace-nowrap" style={{ color: NAVY }}>
           {label}
           {sub && (
             <>
@@ -199,7 +199,7 @@ function StatsBar() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   return (
-    <div ref={ref} className="grid grid-cols-2 lg:grid-cols-4 gap-6 flex-1 w-full">
+    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 flex-1 w-full">
       {STATS.map((stat, i) => (
         <div key={stat.label} className={`flex items-start gap-3 ${i > 0 ? "lg:border-l lg:pl-6 border-slate-100" : ""}`}>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#e6f6f4", color: DEEP_TEAL }}>
@@ -214,7 +214,7 @@ function StatsBar() {
                 : `0${stat.suffix}`}
             </p>
             <p className="text-caption font-semibold text-slate-700 mt-1.5">{stat.label}</p>
-            <p className="text-[10.5px] text-slate-400 leading-snug mt-0.5 max-w-[140px]">{stat.sub}</p>
+            <p className="text-[14px] text-slate-400 leading-snug mt-0.5 max-w-[140px] sm:max-w-[140px] max-sm:max-w-none">{stat.sub}</p>
           </div>
         </div>
       ))}
@@ -240,7 +240,7 @@ export default function AppDevServices() {
         >
           <div className="flex items-center gap-3 mb-4">
             <span className="h-1 w-1 rounded-full" style={{ backgroundColor: TEAL }} />
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: TEAL }}>{html($t("AppDevServices__t1", "App Development Services"))}</span>
+            <span className="text-[14px] font-bold tracking-[0.2em] uppercase" style={{ color: TEAL }}>{html($t("AppDevServices__t1", "App Development Services"))}</span>
             <span className="h-1 w-1 rounded-full" style={{ backgroundColor: TEAL }} />
           </div>
           <h2 className="text-h2 font-serif font-bold" style={{ color: NAVY }}>{rich($t("AppDevServices__t2m", "Powerful Apps.<br>Seamless Experiences.<br><span class=\"text-[#0d9488]\">Built For Growth.</span>"))}</h2>
@@ -299,7 +299,7 @@ export default function AppDevServices() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl mb-4" style={{ backgroundColor: "#e6f6f4", color: DEEP_TEAL }}>
                   <s.Icon color={DEEP_TEAL} size={22} />
                 </span>
-                <h3 className="text-[14px] font-bold mb-1.5" style={{ color: NAVY }}>{s.title}</h3>
+                <h3 className="text-[17px] font-bold mb-1.5" style={{ color: NAVY }}>{s.title}</h3>
                 <p className="text-caption text-slate-500 flex-1">{s.desc}</p>
                 <Link
                   href={$t("AppDevServices__t11", "/contact")}
@@ -328,14 +328,14 @@ export default function AppDevServices() {
           <div
             className="hidden lg:block absolute inset-y-0 z-0 w-[75px] pointer-events-none"
             style={{
-              left: 240,
+              left: 304,
               background: "linear-gradient(160deg, #7fc4b8, #d7f0ea)",
               clipPath: "polygon(0% 0%, 40% 0%, 100% 50%, 40% 100%, 0% 100%)",
             }}
             aria-hidden
           />
 
-          <div className="relative z-10 flex items-center gap-4 p-6 lg:w-[300px] lg:pr-10 shrink-0">
+          <div className="relative z-10 flex items-center gap-4 p-6 lg:w-[380px] lg:pr-12 shrink-0">
             {/* Card's own pointed edge on large screens; a plain rectangle below that */}
             <div
               className="absolute inset-0 lg:[clip-path:polygon(0%_0%,85%_0%,100%_50%,85%_100%,0%_100%)]"
@@ -347,11 +347,11 @@ export default function AppDevServices() {
             </span>
             <div className="relative z-10">
               <h3 className="text-[15px] font-bold text-white leading-snug">{html($t("AppDevServices__t12", "Have an App Idea?"))}</h3>
-              <p className="text-[11px] text-white/70 leading-relaxed mt-1 mb-3">
+              <p className="text-[14px] text-white/70 leading-relaxed mt-1 mb-3">
                 {rich($t("AppDevServices__t13", "We turn your idea into a powerful mobile experience that drives real impact."))}</p>
               <Link
                 href={$t("AppDevServices__t14", "/contact")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-[11px] font-bold"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-[14px] font-bold"
                 style={{ color: DEEP_TEAL }}
               >
                 {$t("AppDevServices__t15", "Let's Build Together ")}<ArrowIcon />

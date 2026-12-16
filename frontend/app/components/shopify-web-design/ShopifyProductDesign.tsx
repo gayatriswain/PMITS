@@ -85,7 +85,7 @@ export default function ShopifyProductDesign() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-widest uppercase mb-5" style={{ color: TEAL }}>
+            <div className="inline-flex items-center gap-1.5 text-[14px] font-bold tracking-widest uppercase mb-5" style={{ color: TEAL }}>
               {html($t("ShopifyProductDesign__t1", "Product Experience"))}<svg width="12" height="12" viewBox="0 0 24 24" fill={TEAL}><path d="M12 2c0 4.5 4.5 9 9 9-4.5 0-9 4.5-9 9 0-4.5-4.5-9-9-9 4.5 0 9-4.5 9-9z"/></svg>
             </div>
 
@@ -107,7 +107,7 @@ export default function ShopifyProductDesign() {
                   <div className="w-11 h-11 rounded-xl bg-[#f0fdfa] flex items-center justify-center">
                     {item.icon}
                   </div>
-                  <span className="text-[10px] font-bold text-slate-500 text-center whitespace-pre-line leading-tight">{item.label}</span>
+                  <span className="text-[14px] font-bold text-slate-500 text-center whitespace-pre-line leading-tight">{item.label}</span>
                 </div>
               ))}
             </div>
@@ -135,8 +135,8 @@ export default function ShopifyProductDesign() {
                   <div className="flex-1 bg-white rounded-xl border border-slate-100 shadow-[0_4px_18px_rgba(0,0,0,0.07)] p-2.5 flex items-start gap-2">
                     <div className="w-7 h-7 rounded-lg bg-[#f0fdfa] flex items-center justify-center shrink-0">{c.icon}</div>
                     <div>
-                      <p className="text-[10px] font-bold text-[#0f2333] leading-tight">{c.title}</p>
-                      <p className="text-[9px] text-slate-400 leading-tight mt-0.5">{c.desc}</p>
+                      <p className="text-[14px] font-bold text-[#0f2333] leading-tight">{c.title}</p>
+                      <p className="text-[14px] text-slate-400 leading-tight mt-0.5">{c.desc}</p>
                     </div>
                   </div>
                   {/* Dashed connector pointing RIGHT → mockup */}
@@ -303,8 +303,8 @@ export default function ShopifyProductDesign() {
                   <div className="flex-1 bg-white rounded-xl border border-slate-100 shadow-[0_4px_18px_rgba(0,0,0,0.07)] p-2.5 flex items-start gap-2 ml-1.5">
                     <div className="w-7 h-7 rounded-lg bg-[#f0fdfa] flex items-center justify-center shrink-0">{c.icon}</div>
                     <div>
-                      <p className="text-[10px] font-bold text-[#0f2333] leading-tight">{c.title}</p>
-                      <p className="text-[9px] text-slate-400 leading-tight mt-0.5">{c.desc}</p>
+                      <p className="text-[14px] font-bold text-[#0f2333] leading-tight">{c.title}</p>
+                      <p className="text-[14px] text-slate-400 leading-tight mt-0.5">{c.desc}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -342,7 +342,7 @@ export default function ShopifyProductDesign() {
                   <span className="flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: TEAL }}>
                     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
-                  <span className="text-[11px] font-bold text-[#0f2333] tracking-wide">{label}</span>
+                  <span className="text-[14px] font-bold text-[#0f2333] tracking-wide">{label}</span>
                 </span>
               ))}
             </div>
@@ -352,7 +352,7 @@ export default function ShopifyProductDesign() {
           <div className="flex flex-col items-center lg:items-end gap-3 shrink-0">
             <Link
               href={$t("ShopifyProductDesign__t55", "/contact")}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[13px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(6,78,59,0.5)] transition-all hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[16px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(6,78,59,0.5)] transition-all hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
               style={{ backgroundColor: "#064e3b" }}
             >
               {$t("ShopifyProductDesign__t56", "Get Free Product Page Audit")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
@@ -364,7 +364,7 @@ export default function ShopifyProductDesign() {
               <div className="flex -space-x-1.5">
                 <Image src={$t("ShopifyProductDesign__avatars", "/trusted-clients.webp")} alt={$t("ShopifyProductDesign__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-[22px] w-auto max-w-none" />
               </div>
-              <span className="text-[10px] font-bold text-slate-600">{html($t("ShopifyProductDesign__t57", "Trusted by 100+ Shopify store owners"))}</span>
+              <span className="text-[14px] font-bold text-slate-600">{html($t("ShopifyProductDesign__t57", "Trusted by 100+ Shopify store owners"))}</span>
             </div>
           </div>
         </motion.div>

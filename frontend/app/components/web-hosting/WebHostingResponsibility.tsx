@@ -78,7 +78,7 @@ export default function WebHostingResponsibility() {
           <div className="grid gap-8 lg:grid-cols-[1fr_440px] lg:gap-10">
             {/* left */}
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white/90">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-[14px] font-bold uppercase tracking-[0.12em] text-white/90">
                 <CmsIcon k="WebHostingResponsibility__i9" icon={HeartHandshake} className="h-4 w-4" style={{ color: MINT }} />
                 {html($t("WebHostingResponsibility__t2", "Let us handle it"))}
               </span>
@@ -102,7 +102,7 @@ export default function WebHostingResponsibility() {
                 {pills.map((p, i) => {
                   const Icon = PILL_ICONS[i % PILL_ICONS.length];
                   return (
-                    <li key={i} className="flex items-center gap-2 text-[13px] font-medium text-white/90">
+                    <li key={i} className="flex items-center gap-2 text-[16px] font-medium text-white/90">
                       <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20"><Icon className="h-4 w-4" style={{ color: MINT }} /></span>
                       {p.label}
                     </li>
@@ -134,7 +134,7 @@ export default function WebHostingResponsibility() {
                     <CmsIcon k="WebHostingResponsibility__i12" icon={Globe} className="h-4 w-4 shrink-0" />
                     <input className={input} type="text" inputMode="url" value={form.website} onChange={set("website")} placeholder={$t("WebHostingResponsibility__t13", "Your Website URL")} />
                   </label>
-                  <p className="-mt-1 pl-11 text-[11px] text-slate-500">{html($t("WebHostingResponsibility__t14", "e.g., www.yoursite.com"))}</p>
+                  <p className="-mt-1 pl-11 text-[14px] text-slate-500">{html($t("WebHostingResponsibility__t14", "e.g., www.yoursite.com"))}</p>
                   {error && <p role="alert" className="text-caption font-semibold text-red-600">{error}</p>}
                   <button type="submit" disabled={sending} className="group mt-1 flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-70" style={{ background: TEAL }}>
                     {sending ? $t("WebHostingResponsibility__t15", "Sending…") : $t("WebHostingResponsibility__t16", "Get My Hosting Recommendation")}
@@ -142,13 +142,13 @@ export default function WebHostingResponsibility() {
                   </button>
                 </form>
               )}
-              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-3">
                 {assurances.map((a, i) => (
                   <li key={i} className="flex gap-1.5">
                     <CmsIcon k="WebHostingResponsibility__i14" icon={CheckCircle2} className="mt-0.5 h-4 w-4 shrink-0" style={{ color: TEAL }} />
                     <span>
-                      <span className="block text-[12px] font-bold" style={{ color: NAVY }}>{a.title}</span>
-                      <span className="block text-[11px] leading-snug text-slate-500">{a.text}</span>
+                      <span className="block text-[14px] font-bold leading-tight" style={{ color: NAVY }}>{a.title}</span>
+                      <span className="block text-[13px] leading-snug text-slate-500 mt-0.5">{a.text}</span>
                     </span>
                   </li>
                 ))}

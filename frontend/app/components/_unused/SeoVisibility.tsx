@@ -206,7 +206,7 @@ export default function SeoVisibility() {
                     <span className="text-3xl lg:text-[34px] font-bold leading-none mb-2" style={{ color: DEEP_TEAL }}>
                       <Counter value={stat.value} suffix={stat.suffix} />
                     </span>
-                    <span className="text-[13px] lg:text-[14px] text-[#132a43] font-medium leading-snug">
+                    <span className="text-[16px] lg:text-[17px] text-[#132a43] font-medium leading-snug">
                       {stat.text}
                     </span>
                   </div>

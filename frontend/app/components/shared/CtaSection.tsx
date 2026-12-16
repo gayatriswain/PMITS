@@ -54,7 +54,7 @@ export default function CtaSection({ content: c = {} }: { content?: CtaContent }
                 <div className="animate-cursor-float absolute -right-3 top-14 z-10 hidden items-center gap-1.5 sm:flex">
                   <CmsIcon k="CtaSection__i2" icon={MousePointer2} className="h-3.5 w-3.5 text-slate-900 drop-shadow" fill="currentColor"><CursorIcon className="text-slate-900 drop-shadow" /></CmsIcon>
                   <span
-                    className="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md"
+                    className="rounded-full px-3 py-1 text-[14px] font-bold uppercase tracking-wide text-white shadow-md"
                     style={{ backgroundColor: NAVY }}
                   >
                     {person}

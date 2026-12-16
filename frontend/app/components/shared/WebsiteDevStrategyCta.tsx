@@ -187,7 +187,7 @@ function ProofStrip() {
           </span>
           <div>
             <p className="text-small font-bold" style={{ color: NAVY }}>{rich($t("WebsiteDevStrategyCta__t4", "Ravi Sharma"))}</p>
-            <p className="text-[11px] text-slate-500">{rich($t("WebsiteDevStrategyCta__t5", "Founder, WellnessKart"))}</p>
+            <p className="text-[14px] text-slate-500">{rich($t("WebsiteDevStrategyCta__t5", "Founder, WellnessKart"))}</p>
           </div>
         </div>
       </motion.div>
@@ -245,7 +245,7 @@ function ProofStrip() {
           {rich($t("WebsiteDevStrategyCta__t6", "/5"))}</p>
         <p className="text-caption text-slate-600 mb-3">{rich($t("WebsiteDevStrategyCta__t7", "Client Rating"))}</p>
         <span className="block w-8 h-[2px] mb-3" style={{ backgroundColor: GOLD }} />
-        <p className="text-[11px] text-slate-500 sm:whitespace-nowrap">{rich($t("WebsiteDevStrategyCta__t8", "Google | Clutch | GoodFirms"))}</p>
+        <p className="text-[14px] text-slate-500 sm:whitespace-nowrap">{rich($t("WebsiteDevStrategyCta__t8", "Google | Clutch | GoodFirms"))}</p>
       </motion.div>
 
       {/* CTA */}
@@ -253,7 +253,7 @@ function ProofStrip() {
         <h3 className="text-h5 font-serif font-semibold mb-3">{rich($t("WebsiteDevStrategyCta__t9m", "<span class=\"block text-[#132a43]\">Let's build something</span><span class=\"block text-[#0f5c56]\">extraordinary together.</span>"))}</h3>
         <p className="text-caption text-slate-600 mb-5">
           {rich($t("WebsiteDevStrategyCta__t11", "Tell us about your project and let's create a website that sets you ahead of your competition."))}</p>
-        <Link href={$t("WebsiteDevStrategyCta__t12", "/contact")} className="group inline-flex items-center gap-3 text-[13px] font-semibold" style={{ color: DEEP_TEAL }}>
+        <Link href={$t("WebsiteDevStrategyCta__t12", "/contact")} className="group inline-flex items-center gap-3 text-[16px] font-semibold" style={{ color: DEEP_TEAL }}>
           {$t("WebsiteDevStrategyCta__t13", "Start Your Project")}<svg {...svgBase(DEEP_TEAL, 18)} className="transition-transform group-hover:translate-x-1.5">
             <path d="M5 12h14" />
             <path d="M12 5l7 7-7 7" />
@@ -285,7 +285,7 @@ export default function WebsiteDevStrategyCta() {
         <motion.div variants={stagger(0.1, 0.12)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
           <motion.div variants={fadeUp} className="flex items-center gap-4 mb-6">
             <span className="w-12 h-px" style={{ backgroundColor: GOLD }} />
-            <p className="text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: DEEP_TEAL }}>
+            <p className="text-[14px] font-bold tracking-[0.18em] uppercase" style={{ color: DEEP_TEAL }}>
               {rich($t("WebsiteDevStrategyCta__t15", "Let's Build What's Next"))}</p>
           </motion.div>
 
@@ -330,7 +330,7 @@ export default function WebsiteDevStrategyCta() {
                 >
                   {f.icon}
                 </motion.span>
-                <h3 className="text-[14px] font-bold mb-1.5" style={{ color: NAVY }}>{f.title}</h3>
+                <h3 className="text-[17px] font-bold mb-1.5" style={{ color: NAVY }}>{f.title}</h3>
                 <p className="text-caption text-slate-500">{f.text}</p>
               </motion.div>
             ))}
@@ -365,7 +365,7 @@ export default function WebsiteDevStrategyCta() {
                 </svg>
               </motion.span>
               <span className="h-px flex-1 max-w-8" style={{ backgroundColor: GOLD }} />
-              <p className="text-[11px] font-bold tracking-[0.15em] uppercase whitespace-nowrap" style={{ color: GOLD }}>
+              <p className="text-[14px] font-bold tracking-[0.15em] uppercase whitespace-nowrap" style={{ color: GOLD }}>
                 {rich($t("WebsiteDevStrategyCta__t23", "Take the Next Step"))}</p>
               <span className="h-px flex-1 max-w-8" style={{ backgroundColor: GOLD }} />
             </div>
@@ -385,7 +385,7 @@ export default function WebsiteDevStrategyCta() {
                 <motion.li
                   key={b}
                   variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } } }}
-                  className="flex items-center gap-3 text-[13px] text-slate-700"
+                  className="flex items-center gap-3 text-[16px] text-slate-700"
                 >
                   <span className="shrink-0 w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center" style={{ borderColor: GOLD }}>
                     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
@@ -400,7 +400,7 @@ export default function WebsiteDevStrategyCta() {
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href={$t("WebsiteDevStrategyCta__t27", "/contact")}
-                className="group relative overflow-hidden flex items-center justify-center gap-2 sm:gap-3 w-full rounded-xl px-3 sm:px-6 py-4 text-center text-white text-[13px] sm:text-[14px] font-semibold shadow-[0_15px_30px_-12px_rgba(15,92,86,0.7)]"
+                className="group relative overflow-hidden flex items-center justify-center gap-2 sm:gap-3 w-full rounded-xl px-3 sm:px-6 py-4 text-center text-white text-[16px] sm:text-[17px] font-semibold shadow-[0_15px_30px_-12px_rgba(15,92,86,0.7)]"
                 style={{ backgroundColor: DEEP_TEAL }}
               >
                 {/* shine sweep */}
@@ -424,7 +424,7 @@ export default function WebsiteDevStrategyCta() {
 
             <Link
               href={$t("WebsiteDevStrategyCta__t29", "/contact")}
-              className="mt-5 flex items-center justify-center gap-2 text-[13px] font-semibold"
+              className="mt-5 flex items-center justify-center gap-2 text-[16px] font-semibold"
               style={{ color: DEEP_TEAL }}
             >
               <motion.svg

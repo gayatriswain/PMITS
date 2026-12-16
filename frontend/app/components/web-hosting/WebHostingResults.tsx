@@ -77,7 +77,7 @@ export default function WebHostingResults() {
       <Container>
         <div className="mx-auto max-w-[1100px] rounded-[28px] bg-white px-0 py-2 sm:py-8 sm:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#eef7f5] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: TEAL }}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#eef7f5] px-4 py-1.5 text-[15px] font-bold uppercase tracking-[0.1em]" style={{ color: TEAL }}>
               <CmsIcon k="WebHostingResults__i15" icon={BarChart3} className="h-4 w-4" />
               {html($t("WebHostingResults__t1", "Real results"))}
             </span>
@@ -96,7 +96,7 @@ export default function WebHostingResults() {
                     aria-selected={on}
                     type="button"
                     onClick={() => setActive(i)}
-                    className={`flex items-center gap-2 rounded-full px-3.5 sm:px-6 py-2.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-wide transition-colors ${on ? "text-white" : "text-slate-700 hover:bg-slate-50"}`}
+                    className={`flex items-center gap-2 rounded-full px-3.5 sm:px-6 py-2.5 text-[15px] sm:text-[16px] font-bold uppercase tracking-wide transition-colors ${on ? "text-white" : "text-slate-700 hover:bg-slate-50"}`}
                     style={on ? { background: TEAL } : undefined}
                   >
                     <t.icon className="h-4 w-4" />
@@ -149,7 +149,7 @@ export default function WebHostingResults() {
 
             {/* before / after */}
             <div>
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center px-2 text-[12px] font-bold uppercase tracking-wide">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center px-2 text-[15px] font-bold uppercase tracking-wide">
                 <span className="text-center" style={{ color: NAVY }}>{html($t("WebHostingResults__t15", "Before"))}</span>
                 <svg viewBox="0 0 60 12" className="h-3 w-14" fill="none" aria-hidden><path d="M2 9 C 20 1, 40 1, 56 6" stroke={NAVY} strokeWidth="1.4" /><path d="M51 2 L57 6 L51 9" stroke={NAVY} strokeWidth="1.4" /></svg>
                 <span className="text-center" style={{ color: TEAL }}>{html($t("WebHostingResults__t16", "With ProManage"))}</span>
@@ -160,16 +160,16 @@ export default function WebHostingResults() {
                     const Icon = ROW_ICONS[i % ROW_ICONS.length];
                     return (
                       <div key={i} className="rounded-xl border border-slate-100 bg-white px-3 pb-3 pt-2.5 shadow-[0_8px_20px_-16px_rgba(15,35,51,0.4)]">
-                        {showLabel(i) && <p className="mb-1.5 text-center text-[11px] text-slate-500">{r.metric}</p>}
+                        {showLabel(i) && <p className="mb-1.5 text-center text-[14px] text-slate-500">{r.metric}</p>}
                         <div className={`grid grid-cols-[1fr_auto_1fr] items-center ${showLabel(i) ? "" : "pt-2"}`}>
                           <div className="text-center">
                             <p className="text-[30px] sm:text-[34px] font-heading font-bold leading-none" style={{ color: NAVY }}>{r.before}</p>
-                            <p className="mt-1 text-[12px] text-rose-500">{r.beforeNote}</p>
+                            <p className="mt-1 text-[15px] text-rose-500">{r.beforeNote}</p>
                           </div>
                           <span className="grid h-10 w-10 place-items-center rounded-full bg-white shadow ring-1 ring-slate-100"><Icon className="h-5 w-5" style={{ color: TEAL }} /></span>
                           <div className="text-center">
                             <p className="text-[30px] sm:text-[34px] font-heading font-bold leading-none" style={{ color: TEAL }}>{r.after}</p>
-                            <p className="mt-1 text-[12px]" style={{ color: TEAL }}>{r.afterNote}</p>
+                            <p className="mt-1 text-[15px]" style={{ color: TEAL }}>{r.afterNote}</p>
                           </div>
                         </div>
                       </div>
@@ -178,12 +178,12 @@ export default function WebHostingResults() {
                 </motion.div>
               </AnimatePresence>
               <div className="mt-3 rounded-xl bg-[#eef6f6] px-4 py-4">
-                <p className="text-center text-[13px] font-bold" style={{ color: NAVY }}>{html($t("WebHostingResults__t17", "What changed?"))}</p>
+                <p className="text-center text-[16px] font-bold" style={{ color: NAVY }}>{html($t("WebHostingResults__t17", "What changed?"))}</p>
                 <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {changes.map((c, i) => {
                     const Icon = CHANGE_ICONS[i % CHANGE_ICONS.length];
                     return (
-                      <li key={i} className="flex items-center gap-2 text-[11px] leading-tight text-slate-600">
+                      <li key={i} className="flex items-center gap-2 text-[14px] leading-tight text-slate-600">
                         <Icon className="h-5 w-5 shrink-0" style={{ color: NAVY }} />
                         {c.label}
                       </li>
@@ -203,7 +203,7 @@ export default function WebHostingResults() {
                   <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white shadow-sm"><Icon className="h-7 w-7" style={{ color: TEAL }} /></span>
                   <span>
                     <span className="text-h5 font-heading block font-bold" style={{ color: TEAL }}>{s.value}</span>
-                    <span className="block max-w-[120px] text-[12px] leading-snug text-slate-600">{s.label}</span>
+                    <span className="block max-w-[120px] text-[15px] leading-snug text-slate-600">{s.label}</span>
                   </span>
                 </li>
               );

@@ -89,8 +89,8 @@ export default function LocalSeoOptimize() {
                   <Icon className="h-6 w-6 sm:h-8 sm:w-8 2xl:h-10 2xl:w-10" strokeWidth={1.7} />
                 </span>
               </span>
-              <h3 className={`${heading.className} mt-3 min-h-[2.6em] text-[13.5px] sm:mt-5 sm:text-[17px] font-semibold leading-snug text-[#0b1b33] 2xl:text-[19px]`}>{title}</h3>
-              <p className="text-small mt-2 text-slate-600 max-sm:!text-[12px]">{text}</p>
+              <h3 className={`${heading.className} mt-3 min-h-[2.6em] text-[16.5px] sm:mt-5 sm:text-[17px] font-semibold leading-snug text-[#0b1b33] 2xl:text-[19px]`}>{title}</h3>
+              <p className="text-small mt-2 text-slate-600 max-sm:!text-[15px]">{text}</p>
             </motion.div>
           ))}
         </div>
@@ -111,7 +111,7 @@ export default function LocalSeoOptimize() {
           {WINS.map(({ Icon, label }) => (
             <div key={label} className="group flex items-center gap-3 lg:border-l lg:border-slate-100 lg:px-6">
               <Icon className="h-7 w-7 shrink-0 text-[#0f766e] transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} />
-              <span className="text-[14px] leading-snug text-slate-700 2xl:text-[15px]">{label}</span>
+              <span className="text-[17px] leading-snug text-slate-700 2xl:text-[15px]">{label}</span>
             </div>
           ))}
         </motion.div>

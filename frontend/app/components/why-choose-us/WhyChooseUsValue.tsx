@@ -64,7 +64,7 @@ export default function WhyChooseUsValue() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 relative z-10">
-          <p className="text-[14px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
+          <p className="text-[17px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
             <span className="w-8 h-px bg-current opacity-50"></span>
             {rich($t("WhyChooseUsValue__t1", "WHAT YOU GET WITH PROMANAGE"))}<span className="w-8 h-px bg-current opacity-50"></span>
           </p>

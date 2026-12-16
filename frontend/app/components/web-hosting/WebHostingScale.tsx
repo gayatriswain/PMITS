@@ -101,7 +101,7 @@ export default function WebHostingScale() {
         <div className="relative mx-auto max-w-[1140px]">
           {/* header */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="text-center">
-            <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: TEAL }}>
+            <span className="inline-flex items-center gap-2 text-[15px] font-bold uppercase tracking-[0.14em]" style={{ color: TEAL }}>
               <span className="grid h-6 w-6 place-items-center rounded-md bg-[#e1f3ef]"><CmsIcon k="WebHostingScale__i9" icon={BarChart3} className="h-3.5 w-3.5" /></span>
               {html($t("WebHostingScale__t1", "Built to scale"))}
             </span>
@@ -119,7 +119,7 @@ export default function WebHostingScale() {
             transition={{ duration: 0.7, delay: 0.3 }}
           >
             <span className="grid h-10 w-10 place-items-center rounded-full bg-[#eef7f5]"><CmsIcon k="WebHostingScale__i10" icon={TrendingUp} className="h-5 w-5" style={{ color: TEAL }} /></span>
-            <p className="text-[12px] font-bold uppercase leading-snug tracking-wide" style={{ color: NAVY }}>{rich($t("WebHostingScale__t5m", "Your business <span class=\"text-[#0f766e]\">grows</span><br>Your hosting <span class=\"text-[#0f766e]\">keeps up</span>"))}</p>
+            <p className="text-[15px] font-bold uppercase leading-snug tracking-wide" style={{ color: NAVY }}>{rich($t("WebHostingScale__t5m", "Your business <span class=\"text-[#0f766e]\">grows</span><br>Your hosting <span class=\"text-[#0f766e]\">keeps up</span>"))}</p>
           </motion.div>
 
           {/* stages */}
@@ -215,7 +215,7 @@ export default function WebHostingScale() {
                 <li key={i} className="flex items-start gap-3 lg:px-4 lg:first:pl-0">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e8f5f2]"><Icon className="h-6 w-6" style={{ color: TEAL }} /></span>
                   <div>
-                    <h3 className="text-[14px] font-bold" style={{ color: TEAL }}>{f.title}</h3>
+                    <h3 className="text-[17px] font-bold" style={{ color: TEAL }}>{f.title}</h3>
                     <p className="text-caption mt-1 text-slate-600">{f.text}</p>
                   </div>
                 </li>
@@ -249,11 +249,11 @@ export default function WebHostingScale() {
                 </ul>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href={$t("WebHostingScale__t15", "/contact")} className="group inline-flex items-center gap-3 rounded-full bg-[#14907f] py-2 pl-6 pr-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#12a08c]">
+                <Link href={$t("WebHostingScale__t15", "/contact")} className="group inline-flex items-center gap-3 rounded-full bg-[#14907f] py-2 pl-6 pr-2 text-[17px] font-semibold text-white transition-colors hover:bg-[#12a08c]">
                   {$t("WebHostingScale__t16", "Get Started Now")}
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#0f766e] transition-transform group-hover:translate-x-0.5"><CmsIcon k="WebHostingScale__i14" icon={ArrowRight} className="h-4 w-4" /></span>
                 </Link>
-                <Link href={$t("WebHostingScale__t17", "/contact")} className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white/10">
+                <Link href={$t("WebHostingScale__t17", "/contact")} className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-[17px] font-semibold text-white transition-colors hover:bg-white/10">
                   {$t("WebHostingScale__t18", "View Plans")}
                 </Link>
               </div>

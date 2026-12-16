@@ -150,7 +150,7 @@ export default function LocalSeoContact() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-[#0f766e] transition-transform duration-300 group-hover:-translate-y-1 max-lg:mx-auto">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="mt-2 block text-[14px] font-semibold leading-snug text-[#0b1b33]">{label}</span>
+                  <span className="mt-2 block text-[17px] font-semibold leading-snug text-[#0b1b33]">{label}</span>
                 </motion.div>
               ))}
             </div>
@@ -163,8 +163,8 @@ export default function LocalSeoContact() {
             >
               <Image src={$t("LocalSeoContact__avatars", "/local-seo/avatars.webp")} alt={$t("LocalSeoContact__t15", "Local business owners")} width={135} height={45} className="h-8 w-auto sm:h-10" />
               <span>
-                <span className="block text-[13px] text-slate-600">{html($t("LocalSeoContact__t16", "500+ Local Businesses Trust Us"))}</span>
-                <span className="flex items-center gap-1.5 text-[13px] text-slate-700">
+                <span className="block text-[16px] text-slate-600">{html($t("LocalSeoContact__t16", "500+ Local Businesses Trust Us"))}</span>
+                <span className="flex items-center gap-1.5 text-[16px] text-slate-700">
                   <Stars className="h-3.5 w-3.5" /> <b>{html($t("LocalSeoContact__t17", "4.9"))}</b> {html($t("LocalSeoContact__t18", "(120+ Reviews)"))}</span>
               </span>
             </motion.div>
@@ -186,7 +186,7 @@ export default function LocalSeoContact() {
             ].map(({ Icon, a, b, pos }, i) => (
               <div key={a} className={`ai-float absolute ${pos} flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 shadow-[0_14px_30px_-18px_rgba(15,40,80,.5)]`} style={{ animationDelay: `${i}s` }}>
                 <Icon className="h-4 w-4 text-[#0f766e]" />
-                <span className="text-[11px] leading-tight">
+                <span className="text-[14px] leading-tight">
                   <span className="block font-semibold text-[#0b1b33]">{a}</span>
                   <span className="block text-slate-500">{b}</span>
                 </span>
@@ -218,7 +218,7 @@ export default function LocalSeoContact() {
                   <I className="h-6 w-6 shrink-0 text-[#0f766e]" strokeWidth={1.8} />
                   <span>
                     <span className="block text-[15px] font-bold text-[#0b1b33]">{v}</span>
-                    <span className="block text-[11.5px] text-slate-500">{l}</span>
+                    <span className="block text-[14.5px] text-slate-500">{l}</span>
                   </span>
                 </div>
               ))}

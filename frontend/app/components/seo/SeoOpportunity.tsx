@@ -212,7 +212,7 @@ function SmallCard({
             {title}
           </h4>
           {active && (
-            <span className="text-[11px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded ml-auto">{html($t("SeoOpportunity__t2", "#1"))}</span>
+            <span className="text-[14px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded ml-auto">{html($t("SeoOpportunity__t2", "#1"))}</span>
           )}
         </div>
         <p className={`text-caption truncate mt-0.5 ${active ? 'text-teal-700' : 'text-slate-500'}`}>
@@ -267,7 +267,7 @@ export default function SeoOpportunity() {
         <div className="flex flex-col items-center mb-16">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-16 h-px bg-slate-200" />
-            <span className="text-[11px] lg:text-xs font-bold tracking-[0.15em] text-teal-800 uppercase">
+            <span className="text-[14px] lg:text-xs font-bold tracking-[0.15em] text-teal-800 uppercase">
               {html($t("SeoOpportunity__t3", "The opportunity you can't ignore"))}</span>
             <div className="w-16 h-px bg-slate-200" />
           </div>
@@ -330,7 +330,7 @@ export default function SeoOpportunity() {
 
               {/* Without SEO */}
               <div className="flex-1 basis-0 min-w-0 bg-white rounded-[24px] shadow-sm border border-slate-100 px-3 md:px-4 pb-6 md:pb-8 pt-10 relative opacity-90 z-10">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#a3b1c6] text-white text-[11px] font-bold px-5 py-1.5 rounded-full tracking-wider shadow-sm">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#a3b1c6] text-white text-[14px] font-bold px-5 py-1.5 rounded-full tracking-wider shadow-sm">
                   {html($t("SeoOpportunity__t10", "WITHOUT SEO"))}</div>
                 
                 <div className="flex flex-col mb-8">
@@ -341,7 +341,7 @@ export default function SeoOpportunity() {
                   <SmallCard rank={8} title={$t("SeoOpportunity__t15", "Your Business")} subtitle={$t("SeoOpportunity__t16", "www.yourbusiness.com")} isOwn rankColor="bg-[#64748b]" />
                 </div>
                 
-                <div className="flex items-center justify-center gap-2 text-[11px] md:text-xs text-slate-500 font-semibold pt-2">
+                <div className="flex items-center justify-center gap-2 text-[14px] md:text-xs text-slate-500 font-semibold pt-2">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
                     <polyline points="16 17 22 17 22 11" />
@@ -366,7 +366,7 @@ export default function SeoOpportunity() {
 
               {/* With SEO */}
               <div className="flex-1 basis-0 min-w-0 bg-white rounded-[24px] shadow-sm border border-slate-100 px-3 md:px-4 pb-6 md:pb-8 pt-10 relative z-10">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#0f5c56] text-white text-[11px] font-bold px-5 py-1.5 rounded-full tracking-wider shadow-sm">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#0f5c56] text-white text-[14px] font-bold px-5 py-1.5 rounded-full tracking-wider shadow-sm">
                   {html($t("SeoOpportunity__t18", "WITH PROMANAGE SEO"))}</div>
 
                 <div className="flex flex-col mb-8">
@@ -377,7 +377,7 @@ export default function SeoOpportunity() {
                   <SmallCard rank={3} title={$t("SeoOpportunity__t23", "Competitor B")} subtitle={$t("SeoOpportunity__t24", "www.competitorB.com")} rankColor="bg-[#8b9bd7]" />
                 </div>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] md:text-xs text-[#0f5c56] font-bold pt-2">
+                <div className="flex items-center justify-center gap-2 text-[14px] md:text-xs text-[#0f5c56] font-bold pt-2">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
                     <polyline points="16 7 22 7 22 13" />
@@ -402,7 +402,7 @@ export default function SeoOpportunity() {
                   <div className="w-[72px] h-[72px] rounded-full bg-[#f2fafa] flex items-center justify-center text-[#0f5c56] shadow-[inset_0_0_0_1px_rgba(20,184,166,0.15)]">
                     {step.icon}
                   </div>
-                  <span className="text-[13px] font-semibold text-[#132a43] text-center leading-tight mt-3">
+                  <span className="text-[16px] font-semibold text-[#132a43] text-center leading-tight mt-3">
                     {step.label}
                   </span>
                 </div>
@@ -448,7 +448,7 @@ export default function SeoOpportunity() {
                     <span className="text-[28px] lg:text-[32px] font-bold leading-none mb-1.5" style={{ color: DEEP_TEAL }}>
                       <Counter value={stat.value} suffix={stat.suffix} />
                     </span>
-                    <span className="text-[12px] lg:text-[13px] text-[#132a43] font-medium leading-snug">
+                    <span className="text-[15px] lg:text-[16px] text-[#132a43] font-medium leading-snug">
                       {stat.text}
                     </span>
                   </div>

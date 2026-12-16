@@ -58,7 +58,7 @@ export default function HireAspNetStories() {
           {/* left column: heading + project details */}
           <div className="relative z-10 lg:pb-16">
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
-              <motion.p variants={fadeUp} className="flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.22em]" style={{ color: NAVY }}>
+              <motion.p variants={fadeUp} className="flex items-center gap-3 text-[17px] font-bold uppercase tracking-[0.22em]" style={{ color: NAVY }}>
                 <i aria-hidden className="relative h-px w-7 bg-[#1a4fa8]"><b className="absolute -left-0.5 -top-[3px] h-[7px] w-[7px] rounded-full border-2 border-[#1a4fa8] bg-white" /></i>
                 {html($t("HireAspNetStories__t1", "Our ASP.NET success stories"))}
               </motion.p>
@@ -114,18 +114,18 @@ export default function HireAspNetStories() {
                   exit={{ opacity: 0, y: -18 }}
                   transition={{ duration: 0.45, ease: EASE }}
                 >
-                  <p className="text-[14px] font-bold uppercase tracking-[0.16em]" style={{ color: BLUE }}>{html($t("HireAspNetStories__t8", "Featured project"))}</p>
+                  <p className="text-[17px] font-bold uppercase tracking-[0.16em]" style={{ color: BLUE }}>{html($t("HireAspNetStories__t8", "Featured project"))}</p>
                   <i aria-hidden className="mt-2 block h-[2px] w-7 rounded-full" style={{ background: BLUE }} />
                   <h3 className="text-h4 font-heading mt-3 font-extrabold uppercase" style={{ color: NAVY }}>{p.name}</h3>
                   <p className="text-[length:calc(var(--fs-small)+3px)] leading-[1.5] mt-3 max-w-[330px] text-slate-600">{p.description}</p>
                   {p.technologies?.length > 0 && (
                     <>
-                      <p className="mt-5 border-t border-slate-200 pt-4 text-[13.5px] font-bold uppercase tracking-[0.14em]" style={{ color: BLUE }}>
+                      <p className="mt-5 border-t border-slate-200 pt-4 text-[16.5px] font-bold uppercase tracking-[0.14em]" style={{ color: BLUE }}>
                         {html($t("HireAspNetStories__t9", "Technologies used"))}
                       </p>
                       <ul className="mt-3 flex flex-wrap gap-6">
                         {p.technologies.map((t) => (
-                          <li key={t.name} className="flex flex-col items-center gap-1.5 text-[14px] font-medium text-slate-600">
+                          <li key={t.name} className="flex flex-col items-center gap-1.5 text-[17px] font-medium text-slate-600">
                             {t.logo ? <img src={t.logo} alt="" className="h-9 w-9 object-contain" /> : techLogo(t.name, "h-9 w-9")}
                             {t.name}
                           </li>

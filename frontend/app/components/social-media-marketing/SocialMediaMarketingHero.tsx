@@ -203,7 +203,7 @@ export default function SocialMediaMarketingHero() {
             initial={{ opacity: 0, x: -24, rotate: -6 }}
             animate={{ opacity: 1, x: 0, rotate: -6 }}
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-            className="hidden lg:block absolute left-0 xl:left-[2%] top-[106px] xl:top-[96px] lg:max-xl:scale-[0.84] lg:origin-left select-none z-20"
+            className="hidden xl:block absolute left-0 top-[106px] xl:top-[96px] lg:max-xl:scale-[0.84] lg:origin-left select-none z-20"
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-[#e8f6ea] border border-[#d2ecd6] px-4 py-2 shadow-[0_12px_28px_-12px_rgba(15,35,51,0.14)]">
               <div className="flex items-center gap-0.5">
@@ -211,10 +211,10 @@ export default function SocialMediaMarketingHero() {
                   <StarIcon key={i} />
                 ))}
               </div>
-              <span className="text-[12.5px] font-bold text-[#132a43]">
+              <span className="text-[15.5px] font-bold text-[#132a43]">
                 {html($t("SocialMediaMarketingHero__ratingValue", "4.9"))}
               </span>
-              <span className="text-[12px] text-slate-600 font-medium">
+              <span className="text-[15px] text-slate-600 font-medium">
                 {html($t("SocialMediaMarketingHero__ratingText", "from 120+ brands"))}
               </span>
             </div>
@@ -248,7 +248,7 @@ export default function SocialMediaMarketingHero() {
             initial={{ opacity: 0, x: 24, rotate: 5 }}
             animate={{ opacity: 1, x: 0, rotate: 5 }}
             transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
-            className="hidden lg:flex absolute right-0 xl:right-[2%] top-[112px] xl:top-[102px] lg:max-xl:scale-[0.86] lg:origin-right items-center gap-3 rounded-2xl bg-white border border-slate-100 px-4 py-2.5 shadow-[0_14px_34px_-12px_rgba(15,35,51,0.16)] select-none z-20"
+            className="hidden xl:flex absolute right-0 top-[112px] xl:top-[102px] lg:max-xl:scale-[0.86] lg:origin-right items-center gap-3 rounded-2xl bg-white border border-slate-100 px-4 py-2.5 shadow-[0_14px_34px_-12px_rgba(15,35,51,0.16)] select-none z-20"
           >
             <div className="flex items-center gap-1 text-[16px] leading-none" aria-hidden>
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-50">👍</span>
@@ -257,20 +257,20 @@ export default function SocialMediaMarketingHero() {
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-50">😮</span>
             </div>
             <div className="text-left leading-tight">
-              <p className="text-[13px] font-extrabold text-[#132a43]">
+              <p className="text-[16px] font-extrabold text-[#132a43]">
                 {html($t("SocialMediaMarketingHero__engValue", "+12.4K"))}
               </p>
-              <p className="text-[10.5px] font-medium text-slate-500">
+              <p className="text-[14px] font-medium text-slate-500">
                 {html($t("SocialMediaMarketingHero__engLabel", "Engagements"))}
               </p>
             </div>
           </motion.div>
 
           {/* Center headline stack — side padding clears both floating badges cleanly at all desktop widths */}
-          <motion.div variants={stagger} initial="hidden" animate="show" className="mx-auto w-full max-w-[680px] lg:max-w-none lg:px-[215px] xl:px-[255px]">
+          <motion.div variants={stagger} initial="hidden" animate="show" className="mx-auto w-full max-w-[680px] lg:max-w-none xl:px-[255px]">
             <motion.div variants={fadeUp} className="inline-flex items-center justify-center gap-3 mb-4">
               <span className="h-px w-8 bg-slate-400/70" aria-hidden />
-              <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-slate-600">
+              <span className="text-[14px] font-bold tracking-[0.18em] uppercase text-slate-600">
                 {html($t("SocialMediaMarketingHero__t1", "Social Media Marketing"))}
               </span>
               <span className="h-px w-8 bg-slate-400/70" aria-hidden />
@@ -278,7 +278,7 @@ export default function SocialMediaMarketingHero() {
 
             <motion.h1
               variants={fadeUp}
-              className="text-[clamp(30px,3.6vw,50px)] font-extrabold tracking-tight leading-[1.08]"
+              className="text-h1 font-extrabold tracking-tight"
               style={{ color: NAVY }}
             >
               <span className="relative inline-block">
@@ -318,7 +318,7 @@ export default function SocialMediaMarketingHero() {
             <motion.div variants={fadeUp} className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href={$t("SocialMediaMarketingHero__t8", "/contact")}
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_14px_28px_-10px_rgba(11,79,65,0.58)] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-[16.5px] font-semibold text-white shadow-[0_14px_28px_-10px_rgba(11,79,65,0.58)] transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: DEEP_GREEN }}
               >
                 <span>{$t("SocialMediaMarketingHero__t9", "Book a Free Strategy Call")}</span>
@@ -340,7 +340,7 @@ export default function SocialMediaMarketingHero() {
 
               <Link
                 href={$t("SocialMediaMarketingHero__t10", "/portfolio")}
-                className="inline-flex items-center gap-2.5 rounded-full bg-white border border-slate-200 px-6 py-3 text-[13.5px] font-semibold shadow-[0_6px_18px_-8px_rgba(15,35,51,0.12)] transition-colors hover:border-slate-300"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white border border-slate-200 px-6 py-3 text-[16.5px] font-semibold shadow-[0_6px_18px_-8px_rgba(15,35,51,0.12)] transition-colors hover:border-slate-300"
                 style={{ color: NAVY }}
               >
                 <PlayTriangle size={9} />
@@ -349,12 +349,12 @@ export default function SocialMediaMarketingHero() {
             </motion.div>
 
             {/* Compact proof badges on mobile/tablet */}
-            <motion.div variants={fadeUp} className="mt-5 flex lg:hidden flex-wrap items-center justify-center gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f6ea] border border-[#d2ecd6] px-3.5 py-1.5 text-[11.5px] font-semibold text-[#132a43]">
+            <motion.div variants={fadeUp} className="mt-5 flex xl:hidden flex-wrap items-center justify-center gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f6ea] border border-[#d2ecd6] px-3.5 py-1.5 text-[14.5px] font-semibold text-[#132a43]">
                 <StarIcon />
                 <span>{$t("SocialMediaMarketingHero__ratingValue", "4.9")} {$t("SocialMediaMarketingHero__ratingText", "from 120+ brands")}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#132a43] shadow-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-[14.5px] font-semibold text-[#132a43] shadow-sm">
                 <span>👍 ❤️</span>
                 <span>{$t("SocialMediaMarketingHero__engValue", "+12.4K")} {$t("SocialMediaMarketingHero__engLabel", "Engagements")}</span>
               </span>
@@ -408,7 +408,7 @@ export default function SocialMediaMarketingHero() {
                   )}
 
                   {/* Top-left play view count badge */}
-                  <div className="absolute left-2.5 top-2.5 sm:left-3 sm:top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-[#132a43] shadow-sm">
+                  <div className="absolute left-2.5 top-2.5 sm:left-3 sm:top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[14px] sm:text-[14px] font-bold text-[#132a43] shadow-sm">
                     <PlayTriangle size={7} />
                     <span>{card.views}</span>
                   </div>
@@ -469,8 +469,8 @@ export default function SocialMediaMarketingHero() {
                   <PillarIcon type={p.icon} />
                 </span>
                 <div className="min-w-0 leading-tight">
-                  <p className="text-[12.5px] font-extrabold text-[#132a43]">{p.title}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5 lg:whitespace-nowrap">{p.subtitle}</p>
+                  <p className="text-[15.5px] font-extrabold text-[#132a43]">{p.title}</p>
+                  <p className="text-[14px] text-slate-500 mt-0.5 lg:whitespace-nowrap">{p.subtitle}</p>
                 </div>
               </div>
             ))}

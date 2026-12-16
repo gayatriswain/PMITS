@@ -173,7 +173,7 @@ export const SERVICE_LINKS = SERVICE_GROUPS.flatMap((g) => g.items.map(({ label,
 /* ------------------------------------------------------------------ */
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="ml-1.5 inline-flex items-center rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 px-1.5 py-[1px] align-middle text-[9px] font-bold uppercase leading-4 tracking-wide text-white">
+    <span className="ml-1.5 inline-flex items-center rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 px-1.5 py-[1px] align-middle text-[14px] font-bold uppercase leading-4 tracking-wide text-white">
       {children}
     </span>
   );
@@ -211,7 +211,7 @@ export function ServicesMegaPanel({ pathname, onNavigate, groups = SERVICE_GROUP
               <div className="mb-1.5 px-2">
                 <div className="flex items-center gap-2">
                   <span className={`h-1.5 w-1.5 rounded-full ${t.dot}`} />
-                  <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-800">{g.title}</h3>
+                  <h3 className="text-[14px] font-bold uppercase tracking-[0.16em] text-zinc-800">{g.title}</h3>
                 </div>
                 <div className={`mt-1.5 h-px w-full bg-gradient-to-r ${t.line} to-transparent`} />
               </div>
@@ -230,11 +230,11 @@ export function ServicesMegaPanel({ pathname, onNavigate, groups = SERVICE_GROUP
                       >
                         <ItemTile icon={it.icon} tone={g.tone} />
                         <span className="min-w-0 flex-1">
-                          <span className={`block text-[14.5px] font-semibold leading-snug transition-colors ${active ? t.text : "text-zinc-800 group-hover:text-teal-700"}`}>
+                          <span className={`block text-[15px] font-semibold leading-snug transition-colors ${active ? t.text : "text-zinc-800 group-hover:text-teal-700"}`}>
                             {it.label}
                             {it.badge && <Badge>{it.badge}</Badge>}
                           </span>
-                          <span className="mt-0.5 block text-[12px] leading-snug text-zinc-500">{it.desc}</span>
+                          <span className="mt-0.5 block text-[14px] leading-snug text-zinc-500">{it.desc}</span>
                         </span>
                         <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 -translate-x-1 text-teal-600 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                       </Link>
@@ -267,7 +267,7 @@ export function ServicesMegaPanel({ pathname, onNavigate, groups = SERVICE_GROUP
             </div>
           </div>
 
-          <div className="hidden items-center gap-5 text-[12px] text-white/80 xl:flex">
+          <div className="hidden items-center gap-5 text-[15px] text-white/80 xl:flex">
             <span className="flex items-center gap-1.5">
               <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" /> 4.9/5 rating
             </span>
@@ -279,7 +279,7 @@ export function ServicesMegaPanel({ pathname, onNavigate, groups = SERVICE_GROUP
             <Link
               href="/contact"
               onClick={onNavigate}
-              className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#0b3b35] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[16px] font-semibold text-[#0b3b35] transition-transform hover:-translate-y-0.5"
             >
               Talk to an Expert
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -287,7 +287,7 @@ export function ServicesMegaPanel({ pathname, onNavigate, groups = SERVICE_GROUP
             <Link
               href="/contact"
               onClick={onNavigate}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-[16px] font-semibold text-white transition-colors hover:bg-white/10"
             >
               Get Free Quote
             </Link>
@@ -310,7 +310,7 @@ export function ServicesMobileList({ pathname, onNavigate, groups = SERVICE_GROU
           <div key={g.title}>
             <div className="mb-2 flex items-center gap-2 px-1">
               <span className={`h-1.5 w-1.5 rounded-full ${t.dot}`} />
-              <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-800">{g.title}</h3>
+              <h3 className="text-[14px] font-bold uppercase tracking-[0.16em] text-zinc-800">{g.title}</h3>
               <span className={`h-px flex-1 bg-gradient-to-r ${t.line} to-transparent`} />
             </div>
             <ul className="grid gap-1 sm:grid-cols-2">
@@ -325,11 +325,11 @@ export function ServicesMobileList({ pathname, onNavigate, groups = SERVICE_GROU
                     >
                       <ItemTile icon={it.icon} tone={g.tone} size="sm" />
                       <span className="min-w-0 flex-1">
-                        <span className={`block text-[13.5px] font-semibold leading-snug ${active ? t.text : "text-zinc-800"}`}>
+                        <span className={`block text-[14.5px] font-semibold leading-snug ${active ? t.text : "text-zinc-800"}`}>
                           {it.label}
                           {it.badge && <Badge>{it.badge}</Badge>}
                         </span>
-                        <span className="block truncate text-[11.5px] text-zinc-500">{it.desc}</span>
+                        <span className="block truncate text-[14px] text-zinc-500">{it.desc}</span>
                       </span>
                     </Link>
                   </li>
@@ -346,8 +346,8 @@ export function ServicesMobileList({ pathname, onNavigate, groups = SERVICE_GROU
         className="flex items-center justify-between gap-3 rounded-2xl bg-[linear-gradient(110deg,#0b3b35,#12766f)] px-4 py-3 text-white"
       >
         <span>
-          <span className="block text-[13.5px] font-semibold">Not sure which service fits?</span>
-          <span className="block text-[11.5px] text-white/70">Free 30-minute consultation</span>
+          <span className="block text-[16.5px] font-semibold">Not sure which service fits?</span>
+          <span className="block text-[14.5px] text-white/70">Free 30-minute consultation</span>
         </span>
         <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#0b3b35]">
           <ArrowRight className="h-4 w-4" />

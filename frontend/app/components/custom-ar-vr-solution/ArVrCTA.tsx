@@ -268,7 +268,7 @@ export default function ArVrCTA() {
             <motion.span
               variants={fadeUp}
               custom={0}
-              className="block text-[11px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
+              className="block text-[14px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
             >
               {html($t("ArVrCTA__t7", "Ready to make an impact?"))}</motion.span>
 
@@ -301,7 +301,7 @@ export default function ArVrCTA() {
                     {f.icon}
                   </span>
                   <div>
-                    <h3 className="text-[13.5px] font-bold leading-tight text-[#0f1535]">{f.title}</h3>
+                    <h3 className="text-[16.5px] font-bold leading-tight text-[#0f1535]">{f.title}</h3>
                     <p className="text-caption mt-1 text-slate-500">{f.text}</p>
                   </div>
                 </motion.div>

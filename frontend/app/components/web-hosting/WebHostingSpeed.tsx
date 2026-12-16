@@ -143,7 +143,7 @@ export default function WebHostingSpeed() {
             transition={{ duration: 0.6 }}
             className="flex flex-col justify-center"
           >
-            <div className="inline-flex items-center gap-1 text-[#0f766e] text-[12px] font-bold tracking-wider uppercase mb-4">
+            <div className="inline-flex items-center gap-1 text-[#0f766e] text-[15px] font-bold tracking-wider uppercase mb-4">
               {html($t("WebHostingSpeed__t1", "Built For Speed "))}<CmsIcon k="WebHostingSpeed__i1" icon={Zap} size={14} className="fill-[#0f766e]" />
             </div>
             
@@ -168,7 +168,7 @@ export default function WebHostingSpeed() {
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-3">
                   <CmsIcon k="WebHostingSpeed__i3" icon={CheckCircle2} size={18} className="text-[#0f766e] shrink-0" />
-                  <span className="text-[14px] text-slate-700 font-medium">{item}</span>
+                  <span className="text-[17px] text-slate-700 font-medium">{item}</span>
                 </li>
               ))}
             </ul>
@@ -190,7 +190,7 @@ export default function WebHostingSpeed() {
                   <div className="w-14 h-14 rounded-full bg-[#f8fdfc] flex items-center justify-center border border-[#e2f8f5]">
                     <CmsIcon k="WebHostingSpeed__i4" icon={MonitorSmartphone} size={24} className="text-[#0f766e] stroke-[1.5]" />
                   </div>
-                  <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t11", "Request"))}</span>
+                  <span className="text-[16px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t11", "Request"))}</span>
                 </div>
                 <CmsIcon k="WebHostingSpeed__i5" icon={ArrowRight} size={18} className="text-[#a7f3d0]" />
                 
@@ -198,7 +198,7 @@ export default function WebHostingSpeed() {
                   <div className="w-14 h-14 rounded-full bg-[#f8fdfc] flex items-center justify-center border border-[#e2f8f5]">
                     <CmsIcon k="WebHostingSpeed__i6" icon={Server} size={24} className="text-[#0f766e] stroke-[1.5]" />
                   </div>
-                  <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t12", "Server"))}</span>
+                  <span className="text-[16px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t12", "Server"))}</span>
                 </div>
                 <CmsIcon k="WebHostingSpeed__i7" icon={ArrowRight} size={18} className="text-[#a7f3d0]" />
                 
@@ -206,7 +206,7 @@ export default function WebHostingSpeed() {
                   <div className="w-14 h-14 rounded-full bg-[#f8fdfc] flex items-center justify-center border border-[#e2f8f5]">
                     <CmsIcon k="WebHostingSpeed__i8" icon={FileText} size={24} className="text-[#0f766e] stroke-[1.5]" />
                   </div>
-                  <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t13", "Content"))}</span>
+                  <span className="text-[16px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t13", "Content"))}</span>
                 </div>
                 <CmsIcon k="WebHostingSpeed__i9" icon={ArrowRight} size={18} className="text-[#a7f3d0]" />
                 
@@ -214,7 +214,7 @@ export default function WebHostingSpeed() {
                   <div className="w-14 h-14 rounded-full bg-[#10b981] flex items-center justify-center shadow-[0_4px_15px_rgba(16,185,129,0.3)]">
                     <CmsIcon k="WebHostingSpeed__i10" icon={CheckCircle2} size={28} className="text-white" />
                   </div>
-                  <span className="text-[13px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t14", "Page Ready"))}</span>
+                  <span className="text-[16px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t14", "Page Ready"))}</span>
                 </div>
               </div>
             </motion.div>
@@ -259,7 +259,7 @@ export default function WebHostingSpeed() {
                   <div className="mt-2 w-2 h-4 bg-[#047857] rounded-l-[3px] -mr-1"></div>
                   
                   {/* Main badge */}
-                  <div className="bg-[#10b981] text-white text-[10px] font-black px-4 py-1 rounded-[4px] uppercase tracking-wider relative z-10">
+                  <div className="bg-[#10b981] text-white text-[14px] font-black px-4 py-1 rounded-[4px] uppercase tracking-wider relative z-10">
                     {html($t("WebHostingSpeed__t15", "Up To"))}</div>
                   
                   {/* Right tail */}
@@ -273,10 +273,10 @@ export default function WebHostingSpeed() {
               <div className="grid grid-cols-2 gap-4 sm:gap-12 md:gap-20 sm:h-full relative z-10 sm:px-2 md:px-4">
                 {/* Left Side (Red) */}
                 <div className="flex flex-col justify-between sm:pr-8 md:pr-12 pb-2 border-b border-transparent">
-                  <span className="text-[13px] text-slate-500 font-medium max-sm:min-h-[40px]">{html($t("WebHostingSpeed__t18", "Without Optimization"))}</span>
+                  <span className="text-[16px] text-slate-500 font-medium max-sm:min-h-[40px]">{html($t("WebHostingSpeed__t18", "Without Optimization"))}</span>
                   <div className="mt-5">
                     <div className="text-[36px] font-black text-[#0f2923] leading-none">{html($t("WebHostingSpeed__t19", "5.6"))}<span className="text-[20px] ml-1">s</span></div>
-                    <span className="text-[12px] text-slate-500 font-medium mt-1 block">{html($t("WebHostingSpeed__t20", "Average Load Time"))}</span>
+                    <span className="text-[15px] text-slate-500 font-medium mt-1 block">{html($t("WebHostingSpeed__t20", "Average Load Time"))}</span>
                   </div>
                   {/* Recharts Red Chart */}
                   <div className="h-14 mt-6 -ml-2 -mb-2 opacity-90">
@@ -309,10 +309,10 @@ export default function WebHostingSpeed() {
 
                 {/* Right Side (Green) */}
                 <div className="flex flex-col justify-between sm:pl-8 md:pl-12 pb-2 border-b border-transparent text-right">
-                  <span className="text-[13px] font-bold text-[#0f766e] max-sm:min-h-[40px]">{html($t("WebHostingSpeed__t21", "With ProManage Hosting"))}</span>
+                  <span className="text-[16px] font-bold text-[#0f766e] max-sm:min-h-[40px]">{html($t("WebHostingSpeed__t21", "With ProManage Hosting"))}</span>
                   <div className="mt-5">
                     <div className="text-[36px] font-black text-[#0f766e] leading-none">{html($t("WebHostingSpeed__t22", "1.8"))}<span className="text-[20px] ml-1">s</span></div>
-                    <span className="text-[12px] text-slate-500 font-medium mt-1 block">{html($t("WebHostingSpeed__t23", "Average Load Time"))}</span>
+                    <span className="text-[15px] text-slate-500 font-medium mt-1 block">{html($t("WebHostingSpeed__t23", "Average Load Time"))}</span>
                   </div>
                   {/* Recharts Green Chart */}
                   <div className="h-14 mt-6 -mr-2 -mb-2 opacity-90">
@@ -527,8 +527,8 @@ export default function WebHostingSpeed() {
                       
                       {/* Stats */}
                       <div className="flex flex-col justify-center">
-                        <div className="text-[7px] font-black text-[#64748b] uppercase tracking-wider">{html($t("WebHostingSpeed__t28", "Your Site Speed"))}</div>
-                        <div className="text-[10px] font-bold text-[#10b981] leading-tight">{html($t("WebHostingSpeed__t29", "Good"))}</div>
+                        <div className="text-[14px] font-black text-[#64748b] uppercase tracking-wider">{html($t("WebHostingSpeed__t28", "Your Site Speed"))}</div>
+                        <div className="text-[14px] font-bold text-[#10b981] leading-tight">{html($t("WebHostingSpeed__t29", "Good"))}</div>
                         <div className="text-[24px] font-black text-[#0f2923] leading-none tracking-tight">1.8s</div>
                       </div>
                     </div>
@@ -590,10 +590,10 @@ export default function WebHostingSpeed() {
                     value={url}
                     onChange={(e) => { setUrl(e.target.value); if (inputError) setInputError(""); }}
                     placeholder={$t("WebHostingSpeed__t33", "Enter your website URL (e.g., yoursite.com)")} 
-                    className="w-full min-w-0 h-12 pl-3 pr-2 sm:pr-4 bg-transparent border-none focus:outline-none text-[14px] text-slate-700 placeholder-slate-400"
+                    className="w-full min-w-0 h-12 pl-3 pr-2 sm:pr-4 bg-transparent border-none focus:outline-none text-[17px] text-slate-700 placeholder-slate-400"
                   />
                 </div>
-                <button type="submit" disabled={busy} className="h-12 px-6 sm:px-8 bg-[#0f766e] hover:bg-[#0d645e] disabled:opacity-80 disabled:cursor-wait transition-colors text-white text-[14px] font-bold rounded-full flex items-center justify-center gap-2 shrink-0">
+                <button type="submit" disabled={busy} className="h-12 px-6 sm:px-8 bg-[#0f766e] hover:bg-[#0d645e] disabled:opacity-80 disabled:cursor-wait transition-colors text-white text-[17px] font-bold rounded-full flex items-center justify-center gap-2 shrink-0">
                   {busy ? (
                     <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Checking…</>
                   ) : (
@@ -601,21 +601,21 @@ export default function WebHostingSpeed() {
                   )}
                 </button>
               </form>
-              {inputError && <p role="alert" className="mb-6 pl-5 text-[13px] font-medium text-rose-600">{inputError}</p>}
+              {inputError && <p role="alert" className="mb-6 pl-5 text-[16px] font-medium text-rose-600">{inputError}</p>}
 
               {/* Feature Pills */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-4">
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
                   <CmsIcon k="WebHostingSpeed__i14" icon={Zap} size={14} className="text-[#0f766e] fill-[#0f766e]" />
-                  <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t35", "Instant Results"))}</span>
+                  <span className="text-[15px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t35", "Instant Results"))}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
                   <CmsIcon k="WebHostingSpeed__i15" icon={Activity} size={14} className="text-[#0f766e]" />
-                  <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t36", "Performance Score"))}</span>
+                  <span className="text-[15px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t36", "Performance Score"))}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-[#e2f8f5] px-3 py-1.5 rounded-full">
                   <CmsIcon k="WebHostingSpeed__i16" icon={Lightbulb} size={14} className="text-[#0f766e] fill-[#0f766e]" />
-                  <span className="text-[12px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t37", "Actionable Insights"))}</span>
+                  <span className="text-[15px] font-bold text-[#0f2923]">{html($t("WebHostingSpeed__t37", "Actionable Insights"))}</span>
                 </div>
               </div>
             </div>

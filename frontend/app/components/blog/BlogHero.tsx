@@ -25,11 +25,11 @@ function HeroVisual() {
     return () => ro.disconnect();
   }, []);
 
-  const badge = <span className="inline-block rounded-full bg-[#0f766e] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">{html($t("BlogHero__t14", "Featured Insight"))}</span>;
+  const badge = <span className="inline-block shrink-0 whitespace-nowrap rounded-full bg-[#0f766e] px-3 py-1.5 text-[12px] font-bold uppercase tracking-wider text-white shadow-sm">{html($t("BlogHero__t14", "Featured Insight"))}</span>;
   const title = rich($t("BlogHero__t15m", "How AI Search<br>Is Changing<br>SEO in 2026"));
   const text = rich($t("BlogHero__t18", "AI search, evolving SERPs, and changing user behavior are reshaping how businesses get discovered online."));
   const link = (
-    <Link href={$t("BlogHero__u1", "#all-articles")} className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0f766e] transition-all hover:gap-2.5">
+    <Link href={$t("BlogHero__u1", "#all-articles")} className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0f766e] transition-all hover:gap-2.5">
       {$t("BlogHero__t19", "Read Insight ")}<CmsIcon k="BlogHero__i7" icon={ArrowRight} size={14} />
     </Link>
   );
@@ -43,9 +43,9 @@ function HeroVisual() {
         className="h-full w-full object-contain mix-blend-multiply"
         onError={(e) => { e.currentTarget.src = "/blog-vector.webp"; }}
       />
-      <motion.span animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity }} className={`${tag} right-0 top-0 px-1.5 py-0.5 text-[8px] sm:px-2 sm:py-1 sm:text-[9px]`}>{html($t("BlogHero__t20", "AI Overviews"))}</motion.span>
-      <motion.span animate={{ y: [0, -4, 0] }} transition={{ duration: 3.5, repeat: Infinity }} className={`${tag} left-0 top-[32%] px-1.5 py-0.5 text-[8px] sm:px-2 sm:py-1 sm:text-[9px]`}>{html($t("BlogHero__t22", "Search"))}</motion.span>
-      <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 4, repeat: Infinity }} className={`${tag} bottom-[8%] left-[2%] px-1.5 py-0.5 text-[8px] sm:px-2 sm:py-1 sm:text-[9px]`}>{html($t("BlogHero__t21", "Intent"))}</motion.span>
+      <motion.span animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity }} className={`${tag} right-0 top-0 px-1.5 py-0.5 text-[12px] sm:px-2 sm:py-1 sm:text-[12px]`}>{html($t("BlogHero__t20", "AI Overviews"))}</motion.span>
+      <motion.span animate={{ y: [0, -4, 0] }} transition={{ duration: 3.5, repeat: Infinity }} className={`${tag} left-0 top-[32%] px-1.5 py-0.5 text-[12px] sm:px-2 sm:py-1 sm:text-[12px]`}>{html($t("BlogHero__t22", "Search"))}</motion.span>
+      <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 4, repeat: Infinity }} className={`${tag} bottom-[8%] left-[2%] px-1.5 py-0.5 text-[12px] sm:px-2 sm:py-1 sm:text-[12px]`}>{html($t("BlogHero__t21", "Intent"))}</motion.span>
     </>
   );
 
@@ -81,9 +81,9 @@ function HeroVisual() {
               <div className="relative h-full w-full rounded-3xl border border-slate-100 bg-white shadow-[0_24px_60px_rgba(15,40,60,0.14)]">
                 <div className="relative z-10 flex h-full w-[208px] flex-col items-start justify-center pl-8">
                   {badge}
-                  <h3 className="mt-5 text-[25px] font-bold leading-[1.18] tracking-[-0.01em] text-[#0f2923]">{title}</h3>
-                  <p className="mt-4 text-[12px] leading-[1.7] text-slate-500">{text}</p>
-                  <div className="mt-5">{link}</div>
+                  <h3 className="mt-4 text-[24px] font-bold leading-[1.18] tracking-[-0.01em] text-[#0f2923]">{title}</h3>
+                  <p className="mt-3 text-[13px] leading-[1.6] text-slate-500">{text}</p>
+                  <div className="mt-4">{link}</div>
                 </div>
                 <div className="absolute right-3 top-[66px] h-[222px] w-[206px]">{orb}</div>
               </div>
@@ -97,7 +97,7 @@ function HeroVisual() {
               className={`absolute z-20 flex h-[80px] flex-col items-center justify-center gap-2 rounded-2xl border border-slate-50 bg-white shadow-[0_15px_40px_rgba(15,40,60,0.12)] ${w.pos}`}
             >
               {w.icon}
-              <span className="text-[11px] font-bold text-[#0f2923]">{w.label}</span>
+              <span className="text-[14px] font-bold text-[#0f2923]">{w.label}</span>
             </motion.div>
           ))}
 
@@ -123,7 +123,7 @@ function HeroVisual() {
               </div>
               <div className="relative h-[128px] w-[118px] shrink-0">{orb}</div>
             </div>
-            <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{text}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-500">{text}</p>
             <div className="mt-3">{link}</div>
           </div>
         </div>
@@ -131,7 +131,7 @@ function HeroVisual() {
           {widgets.map((w) => (
             <div key={w.pos} className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-100 bg-white px-1 py-3 text-center shadow-[0_8px_20px_rgba(15,40,60,0.07)]">
               {w.icon}
-              <span className="text-[9.5px] font-bold leading-tight text-[#0f2923]">{w.label}</span>
+              <span className="text-[14px] font-bold leading-tight text-[#0f2923]">{w.label}</span>
             </div>
           ))}
         </div>
@@ -168,7 +168,7 @@ export default function BlogHero() {
               className="flex items-center gap-2 mb-6"
             >
               <span className="w-6 h-[2px] bg-[#14b8a6]"></span>
-              <span className="text-[#0f766e] text-[11px] font-bold tracking-[0.15em] uppercase flex items-center gap-1.5">
+              <span className="text-[#0f766e] text-[14px] font-bold tracking-[0.15em] uppercase flex items-center gap-1.5">
                 {html($t("BlogHero__t1", "Promanage Insights "))}<CmsIcon k="BlogHero__i1" icon={Sparkles} size={12} className="text-[#14b8a6]" />
               </span>
             </motion.div>
@@ -200,7 +200,7 @@ export default function BlogHero() {
             >
               <div className="flex items-center gap-2 mb-4">
                 <CmsIcon k="BlogHero__i3" icon={Sparkles} size={14} className="text-[#14b8a6]" />
-                <span className="text-[11px] font-bold text-[#0f766e] uppercase tracking-wider">{html($t("BlogHero__t7", "Latest from the blog"))}</span>
+                <span className="text-[14px] font-bold text-[#0f766e] uppercase tracking-wider">{html($t("BlogHero__t7", "Latest from the blog"))}</span>
               </div>
               
               <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-6 xl:gap-10">
@@ -210,7 +210,7 @@ export default function BlogHero() {
                   </div>
                   <div>
                     <div className="font-bold text-[#0f2923] text-[15px]">{html($t("BlogHero__t8", "250+"))}</div>
-                    <div className="text-[11px] font-medium text-slate-500">{html($t("BlogHero__t9", "In-depth Articles"))}</div>
+                    <div className="text-[14px] font-medium text-slate-500">{html($t("BlogHero__t9", "In-depth Articles"))}</div>
                   </div>
                 </div>
                 
@@ -220,7 +220,7 @@ export default function BlogHero() {
                   </div>
                   <div>
                     <div className="font-bold text-[#0f2923] text-[15px]">{html($t("BlogHero__t10", "15K+"))}</div>
-                    <div className="text-[11px] font-medium text-slate-500">{html($t("BlogHero__t11", "Readers Monthly"))}</div>
+                    <div className="text-[14px] font-medium text-slate-500">{html($t("BlogHero__t11", "Readers Monthly"))}</div>
                   </div>
                 </div>
                 
@@ -230,7 +230,7 @@ export default function BlogHero() {
                   </div>
                   <div>
                     <div className="font-bold text-[#0f2923] text-[15px]">{html($t("BlogHero__t12", "Updated"))}</div>
-                    <div className="text-[11px] font-medium text-slate-500">{html($t("BlogHero__t13", "Every Week"))}</div>
+                    <div className="text-[14px] font-medium text-slate-500">{html($t("BlogHero__t13", "Every Week"))}</div>
                   </div>
                 </div>
               </div>
@@ -280,28 +280,28 @@ export default function BlogHero() {
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
                   <CmsIcon k="BlogHero__i12" icon={Target} size={22} className="text-[#14b8a6]" strokeWidth={1.5} />
                 </div>
-                <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t36m", "Practical<br>Strategies"))}</span>
+                <span className="text-[14px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t36m", "Practical<br>Strategies"))}</span>
               </div>
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative md:border-l md:border-slate-200">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
                   <CmsIcon k="BlogHero__i13" icon={BarChart3} size={22} className="text-[#0f766e]" strokeWidth={1.5} />
                 </div>
-                <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t38m", "Data-Backed<br>Insights"))}</span>
+                <span className="text-[14px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t38m", "Data-Backed<br>Insights"))}</span>
               </div>
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative md:border-l md:border-slate-200">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
                   <CmsIcon k="BlogHero__i14" icon={Lightbulb} size={22} className="text-[#0f766e]" strokeWidth={1.5} />
                 </div>
-                <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t40m", "Easy to<br>Implement"))}</span>
+                <span className="text-[14px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t40m", "Easy to<br>Implement"))}</span>
               </div>
               
               <div className="flex flex-col items-center justify-center text-center gap-3 w-1/2 md:w-1/4 relative md:border-l md:border-slate-200">
                 <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center">
                   <CmsIcon k="BlogHero__i15" icon={ShieldCheck} size={22} className="text-[#14b8a6]" strokeWidth={1.5} />
                 </div>
-                <span className="text-[9px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t42m", "For Real<br>Businesses"))}</span>
+                <span className="text-[14px] font-bold text-[#0f2923] leading-tight uppercase tracking-wider">{rich($t("BlogHero__t42m", "For Real<br>Businesses"))}</span>
               </div>
               
             </div>

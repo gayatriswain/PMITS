@@ -97,7 +97,7 @@ export default function AgenticAiCTA() {
             transition={{ duration: 0.6 }}
             className="w-full"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sky-200/80 px-3.5 py-1.5 text-[10px] font-bold tracking-[0.12em] text-[#1b6fa8] uppercase shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sky-200/80 px-3.5 py-1.5 text-[14px] font-bold tracking-[0.12em] text-[#1b6fa8] uppercase shadow-sm">
               <Sparkle className="w-3.5 h-3.5" />
               {html($t("AgenticAiCTA__t1", "Your advantage. Our intelligence."))}</span>
             <h2 className="text-h2 mt-6 font-black tracking-tight text-[#0b1f4a]">{rich($t("AgenticAiCTA__t2m", "Ready to<br>Lead with <span class=\"text-[#1b8fd6]\">AI?</span>"))}</h2>
@@ -114,8 +114,8 @@ export default function AgenticAiCTA() {
                     <Icon d={p.icon} className="w-[19px] h-[19px]" />
                   </span>
                   <div>
-                    <div className="text-[14px] font-bold text-[#0b1f4a]">{p.title}</div>
-                    <div className="text-[12px] text-slate-500">{p.desc}</div>
+                    <div className="text-[17px] font-bold text-[#0b1f4a]">{p.title}</div>
+                    <div className="text-[15px] text-slate-500">{p.desc}</div>
                   </div>
                 </div>
               ))}
@@ -191,7 +191,7 @@ export default function AgenticAiCTA() {
                     name="email"
                     required
                     placeholder={$t("AgenticAiCTA__t12", "Work Email*")}
-                    className="w-full bg-transparent text-[13px] text-[#0b1f4a] placeholder:text-slate-400 outline-none"
+                    className="w-full bg-transparent text-[16px] text-[#0b1f4a] placeholder:text-slate-400 outline-none"
                   />
                 </label>
                 <label className="flex items-start gap-2.5 h-[92px] rounded-xl border border-slate-200/90 bg-white px-3.5 py-3 text-slate-400 focus-within:border-[#1b8fd6] focus-within:ring-2 focus-within:ring-sky-100 transition-all">
@@ -199,14 +199,14 @@ export default function AgenticAiCTA() {
                   <textarea
                     name="message"
                     placeholder={$t("AgenticAiCTA__t13", "What's your biggest challenge right now?")}
-                    className="w-full h-full resize-none bg-transparent text-[13px] text-[#0b1f4a] placeholder:text-slate-400 outline-none"
+                    className="w-full h-full resize-none bg-transparent text-[16px] text-[#0b1f4a] placeholder:text-slate-400 outline-none"
                   />
                 </label>
                 {error && <p role="alert" className="text-caption text-rose-600">{error}</p>}
                 <button
                   type="submit"
                   disabled={sending}
-                  className="disabled:opacity-70 group w-full h-12 rounded-full bg-[linear-gradient(90deg,#2563eb_0%,#1b8fd6_50%,#0ea5e9_100%)] text-white text-[13.5px] font-bold flex items-center justify-center gap-2 shadow-[0_12px_24px_-8px_rgba(37,99,235,0.6)] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+                  className="disabled:opacity-70 group w-full h-12 rounded-full bg-[linear-gradient(90deg,#2563eb_0%,#1b8fd6_50%,#0ea5e9_100%)] text-white text-[16.5px] font-bold flex items-center justify-center gap-2 shadow-[0_12px_24px_-8px_rgba(37,99,235,0.6)] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
                 >
                   {sending ? $t("AgenticAiCTA__t14", "Sending...") : $t("AgenticAiCTA__t15", "Get Expert Insights")}
                   <Icon d={D.arrow} className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -214,7 +214,7 @@ export default function AgenticAiCTA() {
               </form>
             )}
 
-            <div className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-500">
+            <div className="mt-4 flex items-center gap-1.5 text-[14px] text-slate-500">
               <Icon d={D.lock} className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               {html($t("AgenticAiCTA__t16", "Your information is safe with us. No spam. Ever."))}</div>
           </motion.div>
@@ -234,7 +234,7 @@ export default function AgenticAiCTA() {
               </span>
               <div>
                 <div className="text-[22px] font-black leading-none" style={{ color: s.bg }}>{s.value}</div>
-                <div className="mt-1 text-[10.5px] text-slate-500">{s.label}</div>
+                <div className="mt-1 text-[14px] text-slate-500">{s.label}</div>
               </div>
             </div>
           ))}

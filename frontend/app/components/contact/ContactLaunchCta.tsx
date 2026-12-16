@@ -63,7 +63,7 @@ export default function ContactLaunchCta({ email }: { email?: string }) {
             {/* Left Copy & Action Buttons */}
             <div className="max-w-xl">
               <span
-                className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#e6f7f2] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#e6f7f2] px-3.5 py-1.5 text-[14px] font-bold uppercase tracking-[0.12em]"
                 style={{ color: TEAL }}
               >
                 <Rocket className="h-3.5 w-3.5" />
@@ -111,7 +111,7 @@ export default function ContactLaunchCta({ email }: { email?: string }) {
 
             {/* Right Elevated Direct Contact Card */}
             <div className="w-full rounded-[22px] border border-white/80 bg-white p-6 shadow-[0_22px_54px_-18px_rgba(6,78,59,0.28)] sm:p-7">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-400">
+              <p className="text-[14px] font-bold uppercase tracking-[0.14em] text-slate-400">
                 GET IN TOUCH DIRECTLY
               </p>
 

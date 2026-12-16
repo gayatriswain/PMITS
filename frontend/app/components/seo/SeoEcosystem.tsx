@@ -138,7 +138,7 @@ export default function SeoEcosystem() {
           <div className="w-full lg:w-[35%] flex flex-col items-start relative z-10">
             <div className="flex items-center gap-2 mb-6">
               <div className="w-1.5 h-1.5 rounded-full bg-teal-500" />
-              <span className="text-[10px] lg:text-[11px] font-bold tracking-[0.15em] text-teal-700 uppercase">
+              <span className="text-[14px] lg:text-[14px] font-bold tracking-[0.15em] text-teal-700 uppercase">
                 {html($t("SeoEcosystem__t1", "THE MODERN SEARCH ECOSYSTEM"))}</span>
             </div>
             
@@ -146,7 +146,7 @@ export default function SeoEcosystem() {
             
             <p className="text-body text-slate-500 mb-8 max-w-md">{rich($t("SeoEcosystem__t5m", "Search is no longer limited to Google. Your customers discover, compare and decide across multiple platforms and touchpoints. We make sure your business shows up in <strong class=\"text-[#0f5c56] font-semibold\">all the places that matter.</strong>"))}</p>
             
-            <Link href={$t("SeoEcosystem__u1", "/contact")} className="px-6 py-3.5 bg-[#0f5c56] hover:bg-[#0b423d] text-white font-medium text-[14px] rounded-lg transition-colors flex items-center justify-center gap-2 mb-10">
+            <Link href={$t("SeoEcosystem__u1", "/contact")} className="px-6 py-3.5 bg-[#0f5c56] hover:bg-[#0b423d] text-white font-medium text-[17px] rounded-lg transition-colors flex items-center justify-center gap-2 mb-10">
               {$t("SeoEcosystem__t7", "We Put You Everywhere")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -167,11 +167,11 @@ export default function SeoEcosystem() {
                 </svg>
               </div>
               <div>
-                <p className="text-[11px] text-slate-500 leading-snug mb-1">
+                <p className="text-[14px] text-slate-500 leading-snug mb-1">
                   {rich($t("SeoEcosystem__t8", "Businesses that appear across multiple search touchpoints get up to"))}</p>
                 <div className="text-[16px] font-bold text-[#0f5c56] mb-1">
                   {html($t("SeoEcosystem__t9", "2.7X More Customers"))}</div>
-                <p className="text-[11px] text-slate-500 leading-snug">
+                <p className="text-[14px] text-slate-500 leading-snug">
                   {rich($t("SeoEcosystem__t10", "than those that don't."))}</p>
               </div>
             </div>
@@ -239,8 +239,8 @@ export default function SeoEcosystem() {
                     {node.icon}
                   </div>
                   <div className="flex-1">
-                    <h4 className="text-[13px] font-bold text-[#132a43] mb-1 leading-tight">{node.title}</h4>
-                    <p className="text-[10.5px] text-slate-500 leading-snug">{node.desc}</p>
+                    <h4 className="text-[16px] font-bold text-[#132a43] mb-1 leading-tight">{node.title}</h4>
+                    <p className="text-[14px] text-slate-500 leading-snug">{node.desc}</p>
                     <div className="w-6 h-0.5 bg-[#14b8a6] mt-2.5" />
                   </div>
                 </div>
@@ -270,7 +270,7 @@ export default function SeoEcosystem() {
                   
                   <h3 className="text-[18px] font-bold text-[#132a43] mb-1 relative z-10 text-center uppercase tracking-wide">
                     {html($t("SeoEcosystem__t12", "Your Business"))}</h3>
-                  <p className="text-[11px] font-bold text-[#14b8a6] mb-2 relative z-10">
+                  <p className="text-[14px] font-bold text-[#14b8a6] mb-2 relative z-10">
                     {rich($t("SeoEcosystem__t13", "Visible. Trusted. Chosen."))}</p>
                   
                   <div className="flex gap-1 relative z-10">

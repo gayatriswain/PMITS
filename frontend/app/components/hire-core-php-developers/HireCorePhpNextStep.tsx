@@ -424,7 +424,7 @@ export default function HireCorePhpNextStep() {
                 />
                 <span className="absolute -inset-[14px] rounded-full border border-dashed border-sky-300/70" />
                 <div className="absolute inset-[22px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#17406b,#0a2038_65%,#071a31)] border border-sky-300/40 shadow-[0_26px_44px_-14px_rgba(7,22,43,0.7)] flex flex-col items-center justify-center text-center">
-                  <div className="text-[9.5px] font-bold tracking-[0.18em] text-sky-200/80">{html($t("HireCorePhpNextStep__t13", "YOUR REQUIREMENT"))}</div>
+                  <div className="text-[9px] font-bold tracking-[0.08em] whitespace-nowrap text-sky-200/80">{html($t("HireCorePhpNextStep__t13", "YOUR REQUIREMENT"))}</div>
                   <span className="mt-2 w-11 h-11 rounded-full border border-sky-300/50 text-sky-100 flex items-center justify-center">
                     <CmsIcon k="HireCorePhpNextStep__requirementIcon" icon={UserRound} className="w-6 h-6">
                       <Icon className="w-6 h-6">
@@ -483,7 +483,7 @@ export default function HireCorePhpNextStep() {
           </div>
 
           <div className="mt-10 mx-auto w-[190px] h-[190px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#17406b,#0a2038_65%,#071a31)] border border-sky-300/40 shadow-[0_26px_44px_-14px_rgba(7,22,43,0.7)] flex flex-col items-center justify-center text-center">
-            <div className="text-[9.5px] font-bold tracking-[0.18em] text-sky-200/80">{html($t("HireCorePhpNextStep__t13", "YOUR REQUIREMENT"))}</div>
+            <div className="text-[9px] font-bold tracking-[0.08em] whitespace-nowrap text-sky-200/80">{html($t("HireCorePhpNextStep__t13", "YOUR REQUIREMENT"))}</div>
             <span className="mt-2 w-11 h-11 rounded-full border border-sky-300/50 text-sky-100 flex items-center justify-center">
               <CmsIcon k="HireCorePhpNextStep__requirementIcon" icon={UserRound} className="w-6 h-6">
                 <Icon className="w-6 h-6">

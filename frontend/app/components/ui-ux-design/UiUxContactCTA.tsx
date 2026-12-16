@@ -76,8 +76,8 @@ const cards__cms = [
       // Growth trendline chart
       <div className="w-full h-14 sm:h-16 rounded-xl bg-slate-900/80 border border-cyan-500/20 p-2 flex flex-col justify-between">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold text-cyan-300">Conversion</span>
-          <span className="text-[10px] font-black text-emerald-400">+68%</span>
+          <span className="text-[14px] font-bold text-cyan-300">Conversion</span>
+          <span className="text-[14px] font-black text-emerald-400">+68%</span>
         </div>
         <svg viewBox="0 0 60 20" className="w-full h-6 text-cyan-400">
           <path d="M0 18 L15 12 L30 14 L45 5 L60 2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -216,10 +216,10 @@ export default function UiUxContactCTA() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <div className="flex items-baseline gap-2">
-                    <span className="text-[14px] font-bold text-cyan-300">{c.num}</span>
-                    <span className="text-[13.5px] font-bold text-white transition-colors group-hover:text-cyan-200">{c.title}</span>
+                    <span className="text-[17px] font-bold text-cyan-300">{c.num}</span>
+                    <span className="text-[16.5px] font-bold text-white transition-colors group-hover:text-cyan-200">{c.title}</span>
                   </div>
-                  <div className="mt-0.5 text-[10.5px] leading-tight text-slate-300">{c.sub}</div>
+                  <div className="mt-0.5 text-[14px] leading-tight text-slate-300">{c.sub}</div>
                   <div className="mt-2.5">{c.icon}</div>
                 </motion.div>
               </motion.div>
@@ -242,7 +242,7 @@ export default function UiUxContactCTA() {
               transition={{ duration: 0.5 }}
             >
               <span className="w-8 h-px bg-cyan-400/60" />
-              <span className="text-[11px] font-bold tracking-[0.25em] text-cyan-300 uppercase">
+              <span className="text-[14px] font-bold tracking-[0.25em] text-cyan-300 uppercase">
                 {html($t("UiUxContactCTA__t3", "LET'S START A CONVERSATION"))}</span>
               <span className="w-8 h-px bg-cyan-400/60" />
             </motion.div>
@@ -284,8 +284,8 @@ export default function UiUxContactCTA() {
                     {tb.icon}
                   </span>
                   <div className="leading-tight text-left">
-                    <div className="text-[12px] font-bold text-white">{tb.title}</div>
-                    <div className="text-[11px] text-slate-400">{tb.sub}</div>
+                    <div className="text-[15px] font-bold text-white">{tb.title}</div>
+                    <div className="text-[14px] text-slate-400">{tb.sub}</div>
                   </div>
                 </div>
               ))}
@@ -303,7 +303,7 @@ export default function UiUxContactCTA() {
                   <span className="text-sm font-bold text-cyan-300">{c.num}</span>
                   <span className="text-sm font-bold text-white">{c.title}</span>
                 </div>
-                <div className="text-[11px] text-slate-300 mt-0.5">{c.sub}</div>
+                <div className="text-[14px] text-slate-300 mt-0.5">{c.sub}</div>
                 <div className="mt-3">{c.icon}</div>
               </div>
             ))}
@@ -347,7 +347,7 @@ export default function UiUxContactCTA() {
                     {html($t("UiUxContactCTA__t16", "Tell us about"))}</div>
                   <div className={`${dmSerif.className} text-xl sm:text-2xl text-[#2dd4bf] font-normal`}>
                     {html($t("UiUxContactCTA__t17", "your project"))}</div>
-                  <div className="mt-1 text-[11px] text-slate-400">{rich($t("UiUxContactCTA__t18m", "We'll get back to you within <strong class=\"text-white\">24 hours.</strong>"))}</div>
+                  <div className="mt-1 text-[14px] text-slate-400">{rich($t("UiUxContactCTA__t18m", "We'll get back to you within <strong class=\"text-white\">24 hours.</strong>"))}</div>
                 </div>
               </div>
 
@@ -367,7 +367,7 @@ export default function UiUxContactCTA() {
                       placeholder={$t("UiUxContactCTA__t20", "Your Name")}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-slate-400 outline-none"
+                      className="w-full bg-transparent text-[15.5px] text-white placeholder:text-slate-400 outline-none"
                     />
                   </label>
 
@@ -383,7 +383,7 @@ export default function UiUxContactCTA() {
                       placeholder={$t("UiUxContactCTA__t21", "Work Email")}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-slate-400 outline-none"
+                      className="w-full bg-transparent text-[15.5px] text-white placeholder:text-slate-400 outline-none"
                     />
                   </label>
 
@@ -401,7 +401,7 @@ export default function UiUxContactCTA() {
                       placeholder={$t("UiUxContactCTA__t22", "Company")}
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-slate-400 outline-none"
+                      className="w-full bg-transparent text-[15.5px] text-white placeholder:text-slate-400 outline-none"
                     />
                   </label>
                 </div>
@@ -418,7 +418,7 @@ export default function UiUxContactCTA() {
                       placeholder={$t("UiUxContactCTA__t23", "Briefly describe your project or goal...")}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-slate-400 outline-none"
+                      className="w-full bg-transparent text-[15.5px] text-white placeholder:text-slate-400 outline-none"
                     />
                   </label>
 
@@ -426,7 +426,7 @@ export default function UiUxContactCTA() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="disabled:opacity-70 w-full sm:w-auto h-12 px-6 rounded-full bg-[linear-gradient(90deg,#0ea5e9_0%,#14b8a6_50%,#0d9488_100%)] text-white text-[13px] font-bold flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(45,212,191,0.45)] hover:brightness-110 active:scale-95 transition-all cursor-pointer shrink-0"
+                    className="disabled:opacity-70 w-full sm:w-auto h-12 px-6 rounded-full bg-[linear-gradient(90deg,#0ea5e9_0%,#14b8a6_50%,#0d9488_100%)] text-white text-[16px] font-bold flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(45,212,191,0.45)] hover:brightness-110 active:scale-95 transition-all cursor-pointer shrink-0"
                   >
                     <span>{sending ? $t("UiUxContactCTA__t24", "Sending...") : $t("UiUxContactCTA__t25", "Start the Conversation")}</span>
                     <span className="w-6 h-6 rounded-full bg-white text-[#0c1e3d] flex items-center justify-center">
@@ -441,7 +441,7 @@ export default function UiUxContactCTA() {
                 {error && <p role="alert" className="text-caption text-center text-rose-300">{error}</p>}
 
                 {/* Subtext */}
-                <div className="text-center text-[11px] text-slate-400 pt-1">
+                <div className="text-center text-[14px] text-slate-400 pt-1">
                   {html($t("UiUxContactCTA__t26", "Free Consultation • No Obligation • Expert Guidance"))}</div>
               </div>
             </form>

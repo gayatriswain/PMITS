@@ -133,7 +133,7 @@ function PlatformCard({ p, i }: { p: Platform; i: number }) {
           href={p.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 flex items-center justify-between rounded-lg border border-slate-200 px-3.5 py-2.5 text-[12.5px] font-medium transition-colors hover:bg-slate-50"
+          className="mt-5 flex items-center justify-between rounded-lg border border-slate-200 px-3.5 py-2.5 text-[15.5px] font-medium transition-colors hover:bg-slate-50"
           style={{ color: p.accent === "#17313b" ? INK : p.accent }}
         >
           {html($t("TestimonialsPlatforms__t4", "View on "))}{p.name}
@@ -244,7 +244,7 @@ export default function TestimonialsPlatforms() {
                   {s.value}
                   {s.suffix && <span className="text-[16px] font-semibold text-slate-500">{s.suffix}</span>}
                 </span>
-                <span className="block text-[12.5px] text-slate-500">{s.label}</span>
+                <span className="block text-[15.5px] text-slate-500">{s.label}</span>
               </span>
             </div>
           ))}

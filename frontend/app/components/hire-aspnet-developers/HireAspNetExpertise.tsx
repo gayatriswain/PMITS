@@ -80,7 +80,7 @@ export default function HireAspNetExpertise() {
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ header ------------------------------ */}
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mx-auto max-w-[760px] text-center">
-          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[14px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
+          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[17px] font-bold uppercase tracking-[0.26em]" style={{ color: TEAL }}>
             <i aria-hidden className="h-px w-8 bg-[#0d8a91]/45 sm:w-14" />
             {rich($t("HireAspNetExpertise__t2", "Engineering excellence"))}<i aria-hidden className="h-px w-8 bg-[#0d8a91]/45 sm:w-14" />
           </motion.p>
@@ -200,7 +200,7 @@ export default function HireAspNetExpertise() {
           className="mt-12 grid items-center gap-6 rounded-2xl border border-white bg-white/85 p-5 shadow-[0_24px_54px_-34px_rgba(22,38,77,0.45)] backdrop-blur-sm lg:grid-cols-[250px_1fr] lg:gap-8 lg:px-8"
         >
           <div>
-            <p className="text-[13px] font-bold uppercase tracking-[0.2em]" style={{ color: NAVY }}>{rich($t("HireAspNetExpertise__t9", "Built on the powerful"))}</p>
+            <p className="text-[16px] font-bold uppercase tracking-[0.2em]" style={{ color: NAVY }}>{rich($t("HireAspNetExpertise__t9", "Built on the powerful"))}</p>
             <p className={`text-body ${display.className} mt-1 whitespace-nowrap font-extrabold`} style={{ color: TEAL }}>{rich($t("HireAspNetExpertise__t10m", "<span class=\"text-[#16264d]\">.NET</span> ECOSYSTEM"))}</p>
           </div>
           <ul className="grid grid-cols-3 gap-y-5 lg:grid-cols-6 lg:divide-x lg:divide-slate-200/80">
@@ -214,7 +214,7 @@ export default function HireAspNetExpertise() {
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
               >
                 <span className="flex h-11 items-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">{e.logo ? <img src={e.logo} alt="" className="h-10 w-14 object-contain" /> : null}</span>
-                <span className="whitespace-pre-line text-[14.5px] font-medium leading-tight text-slate-600">{e.label}</span>
+                <span className="whitespace-pre-line text-[17.5px] font-medium leading-tight text-slate-600">{e.label}</span>
               </motion.li>
             ))}
           </ul>

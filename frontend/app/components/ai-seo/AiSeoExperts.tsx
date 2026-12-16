@@ -62,13 +62,13 @@ export default function AiSeoExperts() {
                   <div className="mt-2 flex items-end gap-2">
                     <Spark className="h-12 flex-1" />
                     <div className="text-right">
-                      <p className="text-[10px] text-slate-500">{rich($t("AiSeoExperts__t8", "Visibility Growth"))}</p>
+                      <p className="text-[14px] text-slate-500">{rich($t("AiSeoExperts__t8", "Visibility Growth"))}</p>
                       <p className={`${heading.className} text-2xl font-bold leading-none text-[#0f766e]`}>
                         <Figure value={$t("AiSeoExperts__figure", "+180%")} />
                       </p>
                     </div>
                   </div>
-                  <p className="mt-2 rounded-lg bg-slate-50 py-1 text-center text-[10px] text-slate-500">{rich($t("AiSeoExperts__t9", "in 6 Months ↑"))}</p>
+                  <p className="mt-2 rounded-lg bg-slate-50 py-1 text-center text-[14px] text-slate-500">{rich($t("AiSeoExperts__t9", "in 6 Months ↑"))}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -102,9 +102,9 @@ export default function AiSeoExperts() {
                     <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 ${c}`}>
                       <Icon className="h-5 w-5" strokeWidth={1.9} />
                     </span>
-                    <h3 className="text-[12.5px] font-bold leading-tight text-[#0b1b33]">{title}</h3>
+                    <h3 className="text-[15.5px] font-bold leading-tight text-[#0b1b33]">{title}</h3>
                   </div>
-                  <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-500 lg:text-center">{text}</p>
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-slate-500 lg:text-center">{text}</p>
                   {i < STEPS.length - 1 && (
                     <span className="absolute -right-[9px] top-8 z-10 hidden text-sky-400 lg:block" aria-hidden>
                       <svg viewBox="0 0 16 10" className="h-2.5 w-4">

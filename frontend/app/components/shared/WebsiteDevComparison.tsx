@@ -191,7 +191,7 @@ const CheckMark = () => (
   </span>
 );
 
-const ROW_H = "h-[78px]";
+const ROW_H = "min-h-[78px] py-2.5 sm:h-[78px] sm:py-0";
 const HEADER_H = "h-[72px]";
 // gentle ease-in-out for the card choreography
 const SMOOTH = [0.65, 0, 0.35, 1] as [number, number, number, number];
@@ -262,10 +262,10 @@ function StatsStrip() {
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, ease: EASE }}
-      className="w-full max-w-4xl mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-20px_rgba(15,40,60,0.2)] p-5 grid grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] gap-x-3 gap-y-6 sm:gap-6 lg:gap-0 items-center"
+      className="w-full max-w-4xl mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_15px_40px_-20px_rgba(15,40,60,0.2)] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] gap-x-3 gap-y-6 sm:gap-6 lg:gap-0 items-center"
     >
       {/* Brand statement */}
-      <div className="flex items-center gap-3 lg:pr-4 col-span-2 lg:col-span-1">
+      <div className="flex items-center gap-3 lg:pr-4 sm:col-span-2 lg:col-span-1">
         <span
           className="shrink-0 w-14 h-14 rounded-full flex items-center justify-center"
           style={{ backgroundColor: DEEP_TEAL }}
@@ -276,7 +276,7 @@ function StatsStrip() {
           </svg>
         </span>
         <div>
-          <p className="flex items-center gap-1 text-[8px] font-bold tracking-[0.08em] uppercase mb-1 whitespace-nowrap" style={{ color: GOLD }}>
+          <p className="flex items-center gap-1 text-[14px] font-bold tracking-[0.08em] uppercase mb-1 sm:whitespace-nowrap" style={{ color: GOLD }}>
             <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke={GOLD} strokeWidth="1.5" strokeLinecap="round" aria-hidden>
               <path d="M1 7 L4 1 M6 7 L8 1 M10 7 L13 3" />
             </svg>
@@ -287,14 +287,14 @@ function StatsStrip() {
 
       {/* Counters */}
       {STATS.map((stat) => (
-        <div key={stat.label} className="flex flex-col items-center text-center lg:border-l border-slate-100 lg:px-2">
-          <div className="flex items-center gap-2 mb-1.5">
+        <div key={stat.label} className="flex items-center justify-start gap-3 sm:flex-col sm:justify-center sm:gap-0 sm:text-center lg:border-l border-slate-100 lg:px-2">
+          <div className="flex items-center gap-2 sm:mb-1.5">
             <span className="shrink-0 w-9 h-9 rounded-full bg-[#F1F4F6] flex items-center justify-center">{stat.icon}</span>
             <span className="text-xl font-extrabold tabular-nums" style={{ color: DEEP_TEAL }}>
               {inView ? <Counter target={stat.target} suffix={stat.suffix} /> : `0${stat.suffix}`}
             </span>
           </div>
-          <p className="text-[11px] text-slate-600 sm:whitespace-nowrap">{stat.label}</p>
+          <p className="text-[14px] text-slate-600 sm:whitespace-nowrap">{stat.label}</p>
         </div>
       ))}
     </motion.div>
@@ -331,7 +331,7 @@ export default function WebsiteDevComparison() {
         >
           <div className="flex items-center gap-3 mb-4">
             <span className="w-10 h-[2px]" style={{ backgroundColor: GOLD }} />
-            <p className="text-[11px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
+            <p className="text-[14px] font-bold tracking-[0.15em] uppercase" style={{ color: TEAL }}>
               {rich($t("WebsiteDevComparison__t5", "Built Different. Built To Perform."))}</p>
           </div>
 
@@ -405,10 +405,12 @@ export default function WebsiteDevComparison() {
                   <span className="shrink-0 w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center">
                     <TheirIcon />
                   </span>
-                  <span className="w-[38%] shrink-0 text-[13px] font-semibold sm:w-[42%]" style={{ color: NAVY }}>{label}</span>
-                  <span className="flex items-center gap-1.5 text-[12px] text-slate-500 min-w-0">
-                    <XMark />
-                    <span className="leading-snug sm:truncate">{theirs}</span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-0">
+                    <span className="text-[16px] font-semibold sm:w-[42%] sm:shrink-0" style={{ color: NAVY }}>{label}</span>
+                    <span className="flex items-center gap-1.5 text-[15px] text-slate-500 min-w-0">
+                      <XMark />
+                      <span className="leading-snug sm:truncate">{theirs}</span>
+                    </span>
                   </span>
                 </motion.li>
               ))}
@@ -450,8 +452,8 @@ export default function WebsiteDevComparison() {
                     <OurIcon />
                   </motion.span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] font-bold leading-snug" style={{ color: DEEP_TEAL }}>{title}</span>
-                    <span className="block text-[11px] text-slate-500 leading-snug mt-0.5">{text}</span>
+                    <span className="block text-[16px] font-bold leading-snug" style={{ color: DEEP_TEAL }}>{title}</span>
+                    <span className="block text-[14px] text-slate-500 leading-snug mt-0.5">{text}</span>
                   </span>
                 </motion.li>
               ))}

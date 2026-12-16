@@ -128,7 +128,7 @@ export default function CustomDevGrowthPartner() {
   const FEATURES = useCmsData("CustomDevGrowthPartner__FEATURES", FEATURES__cms);
   const TRUST_BADGES = useCmsData("CustomDevGrowthPartner__TRUST_BADGES", TRUST_BADGES__cms);
   return (
-    <section className="relative w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-white py-10 sm:py-12 lg:py-14 overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr_1fr] gap-10 lg:gap-6 items-center">
           {/* Left: title + paragraph + feature list */}
@@ -140,7 +140,7 @@ export default function CustomDevGrowthPartner() {
               transition={{ duration: 0.6, ease: EASE }}
               className="w-full"
             >
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full" style={{ backgroundColor: "#e6f6f4", color: TEAL }}>
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full" style={{ backgroundColor: "#e6f6f4", color: TEAL }}>
                 <StarIcon /> {html($t("CustomDevGrowthPartner__t1", "Why Businesses Choose ProManage"))}</span>
               <h2 className="text-h2 mt-4 font-serif font-bold" style={{ color: NAVY }}>{rich($t("CustomDevGrowthPartner__t2m", "More Than Code.<br><span class=\"text-[#0d9488]\">A True Growth Partner.</span>"))}</h2>
               <p className="text-body mt-4 text-slate-500 max-w-md">
@@ -164,7 +164,7 @@ export default function CustomDevGrowthPartner() {
                   <f.Icon size={16} />
                 </span>
                 <div>
-                  <h3 className="text-[13.5px] font-bold" style={{ color: NAVY }}>{f.title}</h3>
+                  <h3 className="text-[16.5px] font-bold" style={{ color: NAVY }}>{f.title}</h3>
                   <p className="text-caption text-slate-500 mt-0.5">{f.desc}</p>
                 </div>
               </motion.li>
@@ -250,11 +250,11 @@ export default function CustomDevGrowthPartner() {
 
           <div className="hidden lg:flex flex-wrap items-center justify-center gap-x-6 gap-y-3 shrink-0">
             {TRUST_BADGES.map((b) => (
-              <div key={b.label} className="flex flex-col items-center gap-1.5 w-[86px] text-center">
+              <div key={b.label} className="flex flex-col items-center gap-1.5 w-[120px] text-center">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white border border-slate-100">
                   <b.Icon />
                 </span>
-                <span className="text-[10.5px] font-semibold leading-tight" style={{ color: NAVY }}>{b.label}</span>
+                <span className="text-[14px] font-semibold leading-tight" style={{ color: NAVY }}>{b.label}</span>
               </div>
             ))}
           </div>
@@ -262,7 +262,7 @@ export default function CustomDevGrowthPartner() {
           <div className="flex flex-col items-center xl:items-end gap-2.5 shrink-0 w-full xl:w-auto">
             <Link
               href={$t("CustomDevGrowthPartner__t12", "/contact")}
-              className="group inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[13px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[16px] font-semibold text-white transition-transform hover:-translate-y-0.5"
               style={{ backgroundColor: DEEP_TEAL }}
             >
               {$t("CustomDevGrowthPartner__t13", "Start Your Project")}<span className="flex h-8 w-8 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5">
@@ -273,7 +273,7 @@ export default function CustomDevGrowthPartner() {
               <div className="flex -space-x-2">
                 <Image src={$t("CustomDevGrowthPartner__avatars", "/trusted-clients.webp")} alt={$t("CustomDevGrowthPartner__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-6 w-auto max-w-none" />
               </div>
-              <span className="text-[11px] text-slate-500 whitespace-nowrap">{html($t("CustomDevGrowthPartner__t14", "Trusted by 500+ businesses"))}</span>
+              <span className="text-[14px] text-slate-500 whitespace-nowrap">{html($t("CustomDevGrowthPartner__t14", "Trusted by 500+ businesses"))}</span>
             </div>
           </div>
         </motion.div>

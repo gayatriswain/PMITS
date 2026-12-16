@@ -58,7 +58,7 @@ function ShopifyLogo() {
 /* ------------------------------ form ------------------------------ */
 type Status = "idle" | "sending" | "success" | "error";
 
-const fieldCls = "w-full bg-transparent py-3 pl-10 pr-3 text-[13px] text-[#0c1f1a] outline-none placeholder:text-slate-500";
+const fieldCls = "w-full bg-transparent py-3 pl-10 pr-3 text-[16px] text-[#0c1f1a] outline-none placeholder:text-slate-500";
 
 function Field({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -163,7 +163,7 @@ function ProposalForm({ inView }: { inView: boolean }) {
         initial={{ opacity: 0, y: 12 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.5, delay: 1 }}
-        className="group relative mt-4 flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full text-[14px] font-semibold text-white shadow-[0_16px_28px_-12px_rgba(14,77,47,0.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-70"
+        className="group relative mt-4 flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full text-[17px] font-semibold text-white shadow-[0_16px_28px_-12px_rgba(14,77,47,0.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-70"
         style={{ background: `linear-gradient(180deg,#2a8a4a,${DEEP})` }}
       >
         <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -176,10 +176,10 @@ function ProposalForm({ inView }: { inView: boolean }) {
 </CmsIcon>
       </motion.button>
 
-      <p role="status" aria-live="polite" className={`mt-2 min-h-[1.25rem] text-center text-[12px] font-medium ${status === "error" ? "text-[#c0392b]" : "text-[#1f7a3f]"}`}>
+      <p role="status" aria-live="polite" className={`mt-2 min-h-[1.25rem] text-center text-[15px] font-medium ${status === "error" ? "text-[#c0392b]" : "text-[#1f7a3f]"}`}>
         {status === "success" ? $t("HireShopifyContact__t8", "Thank you! We'll send your proposal within 24 hours.") : message}
       </p>
-      <p className="mt-1 flex items-center justify-center gap-1.5 text-[10.5px] text-slate-500">
+      <p className="mt-1 flex items-center justify-center gap-1.5 text-[14px] text-slate-500">
         <CmsIcon k="HireShopifyContact__i8" icon={ShieldCheck} className="h-3 w-3 shrink-0 text-[#1f7a3f]">
 <svg viewBox="0 0 24 24" className="h-3 w-3" fill="#1f7a3f" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5l8-3zm-1 13l6-6-1.4-1.4L11 12.2 8.4 9.6 7 11l4 4z" /></svg>
 </CmsIcon>
@@ -237,7 +237,7 @@ export default function HireShopifyContact() {
             <motion.div variants={fadeUp} custom={0} className="hidden lg:block">
               <ShopifyLogo />
             </motion.div>
-            <motion.p variants={fadeUp} custom={1} className="mt-3 hidden text-[10.5px] font-semibold uppercase tracking-[0.3em] text-slate-500 lg:block">
+            <motion.p variants={fadeUp} custom={1} className="mt-3 hidden text-[14px] font-semibold uppercase tracking-[0.3em] text-slate-500 lg:block">
               {rich($t("HireShopifyContact__t12", "Ideas into real stores"))}</motion.p>
 
             <h2 className={`text-h2 ${heavy.className} mt-0 font-normal uppercase tracking-[0.005em] text-white lg:mt-8 lg:text-[#0c1f1a]`}>
@@ -292,7 +292,7 @@ export default function HireShopifyContact() {
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               className="rounded-3xl bg-[#f6f9f6] p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.65)] sm:p-7"
             >
-              <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-500">
+              <p className="flex items-center gap-3 text-[14px] font-semibold uppercase tracking-[0.28em] text-slate-500">
                 <span className="h-px w-5 bg-slate-400/70" />
                 {rich($t("HireShopifyContact__t21", "Get started today"))}</p>
               <h3 className="text-h4 mt-3 font-extrabold tracking-[-0.02em]" style={{ color: INK }}>{rich($t("HireShopifyContact__t22m", "Get My<br><span class=\"text-[#0e4d2f]\">Free Proposal</span>"))}</h3>

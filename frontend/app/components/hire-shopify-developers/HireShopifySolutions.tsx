@@ -94,7 +94,7 @@ export default function HireShopifySolutions() {
       <Container className="relative max-w-[1240px]">
         {/* ------------------------------ header ------------------------------ */}
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="relative mx-auto max-w-[760px] text-center">
-          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.3em] text-slate-500 sm:text-[11px]">
+          <motion.p variants={fadeUp} custom={0} className="flex items-center justify-center gap-3 text-[14px] font-semibold uppercase tracking-[0.3em] text-slate-500 sm:text-[14px]">
             <i aria-hidden className="h-px w-8 bg-slate-300 sm:w-12" />
             {rich($t("HireShopifySolutions__t1", "Design "))}<span className="text-slate-300">|</span> {rich($t("HireShopifySolutions__t2", "Customize "))}<span className="text-slate-300">|</span> {rich($t("HireShopifySolutions__t3", "Convert"))}<i aria-hidden className="h-px w-8 bg-slate-300 sm:w-12" />
           </motion.p>
@@ -199,12 +199,12 @@ export default function HireShopifySolutions() {
                     <Stat value={$t("HireShopifySolutions__t24", "500+")} />
                   </p>
                   <p className="text-caption mt-1 font-semibold" style={{ color: DEEP }}>{rich($t("HireShopifySolutions__t15", "Stores Built"))}</p>
-                  <p className="text-[10.5px] text-slate-500">{rich($t("HireShopifySolutions__t16", "Helping brands grow with Shopify"))}</p>
+                  <p className="text-[14px] text-slate-500">{rich($t("HireShopifySolutions__t16", "Helping brands grow with Shopify"))}</p>
                 </motion.div>
               </motion.div>
             </div>
 
-            <p className="mt-5 flex items-center gap-3 text-[9.5px] font-semibold uppercase leading-snug tracking-[0.22em] text-slate-500">
+            <p className="mt-5 flex items-center gap-3 text-[14px] font-semibold uppercase leading-snug tracking-[0.22em] text-slate-500">
               <i aria-hidden className="h-px w-6 bg-slate-300" />
               <span>{rich($t("HireShopifySolutions__t17m", "Scalable Stores<br>Happier Customers"))}</span>
             </p>
@@ -229,10 +229,10 @@ export default function HireShopifySolutions() {
                       <Icon className="h-6 w-6" strokeWidth={1.6} />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-bold leading-snug" style={{ color: INK }}>{f.title}</h3>
+                      <h3 className="text-[17px] font-bold leading-snug" style={{ color: INK }}>{f.title}</h3>
                       <p className="text-caption mt-1.5 text-slate-500">{f.text}</p>
                     </div>
-                    <span className="absolute right-3.5 top-3 text-[13px] font-medium tabular-nums text-slate-300 transition-colors duration-300 group-hover:text-[#1f7a3f]">
+                    <span className="absolute right-3.5 top-3 text-[16px] font-medium tabular-nums text-slate-300 transition-colors duration-300 group-hover:text-[#1f7a3f]">
                       {html($t("HireShopifySolutions__t19", ".0"))}{i + 1}
                     </span>
                   </motion.li>
@@ -249,14 +249,14 @@ export default function HireShopifySolutions() {
             >
               <Link
                 href={$t("HireShopifySolutions__t20", "#contact")}
-                className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full px-8 text-[13.5px] font-semibold text-white shadow-[0_16px_28px_-12px_rgba(14,77,47,0.9)] transition-transform hover:-translate-y-0.5 active:scale-95"
+                className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full px-8 text-[16.5px] font-semibold text-white shadow-[0_16px_28px_-12px_rgba(14,77,47,0.9)] transition-transform hover:-translate-y-0.5 active:scale-95"
                 style={{ background: `linear-gradient(180deg,#2a8a4a,${DEEP})` }}
               >
                 <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative">{html($t("HireShopifySolutions__t21", "Get My Free Proposal"))}</span>
                 <CmsIcon k="HireShopifySolutions__i1" icon={ArrowRight} className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <Link href={$t("HireShopifySolutions__t22", "#contact")} className="group inline-flex items-center gap-3 text-[13px] font-semibold" style={{ color: INK }}>
+              <Link href={$t("HireShopifySolutions__t22", "#contact")} className="group inline-flex items-center gap-3 text-[16px] font-semibold" style={{ color: INK }}>
                 <span className="relative grid h-10 w-10 place-items-center rounded-full bg-[#111] text-white transition-transform duration-300 group-hover:scale-110">
                   {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#111]/30" />}
                   <CmsIcon k="HireShopifySolutions__i2" icon={Phone} className="relative h-4 w-4 fill-current" />

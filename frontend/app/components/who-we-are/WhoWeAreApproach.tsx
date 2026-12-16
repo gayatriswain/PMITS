@@ -281,7 +281,7 @@ export default function WhoWeAreApproach() {
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
             <motion.span
               variants={fadeUp}
-              className="inline-flex items-center gap-2.5 rounded-lg bg-white px-3.5 py-2 text-[13px] font-semibold uppercase tracking-wide shadow-[0_8px_20px_-12px_rgba(13,27,51,0.35)] ring-1 ring-slate-100"
+              className="inline-flex items-center gap-2.5 rounded-lg bg-white px-3.5 py-2 text-[16px] font-semibold uppercase tracking-wide shadow-[0_8px_20px_-12px_rgba(13,27,51,0.35)] ring-1 ring-slate-100"
               style={{ color: DEEP_TEAL }}
             >
               <span className="flex h-4 w-4 items-center justify-center rounded-full border-2" style={{ borderColor: TEAL }}>

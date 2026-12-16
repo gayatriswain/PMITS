@@ -64,7 +64,7 @@ function FeatureItem({ f, i, side }: { f: (typeof leftF__cms)[number]; i: number
       </span>
       <span className="pt-2">
         <span className={`${heading.className} block text-[17px] font-semibold text-[#0b1a4a]`}>{f.title}</span>
-        <span className="mt-1.5 block text-[13.5px] leading-relaxed text-slate-600">{f.text}</span>
+        <span className="mt-1.5 block text-[16.5px] leading-relaxed text-slate-600">{f.text}</span>
       </span>
       {/* connector towards the laptop */}
       <span aria-hidden className={`absolute top-[42px] hidden h-px w-10 border-t border-dashed border-[#2348e6]/40 xl:block ${side === "l" ? "-right-12" : "-left-12"}`}>
@@ -178,9 +178,9 @@ export default function BigCommerceGrowth() {
                   transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
                   className="rounded-xl border border-white bg-white/90 p-[6%] shadow-[0_18px_36px_-18px_rgba(35,72,230,0.6)] backdrop-blur"
                 >
-                  <p className="text-[clamp(7px,0.7vw,10px)] text-slate-500">{rich($t("BigCommerceGrowth__t17", "Total Sales"))}</p>
-                  <p className={`${heading.className} text-[clamp(11px,1.2vw,17px)] font-bold text-[#0b1a4a]`}>{rich($t("BigCommerceGrowth__t18", "$58,645"))}</p>
-                  <p className="text-[clamp(7px,0.65vw,9px)] font-semibold text-emerald-600">{rich($t("BigCommerceGrowth__t19", "▲ 23%"))}</p>
+                  <p className="text-[clamp(14px,0.7vw,14px)] text-slate-500">{rich($t("BigCommerceGrowth__t17", "Total Sales"))}</p>
+                  <p className={`${heading.className} text-[clamp(14px,1.2vw,17px)] font-bold text-[#0b1a4a]`}>{rich($t("BigCommerceGrowth__t18", "$58,645"))}</p>
+                  <p className="text-[clamp(14px,0.65vw,14px)] font-semibold text-emerald-600">{rich($t("BigCommerceGrowth__t19", "▲ 23%"))}</p>
                   <svg viewBox="0 0 80 28" className="mt-1 w-full" aria-hidden>
                     <motion.path
                       d="M0 24 L12 20 L22 22 L34 12 L46 16 L58 6 L70 10 L80 2"

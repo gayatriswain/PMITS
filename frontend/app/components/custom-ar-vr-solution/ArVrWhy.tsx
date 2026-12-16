@@ -153,7 +153,7 @@ export default function ArVrWhy() {
               <motion.span
                 variants={fadeUp}
                 custom={0}
-                className="block text-[11px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
+                className="block text-[14px] font-bold uppercase tracking-[0.28em] text-[#6d5ef5]"
               >
                 {html($t("ArVrWhy__t1", "Why ProManage"))}</motion.span>
               <motion.h2

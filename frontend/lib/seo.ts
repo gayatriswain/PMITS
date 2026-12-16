@@ -4,20 +4,26 @@ import { absoluteUrl, getCmsPage, getSettings, type SeoData } from "./cms";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
+/** Whether search engines may index the site: Settings → SEO & Tracking, else the ALLOW_INDEXING env var (off by default). */
+export async function siteIndexable(): Promise<boolean> {
+  const s = await getSettings();
+  return typeof s?.allowIndexing === "boolean" ? s.allowIndexing : process.env.ALLOW_INDEXING === "true";
+}
+
 /**
  * Page metadata = CMS SEO fields (when the page is published in the CMS) layered over the
  * page's own static metadata. Empty CMS fields never wipe the existing values.
  */
 export async function cmsMetadata(path: string, fallback: Metadata = {}): Promise<Metadata> {
-  const [page, settings] = await Promise.all([getCmsPage(path), getSettings()]);
+  const [page, settings, siteOk] = await Promise.all([getCmsPage(path), getSettings(), siteIndexable()]);
   const seo: SeoData = page?.seo ?? {};
   const fbTitle = typeof fallback.title === "string" ? fallback.title : undefined;
   const title = seo.title || fbTitle || settings?.defaultSeo?.title || page?.title;
   const description = seo.description || (fallback.description as string | undefined) || settings?.defaultSeo?.description || page?.description || undefined;
   const ogImage = absoluteUrl(seo.ogImage || page?.featuredImage || settings?.defaultSeo?.ogImage);
   const canonical = seo.canonical ? (seo.canonical.startsWith("/") ? `${SITE}${seo.canonical}` : seo.canonical) : `${SITE}${path === "/" ? "" : path}`;
-  const index = seo.robotsIndex !== false;
-  const follow = seo.robotsFollow !== false;
+  const index = siteOk && seo.robotsIndex !== false;
+  const follow = siteOk && seo.robotsFollow !== false;
 
   return {
     ...fallback,

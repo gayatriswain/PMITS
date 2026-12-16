@@ -395,8 +395,8 @@ function Card({ item, mobile = false }: { item: (typeof builtFor__cms)[number]; 
         <Glyph d={item.icon} className="w-[52%] h-[52%]" />
       </span>
       <div className="min-w-0">
-        <h4 className={`${mobile ? "text-sm" : "text-[clamp(9px,0.8vw,12.5px)]"} font-bold leading-tight text-[#0b2447]`}>{item.title}</h4>
-        <p className={`mt-0.5 ${mobile ? "text-xs" : "text-[clamp(7.5px,0.66vw,10.5px)]"} text-slate-500 leading-snug`}>{item.desc}</p>
+        <h4 className={`${mobile ? "text-sm" : "text-[clamp(11px,0.85vw,13px)]"} font-bold leading-tight text-[#0b2447]`}>{item.title}</h4>
+        <p className={`mt-0.5 ${mobile ? "text-xs" : "text-[clamp(10.5px,0.75vw,12px)]"} text-slate-500 leading-snug`}>{item.desc}</p>
       </div>
     </div>
   );
@@ -421,7 +421,7 @@ export default function CustomCrmBuiltAround() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-[11px] sm:text-xs font-bold tracking-[0.18em] text-[#0f8a83] uppercase">{html($t("CustomCrmBuiltAround__t29", "Built Around Your Business"))}</span>
+            <span className="text-[14px] sm:text-xs font-bold tracking-[0.18em] text-[#0f8a83] uppercase">{html($t("CustomCrmBuiltAround__t29", "Built Around Your Business"))}</span>
             <h2 className="text-h2 mt-3 font-extrabold tracking-tight text-[#0b2447]">{rich($t("CustomCrmBuiltAround__t30m", "Your Process. Your Rules.<br><span class=\"text-[#0f8a83]\">Your CRM.</span>"))}</h2>
             <p className="text-body mt-4 text-slate-600">{rich($t("CustomCrmBuiltAround__t32m", "We don't give you a CRM to fit in. We build one<br class=\"hidden sm:block\"> that fits how you work — perfectly."))}</p>
           </motion.div>
@@ -508,7 +508,7 @@ export default function CustomCrmBuiltAround() {
             </motion.div>
 
             {/* Right column */}
-            <span className="absolute left-[80.1%] w-[16.4%] top-[-3%] text-center text-[clamp(8px,0.72vw,11px)] font-bold tracking-[0.16em] text-[#0f8a83] uppercase">
+            <span className="absolute left-[80.1%] w-[16.4%] top-[-3%] text-center text-[clamp(10px,0.72vw,12px)] font-bold tracking-[0.16em] text-[#0f8a83] uppercase">
               {html($t("CustomCrmBuiltAround__t37", "Built Exactly For You"))}</span>
             {builtFor.map((c, i) => (
               <motion.div
@@ -528,7 +528,7 @@ export default function CustomCrmBuiltAround() {
           {/* ======================= MOBILE / TABLET ======================= */}
           <div className="lg:hidden mt-8">
             <div className="relative max-w-2xl mx-auto">
-              <span className="absolute -top-[10px] left-1/2 -translate-x-1/2 z-10 px-3.5 py-[3px] rounded-md bg-[#14a89a] text-white text-[11px] font-bold tracking-wide">
+              <span className="absolute -top-[10px] left-1/2 -translate-x-1/2 z-10 px-3.5 py-[3px] rounded-md bg-[#14a89a] text-white text-[14px] font-bold tracking-wide">
                 {html($t("CustomCrmBuiltAround__t36", "YOUR CRM"))}</span>
               <div className="rounded-2xl overflow-hidden border border-[#bfe9ea] shadow-[0_26px_60px_-24px_rgba(15,35,51,0.35)]">
                 <ScaleBox width={760} height={484}>
@@ -536,7 +536,7 @@ export default function CustomCrmBuiltAround() {
                 </ScaleBox>
               </div>
             </div>
-            <p className="mt-8 text-center text-[11px] font-bold tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmBuiltAround__t37", "Built Exactly For You"))}</p>
+            <p className="mt-8 text-center text-[14px] font-bold tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmBuiltAround__t37", "Built Exactly For You"))}</p>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {builtFor.map((c) => (
                 <Card key={c.title} item={c} mobile />
@@ -567,7 +567,7 @@ export default function CustomCrmBuiltAround() {
                   </span>
                   <div className="leading-tight">
                     <div className="text-[15px] font-extrabold text-[#0b2447] whitespace-nowrap">{p.top}</div>
-                    <div className="text-[12.5px] text-slate-500 whitespace-nowrap">{p.bottom}</div>
+                    <div className="text-[15.5px] text-slate-500 whitespace-nowrap">{p.bottom}</div>
                   </div>
                 </div>
               ))}

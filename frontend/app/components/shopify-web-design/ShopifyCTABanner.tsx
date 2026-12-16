@@ -46,8 +46,8 @@ export default function ShopifyCTABanner() {
                     <path d="M8 10h.01M12 10h.01M16 10h.01" strokeWidth="3" stroke="#0d9488"/>
                   </svg>
                 </div>
-                <h4 className="text-[14px] sm:text-[12px] font-bold text-[#0f2333] leading-tight mb-1 sm:whitespace-nowrap self-end sm:self-auto">{rich($t("ShopifyCTABanner__t6m", "Free Expert<br>Consultation"))}</h4>
-                <p className="text-[12px] sm:text-[10px] text-slate-500 font-medium">{rich($t("ShopifyCTABanner__t8", "No obligations."))}</p>
+                <h4 className="text-[17px] sm:text-[15px] font-bold text-[#0f2333] leading-tight mb-1 sm:whitespace-nowrap self-end sm:self-auto">{rich($t("ShopifyCTABanner__t6m", "Free Expert<br>Consultation"))}</h4>
+                <p className="text-[15px] sm:text-[14px] text-slate-500 font-medium">{rich($t("ShopifyCTABanner__t8", "No obligations."))}</p>
               </div>
 
               {/* Feature 2 */}
@@ -58,8 +58,8 @@ export default function ShopifyCTABanner() {
                     <polyline points="12 6 12 12 16 14" stroke="#0d9488" strokeWidth="2.5"/>
                   </svg>
                 </div>
-                <h4 className="text-[14px] sm:text-[12px] font-bold text-[#0f2333] leading-tight mb-1 sm:whitespace-nowrap self-end sm:self-auto">{rich($t("ShopifyCTABanner__t9m", "Actionable<br>Recommendations"))}</h4>
-                <p className="text-[12px] sm:text-[10px] text-slate-500 font-medium">{rich($t("ShopifyCTABanner__t11", "Clear next steps."))}</p>
+                <h4 className="text-[17px] sm:text-[15px] font-bold text-[#0f2333] leading-tight mb-1 sm:whitespace-nowrap self-end sm:self-auto">{rich($t("ShopifyCTABanner__t9m", "Actionable<br>Recommendations"))}</h4>
+                <p className="text-[15px] sm:text-[14px] text-slate-500 font-medium">{rich($t("ShopifyCTABanner__t11", "Clear next steps."))}</p>
               </div>
 
               {/* Feature 3 */}
@@ -71,8 +71,8 @@ export default function ShopifyCTABanner() {
                     <rect x="2" y="13" width="4" height="8" rx="1" fill="#14b8a6" stroke="none" />
                   </svg>
                 </div>
-                <h4 className="text-[14px] sm:text-[12px] font-bold text-[#0f2333] leading-tight mb-1 sm:whitespace-nowrap self-end sm:self-auto">{rich($t("ShopifyCTABanner__t12m", "Growth-Focused<br>Strategy"))}</h4>
-                <p className="text-[12px] sm:text-[10px] text-slate-500 font-medium">{rich($t("ShopifyCTABanner__t14", "Built for results."))}</p>
+                <h4 className="text-[17px] sm:text-[15px] font-bold text-[#0f2333] leading-tight mb-1 sm:whitespace-nowrap self-end sm:self-auto">{rich($t("ShopifyCTABanner__t12m", "Growth-Focused<br>Strategy"))}</h4>
+                <p className="text-[15px] sm:text-[14px] text-slate-500 font-medium">{rich($t("ShopifyCTABanner__t14", "Built for results."))}</p>
               </div>
 
             </div>
@@ -100,7 +100,7 @@ export default function ShopifyCTABanner() {
               <Image src={$t("ShopifyCTABanner__avatars", "/trusted-clients.webp")} alt={$t("ShopifyCTABanner__avatarsAlt", "Our happy clients")} width={386} height={128} className="h-9 w-auto max-w-none" />
             </div>
             
-            <p className="text-[11px] text-slate-500 font-medium leading-tight">{rich($t("ShopifyCTABanner__t18m", "Trusted by<br>businesses worldwide"))}</p>
+            <p className="text-[14px] text-slate-500 font-medium leading-tight">{rich($t("ShopifyCTABanner__t18m", "Trusted by<br>businesses worldwide"))}</p>
           </div>
 
         </div>

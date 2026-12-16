@@ -64,7 +64,7 @@ export default function LeadFormSection() {
             
             {/* Left Content */}
             <div>
-              <div className="text-[#14b8a6] text-[11px] font-bold tracking-[0.15em] uppercase mb-4">{html($t("LeadFormSection__t2", "Let's Grow Together"))}</div>
+              <div className="text-[#14b8a6] text-[14px] font-bold tracking-[0.15em] uppercase mb-4">{html($t("LeadFormSection__t2", "Let's Grow Together"))}</div>
               
               <h2 className="text-h2 font-black text-white mb-6 tracking-tight">{rich($t("LeadFormSection__t3m", "Ready to Grow<br>Your Store?"))}</h2>
               
@@ -77,8 +77,8 @@ export default function LeadFormSection() {
                     <CmsIcon k="LeadFormSection__i1" icon={Rocket} size={16} className="text-white" />
                   </div>
                   <div>
-                    <h4 className="text-white text-[13px] font-bold mb-1">{html($t("LeadFormSection__t8", "Free SEO Strategy"))}</h4>
-                    <p className="text-teal-50/60 text-[11px] leading-relaxed">{rich($t("LeadFormSection__t9", "A custom plan for your store, free of cost."))}</p>
+                    <h4 className="text-white text-[16px] font-bold mb-1">{html($t("LeadFormSection__t8", "Free SEO Strategy"))}</h4>
+                    <p className="text-teal-50/60 text-[14px] leading-relaxed">{rich($t("LeadFormSection__t9", "A custom plan for your store, free of cost."))}</p>
                   </div>
                 </div>
                 
@@ -87,8 +87,8 @@ export default function LeadFormSection() {
                     <CmsIcon k="LeadFormSection__i2" icon={Clock} size={16} className="text-white" />
                   </div>
                   <div>
-                    <h4 className="text-white text-[13px] font-bold mb-1">{html($t("LeadFormSection__t10", "Quick Turnaround"))}</h4>
-                    <p className="text-teal-50/60 text-[11px] leading-relaxed">{rich($t("LeadFormSection__t11", "Get your report within 2-3 business days."))}</p>
+                    <h4 className="text-white text-[16px] font-bold mb-1">{html($t("LeadFormSection__t10", "Quick Turnaround"))}</h4>
+                    <p className="text-teal-50/60 text-[14px] leading-relaxed">{rich($t("LeadFormSection__t11", "Get your report within 2-3 business days."))}</p>
                   </div>
                 </div>
                 
@@ -97,8 +97,8 @@ export default function LeadFormSection() {
                     <CmsIcon k="LeadFormSection__i3" icon={ShieldCheck} size={16} className="text-white" />
                   </div>
                   <div>
-                    <h4 className="text-white text-[13px] font-bold mb-1">{html($t("LeadFormSection__t12", "No Sales Pitch"))}</h4>
-                    <p className="text-teal-50/60 text-[11px] leading-relaxed">{rich($t("LeadFormSection__t13", "We'll review your store before we recommend anything."))}</p>
+                    <h4 className="text-white text-[16px] font-bold mb-1">{html($t("LeadFormSection__t12", "No Sales Pitch"))}</h4>
+                    <p className="text-teal-50/60 text-[14px] leading-relaxed">{rich($t("LeadFormSection__t13", "We'll review your store before we recommend anything."))}</p>
                   </div>
                 </div>
               </div>
@@ -140,47 +140,47 @@ export default function LeadFormSection() {
                 
                 {/* Form Field */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t17", "Your Name "))}<span className="text-red-500">*</span></label>
+                  <label className="block text-[14px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t17", "Your Name "))}<span className="text-red-500">*</span></label>
                   <input 
                     type="text" 
                     name="name"
                     required
                     placeholder={$t("LeadFormSection__t18", "Enter your name")} 
-                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[13px] text-slate-800 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors placeholder:text-slate-400"
+                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[16px] text-slate-800 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors placeholder:text-slate-400"
                   />
                 </div>
                 
                 {/* Form Field */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t19", "Work Email "))}<span className="text-red-500">*</span></label>
+                  <label className="block text-[14px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t19", "Work Email "))}<span className="text-red-500">*</span></label>
                   <input 
                     type="email" 
                     name="email"
                     required
                     placeholder={$t("LeadFormSection__t20", "Enter your work email")} 
-                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[13px] text-slate-800 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors placeholder:text-slate-400"
+                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[16px] text-slate-800 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors placeholder:text-slate-400"
                   />
                 </div>
                 
                 {/* Form Field */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t21", "Store / Website URL "))}<span className="text-red-500">*</span></label>
+                  <label className="block text-[14px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t21", "Store / Website URL "))}<span className="text-red-500">*</span></label>
                   <input 
                     type="url" 
                     name="storeUrl"
                     required
                     placeholder={$t("LeadFormSection__t22", "https://yourstore.com")} 
-                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[13px] text-slate-800 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors placeholder:text-slate-400"
+                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[16px] text-slate-800 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors placeholder:text-slate-400"
                   />
                 </div>
                 
                 {/* Form Field */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t23", "Monthly Revenue (Optional)"))}</label>
+                  <label className="block text-[14px] font-bold text-[#0f2923] mb-1.5">{html($t("LeadFormSection__t23", "Monthly Revenue (Optional)"))}</label>
                   <select 
                     name="revenue"
                     defaultValue=""
-                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[13px] text-slate-600 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors bg-white appearance-none"
+                    className="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-[16px] text-slate-600 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e] transition-colors bg-white appearance-none"
                   >
                     <option value="" disabled>{$t("LeadFormSection__t24", "Select range")}</option>
                     <option value="0-10k">{$t("LeadFormSection__t25", "$0 - $10k")}</option>
@@ -196,14 +196,14 @@ export default function LeadFormSection() {
                 <button 
                   type="submit" 
                   disabled={sending}
-                  className="disabled:opacity-70 w-full bg-[#0f766e] hover:bg-[#0c5a54] text-white font-bold rounded-lg py-3.5 mt-2 flex items-center justify-center gap-2 transition-colors text-[14px]"
+                  className="disabled:opacity-70 w-full bg-[#0f766e] hover:bg-[#0c5a54] text-white font-bold rounded-lg py-3.5 mt-2 flex items-center justify-center gap-2 transition-colors text-[17px]"
                 >
                   {sending ? $t("LeadFormSection__t29", 'Sending...') : $t("LeadFormSection__t30", 'Get My Free SEO Strategy')}
                   <CmsIcon k="LeadFormSection__i4" icon={ArrowRight} size={16} />
                 </button>
                 
                 {/* Footer Note */}
-                <div className="flex items-center justify-center gap-1.5 mt-2 text-[10px] text-slate-500 font-medium">
+                <div className="flex items-center justify-center gap-1.5 mt-2 text-[14px] text-slate-500 font-medium">
                   <CmsIcon k="LeadFormSection__i5" icon={Lock} size={10} className="text-slate-400" />
                   <span>{html($t("LeadFormSection__t31", "Free consultation"))}</span>
                   <span className="w-1 h-1 rounded-full bg-slate-300 mx-1"></span>

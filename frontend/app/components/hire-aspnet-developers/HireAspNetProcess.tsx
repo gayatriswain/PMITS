@@ -43,7 +43,7 @@ export default function HireAspNetProcess() {
       <Container className="relative max-w-[1240px]">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-6">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="relative z-10">
-            <motion.p variants={fadeUp} className="flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.24em]" style={{ color: TEAL }}>
+            <motion.p variants={fadeUp} className="flex items-center gap-3 text-[17px] font-bold uppercase tracking-[0.24em]" style={{ color: TEAL }}>
               <i aria-hidden className="h-px w-10 bg-[#0d8a91]/60" />
               {html($t("HireAspNetProcess__t1", "Our ASP.NET development process"))}
             </motion.p>
@@ -57,7 +57,7 @@ export default function HireAspNetProcess() {
             <motion.div variants={fadeUp} custom={4} className="mt-9">
               <Link
                 href={$t("HireAspNetProcess__t6", "#aspnet-contact")}
-                className="group inline-flex items-center rounded-full border border-[#0d8a91]/45 bg-white pr-5 text-[12.5px] font-bold uppercase tracking-[0.04em] sm:pr-7 sm:text-[16px] sm:tracking-[0.06em] shadow-[0_14px_30px_-20px_rgba(16,27,61,0.5)] transition-colors hover:border-[#0d8a91]"
+                className="group inline-flex items-center rounded-full border border-[#0d8a91]/45 bg-white pr-5 text-[15.5px] font-bold uppercase tracking-[0.04em] sm:pr-7 sm:text-[16px] sm:tracking-[0.06em] shadow-[0_14px_30px_-20px_rgba(16,27,61,0.5)] transition-colors hover:border-[#0d8a91]"
                 style={{ color: NAVY }}
               >
                 <span className="mr-5 grid h-[52px] w-[52px] place-items-center rounded-full text-white transition-transform duration-300 group-hover:translate-x-1" style={{ background: NAVY }}>

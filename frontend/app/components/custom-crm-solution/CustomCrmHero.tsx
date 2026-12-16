@@ -170,8 +170,8 @@ function Chip({ chip }: { chip: FlowChip }) {
     <div className="flex items-center gap-3 bg-white/95 backdrop-blur rounded-xl border border-slate-200/80 px-3 py-2.5 lg:max-[1380px]:gap-1.5 lg:max-[1380px]:px-2 lg:max-[1380px]:py-2 shadow-[0_6px_18px_-8px_rgba(15,35,51,0.18)]">
       <span className="flex-shrink-0 flex items-center justify-center lg:max-[1380px]:[&>svg]:h-6 lg:max-[1380px]:[&>svg]:w-6">{chip.icon}</span>
       <div className="min-w-0 leading-tight">
-        <div className="text-[12px] xl:text-[13px] font-bold text-[#0f2333] truncate lg:max-[1380px]:whitespace-normal lg:max-[1380px]:text-[11px]">{chip.title}</div>
-        <div className="text-[10px] xl:text-[11px] text-slate-500 truncate lg:max-[1380px]:whitespace-normal lg:max-[1380px]:text-[9.5px]">{chip.sub}</div>
+        <div className="text-[15px] xl:text-[16px] font-bold text-[#0f2333] truncate lg:max-[1380px]:whitespace-normal lg:max-[1380px]:text-[14px]">{chip.title}</div>
+        <div className="text-[14px] xl:text-[14px] text-slate-500 truncate lg:max-[1380px]:whitespace-normal lg:max-[1380px]:text-[14px]">{chip.sub}</div>
       </div>
     </div>
   );
@@ -279,9 +279,9 @@ export default function CustomCrmHero() {
       <Container className="relative z-10">
         {/* ======================= HEADLINE BLOCK ======================= */}
         <div className="text-center max-w-3xl mx-auto">
-          <span className="text-[11px] sm:text-xs font-black tracking-[0.22em] text-[#0f8a83] uppercase">
+          <span className="text-[14px] sm:text-xs font-black tracking-[0.22em] text-[#0f8a83] uppercase">
             {html($t("CustomCrmHero__t1", "Custom CRM Solution"))}</span>
-          <h1 className="text-h1 mt-3 font-extrabold tracking-tight text-[#0f2333] lg:mt-2 lg:text-[clamp(40px,3.7vw,60px)]! lg:leading-[1.08]!">{rich($t("CustomCrmHero__t2m", "A CRM Built Around<br><span class=\"text-[#0f8a83]\">Your Business.</span>"))}</h1>
+          <h1 className="text-h1 mt-3 font-extrabold tracking-tight text-[#0f2333] lg:mt-2">{rich($t("CustomCrmHero__t2m", "A CRM Built Around<br><span class=\"text-[#0f8a83]\">Your Business.</span>"))}</h1>
           <p className="text-body mt-5 text-slate-600 lg:mt-3">{rich($t("CustomCrmHero__t4m", "We don't force you to adapt to software.<br class=\"hidden sm:block\"> We build a CRM that adapts to the way you work."))}</p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:mt-5">
@@ -300,7 +300,7 @@ export default function CustomCrmHero() {
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:mt-4">
             {highlights.map((h) => (
-              <span key={h} className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-slate-700">
+              <span key={h} className="inline-flex items-center gap-1.5 text-xs sm:text-[16px] font-semibold text-slate-700">
                 <CheckBadge />
                 {h}
               </span>
@@ -348,8 +348,8 @@ export default function CustomCrmHero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: LINE_START }}
           >
-            <h3 className="text-[11px] xl:text-[12px] font-black tracking-[0.14em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t12m", "From Disconnected<br><span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
-            <p className="mt-1.5 text-[11px] xl:text-[12px] leading-[1.45] text-slate-600">
+            <h3 className="text-[14px] xl:text-[15px] font-black tracking-[0.14em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t12m", "From Disconnected<br><span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
+            <p className="mt-1.5 text-[14px] xl:text-[15px] leading-[1.45] text-slate-600">
               {rich($t("CustomCrmHero__t14", "Bring your people, data and processes together in one intelligent system."))}</p>
           </motion.div>
           {sources.map((c, i) => (
@@ -383,8 +383,8 @@ export default function CustomCrmHero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: LINE_START }}
           >
-            <h3 className="text-[11px] xl:text-[12px] font-black tracking-[0.14em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t15m", "Outcomes That<br><span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
-            <p className="mt-1.5 text-[11px] xl:text-[12px] leading-[1.45] text-slate-600">
+            <h3 className="text-[14px] xl:text-[15px] font-black tracking-[0.14em] text-[#0f8a83] uppercase leading-snug">{rich($t("CustomCrmHero__t15m", "Outcomes That<br><span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
+            <p className="mt-1.5 text-[14px] xl:text-[15px] leading-[1.45] text-slate-600">
               {rich($t("CustomCrmHero__t17", "Make smarter decisions, build stronger relationships and close more deals."))}</p>
           </motion.div>
           {outcomes.map((c, i) => (
@@ -423,7 +423,7 @@ export default function CustomCrmHero() {
           </motion.div>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-[11px] font-black tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmHero__t20m", "From Disconnected <span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
+              <h3 className="text-[14px] font-black tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmHero__t20m", "From Disconnected <span class=\"text-[#0f2333]\">to Connected</span>"))}</h3>
               <p className="text-small mt-2 text-slate-600">
                 {rich($t("CustomCrmHero__t14", "Bring your people, data and processes together in one intelligent system."))}</p>
               <div className="mt-4 grid gap-2.5">
@@ -433,7 +433,7 @@ export default function CustomCrmHero() {
               </div>
             </div>
             <div>
-              <h3 className="text-[11px] font-black tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmHero__t23m", "Outcomes That <span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
+              <h3 className="text-[14px] font-black tracking-[0.16em] text-[#0f8a83] uppercase">{rich($t("CustomCrmHero__t23m", "Outcomes That <span class=\"text-[#0f2333]\">Drive Growth</span>"))}</h3>
               <p className="text-small mt-2 text-slate-600">
                 {rich($t("CustomCrmHero__t17", "Make smarter decisions, build stronger relationships and close more deals."))}</p>
               <div className="mt-4 grid gap-2.5">
@@ -447,7 +447,7 @@ export default function CustomCrmHero() {
 
         {/* ======================= TRUSTED BY ======================= */}
         <div className="mt-8 lg:mt-2 text-center">
-          <p className="text-[10.5px] sm:text-[11px] font-bold tracking-[0.16em] text-slate-500 uppercase">
+          <p className="text-[14px] sm:text-[14px] font-bold tracking-[0.16em] text-slate-500 uppercase">
             {rich($t("CustomCrmHero__t26", "Trusted by forward-thinking businesses to streamline, automate and grow."))}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:gap-x-0">
             {trustedBrands.map((b) => (
@@ -459,7 +459,7 @@ export default function CustomCrmHero() {
                 </span>
                 <div className="text-left leading-tight">
                   <div className="text-sm font-extrabold">{b.name}</div>
-                  <div className="text-[10px] text-slate-500">{b.sector}</div>
+                  <div className="text-[14px] text-slate-500">{b.sector}</div>
                 </div>
               </div>
             ))}

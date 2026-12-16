@@ -56,7 +56,7 @@ export default function AnimationWhyUs() {
       <Container className="relative z-10">
         {/* Top Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-[11px] font-bold tracking-widest text-[#0d9488] uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-[14px] font-bold tracking-widest text-[#0d9488] uppercase mb-4">
             <span className="w-2 h-2 rounded-full bg-[#0d9488]" />
             THE PROMANAGE DIFFERENCE
           </div>

@@ -39,8 +39,8 @@ function AgentCard({ logo, title, sub, className = "" }: { logo: string; title: 
         <Logo src={logo} className="h-6 w-6 2xl:h-7 2xl:w-7" />
       </span>
       <span className="min-w-0">
-        <span className="block text-[13px] md:whitespace-nowrap font-bold text-[#0b1b33] 2xl:text-[15px]">{title}</span>
-        <span className="block text-[10.5px] leading-snug text-slate-500 md:max-w-[6.5rem] 2xl:max-w-[8.75rem] 2xl:text-[11.5px]">{sub}</span>
+        <span className="block text-[16px] md:whitespace-nowrap font-bold text-[#0b1b33] 2xl:text-[15px]">{title}</span>
+        <span className="block text-[14px] leading-snug text-slate-500 md:max-w-[6.5rem] 2xl:max-w-[8.75rem] 2xl:text-[14.5px]">{sub}</span>
       </span>
     </div>
   );
@@ -131,7 +131,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
                 {/* glowing label on the laptop lid */}
                 <span
                   aria-hidden
-                  className={`${heading.className} absolute left-[28.7%] top-[66%] flex w-[22%] flex-col items-center text-center text-[clamp(9px,1.25vw,24px)] font-bold leading-[1.05] tracking-wide text-[#8ff3ff] [text-shadow:0_0_12px_rgba(56,232,255,.9)]`}
+                  className={`${heading.className} absolute left-[28.7%] top-[66%] flex w-[22%] flex-col items-center text-center text-[clamp(14px,1.25vw,24px)] font-bold leading-[1.05] tracking-wide text-[#8ff3ff] [text-shadow:0_0_12px_rgba(56,232,255,.9)]`}
                 >
                   <span className="ai-anim" style={{ animation: "aiBlink 3s ease-in-out infinite" }}>{html($t("AiSeoHero__t15", "AI SEO"))}</span>
                   <span className="text-[0.82em]">{html($t("AiSeoHero__t16", "AGENT"))}</span>
@@ -144,7 +144,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
                 transition={{ delay: 0.25, duration: 0.6, ease }}
                 className="absolute left-[48%] top-0 -translate-x-1/2"
               >
-                <div className="ai-float relative whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-center text-[11px] font-medium leading-snug text-slate-700 shadow-[0_16px_36px_-20px_rgba(15,40,80,.4)] sm:text-[13px] 2xl:px-6 2xl:py-3.5 2xl:text-[15px]">
+                <div className="ai-float relative whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-center text-[14px] font-medium leading-snug text-slate-700 shadow-[0_16px_36px_-20px_rgba(15,40,80,.4)] sm:text-[16px] 2xl:px-6 2xl:py-3.5 2xl:text-[15px]">
                   {html($t("AiSeoHero__t17", "Analyzing. Optimizing."))}<br />
                   {html($t("AiSeoHero__t18", "Growing your business "))}<span className="font-bold text-[#0f766e]">{html($t("AiSeoHero__t19", "24/7"))}</span>
                   <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white" />
@@ -191,7 +191,7 @@ export default function AiSeoHero({ trustedSlot }: { trustedSlot?: React.ReactNo
                       {arrow && "↑"}
                       <Figure value={value} />
                     </span>
-                    <span className="mt-1 block whitespace-nowrap text-[11px] text-slate-500 sm:text-xs 2xl:text-[14px]">{label}</span>
+                    <span className="mt-1 block whitespace-nowrap text-[14px] text-slate-500 sm:text-xs 2xl:text-[17px]">{label}</span>
                   </span>
                 </div>
               ))}

@@ -58,7 +58,7 @@ export default function HireAspNetCta() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
           >
-            <span className="inline-block rounded-full px-3.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.08em] text-white" style={{ background: BLUE }}>
+            <span className="inline-block rounded-full px-3.5 py-1.5 text-[16.5px] font-bold uppercase tracking-[0.08em] text-white" style={{ background: BLUE }}>
               {html($t("HireAspNetCta__t3", "Let's build something great"))}
             </span>
             <h2 className="text-h4 font-heading mt-5 font-bold leading-tight" style={{ color: NAVY }}>{rich($t("HireAspNetCta__t4m", "Ready to build your next big thing with <span class=\"text-[#1f5fe0]\">ASP.NET</span>?"))}</h2>
@@ -68,7 +68,7 @@ export default function HireAspNetCta() {
             </p>
             <Link
               href={$t("HireAspNetCta__t7", "#aspnet-contact")}
-              className="group mt-6 inline-flex items-center gap-4 rounded-full py-2 pl-2 pr-5 text-[12.5px] font-bold uppercase tracking-[0.04em] sm:pr-7 sm:text-[16px] sm:tracking-[0.06em] text-white shadow-[0_16px_30px_-14px_rgba(31,95,224,0.75)] transition-transform hover:-translate-y-0.5"
+              className="group mt-6 inline-flex items-center gap-4 rounded-full py-2 pl-2 pr-5 text-[15.5px] font-bold uppercase tracking-[0.04em] sm:pr-7 sm:text-[16px] sm:tracking-[0.06em] text-white shadow-[0_16px_30px_-14px_rgba(31,95,224,0.75)] transition-transform hover:-translate-y-0.5"
               style={{ backgroundImage: "linear-gradient(90deg,#0f2a8a,#1f5fe0)" }}
             >
               <span className="grid h-10 w-10 place-items-center rounded-full bg-white transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#0f2a8a" }}>

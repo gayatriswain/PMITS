@@ -71,7 +71,7 @@ export default function WhyChooseUsApproach() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-0 relative z-10">
-          <p className="text-[14px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
+          <p className="text-[17px] font-extrabold tracking-widest uppercase mb-4 flex items-center justify-center gap-4" style={{ color: TEAL }}>
             <span className="w-8 h-px bg-current opacity-50"></span>
             {rich($t("WhyChooseUsApproach__t1", "WHY BUSINESSES CHOOSE PROMANAGE"))}<span className="w-8 h-px bg-current opacity-50"></span>
           </p>
@@ -135,11 +135,11 @@ export default function WhyChooseUsApproach() {
               <div className="w-6 h-6 mb-2 opacity-80 flex items-center justify-center">
                  <CmsIcon k="WhyChooseUsApproach__i7" icon={Layers} color="white" className="h-full w-full"><svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></CmsIcon>
               </div>
-              <h3 className="text-[11px] sm:text-[14px] font-extrabold tracking-widest text-white/90 mb-1.5 leading-tight uppercase">
+              <h3 className="text-[14px] sm:text-[17px] font-extrabold tracking-widest text-white/90 mb-1.5 leading-tight uppercase">
                 {html($t("WhyChooseUsApproach__t12", "THE PROMANAGE"))}</h3>
-              <h3 className="text-h6 max-sm:!text-[14px] font-black tracking-wider mb-1.5 sm:mb-5 uppercase" style={{ color: TEAL }}>
+              <h3 className="text-h6 max-sm:!text-[17px] font-black tracking-wider mb-1.5 sm:mb-5 uppercase" style={{ color: TEAL }}>
                 {html($t("WhyChooseUsApproach__t13", "APPROACH"))}</h3>
-              <p className="text-[11px] sm:text-[length:calc(var(--fs-caption)+3px)] leading-snug sm:leading-normal font-semibold text-white/90">{rich($t("WhyChooseUsApproach__t14m", "Smart strategy.<br>Creative thinking.<br>Powerful technology.<br>Real results."))}</p>
+              <p className="text-[14px] sm:text-[length:calc(var(--fs-caption)+3px)] leading-snug sm:leading-normal font-semibold text-white/90">{rich($t("WhyChooseUsApproach__t14m", "Smart strategy.<br>Creative thinking.<br>Powerful technology.<br>Real results."))}</p>
             </div>
           </motion.div>
 
